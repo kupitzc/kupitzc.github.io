@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colin N. Kupitz, Ph.D. — MIDAS · Hierarchical Bayesian Measurement &amp; AI Evaluations</title>
+  <meta name="description" content="Colin N. Kupitz, Ph.D. — Cognitive scientist and Bayesian methodologist specializing in MIDAS hierarchical measurement for AI agent evaluations, judge calibration, and human–AI decision systems.">
+  <meta property="og:title" content="Colin N. Kupitz, Ph.D. — MIDAS · Hierarchical Bayesian Measurement &amp; AI Evaluations">
+  <meta property="og:description" content="Reproducible PyMC 6 + Rust nutpie measurement models for sparse frontier AI evaluations, cross-scaffold contrasts, judge calibration, and bounded Release-Decision Diagnostics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kupitzc.github.io/">
+  <meta property="og:image" content="https://kupitzc.github.io/assets/figures/fig0_sparse_eval_headline.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Colin N. Kupitz, Ph.D.</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#research">Research &amp; Code</a>
+        <a href="#diagnostics">Release Diagnostics</a>
+        <a href="#publications">Publications</a>
+        <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Hierarchical Bayesian Measurement · AI Agent Evaluations · Human–AI Systems</p>
+        <h1>Colin N. Kupitz, Ph.D.</h1>
+        <p class="hero-lead">
+          Cognitive scientist and Bayesian methodologist (Ph.D., UC Irvine; former ORISE Postdoctoral Scholar,
+          AFRL 711th Human Performance Wing). I build reproducible <code>PyMC 6</code> + Rust <code>nutpie</code>
+          measurement models for sparse frontier AI evaluations, cross-scaffold comparisons, judge-bias calibration,
+          and sequential-sampling models of human–AI decision-making.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/kupitzc/midas-eval">Explore midas-eval (Apache-2.0)</a>
+          <a class="btn" href="sample-dossier.html">View Sample SWE-bench Dossier</a>
+          <a class="btn" href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">Download CV (PDF)</a>
+          <a class="btn" href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a>
+        </div>
+
+        <div class="cred-strip">
+          <span><strong>Ph.D. Cognitive Sciences</strong> · UC Irvine (2020)</span>
+          <span><strong>ORISE Postdoc</strong> · AFRL 711th HPW (2019–2022)</span>
+          <span><strong>Stack</strong> · PyMC 6, PyTensor, nutpie, Numba, R</span>
+          <span><strong>Location</strong> · Reno, NV (Remote)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Open-Source Flagship · Apache-2.0</p>
+          <h2>MIDAS-Eval: Reproducible Measurement for Sparse AI Evaluations</h2>
+          <p class="section-intro">
+            Grounded in Model-based Integrative Data Analysis (MIDAS) from hierarchical cognitive modeling
+            (Kupitz, 2020), <code>midas-eval</code> pairs pre-fit experimental-design identifiability auditing
+            with exact trial-level Bayesian IRT, right-censored compute modeling, pairwise judge scaling, and
+            a zero-allocation fused Numba <code>WienerFPT</code> PyTensor kernel. Built alongside peer work
+            including UK AISI’s <code>HiBayES</code>, <code>tinyBenchmarks</code>, Krumdick et al. (2026),
+            and Dubois et al. (2026).
+          </p>
+        </div>
+
+        <article class="feature-card">
+          <figure class="feature-figure">
+            <a href="assets/figures/fig0_sparse_eval_headline.png">
+              <img src="assets/figures/fig0_sparse_eval_headline.png" alt="Repeated multi-sparsity evaluation benchmark on METR HCAST and RE-Bench comparing unpooled logistic fits, model-only pooling, and full hierarchical MIDAS across 10% to 70% observed tasks and 5-fold unseen task families.">
+            </a>
+            <figcaption>
+              <strong>Headline Benchmark (12 masked splits × 3 seeds on METR HCAST + RE-Bench, 5 frontier models):</strong>
+              Reusing learned task and family difficulty reduces held-out binary log-loss by <strong>40.3%–47.6%</strong>
+              relative to an unpooled logistic baseline across 10%–70% task coverage (<code>0.600 → 0.305</code> at 10%;
+              <code>0.425 → 0.246</code> at 70%). On <strong>5-fold unseen task-family CV</strong>, the advantage vanishes
+              (<code>0.470</code> vs. <code>0.464</code> on HCAST), showing that reusable task/family structure—not density
+              alone—is the decisive boundary.
+            </figcaption>
+          </figure>
+          <div class="feature-body">
+            <h3>Inspectable Code, Clean Diagnostics, Honest Boundaries</h3>
+            <p>
+              All core studies sample cleanly in Rust <code>nutpie</code> with zero MCMC divergences, explicit
+              pre-fit bipartite graph checks (<code>design.py</code>), native <code>Inspect AI</code> (<code>.eval</code>)
+              and <code>lm-evaluation-harness</code> adapters, and an explicit third-party data-provenance manifest.
+            </p>
+            <p>
+              <a href="https://github.com/kupitzc/midas-eval">GitHub Repository (midas-eval)</a> ·
+              <a href="https://escholarship.org/uc/item/0zh727fz">UC Irvine Ph.D. Dissertation</a>
+            </p>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-meta">METR time-horizon-1-1 · 23,233 trials · max R-hat = 1.0030</div>
+              <h3>Right-Censored Compute &amp; Confound Auditing</h3>
+              <p>
+                Pre-fit bipartite auditing flags 0% <code>react</code>/<code>triframe</code> scaffold overlap
+                before sampling. Exact survival likelihoods (<code>pm.logccdf</code>) separate 997
+                <code>usageLimits</code> budget caps (48.9% of RE-Bench) from infrastructure crashes and
+                expose a 3×–5.5× task-adjusted token-burn regime split.
+              </p>
+            </div>
+            <a class="card-thumb" href="assets/figures/fig1_metr_frontier_midas.png">
+              <img src="assets/figures/fig1_metr_frontier_midas.png" alt="METR joint capability and right-censored token expenditure figure">
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">SWE-bench Verified · 10,500–14,500 trials · 500 GitHub issues</div>
+              <h3>Cross-Scaffold Standardization &amp; Hygiene</h3>
+              <p>
+                Under additive 500-issue IRT standardization across connected scaffolds, estimates a
+                <code>+6.08 pp</code> contrast (<code>OpenHands</code> vs. <code>mini-v1</code>), reports
+                pairwise ordering probabilities (<code>P(GPT-5.2 &gt; Sonnet 4.5) = 0.888</code>), and caught
+                a live corrupted <code>0/500</code> upstream submission file.
+              </p>
+            </div>
+            <a class="card-thumb" href="assets/figures/fig6_swebench_cross_scaffold_midas.png">
+              <img src="assets/figures/fig6_swebench_cross_scaffold_midas.png" alt="SWE-bench Verified cross-scaffold contrast and standardized model rankings">
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">Arena 55k + MT-Bench · 18,838 battles · max R-hat ≤ 1.005</div>
+              <h3>Temperature-Adjusted Judge-Bias Modeling</h3>
+              <p>
+                Adds judge-specific inverse temperature (<code>kappa_GPT4 = 1.34×</code> human) to paired
+                human vs. LLM-as-a-Judge comparisons—preventing sharper judge discrimination from leaking into
+                spurious slot-position intercepts and isolating <code>+144</code> Elo self-preference and
+                observational length associations.
+              </p>
+            </div>
+            <a class="card-thumb" href="assets/figures/fig8_judge_bias_bt_midas.png">
+              <img src="assets/figures/fig8_judge_bias_bt_midas.png" alt="Hierarchical Bradley-Terry judge bias and style adjustment figure">
+            </a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">PyMC 6 + PyTensor 3.3 + nutpie · 8.77 ms / 67k grad</div>
+              <h3>Fused Numba <code>WienerFPT</code> Kernel</h3>
+              <p>
+                Zero-allocation Navarro–Fuss PyTensor <code>Op</code> with exact analytical gradients
+                (<code>3.55e-15</code> logp accuracy, <code>1e-9</code> gradient error, <code>UQmat</code> cell
+                compression) compiling directly into <code>nutpie</code> with zero JAX or C++ toolchain—verified
+                on synthetic human–AI parameter recovery (7/8 90% CI).
+              </p>
+            </div>
+            <a class="card-thumb" href="assets/figures/fig4_track_b_wdm_recovery.png">
+              <img src="assets/figures/fig4_track_b_wdm_recovery.png" alt="Synthetic human-AI Wiener diffusion parameter recovery figure">
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diagnostics">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Independent Consulting &amp; Research Collaboration</p>
+          <h2>MIDAS Release-Decision Diagnostic</h2>
+        </div>
+
+        <div class="offer-box">
+          <p class="offer-quote">
+            “MIDAS turns evaluation records into defensible decisions about model migrations, judge calibration,
+            release risk, and the next useful experiment.”
+          </p>
+
+          <div class="offer-grid">
+            <div>
+              <h3 style="margin-top:0;">Decisions Covered &amp; Bounded Pilot Scope</h3>
+              <ul class="clean-list">
+                <li><strong>Production model migration &amp; release gates:</strong> determine which workload families support moving to a cheaper model, where the incumbent remains worth its cost, and whether a change clears prespecified noninferiority and critical-stratum floors.</li>
+                <li><strong>Judge &amp; rubric calibration (“ruler maintenance”):</strong> separate true product regressions from evaluator drift when switching judges, rubrics, or harnesses, preserving comparability across historical baselines.</li>
+                <li><strong>Design auditing &amp; missing-experiment planning:</strong> run bipartite scaffold/suite overlap checks, timeout/budget censoring review, and corrupted-run screening—returning an explicit <strong>Pass / Block / Inconclusive</strong> report plus the smallest additional run manifest needed when data are unidentifiable.</li>
+                <li><strong>Existing-workflow &amp; VPC execution:</strong> ingests <code>Inspect AI</code>, <code>lm-eval</code>, or JSONL/Parquet exports and can execute strictly inside your own local/VPC environment with zero external data transfer.</li>
+              </ul>
+            </div>
+
+            <div class="spec-box">
+              <dl>
+                <dt>First-Pilot Scope</dt>
+                <dd>One concrete baseline-vs-candidate release, migration, or judge-change decision on one existing task pool · ~16–20 hours · 5 business days</dd>
+                <dt>Pilot Fee</dt>
+                <dd>$3,500 fixed scope (proposed pilot terms: 50% upfront / 50% on delivery)</dd>
+                <dt>Independence Guardrail</dt>
+                <dd>No fee is ever contingent on approving a release. Client retains final deployment authority.</dd>
+                <dt>Also Available For</dt>
+                <dd>Embedded/C2C PyMC 6 &amp; measurement consulting, recurring judge-calibration anchors, funded AFRL/defense human–AI T&amp;E task orders, and remote Research Scientist roles.</dd>
+              </dl>
+              <div style="margin-top:16px;">
+                <a class="btn btn-primary" href="sample-dossier.html">Inspect Real 4-Case Sample Dossier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Scope clarity:</strong> The bounded pilot analyzes existing trial logs under agreed decision criteria
+          and excludes new model execution runs, extensive log repair, production integration, or formal regulatory
+          compliance certification. Broader multi-suite studies, adaptive experimental design, or human–AI study design
+          are scoped separately.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Academic &amp; Applied Record</p>
+          <h2>Selected Peer-Reviewed Publications &amp; Background</h2>
+        </div>
+
+        <ul class="pub-list">
+          <li>
+            <strong>Kupitz, C. N., et al. (2021).</strong> Toward Undifferentiated Cognitive Models.
+            <em>Proceedings of the International Conference on Cognitive Modeling (ICCM 2021)</em>, 157–162.
+          </li>
+          <li>
+            <strong>Kupitz, C. N. (2020).</strong> <em>Applications of Hierarchical Bayesian Cognitive Modeling</em>.
+            Ph.D. Dissertation, Department of Cognitive Sciences, University of California, Irvine
+            (Advisor: Joachim Vandekerckhove).
+            <a href="https://escholarship.org/uc/item/0zh727fz">eScholarship Record</a>.
+          </li>
+          <li>
+            <strong>Dutilh, G., Annis, J., ..., Kupitz, C. N., ..., Vandekerckhove, J., ..., Wiecki, T. V., &amp; Donkin, C. (2019).</strong>
+            The quality of response time data inference: A blinded, collaborative assessment of the validity of cognitive models.
+            <em>Psychonomic Bulletin &amp; Review</em>, 26, 1051–1069.
+          </li>
+          <li>
+            <strong>Shafer-Skelton, A., Kupitz, C. N., &amp; Golomb, J. D. (2017).</strong>
+            Object-location binding across a saccade: A retinotopic spatial congruency bias.
+            <em>Attention, Perception, &amp; Psychophysics</em>, 79(3), 765–781.
+          </li>
+          <li>
+            <strong>Kupitz, C. N., et al. (2015).</strong> A diffusion model account of the transfer-of-training effect.
+            <em>Proceedings of the Cognitive Science Society</em>.
+          </li>
+          <li>
+            <strong>Golomb, J. D., Kupitz, C. N., &amp; Thiemann, C. T. (2014).</strong>
+            The influence of object location on identity: A spatial congruency bias.
+            <em>Journal of Experimental Psychology: General</em>, 143(6), 2262–2278.
+          </li>
+        </ul>
+
+        <div class="timeline-grid">
+          <div class="timeline-item">
+            <div class="period">2026 · Remote</div>
+            <h4>Independent Research — Author of MIDAS-Eval</h4>
+            <p>Modern PyMC 6 / PyTensor / Rust <code>nutpie</code> framework for sparse AI agent evaluation, cross-scaffold standardization, judge calibration, and fused Numba Wiener diffusion modeling.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="period">Oct 2023 – Apr 2024 · Dayton, OH / Remote</div>
+            <h4>Cognitive Data Scientist — Kairos Research LLC</h4>
+            <p>Applied cognitive science, statistical modeling, eye-tracking and physiological sensor analysis in R for human-performance research programs.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="period">Sep 2019 – Sep 2022 · AFRL 711th HPW</div>
+            <h4>Postdoctoral Scholar (ORISE) — Air Force Research Laboratory</h4>
+            <p>Modular cognitive agents and instruction-based task learning across heterogeneous task ontologies in Python (ICCM 2021).</p>
+          </div>
+          <div class="timeline-item">
+            <div class="period">2014 – 2020 · UC Irvine &amp; Earlier</div>
+            <h4>Ph.D., Cognitive Sciences — UC Irvine</h4>
+            <p>Hierarchical Bayesian cognitive modeling (MIDAS &amp; CLVM). Previously Lab Manager at Ohio State (2012–2014) and B.S. Neuroscience + B.S. Chemistry (Summa Cum Laude), University of Nevada, Reno (2012).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Get in Touch</p>
+          <h2>Contact</h2>
+          <p class="section-intro">
+            Based in Reno, Nevada and available remotely for Release-Decision Diagnostics, specialized Bayesian
+            modeling / C2C subcontracting, and Research Scientist roles in AI evaluation or human–AI measurement.
+          </p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a>
+          <a class="btn" href="https://github.com/kupitzc/midas-eval">GitHub: midas-eval</a>
+          <a class="btn" href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
+          <a class="btn" href="https://escholarship.org/uc/item/0zh727fz">Ph.D. Dissertation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Colin N. Kupitz, Ph.D. · Reno, NV</span>
+      <span>Static HTML · Zero tracking cookies · Open-source core under Apache-2.0</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Release-Decision Dossier — MIDAS · Colin N. Kupitz, Ph.D.</title>
+  <meta name="description" content="End-to-end sample MIDAS Release-Decision Diagnostic run on real 500-issue SWE-bench Verified logs with real per-instance API costs.">
+  <meta property="og:title" content="MIDAS Sample Release-Decision Dossier (Real 500-Issue SWE-bench Logs)">
+  <meta property="og:description" content="Four real SWE-bench Verified model-migration scenarios demonstrating PASS, INCONCLUSIVE, BLOCK, and BLOCKED_INTEGRITY gate states.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kupitzc.github.io/sample-dossier.html">
+  <meta property="og:image" content="https://kupitzc.github.io/assets/figures/fig6_swebench_cross_scaffold_midas.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Colin N. Kupitz, Ph.D.</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#research">Research &amp; Code</a>
+        <a href="index.html#diagnostics">Release Diagnostics</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 46px 0 34px;">
+      <div class="container">
+        <p class="eyebrow">Sample Deliverable · Real 500-Issue SWE-bench Verified Logs</p>
+        <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.65rem);">MIDAS Release-Decision Diagnostic</h1>
+        <p class="hero-lead">
+          Four real model-migration comparisons on public <code>SWE-bench/experiments</code>
+          <code>mini-v2.0.0</code> logs (500 paired GitHub issues per configuration, observed binary outcomes,
+          and actual per-instance USD API costs). Demonstrates how prespecified noninferiority criteria,
+          critical repository strata (<code>django</code>, <code>sympy</code>), and pre-fit design auditing
+          separate clean upgrades, close cost-vs-quality trade-offs, true regressions, and corrupted logs.
+        </p>
+        <div class="cta-row" style="margin-bottom: 0;">
+          <a class="btn" href="index.html">← Back to Overview</a>
+          <a class="btn" href="https://github.com/kupitzc/midas-eval">midas-eval (GitHub)</a>
+          <a class="btn btn-primary" href="mailto:kupitzc@gmail.com?subject=Release-Decision%20Diagnostic%20Inquiry">Request a Diagnostic</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Summary Matrix</p>
+          <h2>Four Distinct Gate States on Real Evaluation Logs</h2>
+          <p class="section-intro">
+            Prespecified rules locked before evaluation: primary noninferiority margin <code>d = -2.0 pp</code>
+            (<code>Pass</code> requires <code>P(Delta &gt;= -0.02) &gt;= 0.95</code>; <code>Block</code> requires
+            <code>P(Delta &lt; -0.02) &gt;= 0.95</code>), separate superiority check at <code>+1.0 pp</code>,
+            critical stratum floors (<code>django: -3.0 pp</code>, <code>sympy: -5.0 pp</code>), and automated
+            integrity screening.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Baseline → Candidate</th>
+                <th>Raw Pass Rate</th>
+                <th>Observed Eval Spend</th>
+                <th>Posterior Delta (90% CrI)</th>
+                <th>Gate Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Case 1</strong></td>
+                <td><code>Sonnet-4.5</code> → <code>Opus-4.6</code></td>
+                <td><code>71.4% → 75.6%</code></td>
+                <td><code>$328.95 → $275.76</code> (-16.2%)</td>
+                <td><code>+4.16 pp</code> [<code>+1.54, +6.90</code>]</td>
+                <td><span class="badge badge-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>Case 2</strong></td>
+                <td><code>Opus-4.5</code> → <code>Opus-4.6</code></td>
+                <td><code>76.8% → 75.6%</code></td>
+                <td><code>$376.95 → $275.76</code> (-26.8%)</td>
+                <td><code>-1.22 pp</code> [<code>-3.69, +1.21</code>]</td>
+                <td><span class="badge badge-warn">INCONCLUSIVE</span></td>
+              </tr>
+              <tr>
+                <td><strong>Case 3</strong></td>
+                <td><code>Opus-4.5</code> → <code>DeepSeek-3.2</code></td>
+                <td><code>76.8% → 70.0%</code></td>
+                <td><code>$376.95 → $223.92</code> (-40.6%)</td>
+                <td><code>-6.77 pp</code> [<code>-9.41, -4.23</code>]</td>
+                <td><span class="badge badge-block">BLOCK</span></td>
+              </tr>
+              <tr>
+                <td><strong>Case 4</strong></td>
+                <td><code>Opus-4.6</code> → <code>Gemini-3-Pro</code></td>
+                <td><code>75.6% → 0.0%</code></td>
+                <td><code>$275.76 → $480.01</code> (+74.1%)</td>
+                <td><em>Intercepted pre-inference</em></td>
+                <td><span class="badge badge-block">BLOCKED_INTEGRITY</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top: 24px;">
+          <article class="card">
+            <div>
+              <div class="card-meta">Case 1 · CLI Exit 0 · Superiority Also Established</div>
+              <h3><code>Sonnet-4.5</code> → <code>Opus-4.6</code> <span class="badge badge-pass">PASS</span></h3>
+              <p>
+                Higher resolve rate <em>and</em> 16.2% lower observed API spend across all 500 issues.
+                <code>P(Delta &gt;= -0.02) = 1.000</code>, separate superiority <code>P(Delta &gt; +0.01) = 0.978</code>.
+                Both critical strata clear cleanly: <code>django</code> (<code>+2.53 pp</code>, <code>P = 0.993</code>)
+                and <code>sympy</code> (<code>+10.66 pp</code>, <code>P = 1.000</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">Case 2 · CLI Exit 2 · Explicit Trade-Off Exposed</div>
+              <h3><code>Opus-4.5</code> → <code>Opus-4.6</code> <span class="badge badge-warn">INCONCLUSIVE</span></h3>
+              <p>
+                Cuts observed API spend by 26.8%, but leaves a <strong>29.0% posterior risk</strong> of breaching
+                the <code>-2.0 pp</code> floor (<code>P(noninf) = 0.710</code>). Risk concentrates in
+                <code>django</code> (<code>-1.35 pp</code>, <code>UNDECIDED</code>) while <code>sympy</code> clears
+                strongly (<code>+5.28 pp</code>, <code>PASS</code>). Prevents silent rubber-stamping and points
+                directly to the exact stratum driving uncertainty.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">Case 3 · CLI Exit 1 · Decisive Regression Breach</div>
+              <h3><code>Opus-4.5</code> → <code>DeepSeek-3.2</code> <span class="badge badge-block">BLOCK</span></h3>
+              <p>
+                Despite a 40.6% API cost cut, the <code>-6.77 pp</code> drop breaches the prespecified
+                <code>-2.0 pp</code> noninferiority floor with <code>P(regression) = 0.999</code>. Clear
+                evidence to hold release unless leadership explicitly revises the quality-vs-cost tolerance.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">Case 4 · CLI Exit 3 · Upstream File Corruption Caught</div>
+              <h3><code>Opus-4.6</code> → <code>Gemini-3-Pro</code> <span class="badge badge-block">BLOCKED_INTEGRITY</span></h3>
+              <p>
+                The live upstream file <code>20260226_mini-v2.0.0_gemini-3-pro-high</code> logged
+                <code>$480.01</code> in API spend and <code>0/500</code> resolved issues. Pre-fit hygiene
+                blocks the comparison immediately instead of reporting a bogus <code>-75.6 pp</code> model
+                regression.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="note-box">
+          <strong>Methodological &amp; Responsibility Note:</strong> All posterior probabilities are conditional on the
+          specified measurement model, task pool, and run conditions. Reaching a posterior threshold under repeated
+          interim looks does not automatically guarantee an identical frequentist false-approval rate without full
+          sequential policy calibration. This report provides statistical decision support mapped to agreed criteria—not
+          a formal regulatory compliance certification—and deployment authority remains with the client.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Colin N. Kupitz, Ph.D. · Reno, NV</span>
+      <span><a href="index.html">Overview</a> · <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
