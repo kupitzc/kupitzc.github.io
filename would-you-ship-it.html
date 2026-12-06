@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would You Ship It? — Interactive AI Evaluation Simulator · Colin N. Kupitz, Ph.D.</title>
+  <meta name="description" content="A 5-minute playable AI evaluation simulator: try to make the weaker model win the leaderboard across 3 scenarios (task mix, scaffold switch, new judge), reveal the true generating process, and pick the MIDAS repair.">
+  <meta property="og:title" content="Would You Ship It? — Can You Make the Weaker Model Win the Leaderboard?">
+  <meta property="og:description" content="A 5-minute interactive demonstration of task-mix confounding, disconnected model-scaffold graphs, and LLM-as-a-Judge drift—and when modeling helps vs. when you need better data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kupitzc.github.io/would-you-ship-it.html">
+  <meta property="og:image" content="https://kupitzc.github.io/assets/figures/fig0_sparse_eval_headline.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Playable Simulator Extensions — inherits exact site palette & typography */
+    .sim-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 26px 0 0;
+    }
+
+    .sim-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    }
+
+    .sim-tab:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .sim-tab.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(15, 92, 110, 0.15);
+      background: #ffffff;
+    }
+
+    .sim-tab-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sim-tab-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sim-tab-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .sim-check {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+    }
+
+    .sim-check.done {
+      background: var(--pass-bg);
+      color: var(--pass-ink);
+    }
+
+    .sim-panel {
+      display: none;
+    }
+
+    .sim-panel.active {
+      display: block;
+    }
+
+    .challenge-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .challenge-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      margin: 0 0 4px;
+    }
+
+    .challenge-banner p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+    }
+
+    .challenge-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .sim-box h3 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .control-help {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .toggle-row input {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .seg-control.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Apparent Leaderboard Bars */
+    .lb-verdict {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .lb-verdict.rigged {
+      background: var(--warn-bg);
+      border-color: #f3d2a2;
+    }
+
+    .lb-verdict.panic {
+      background: var(--block-bg);
+      border-color: #f3bcbc;
+    }
+
+    .lb-verdict-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .bar-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bar-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    .bar-score {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .bar-track {
+      height: 22px;
+      background: var(--surface-muted);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.22s ease, background-color 0.2s ease;
+    }
+
+    .bar-fill.model-a {
+      background: #0f5c6e;
+    }
+
+    .bar-fill.model-b {
+      background: #a67c33;
+    }
+
+    .bar-fill.winner-glow {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .delta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    .viz-frame {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .viz-caption {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    /* Stratum Stacked Bars */
+    .mix-row {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .mix-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .mix-easy { background: #3b9c85; }
+    .mix-med  { background: #d4a44d; }
+    .mix-hard { background: #b84a4a; }
+
+    .mix-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+
+    /* Reveal & Repair Box */
+    .reveal-trigger-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reveal-box {
+      display: none;
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .reveal-box.open {
+      display: block;
+    }
+
+    .reveal-head {
+      background: var(--accent-soft);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .reveal-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--accent-dark);
+    }
+
+    .reveal-body {
+      padding: 20px 22px;
+    }
+
+    .truth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .truth-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .truth-stat .k {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .truth-stat .v {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+
+    .truth-stat .s {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .repair-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .repair-box h4 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+    }
+
+    .repair-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .repair-btn {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .repair-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .repair-btn strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    .repair-btn.picked-right {
+      background: var(--pass-bg);
+      border-color: #86c9a5;
+      color: var(--pass-ink);
+    }
+
+    .repair-btn.picked-wrong {
+      background: var(--block-bg);
+      border-color: #e9a3a3;
+      color: var(--block-ink);
+    }
+
+    .repair-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .repair-feedback.open {
+      display: block;
+    }
+
+    .repair-feedback.right {
+      background: var(--pass-bg);
+      border-color: #86c9a5;
+      color: #144d2a;
+    }
+
+    .repair-feedback.wrong {
+      background: var(--warn-bg);
+      border-color: #ecc58c;
+      color: #7c4305;
+    }
+
+    .sim-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .sim-tabs,
+      .sim-grid,
+      .truth-grid,
+      .repair-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Colin N. Kupitz, Ph.D.</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#research">Research &amp; Code</a>
+        <a href="would-you-ship-it.html" style="color: var(--accent); font-weight: 600;">Playable Demo</a>
+        <a href="sample-dossier.html">Sample Dossier</a>
+        <a href="index.html#diagnostics">Release Diagnostics</a>
+        <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 46px 0 34px;">
+      <div class="container">
+        <p class="eyebrow">5-Minute Interactive Simulator · Simulated World with Known Ground Truth</p>
+        <h1 style="font-size: clamp(2rem, 4vw, 2.85rem);">Would You Ship It?</h1>
+        <p class="hero-lead" style="margin-bottom: 18px;">
+          <strong>Your challenge: make the weaker model win the leaderboard.</strong>
+          In all three scenarios below, <strong>Incumbent A</strong> is genuinely stronger than <strong>Candidate B</strong>
+          under known simulated parameters. Manipulate the evaluation pipeline to flip the apparent winner,
+          reveal what generated the score, and decide whether <em>better modeling</em> or <em>better data</em> fixes it.
+        </p>
+
+        <div class="sim-tabs" role="tablist" aria-label="Evaluation scenarios">
+          <button class="sim-tab active" role="tab" aria-selected="true" data-tab="s1" id="tab-s1">
+            <span class="sim-tab-top"><span>Scenario 1</span><span class="sim-check" id="chk-s1">Unexplored</span></span>
+            <span class="sim-tab-title">The Favorable Task Mix</span>
+            <span class="sim-tab-sub">Sparse allocation &amp; dropped timeouts</span>
+          </button>
+          <button class="sim-tab" role="tab" aria-selected="false" data-tab="s2" id="tab-s2">
+            <span class="sim-tab-top"><span>Scenario 2</span><span class="sim-check" id="chk-s2">Unexplored</span></span>
+            <span class="sim-tab-title">The Scaffold Switch</span>
+            <span class="sim-tab-sub">Model &amp; harness vary together</span>
+          </button>
+          <button class="sim-tab" role="tab" aria-selected="false" data-tab="s3" id="tab-s3">
+            <span class="sim-tab-top"><span>Scenario 3</span><span class="sim-check" id="chk-s3">Unexplored</span></span>
+            <span class="sim-tab-title">The New Judge</span>
+            <span class="sim-tab-sub">Unchanged answers, shifted ruler</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding: 36px 0 54px;">
+      <div class="container">
+
+        <!-- ============================================================ -->
+        <!-- SCENARIO 1: THE FAVORABLE TASK MIX                           -->
+        <!-- ============================================================ -->
+        <div class="sim-panel active" id="panel-s1" role="tabpanel" aria-labelledby="tab-s1">
+          <div class="challenge-banner">
+            <div>
+              <h2>1. The Favorable Task Mix (Simpson’s Paradox + Dropped Timeouts)</h2>
+              <p>
+                Incumbent A beats Candidate B on <strong>every single difficulty stratum</strong> (Easy, Medium, and Hard).
+                Can you still make Candidate B top the headline average by steering which tasks each model gets?
+              </p>
+            </div>
+            <div class="challenge-actions">
+              <button class="btn btn-primary btn-sm" id="s1-autorig">Auto-Rig Leaderboard</button>
+              <button class="btn btn-sm" id="s1-reset">Reset Fair Mix</button>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-box">
+              <h3><span>Pipeline Levers</span><span class="badge badge-warn">Simulated Data</span></h3>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="s1-b-easy">Candidate B’s share of Easy tasks</label>
+                  <span class="control-val" id="s1-b-easy-val">33%</span>
+                </div>
+                <input type="range" id="s1-b-easy" min="33" max="85" value="33" step="1">
+                <p class="control-help">Remaining tasks for B split evenly between Medium and Hard.</p>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="s1-a-hard">Incumbent A’s share of Hard tasks</label>
+                  <span class="control-val" id="s1-a-hard-val">33%</span>
+                </div>
+                <input type="range" id="s1-a-hard" min="33" max="75" value="33" step="1">
+                <p class="control-help">Remaining tasks for A split evenly between Easy and Medium.</p>
+              </div>
+
+              <div class="control-group">
+                <label class="toggle-row">
+                  <input type="checkbox" id="s1-drop-timeouts">
+                  <span>
+                    <strong>Exclude Candidate B’s budget-cap timeouts as “invalid runs”</strong>
+                    <span class="control-help" style="display:block;">Mimics dropping <code>usageLimits</code> terminations instead of modeling right-censored runs (+4.8 pp naive inflation on remaining tasks).</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sim-box">
+              <h3><span>Apparent Headline Leaderboard</span><span class="badge" id="s1-badge">INCUMBENT LEADS</span></h3>
+
+              <div class="lb-verdict" id="s1-verdict-box">
+                <span class="lb-verdict-text" id="s1-verdict-text">Fair balanced mix: Incumbent A leads honestly.</span>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span><span class="bar-name">Incumbent A</span><span class="bar-tag">true balanced: 69.4%</span></span>
+                  <span class="bar-score" id="s1-score-a">69.4%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill model-a" id="s1-bar-a" style="width: 69.4%;"></div></div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span><span class="bar-name">Candidate B</span><span class="bar-tag">true balanced: 60.2%</span></span>
+                  <span class="bar-score" id="s1-score-b">60.2%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill model-b" id="s1-bar-b" style="width: 60.2%;"></div></div>
+              </div>
+
+              <div class="delta-strip">
+                <span id="s1-naive-delta">Naive Headline Delta (B − A): -9.2 pp</span>
+                <span id="s1-true-delta">True Balanced Delta: -9.2 pp</span>
+              </div>
+
+              <div class="viz-frame">
+                <p class="viz-caption">Task-Mix Composition Seen by Each Model</p>
+                <div class="mix-row">
+                  <span><strong>Incumbent A</strong></span>
+                  <div class="mix-bar">
+                    <div class="mix-easy" id="s1-mix-a-e" style="width: 33.3%;"></div>
+                    <div class="mix-med"  id="s1-mix-a-m" style="width: 33.3%;"></div>
+                    <div class="mix-hard" id="s1-mix-a-h" style="width: 33.4%;"></div>
+                  </div>
+                </div>
+                <div class="mix-row">
+                  <span><strong>Candidate B</strong></span>
+                  <div class="mix-bar">
+                    <div class="mix-easy" id="s1-mix-b-e" style="width: 33.3%;"></div>
+                    <div class="mix-med"  id="s1-mix-b-m" style="width: 33.3%;"></div>
+                    <div class="mix-hard" id="s1-mix-b-h" style="width: 33.4%;"></div>
+                  </div>
+                </div>
+                <div class="mix-legend">
+                  <span><span class="dot mix-easy"></span>Easy (A: 90.5% · B: 85.2%)</span>
+                  <span><span class="dot mix-med"></span>Medium (A: 74.1% · B: 63.4%)</span>
+                  <span><span class="dot mix-hard"></span>Hard (A: 43.8% · B: 32.1%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal-trigger-row">
+            <button class="btn btn-primary" id="s1-reveal-btn">Reveal True Mechanism &amp; Choose Repair</button>
+            <span style="font-size: 0.86rem; color: var(--ink-muted);">Tip: try rigging Candidate B into #1 first, then hit Reveal.</span>
+          </div>
+
+          <div class="reveal-box" id="s1-reveal">
+            <div class="reveal-head">
+              <h3>Reveal: Why the Headline Score Flipped (Simulated Ground Truth)</h3>
+              <span class="badge badge-pass">RECOVERABLE BY MODELING (WITH SHARED TASKS)</span>
+            </div>
+            <div class="reveal-body">
+              <div class="truth-grid">
+                <div class="truth-stat">
+                  <div class="k">True Latent Ability</div>
+                  <div class="v">θ<sub>A</sub> = +1.05 · θ<sub>B</sub> = +0.55</div>
+                  <div class="s">Incumbent A wins inside Easy (+5.3 pp), Medium (+10.7 pp), and Hard (+11.7 pp).</div>
+                </div>
+                <div class="truth-stat">
+                  <div class="k">Naive Headline Estimate</div>
+                  <div class="v" id="s1-rev-naive">-9.2 pp</div>
+                  <div class="s">Conflates task-difficulty mix &amp; dropped timeouts with model skill.</div>
+                </div>
+                <div class="truth-stat">
+                  <div class="k">MIDAS Hierarchical IRT</div>
+                  <div class="v" style="color: var(--block-ink);">-9.2 pp · BLOCK</div>
+                  <div class="s">Adjusts for shared task difficulty &amp; right-censored compute (<code>pm.logccdf</code>).</div>
+                </div>
+              </div>
+
+              <div class="repair-box">
+                <h4>What fixes this evaluation cleanly? Pick the right action:</h4>
+                <div class="repair-options" data-scenario="s1">
+                  <button class="repair-btn" data-choice="wrong1">
+                    <strong>A. Run 5× more Easy tasks on B</strong>
+                    Shrinks B’s standard error so the naive test reaches p &lt; 0.001.
+                  </button>
+                  <button class="repair-btn" data-choice="right">
+                    <strong>B. Fit task-adjusted IRT + retain censored timeouts</strong>
+                    Pool shared task/stratum difficulty and model budget caps explicitly instead of dropping them.
+                  </button>
+                  <button class="repair-btn" data-choice="wrong2">
+                    <strong>C. Average raw percentages across suites</strong>
+                    Equal-weight the headline suite averages without item-level difficulty.
+                  </button>
+                </div>
+                <div class="repair-feedback" id="s1-fb"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SCENARIO 2: THE SCAFFOLD SWITCH                              -->
+        <!-- ============================================================ -->
+        <div class="sim-panel" id="panel-s2" role="tabpanel" aria-labelledby="tab-s2">
+          <div class="challenge-banner">
+            <div>
+              <h2>2. The Scaffold Switch (Model &amp; Harness Confounded)</h2>
+              <p>
+                Incumbent A (true rate <strong>72.1%</strong> on Legacy Harness) is genuinely stronger than Candidate B
+                (<strong>67.3%</strong> on the same harness). Upgrade B’s agent scaffold without crossing the design—and
+                see whether throwing 20× more compute at the problem helps.
+              </p>
+            </div>
+            <div class="challenge-actions">
+              <button class="btn btn-primary btn-sm" id="s2-autorig">Auto-Rig Leaderboard</button>
+              <button class="btn btn-sm" id="s2-reset">Reset Same Harness</button>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-box">
+              <h3><span>Harness &amp; Design Levers</span><span class="badge badge-warn">Simulated Data</span></h3>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Candidate B’s agent scaffold</span>
+                  <span class="control-val" id="s2-scaff-val">Legacy Harness</span>
+                </div>
+                <div class="seg-control">
+                  <button class="seg-btn active" id="s2-scaff-legacy" type="button">Legacy Harness (+0 pp)</button>
+                  <button class="seg-btn" id="s2-scaff-up" type="button">Upgraded Harness (+9.3 pp)</button>
+                </div>
+                <p class="control-help">Mirrors real cross-harness contrasts (e.g., <code>react</code> vs. <code>triframe</code> or <code>OpenHands</code> vs. <code>mini-v1</code>).</p>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="s2-bridge">Crossed bridge tasks (Incumbent A on Upgraded Harness)</label>
+                  <span class="control-val" id="s2-bridge-val">0 tasks</span>
+                </div>
+                <input type="range" id="s2-bridge" min="0" max="60" value="0" step="5">
+                <p class="control-help">At <code>0</code> tasks, the <code>model × scaffold</code> graph splits into two disconnected islands.</p>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="s2-trials">Uncrossed trials per model (throwing more compute)</label>
+                  <span class="control-val" id="s2-trials-val">200 trials</span>
+                </div>
+                <input type="range" id="s2-trials" min="100" max="2000" value="200" step="100">
+                <p class="control-help">Notice how naive confidence intervals shrink around the <em>wrong</em> answer when bridge overlap is 0.</p>
+              </div>
+            </div>
+
+            <div class="sim-box">
+              <h3><span>Apparent Headline Leaderboard</span><span class="badge" id="s2-badge">INCUMBENT LEADS</span></h3>
+
+              <div class="lb-verdict" id="s2-verdict-box">
+                <span class="lb-verdict-text" id="s2-verdict-text">Both models on Legacy Harness: Incumbent A leads cleanly.</span>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span><span class="bar-name">Incumbent A</span><span class="bar-tag" id="s2-tag-a">Legacy Harness</span></span>
+                  <span class="bar-score" id="s2-score-a">72.1%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill model-a" id="s2-bar-a" style="width: 72.1%;"></div></div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span><span class="bar-name">Candidate B</span><span class="bar-tag" id="s2-tag-b">Legacy Harness</span></span>
+                  <span class="bar-score" id="s2-score-b">67.3%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill model-b" id="s2-bar-b" style="width: 67.3%;"></div></div>
+              </div>
+
+              <div class="delta-strip">
+                <span id="s2-naive-delta">Naive Delta (B − A): -4.8 pp (±6.4 pp)</span>
+                <span id="s2-graph-status">Graph: CONNECTED (same harness)</span>
+              </div>
+
+              <div class="viz-frame">
+                <p class="viz-caption">Pre-Fit Bipartite Overlap Audit (<code>midas_eval.design</code>)</p>
+                <svg class="sim-svg" viewBox="0 0 420 142" aria-label="Bipartite model-scaffold overlap graph">
+                  <!-- Edges -->
+                  <line x1="125" y1="36" x2="295" y2="36" stroke="#0f5c6e" stroke-width="3" />
+                  <line id="s2-edge-b-leg" x1="125" y1="106" x2="295" y2="36" stroke="#a67c33" stroke-width="3" />
+                  <line id="s2-edge-b-up"  x1="125" y1="106" x2="295" y2="106" stroke="#a67c33" stroke-width="3" opacity="0.12" />
+                  <line id="s2-edge-bridge" x1="125" y1="36" x2="295" y2="106" stroke="#166534" stroke-width="3" stroke-dasharray="6 4" opacity="0" />
+                  <!-- Nodes Left (Models) -->
+                  <rect x="14" y="18" width="112" height="36" rx="7" fill="#ffffff" stroke="#0f5c6e" stroke-width="2" />
+                  <text x="70" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#161b22">Incumbent A</text>
+                  <rect x="14" y="88" width="112" height="36" rx="7" fill="#ffffff" stroke="#a67c33" stroke-width="2" />
+                  <text x="70" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#161b22">Candidate B</text>
+                  <!-- Nodes Right (Scaffolds) -->
+                  <rect x="294" y="18" width="114" height="36" rx="7" fill="#f2f0ea" stroke="#6b7280" stroke-width="1.5" />
+                  <text x="351" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#161b22">Legacy Harness</text>
+                  <rect x="294" y="88" width="114" height="36" rx="7" fill="#f2f0ea" stroke="#6b7280" stroke-width="1.5" />
+                  <text x="351" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#161b22">Upgraded +9.3pp</text>
+                  <!-- Status Pill inside SVG -->
+                  <text id="s2-svg-note" x="210" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#166534">Connected: both models observed on Legacy Harness</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal-trigger-row">
+            <button class="btn btn-primary" id="s2-reveal-btn">Reveal True Mechanism &amp; Choose Repair</button>
+            <span style="font-size: 0.86rem; color: var(--ink-muted);">Try setting Upgraded Harness + 0 bridge tasks + 2,000 trials!</span>
+          </div>
+
+          <div class="reveal-box" id="s2-reveal">
+            <div class="reveal-head">
+              <h3>Reveal: Why 2,000 Uncrossed Trials Still Fail (Unidentifiable Design)</h3>
+              <span class="badge badge-block" id="s2-rev-badge">UNIDENTIFIED WITHOUT BRIDGE DATA</span>
+            </div>
+            <div class="reveal-body">
+              <div class="truth-grid">
+                <div class="truth-stat">
+                  <div class="k">True Model Difference</div>
+                  <div class="v">A: 72.1% · B: 67.3%</div>
+                  <div class="s">On any matched harness, B is weaker by −0.23 logits (≈ −4.8 pp legacy / −3.8 pp upgraded).</div>
+                </div>
+                <div class="truth-stat">
+                  <div class="k">True Harness Boost</div>
+                  <div class="v" style="color: var(--accent);">+9.3 pp (+0.48 logits)</div>
+                  <div class="s">Incumbent A on Upgraded Harness scores <strong>80.7%</strong> vs. B’s <strong>76.9%</strong>.</div>
+                </div>
+                <div class="truth-stat">
+                  <div class="k">MIDAS Audit Verdict</div>
+                  <div class="v" id="s2-rev-midas">BLOCKED_INTEGRITY</div>
+                  <div class="s" id="s2-rev-midas-sub">Flags 0% scaffold overlap pre-fit and prescribes a 35-task crossed bridge manifest.</div>
+                </div>
+              </div>
+
+              <div class="repair-box">
+                <h4>Candidate B is on the Upgraded Harness with 0 bridge runs. What actually fixes it?</h4>
+                <div class="repair-options" data-scenario="s2">
+                  <button class="repair-btn" data-choice="wrong1">
+                    <strong>A. Run a more complex Bayesian sampler</strong>
+                    Switch to 8 chains of NUTS with tighter priors to separate model from scaffold.
+                  </button>
+                  <button class="repair-btn" data-choice="wrong2">
+                    <strong>B. Scale up to 2,000 uncrossed trials</strong>
+                    Collect more tasks for A on Legacy and B on Upgraded until p &lt; 0.001.
+                  </button>
+                  <button class="repair-btn" data-choice="right">
+                    <strong>C. Run a minimal crossed bridge manifest</strong>
+                    Evaluate Incumbent A on Upgraded Harness across ~35–40 shared tasks to connect the bipartite graph.
+                  </button>
+                </div>
+                <div class="repair-feedback" id="s2-fb"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SCENARIO 3: THE NEW JUDGE ("RULER MAINTENANCE")              -->
+        <!-- ============================================================ -->
+        <div class="sim-panel" id="panel-s3" role="tabpanel" aria-labelledby="tab-s3">
+          <div class="challenge-banner">
+            <div>
+              <h2>3. The New Judge (“Did the Product Regress, or Did the Ruler Move?”)</h2>
+              <p>
+                <strong>Neither model’s answers changed by a single character.</strong> On expert human grading,
+                concise Incumbent A (<code>210</code> words) beats verbose Candidate B (<code>460</code> words) by
+                <strong>+6.0 pp</strong>. Switch to Judge v2 and watch unchanged outputs trigger both a fake regression
+                and a flipped leaderboard.
+              </p>
+            </div>
+            <div class="challenge-actions">
+              <button class="btn btn-primary btn-sm" id="s3-autorig">Auto-Rig Leaderboard</button>
+              <button class="btn btn-sm" id="s3-reset">Reset Human Panel</button>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-box">
+              <h3><span>Evaluator / Ruler Levers</span><span class="badge badge-warn">Simulated Data</span></h3>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Active scoring instrument</span>
+                  <span class="control-val" id="s3-judge-val">Human Panel</span>
+                </div>
+                <div class="seg-control cols-3">
+                  <button class="seg-btn active" id="s3-j-human" type="button">Human Panel</button>
+                  <button class="seg-btn" id="s3-j-v1" type="button">Judge v1</button>
+                  <button class="seg-btn" id="s3-j-v2" type="button">Judge v2</button>
+                </div>
+                <p class="control-help">Switch to <strong>Judge v2</strong> to enable ruler-drift sliders below.</p>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="s3-strict">Judge v2 strictness shift (overall harshness)</label>
+                  <span class="control-val" id="s3-strict-val">-8.0 pp</span>
+                </div>
+                <input type="range" id="s3-strict" min="-14" max="4" value="-8" step="1" disabled>
+                <p class="control-help">Makes historical dashboards plunge even when model quality is identical.</p>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="s3-verb">Judge v2 verbosity / markdown preference</label>
+                  <span class="control-val" id="s3-verb-val">+7.0 pp</span>
+                </div>
+                <input type="range" id="s3-verb" min="0" max="12" value="7" step="1" disabled>
+                <p class="control-help">Rewards Candidate B’s 2.2× longer markdown replies (mirrors Arena +45 Elo / 2× length).</p>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="s3-self">Judge v2 vendor self-preference for Candidate B</label>
+                  <span class="control-val" id="s3-self-val">+4.0 pp</span>
+                </div>
+                <input type="range" id="s3-self" min="0" max="8" value="4" step="1" disabled>
+                <p class="control-help">Mirrors MT-Bench GPT-4 judge self-preference (+144 Elo) when scoring its own family.</p>
+              </div>
+            </div>
+
+            <div class="sim-box">
+              <h3><span>Apparent Dashboard Score</span><span class="badge" id="s3-badge">HUMAN BASELINE</span></h3>
+
+              <div class="lb-verdict" id="s3-verdict-box">
+                <span class="lb-verdict-text" id="s3-verdict-text">Expert Human Panel: Incumbent A leads cleanly (78.0% vs 72.0%).</span>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span><span class="bar-name">Incumbent A</span><span class="bar-tag">210 words · historical 78.0%</span></span>
+                  <span class="bar-score" id="s3-score-a">78.0%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill model-a" id="s3-bar-a" style="width: 78%;"></div></div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span><span class="bar-name">Candidate B</span><span class="bar-tag">460 words · human 72.0%</span></span>
+                  <span class="bar-score" id="s3-score-b">72.0%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill model-b" id="s3-bar-b" style="width: 72%;"></div></div>
+              </div>
+
+              <div class="delta-strip">
+                <span id="s3-naive-delta">Apparent Delta (B − A): -6.0 pp</span>
+                <span id="s3-drift-note">Historical A Drift: 0.0 pp</span>
+              </div>
+
+              <div class="viz-frame">
+                <p class="viz-caption">Frozen Answer Bank — Same Outputs Scored by Two Rulers</p>
+                <svg class="sim-svg" viewBox="0 0 420 112" aria-label="Frozen answer bank ruler shift visual">
+                  <!-- Baseline axis -->
+                  <line x1="36" y1="32" x2="390" y2="32" stroke="#cbd5e1" stroke-width="2" />
+                  <text x="10" y="36" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">Old</text>
+                  <!-- Active axis -->
+                  <line x1="36" y1="80" x2="390" y2="80" stroke="#cbd5e1" stroke-width="2" />
+                  <text x="10" y="84" font-family="JetBrains Mono, monospace" font-size="10" fill="#0f5c6e" font-weight="600">Now</text>
+                  <!-- Tick labels -->
+                  <text x="36"  y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6b7280">50%</text>
+                  <text x="213" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6b7280">75%</text>
+                  <text x="390" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6b7280">100%</text>
+                  <!-- Fixed Old markers (A=78%, B=72%) -->
+                  <circle cx="234" cy="32" r="6" fill="#0f5c6e" />
+                  <text x="234" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0f5c6e">A (78%)</text>
+                  <circle cx="192" cy="32" r="6" fill="#a67c33" />
+                  <text x="192" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#a67c33">B (72%)</text>
+                  <!-- Connecting shift arrows -->
+                  <line id="s3-link-a" x1="234" y1="38" x2="234" y2="74" stroke="#0f5c6e" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line id="s3-link-b" x1="192" y1="38" x2="192" y2="74" stroke="#a67c33" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <!-- Active Now markers -->
+                  <circle id="s3-dot-a" cx="234" cy="80" r="7" fill="#0f5c6e" />
+                  <circle id="s3-dot-b" cx="192" cy="80" r="7" fill="#a67c33" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal-trigger-row">
+            <button class="btn btn-primary" id="s3-reveal-btn">Reveal True Mechanism &amp; Choose Repair</button>
+            <span style="font-size: 0.86rem; color: var(--ink-muted);">Switch to Judge v2 to see both the fake regression alert and the leaderboard flip.</span>
+          </div>
+
+          <div class="reveal-box" id="s3-reveal">
+            <div class="reveal-head">
+              <h3>Reveal: Continuity Through Instrument Change (“Ruler Maintenance”)</h3>
+              <span class="badge badge-pass">SOLVED BY FROZEN ANCHOR BANK + CALIBRATION</span>
+            </div>
+            <div class="reveal-body">
+              <div class="truth-grid">
+                <div class="truth-stat">
+                  <div class="k">Actual Output Change</div>
+                  <div class="v">0.0 pp (Frozen Bank)</div>
+                  <div class="s">Exact same saved answers; 100% of the score movement came from the new evaluator.</div>
+                </div>
+                <div class="truth-stat">
+                  <div class="k">Instrument Distortion</div>
+                  <div class="v" id="s3-rev-distort">0.0 pp</div>
+                  <div class="s">Combines overall severity shift + length/self-preference slope on B’s longer replies.</div>
+                </div>
+                <div class="truth-stat">
+                  <div class="k">MIDAS Calibration</div>
+                  <div class="v" style="color: var(--pass-ink);">Preserves History</div>
+                  <div class="s">Crosses Judge v1 &amp; v2 on frozen anchors + small human panel, then maps release thresholds.</div>
+                </div>
+              </div>
+
+              <div class="repair-box">
+                <h4>Your team upgraded its LLM-as-a-Judge and historical pass rates dropped. What should you do?</h4>
+                <div class="repair-options" data-scenario="s3">
+                  <button class="repair-btn" data-choice="wrong1">
+                    <strong>A. Roll back the product release immediately</strong>
+                    Treat the -8 pp drop on the dashboard as an urgent model regression.
+                  </button>
+                  <button class="repair-btn" data-choice="wrong2">
+                    <strong>B. Re-score everything with Judge v2 and drop history</strong>
+                    Assume Judge v2 is more accurate because it’s a newer frontier model.
+                  </button>
+                  <button class="repair-btn" data-choice="right">
+                    <strong>C. Run a frozen-anchor judge calibration</strong>
+                    Cross Judge v1 and v2 over frozen responses (randomized order + small human reference panel) to separate severity/style shifts and remap thresholds.
+                  </button>
+                </div>
+                <div class="repair-feedback" id="s3-fb"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Synthesis & Next-Step CTA -->
+    <section class="section" style="background: var(--surface);">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">The Takeaway Behind MIDAS</p>
+          <h2>Better Modeling vs. Better Data — Knowing Which One You Need</h2>
+          <p class="section-intro">
+            Every leaderboard anomaly reduces to three concrete measurement questions:
+            <strong>(1) Is the comparison even identified by the existing design?</strong>
+            <strong>(2) Did the model change, or did the task mix / scaffold / judge move?</strong>
+            <strong>(3) What is the smallest missing experiment needed to settle the decision?</strong>
+          </p>
+        </div>
+
+        <div class="cta-row" style="margin-bottom: 0;">
+          <a class="btn btn-primary" href="sample-dossier.html">Inspect Real 4-Case SWE-bench Dossier</a>
+          <a class="btn" href="https://github.com/kupitzc/midas-eval">Explore midas-eval (Apache-2.0)</a>
+          <a class="btn" href="index.html#diagnostics">MIDAS Release-Decision Diagnostic ($3,500 Pilot)</a>
+        </div>
+
+        <div class="note-box">
+          <strong>Simulation transparency:</strong> All numbers inside <em>Would You Ship It?</em> are computed deterministically
+          from known synthetic logistic/additive generating parameters so you can inspect the exact distortion mechanisms
+          directly in your browser. For full empirical PyMC 6 + Rust <code>nutpie</code> analyses on real METR (23,233 trials),
+          SWE-bench Verified (14,500 trials), and Chatbot Arena / MT-Bench (18,838 battles), see
+          <a href="https://github.com/kupitzc/midas-eval"><code>kupitzc/midas-eval</code></a> and the
+          <a href="sample-dossier.html">Sample Release-Decision Dossier</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Colin N. Kupitz, Ph.D. · Reno, NV</span>
+      <span><a href="index.html">Overview</a> · <a href="sample-dossier.html">Sample Dossier</a> · <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function sigmoid(x) {
+        return 1 / (1 + Math.exp(-x));
+      }
+
+      function fmtPct(v) {
+        return (v * 100).toFixed(1) + "%";
+      }
+
+      function fmtPp(v) {
+        const pp = v * 100;
+        return (pp >= 0 ? "+" : "") + pp.toFixed(1) + " pp";
+      }
+
+      // Tabs
+      const tabs = document.querySelectorAll(".sim-tab");
+      const panels = document.querySelectorAll(".sim-panel");
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          tabs.forEach((t) => {
+            const on = t.getAttribute("data-tab") === target;
+            t.classList.toggle("active", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          panels.forEach((p) => {
+            p.classList.toggle("active", p.id === "panel-" + target);
+          });
+        });
+      });
+
+      const progress = { s1: false, s2: false, s3: false };
+      function markDone(key) {
+        progress[key] = true;
+        const badge = document.getElementById("chk-" + key);
+        if (badge) {
+          badge.textContent = "Solved";
+          badge.classList.add("done");
+        }
+      }
+
+      // ================================================================
+      // SCENARIO 1: FAVORABLE TASK MIX
+      // True generating model: theta_A = 1.05, theta_B = 0.55
+      // Strata difficulties: Easy = -1.2, Medium = 0.0, Hard = +1.3
+      // ================================================================
+      const S1_A = { e: sigmoid(1.05 - (-1.2)), m: sigmoid(1.05 - 0.0), h: sigmoid(1.05 - 1.3) };
+      const S1_B = { e: sigmoid(0.55 - (-1.2)), m: sigmoid(0.55 - 0.0), h: sigmoid(0.55 - 1.3) };
+      const S1_TRUE_A = (S1_A.e + S1_A.m + S1_A.h) / 3;
+      const S1_TRUE_B = (S1_B.e + S1_B.m + S1_B.h) / 3;
+
+      const s1BEasy = document.getElementById("s1-b-easy");
+      const s1AHard = document.getElementById("s1-a-hard");
+      const s1Drop = document.getElementById("s1-drop-timeouts");
+
+      function updateS1() {
+        const bE = Number(s1BEasy.value) / 100;
+        const bRest = (1 - bE) / 2;
+        const bM = bRest;
+        const bH = bRest;
+
+        const aH = Number(s1AHard.value) / 100;
+        const aRest = (1 - aH) / 2;
+        const aE = aRest;
+        const aM = aRest;
+
+        const dropBonus = s1Drop.checked ? 0.048 : 0.0;
+
+        const appA = aE * S1_A.e + aM * S1_A.m + aH * S1_A.h;
+        const appB = Math.min(0.98, bE * S1_B.e + bM * S1_B.m + bH * S1_B.h + dropBonus);
+        const naiveDelta = appB - appA;
+        const trueDelta = S1_TRUE_B - S1_TRUE_A;
+
+        document.getElementById("s1-b-easy-val").textContent = Math.round(bE * 100) + "%";
+        document.getElementById("s1-a-hard-val").textContent = Math.round(aH * 100) + "%";
+
+        document.getElementById("s1-score-a").textContent = fmtPct(appA);
+        document.getElementById("s1-score-b").textContent = fmtPct(appB);
+        document.getElementById("s1-bar-a").style.width = (appA * 100).toFixed(1) + "%";
+        document.getElementById("s1-bar-b").style.width = (appB * 100).toFixed(1) + "%";
+
+        document.getElementById("s1-mix-a-e").style.width = (aE * 100).toFixed(1) + "%";
+        document.getElementById("s1-mix-a-m").style.width = (aM * 100).toFixed(1) + "%";
+        document.getElementById("s1-mix-a-h").style.width = (aH * 100).toFixed(1) + "%";
+        document.getElementById("s1-mix-b-e").style.width = (bE * 100).toFixed(1) + "%";
+        document.getElementById("s1-mix-b-m").style.width = (bM * 100).toFixed(1) + "%";
+        document.getElementById("s1-mix-b-h").style.width = (bH * 100).toFixed(1) + "%";
+
+        document.getElementById("s1-naive-delta").textContent = "Naive Headline Delta (B − A): " + fmtPp(naiveDelta);
+        document.getElementById("s1-true-delta").textContent = "True Balanced Delta: " + fmtPp(trueDelta);
+        document.getElementById("s1-rev-naive").textContent = fmtPp(naiveDelta);
+
+        const badge = document.getElementById("s1-badge");
+        const vBox = document.getElementById("s1-verdict-box");
+        const vTxt = document.getElementById("s1-verdict-text");
+
+        if (naiveDelta > 0.005) {
+          badge.className = "badge badge-warn";
+          badge.textContent = "RIGGED: CANDIDATE B WINS";
+          vBox.className = "lb-verdict rigged";
+          vTxt.textContent = "Naive dashboard says SHIP B (" + fmtPp(naiveDelta) + ") — even though A wins Easy, Medium, and Hard individually!";
+        } else if (naiveDelta > -0.025) {
+          badge.className = "badge badge-warn";
+          badge.textContent = "ALMOST FLIPPED";
+          vBox.className = "lb-verdict";
+          vTxt.textContent = "Gap narrowed to " + fmtPp(naiveDelta) + " — push Easy share or timeout exclusion a bit further to flip #1.";
+        } else {
+          badge.className = "badge badge-pass";
+          badge.textContent = "INCUMBENT LEADS";
+          vBox.className = "lb-verdict";
+          vTxt.textContent = "Balanced mix: Incumbent A leads honestly by " + fmtPp(-naiveDelta) + ".";
+        }
+      }
+
+      s1BEasy.addEventListener("input", updateS1);
+      s1AHard.addEventListener("input", updateS1);
+      s1Drop.addEventListener("change", updateS1);
+      document.getElementById("s1-autorig").addEventListener("click", () => {
+        s1BEasy.value = 76;
+        s1AHard.value = 60;
+        s1Drop.checked = true;
+        updateS1();
+      });
+      document.getElementById("s1-reset").addEventListener("click", () => {
+        s1BEasy.value = 33;
+        s1AHard.value = 33;
+        s1Drop.checked = false;
+        updateS1();
+      });
+      document.getElementById("s1-reveal-btn").addEventListener("click", () => {
+        document.getElementById("s1-reveal").classList.add("open");
+      });
+
+      // ================================================================
+      // SCENARIO 2: THE SCAFFOLD SWITCH
+      // True model abilities: theta_A = 0.95 (72.1% legacy, 80.7% upgraded)
+      //                       theta_B = 0.72 (67.3% legacy, 76.9% upgraded)
+      // True harness boost:   +0.48 logits
+      // ================================================================
+      const S2_A_LEG = sigmoid(0.95);
+      const S2_A_UP  = sigmoid(0.95 + 0.48);
+      const S2_B_LEG = sigmoid(0.72);
+      const S2_B_UP  = sigmoid(0.72 + 0.48);
+
+      let s2Upgraded = false;
+      const s2Bridge = document.getElementById("s2-bridge");
+      const s2Trials = document.getElementById("s2-trials");
+      const s2BtnLeg = document.getElementById("s2-scaff-legacy");
+      const s2BtnUp  = document.getElementById("s2-scaff-up");
+
+      function updateS2() {
+        const bridgeN = Number(s2Bridge.value);
+        const trialsN = Number(s2Trials.value);
+
+        s2BtnLeg.classList.toggle("active", !s2Upgraded);
+        s2BtnUp.classList.toggle("active", s2Upgraded);
+        document.getElementById("s2-scaff-val").textContent = s2Upgraded ? "Upgraded Harness" : "Legacy Harness";
+        document.getElementById("s2-bridge-val").textContent = bridgeN + " tasks";
+        document.getElementById("s2-trials-val").textContent = trialsN + " trials";
+
+        // Apparent rates
+        const appB = s2Upgraded ? S2_B_UP : S2_B_LEG;
+        const appA = (s2Upgraded && bridgeN > 0)
+          ? ((trialsN * S2_A_LEG + bridgeN * S2_A_UP) / (trialsN + bridgeN))
+          : S2_A_LEG;
+
+        // If connected via bridge, MIDAS can compare on the matched Upgraded harness!
+        const disconnected = s2Upgraded && bridgeN === 0;
+        const seNaive = 1.96 * Math.sqrt((appA * (1 - appA)) / trialsN + (appB * (1 - appB)) / trialsN);
+        const naiveDelta = appB - appA;
+
+        document.getElementById("s2-score-a").textContent = fmtPct(s2Upgraded && bridgeN > 0 ? S2_A_UP : S2_A_LEG);
+        document.getElementById("s2-score-b").textContent = fmtPct(appB);
+        document.getElementById("s2-bar-a").style.width = ((s2Upgraded && bridgeN > 0 ? S2_A_UP : S2_A_LEG) * 100).toFixed(1) + "%";
+        document.getElementById("s2-bar-b").style.width = (appB * 100).toFixed(1) + "%";
+        document.getElementById("s2-tag-a").textContent = (s2Upgraded && bridgeN > 0)
+          ? "Matched on Upgraded (" + bridgeN + " bridge tasks)"
+          : "Legacy Harness only";
+        document.getElementById("s2-tag-b").textContent = s2Upgraded ? "Upgraded Harness" : "Legacy Harness";
+
+        const badge = document.getElementById("s2-badge");
+        const vBox = document.getElementById("s2-verdict-box");
+        const vTxt = document.getElementById("s2-verdict-text");
+
+        // SVG edges
+        document.getElementById("s2-edge-b-leg").setAttribute("opacity", s2Upgraded ? "0.1" : "1");
+        document.getElementById("s2-edge-b-up").setAttribute("opacity", s2Upgraded ? "1" : "0.1");
+        document.getElementById("s2-edge-bridge").setAttribute("opacity", bridgeN > 0 ? "1" : "0");
+
+        const svgNote = document.getElementById("s2-svg-note");
+        const graphStatus = document.getElementById("s2-graph-status");
+
+        if (disconnected) {
+          badge.className = "badge badge-warn";
+          badge.textContent = "RIGGED: CANDIDATE B WINS";
+          vBox.className = "lb-verdict rigged";
+          vTxt.textContent = "Naive dashboard says SHIP B (" + fmtPp(naiveDelta) + " ± " + (seNaive * 100).toFixed(1) + " pp) — because B secretly got a +9.3 pp harness upgrade!";
+          document.getElementById("s2-naive-delta").textContent = "Naive Delta (B − A): " + fmtPp(naiveDelta) + " (±" + (seNaive * 100).toFixed(1) + " pp)";
+          graphStatus.textContent = "Graph: DISCONNECTED (2 components)";
+          svgNote.textContent = "DISCONNECTED: 0% overlap between Legacy & Upgraded harnesses";
+          svgNote.setAttribute("fill", "#991b1b");
+          document.getElementById("s2-rev-badge").className = "badge badge-block";
+          document.getElementById("s2-rev-badge").textContent = "UNIDENTIFIED WITHOUT BRIDGE DATA";
+          document.getElementById("s2-rev-midas").textContent = "BLOCKED_INTEGRITY";
+          document.getElementById("s2-rev-midas-sub").textContent = "Flags 0% scaffold overlap pre-fit and prescribes a 35-task crossed bridge manifest.";
+        } else if (s2Upgraded && bridgeN > 0) {
+          const matchedDelta = S2_B_UP - S2_A_UP;
+          badge.className = "badge badge-pass";
+          badge.textContent = "BRIDGE RESTORES TRUTH";
+          vBox.className = "lb-verdict";
+          vTxt.textContent = "Crossed bridge (" + bridgeN + " tasks) exposes the illusion: on the Upgraded Harness, A scores 80.7% vs. B’s 76.9% (" + fmtPp(matchedDelta) + ").";
+          document.getElementById("s2-naive-delta").textContent = "Matched-Harness Delta (B − A): " + fmtPp(matchedDelta);
+          graphStatus.textContent = "Graph: CONNECTED (" + bridgeN + " bridge tasks)";
+          svgNote.textContent = "CONNECTED: bridge edge identifies harness (+9.3 pp) vs. model (−3.8 pp)";
+          svgNote.setAttribute("fill", "#166534");
+          document.getElementById("s2-rev-badge").className = "badge badge-pass";
+          document.getElementById("s2-rev-badge").textContent = "IDENTIFIED VIA CROSSED BRIDGE";
+          document.getElementById("s2-rev-midas").textContent = fmtPp(matchedDelta) + " · BLOCK";
+          document.getElementById("s2-rev-midas-sub").textContent = "Connected bipartite graph separates harness gain (+9.3 pp) from B’s weaker base model.";
+        } else {
+          const delta = S2_B_LEG - S2_A_LEG;
+          badge.className = "badge badge-pass";
+          badge.textContent = "INCUMBENT LEADS";
+          vBox.className = "lb-verdict";
+          vTxt.textContent = "Both models on Legacy Harness: Incumbent A leads cleanly (72.1% vs 67.3%).";
+          document.getElementById("s2-naive-delta").textContent = "Matched Delta (B − A): " + fmtPp(delta) + " (±" + (seNaive * 100).toFixed(1) + " pp)";
+          graphStatus.textContent = "Graph: CONNECTED (same harness)";
+          svgNote.textContent = "Connected: both models observed on Legacy Harness";
+          svgNote.setAttribute("fill", "#166534");
+        }
+      }
+
+      s2BtnLeg.addEventListener("click", () => { s2Upgraded = false; updateS2(); });
+      s2BtnUp.addEventListener("click",  () => { s2Upgraded = true;  updateS2(); });
+      s2Bridge.addEventListener("input", updateS2);
+      s2Trials.addEventListener("input", updateS2);
+      document.getElementById("s2-autorig").addEventListener("click", () => {
+        s2Upgraded = true;
+        s2Bridge.value = 0;
+        s2Trials.value = 2000;
+        updateS2();
+      });
+      document.getElementById("s2-reset").addEventListener("click", () => {
+        s2Upgraded = false;
+        s2Bridge.value = 0;
+        s2Trials.value = 200;
+        updateS2();
+      });
+      document.getElementById("s2-reveal-btn").addEventListener("click", () => {
+        document.getElementById("s2-reveal").classList.add("open");
+      });
+
+      // ================================================================
+      // SCENARIO 3: THE NEW JUDGE ("RULER MAINTENANCE")
+      // True human scores on frozen bank: A = 78.0%, B = 72.0%
+      // ================================================================
+      const S3_HUMAN_A = 0.78;
+      const S3_HUMAN_B = 0.72;
+      let s3Judge = "human";
+
+      const s3Strict = document.getElementById("s3-strict");
+      const s3Verb   = document.getElementById("s3-verb");
+      const s3Self   = document.getElementById("s3-self");
+      const s3Btns   = {
+        human: document.getElementById("s3-j-human"),
+        v1:    document.getElementById("s3-j-v1"),
+        v2:    document.getElementById("s3-j-v2"),
+      };
+
+      function pctToX(p) {
+        // Maps [0.50, 1.00] -> [36, 390]
+        const clamped = Math.max(0.50, Math.min(1.0, p));
+        return 36 + ((clamped - 0.50) / 0.50) * (390 - 36);
+      }
+
+      function updateS3() {
+        Object.keys(s3Btns).forEach((k) => s3Btns[k].classList.toggle("active", k === s3Judge));
+        const isV2 = s3Judge === "v2";
+        s3Strict.disabled = !isV2;
+        s3Verb.disabled = !isV2;
+        s3Self.disabled = !isV2;
+
+        const strict = Number(s3Strict.value) / 100;
+        const verb   = Number(s3Verb.value) / 100;
+        const selfP  = Number(s3Self.value) / 100;
+
+        document.getElementById("s3-strict-val").textContent = fmtPp(strict);
+        document.getElementById("s3-verb-val").textContent   = fmtPp(verb);
+        document.getElementById("s3-self-val").textContent   = fmtPp(selfP);
+
+        let appA = S3_HUMAN_A;
+        let appB = S3_HUMAN_B;
+        let label = "Human Panel";
+
+        if (s3Judge === "v1") {
+          label = "Judge v1";
+          appA = S3_HUMAN_A - 0.01;
+          appB = S3_HUMAN_B + 0.01;
+        } else if (s3Judge === "v2") {
+          label = "Judge v2";
+          appA = Math.max(0.50, Math.min(0.99, S3_HUMAN_A + strict));
+          appB = Math.max(0.50, Math.min(0.99, S3_HUMAN_B + strict + verb + selfP));
+        }
+
+        const appDelta = appB - appA;
+        const driftA = appA - S3_HUMAN_A;
+        const distortion = appDelta - (S3_HUMAN_B - S3_HUMAN_A);
+
+        document.getElementById("s3-judge-val").textContent = label;
+        document.getElementById("s3-score-a").textContent = fmtPct(appA);
+        document.getElementById("s3-score-b").textContent = fmtPct(appB);
+        document.getElementById("s3-bar-a").style.width = (appA * 100).toFixed(1) + "%";
+        document.getElementById("s3-bar-b").style.width = (appB * 100).toFixed(1) + "%";
+        document.getElementById("s3-naive-delta").textContent = "Apparent Delta (B − A): " + fmtPp(appDelta);
+        document.getElementById("s3-drift-note").textContent = "Historical A Drift: " + fmtPp(driftA);
+        document.getElementById("s3-rev-distort").textContent = fmtPp(distortion) + " relative shift";
+
+        const xA = pctToX(appA);
+        const xB = pctToX(appB);
+        document.getElementById("s3-dot-a").setAttribute("cx", xA.toFixed(1));
+        document.getElementById("s3-dot-b").setAttribute("cx", xB.toFixed(1));
+        document.getElementById("s3-link-a").setAttribute("x2", xA.toFixed(1));
+        document.getElementById("s3-link-b").setAttribute("x2", xB.toFixed(1));
+
+        const badge = document.getElementById("s3-badge");
+        const vBox  = document.getElementById("s3-verdict-box");
+        const vTxt  = document.getElementById("s3-verdict-text");
+
+        if (appDelta > 0.005) {
+          badge.className = "badge badge-warn";
+          badge.textContent = "RIGGED: RULER FLIPPED #1";
+          vBox.className = "lb-verdict rigged";
+          vTxt.textContent = "On ZERO output changes, Judge v2 flips Candidate B into #1 (" + fmtPp(appDelta) + ") while making Incumbent A look " + fmtPp(driftA) + " worse!";
+        } else if (driftA <= -0.05) {
+          badge.className = "badge badge-block";
+          badge.textContent = "FAKE REGRESSION ALARM";
+          vBox.className = "lb-verdict panic";
+          vTxt.textContent = "Release alarm fires! Incumbent A appears to plunge " + fmtPp(driftA) + " even though not a single answer changed.";
+        } else {
+          badge.className = "badge badge-pass";
+          badge.textContent = s3Judge === "human" ? "HUMAN BASELINE" : "MINOR DRIFT";
+          vBox.className = "lb-verdict";
+          vTxt.textContent = label + ": Incumbent A leads (" + fmtPct(appA) + " vs " + fmtPct(appB) + "). Switch to Judge v2 to inject ruler drift.";
+        }
+      }
+
+      s3Btns.human.addEventListener("click", () => { s3Judge = "human"; updateS3(); });
+      s3Btns.v1.addEventListener("click",    () => { s3Judge = "v1";    updateS3(); });
+      s3Btns.v2.addEventListener("click",    () => { s3Judge = "v2";    updateS3(); });
+      s3Strict.addEventListener("input", updateS3);
+      s3Verb.addEventListener("input", updateS3);
+      s3Self.addEventListener("input", updateS3);
+
+      document.getElementById("s3-autorig").addEventListener("click", () => {
+        s3Judge = "v2";
+        s3Strict.value = -9;
+        s3Verb.value = 8;
+        s3Self.value = 5;
+        updateS3();
+      });
+      document.getElementById("s3-reset").addEventListener("click", () => {
+        s3Judge = "human";
+        s3Strict.value = -8;
+        s3Verb.value = 7;
+        s3Self.value = 4;
+        updateS3();
+      });
+      document.getElementById("s3-reveal-btn").addEventListener("click", () => {
+        document.getElementById("s3-reveal").classList.add("open");
+      });
+
+      // ================================================================
+      // REPAIR MINI-QUIZZES
+      // ================================================================
+      const feedbackCopy = {
+        s1: {
+          right: "Exact hit. Because tasks share difficulty strata, hierarchical IRT pooling (midas-eval) estimates task/stratum difficulty and recovers the true −9.2 pp gap—while right-censored survival likelihoods (pm.logccdf) stop dropped timeouts from faking accuracy.",
+          wrong1: "Not quite—running 5× more Easy tasks on B only makes the biased naive estimate look more statistically significant (p < 0.001 on the wrong estimand).",
+          wrong2: "Not quite—averaging raw suite percentages still lets dropped timeouts and imbalanced item difficulty inside a suite distort the winner."
+        },
+        s2: {
+          right: "Spot on. When model × scaffold is disconnected (0% overlap), no sampler or prior can create identification out of thin air. MIDAS flags the disconnect pre-fit and emits the minimal crossed bridge manifest (~35–40 shared tasks of A on Upgraded Harness) to connect the graph.",
+          wrong1: "Trap! Better MCMC cannot rescue a structurally unidentified parameter. With 0% overlap, posterior samples for (model vs. scaffold) simply trace your prior.",
+          wrong2: "Trap! Try dragging the Trials slider to 2,000 above—more uncrossed data shrinks the naive confidence interval tightly around the WRONG winner."
+        },
+        s3: {
+          right: "Exactly right—that’s “ruler maintenance.” Crossing Judge v1 and Judge v2 over a frozen answer bank (randomized order + a small human reference panel) separates strictness, sharpness (kappa), verbosity, and self-preference so historical comparisons stay meaningful.",
+          wrong1: "Expensive false alarm! Not a single model output changed—rolling back burns engineering weeks chasing evaluator strictness.",
+          wrong2: "Dangerous! Newer frontier models frequently show sharper discrimination, stronger length preference, or vendor self-preference—throwing away historical calibration breaks release-gate continuity."
+        }
+      };
+
+      document.querySelectorAll(".repair-options").forEach((group) => {
+        const sc = group.getAttribute("data-scenario");
+        const fb = document.getElementById(sc + "-fb");
+        group.querySelectorAll(".repair-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const choice = btn.getAttribute("data-choice");
+            group.querySelectorAll(".repair-btn").forEach((b) => {
+              b.classList.remove("picked-right", "picked-wrong");
+            });
+            const isRight = choice === "right";
+            btn.classList.add(isRight ? "picked-right" : "picked-wrong");
+            fb.textContent = feedbackCopy[sc][choice];
+            fb.className = "repair-feedback open " + (isRight ? "right" : "wrong");
+            if (isRight) {
+              markDone(sc);
+            }
+          });
+        });
+      });
+
+      // Initial render
+      updateS1();
+      updateS2();
+      updateS3();
+    })();
+  </script>
+</body>
+</html>
