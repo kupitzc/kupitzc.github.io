@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honestly Auditing Modern Society: My Major Findings — Colin Kupitz</title>
+<meta name="description" content="A 10-part personal essay series auditing modern society: agency, joy, dishes, extractive capitalism, Society 2.0, public YouTube &amp; AI, copyright math, AI money fortresses, Ride the Lightning, and Politely, With Permission.">
+<meta property="og:title" content="Honestly Auditing Modern Society: My Major Findings — Colin Kupitz">
+<meta property="og:description" content="A 10-part personal essay series auditing modern society: agency, joy, dishes, extractive capitalism, Society 2.0, public YouTube &amp; AI, copyright math, AI money fortresses, Ride the Lightning, and Politely, With Permission.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kupitzc.github.io/blog/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 10 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="single-col">
+  <div class="hero">
+    <div class="kicker">Personal Essays by Colin Kupitz &middot; 10-Part Series</div>
+    <h1>Honestly Auditing Modern Society: My Major Findings</h1>
+    <p class="lead">Cognitive science, joy, dishes, extractive capitalism, civic blueprints, public YouTube &amp; AI utilities, pirate-ship copyright math, accelerating AI money fortresses, high-voltage courage, and one broke dude asking for help—politely, with permission. (32,840 words &middot; 59 verified primary citations.)</p>
+  </div>
+  <div class="act-label">Act I · The Compass, Joy, and Ordinary Tuesday Reality</div><div class="card-grid"><a class="post-card" href="01-the-everything-heuristic.html">
+  <div class="meta">Part 1 &middot; ~2,664 words (~12 min) &middot; 6 verified sources</div>
+  <h2>The Everything Heuristic</h2>
+  <p>Why maximizing global human agency and choice space is the smartest overall metric we've got.</p>
+</a><a class="post-card" href="02-the-golden-standard-of-living.html">
+  <div class="meta">Part 2 &middot; ~2,378 words (~10 min) &middot; 3 verified sources</div>
+  <h2>The Golden Standard of Living</h2>
+  <p>Why being alive rules, why joy needs no business case, and how not to be awful to live with.</p>
+</a><a class="post-card" href="03-save-the-world-dishes-first.html">
+  <div class="meta">Part 3 &middot; ~1,752 words (~8 min) &middot; 3 verified sources</div>
+  <h2>I Want to Save the World (...But I've Got Dishes to Do First)</h2>
+  <p>Why fixing society should be everyone's goal—and why maximizing your own life comes first anyway.</p>
+</a></div><div class="act-label">Act II · Auditing the Machine: Economics, Civics, Knowledge & Culture</div><div class="card-grid"><a class="post-card" href="04-lets-cut-the-crap.html">
+  <div class="meta">Part 4 &middot; ~13,318 words (~58 min) &middot; 22 verified sources</div>
+  <h2>Let's Cut the Crap: Death to the Enshittification of Society</h2>
+  <p>Extractionism, uBlock Origin, billionaires vs. homelessness, 8 UBI studies, and the Socialist Floor / Capitalist Ceiling.</p>
+</a><a class="post-card" href="05-society-2-0.html">
+  <div class="meta">Part 5 &middot; ~2,818 words (~12 min) &middot; 7 verified sources</div>
+  <h2>Society 2.0</h2>
+  <p>Blueprints for running government, justice, information commons, cities, and future stewardship without losing our minds.</p>
+</a><a class="post-card" href="06-modern-enlightenment.html">
+  <div class="meta">Part 6 &middot; ~1,858 words (~8 min) &middot; 3 verified sources</div>
+  <h2>Modern Enlightenment</h2>
+  <p>Why positive propagation of true information is foundational—and why YouTube and AI should be public-access utilities.</p>
+</a><a class="post-card" href="07-yo-ho-yo-ho.html">
+  <div class="meta">Part 7 &middot; ~2,330 words (~10 min) &middot; 5 verified sources</div>
+  <h2>Yo-Ho, Yo-Ho</h2>
+  <p>Downloading a car, short temporal gating, EU/copyright empirical receipts, and giving real weight to physical media, live shows, and theaters.</p>
+</a></div><div class="act-label">Act III · The Fire Alarm, The Nerve, and The Open Invitation</div><div class="card-grid"><a class="post-card" href="08-world-is-a-dumpster-fire-this-is-fine.html">
+  <div class="meta">Part 8 &middot; ~2,583 words (~11 min) &middot; 8 verified sources</div>
+  <h2>The World Is a Dumpster Fire: This Is Fine</h2>
+  <p>Accelerating AI, private IP money fortresses, and why the bill comes due faster than anyone in power is admitting.</p>
+</a><a class="post-card" href="09-ride-the-lightning.html">
+  <div class="meta">Part 9 &middot; ~1,678 words (~7 min) &middot; 2 verified sources</div>
+  <h2>Ride the Lightning</h2>
+  <p>Do awesome shit, own your fuck-ups, know when Gold needs teeth (even force against worse violence), and live it up.</p>
+</a><a class="post-card" href="10-politely-with-permission.html">
+  <div class="meta">Part 10 &middot; ~1,461 words (~6 min) &middot; Pure honesty, zero citations</div>
+  <h2>Politely, With Permission</h2>
+  <p>One broke dude doing his best, invitation-only (zero force), asking for help, and why nobody owes me a goddamn thing.</p>
+</a></div>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 10 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

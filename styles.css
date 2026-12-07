@@ -537,6 +537,16 @@ tr:last-child td {
   gap: 14px;
 }
 
+.site-footer a {
+  color: var(--ink-secondary);
+  text-decoration-color: var(--border);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 .note-box {
   background: var(--surface-muted);
   border: 1px solid var(--border);

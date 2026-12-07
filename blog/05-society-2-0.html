@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 5: Society 2.0 — Honestly Auditing Modern Society</title>
+<meta name="description" content="Blueprints for running government, justice, information commons, cities, and future stewardship without losing our minds.">
+<meta property="og:title" content="Part 5: Society 2.0 — Honestly Auditing Modern Society">
+<meta property="og:description" content="Blueprints for running government, justice, information commons, cities, and future stewardship without losing our minds.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/05-society-2-0.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/05-society-2-0.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 10 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Post navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#part-5-society-20">Part 5 · Society 2.0</a><ul>
+<li><a href="#blueprints-for-running-government-justice-information-cities-and-the-future-without-losing-our-minds">Blueprints for Running Government, Justice, Information, Cities, and the Future Without Losing Our Minds</a></li>
+<li><a href="#1-government-without-the-crown-subsidiarity-citizens-assemblies-loaned-power">1. Government Without the Crown (Subsidiarity + Citizens&rsquo; Assemblies + Loaned Power)</a><ul>
+<li><a href="#law-1-match-jurisdiction-to-consequence-subsidiarity-with-teeth">Law 1: Match Jurisdiction to Consequence (Subsidiarity With Teeth)</a></li>
+<li><a href="#law-2-upgrade-representation-with-sortition-citizens-assemblies">Law 2: Upgrade Representation With Sortition (Citizens&rsquo; Assemblies)</a></li>
+<li><a href="#law-3-an-emergency-is-a-loan-of-power-never-a-crown">Law 3: An Emergency Is a Loan of Power, Never a Crown</a></li>
+</ul>
+</li>
+<li><a href="#2-rights-you-can-actually-use-on-tuesday-killing-administrative-burden">2. Rights You Can Actually Use on Tuesday (Killing Administrative Burden)</a></li>
+<li><a href="#3-justice-20-courts-that-dont-run-on-retainers">3. Justice 2.0: Courts That Don&rsquo;t Run on Retainers</a></li>
+<li><a href="#4-information-commons-20-a-library-with-an-exit-not-a-casino-host">4. Information Commons 2.0: A Library With an Exit, Not a Casino Host</a></li>
+<li><a href="#5-cities-commons-education-20-rooms-worth-growing-up-inside">5. Cities, Commons &amp; Education 2.0: Rooms Worth Growing Up Inside</a></li>
+<li><a href="#6-seats-for-people-who-havent-been-born-yet">6. Seats for People Who Haven&rsquo;t Been Born Yet</a><ul>
+<li><a href="#references-notes-part-5">References &amp; Notes (Part 5)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3>The 10-Part Series</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="04-lets-cut-the-crap.html" class="">4. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-society-2-0.html" class="active">5. Society 2.0</a></li>
+<li><a href="06-modern-enlightenment.html" class="">6. Modern Enlightenment</a></li>
+<li><a href="07-yo-ho-yo-ho.html" class="">7. Yo-Ho, Yo-Ho</a></li>
+<li><a href="08-world-is-a-dumpster-fire-this-is-fine.html" class="">8. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="09-ride-the-lightning.html" class="">9. Ride the Lightning</a></li>
+<li><a href="10-politely-with-permission.html" class="">10. Politely, With Permission</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1 id="part-5-society-20">Part 5 · Society 2.0</h1>
+<h2 id="blueprints-for-running-government-justice-information-cities-and-the-future-without-losing-our-minds">Blueprints for Running Government, Justice, Information, Cities, and the Future Without Losing Our Minds</h2>
+<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 5 of 10</em></p>
+<hr />
+<p>In Part 4 (<em>Let&rsquo;s Cut the Crap</em>), we took a sledgehammer to extractive capitalism and laid out the economic blueprint: compress the true required cost of existence, bolt down a rock-solid <strong>socialist floor</strong>, and reward effort, craft, and risk under an honest <strong>capitalist ceiling</strong>.</p>
+<p>Now comes the trap that swallows half of all reformers whole: assuming that once you fix the economy, the rest of civilization magically runs itself.</p>
+<p>It doesn&rsquo;t. You can have the cleanest basic income and universal healthcare budget on earth and still end up trapped inside a Kafkaesque DMV from hell, a two-party clown car where every election feels like choosing which knee gets hit with a pipe, a court system only accessible if you have $500 an hour for a retainer, an algorithmic information sewer optimized to make you despise your neighbors, and cities built strictly for F-250s where nobody has a third place left to sit without buying a $9 latte.</p>
+<p>So <strong>Part 5</strong> is <strong>Society 2.0</strong>: my non-economic blueprints for how large human structures—government, bureaucracy, courts, information ecosystems, cities, education, and long-term stewardship—<em>could</em> and <em>should</em> actually work if we collectively got our heads out of our asses.</p>
+<p>None of this requires inventing magically virtuous citizens. Every piece below is grounded in real institutions already tested in the wild—just assembled coherently around the <strong>Everything Heuristic</strong> metric: <em>Does this expand real human agency, truth contact, and the ability to say no to arbitrary power?</em></p>
+<hr />
+<h2 id="1-government-without-the-crown-subsidiarity-citizens-assemblies-loaned-power">1. Government Without the Crown (Subsidiarity + Citizens&rsquo; Assemblies + Loaned Power)</h2>
+<p>Start with a flooded river valley.</p>
+<p>The people downstream have three feet of water in their basements, and they would very much like a vote on the town upstream that just paved over its last wet meadow for a strip mall. The town upstream says, <em>&ldquo;Buzz off—we elected our own council to zone our own land.&rdquo;</em> Both sides have a point. Drawing a municipal border didn&rsquo;t keep the river inside it.</p>
+<p>Philosopher <strong>John Dewey</strong> nailed this a century ago in <em>The Public and Its Problems</em> (1927): a real &ldquo;public&rdquo; is created whenever one group&rsquo;s actions spill serious consequences onto people who weren&rsquo;t in the room when the deal was signed.<sup id="fnref:dewey"><a class="footnote-ref" href="#fn:dewey">1</a></sup> That gives us the first clean engineering law for Society 2.0:</p>
+<h3 id="law-1-match-jurisdiction-to-consequence-subsidiarity-with-teeth">Law 1: Match Jurisdiction to Consequence (Subsidiarity With Teeth)</h3>
+<p>Push authority down to the <strong>smallest local scale</strong> capable of handling the consequences—because neighbors actually know which crosswalk is a death trap and which clinic closes too early. Move authority <em>up</em> to regional, national, or planetary bodies <strong>only</strong> where consequences spill across borders (watersheds, atmospheric carbon, pandemic disease, monopolies, civil rights floors) so rich suburbs can&rsquo;t export all their pollution and housing costs onto poorer towns downstream. And always write down <strong>one named office with a real budget</strong> that owns the problem when jurisdictions overlap—otherwise every citizen with a leak gets bounced between three agencies until their roof caves in.</p>
+<h3 id="law-2-upgrade-representation-with-sortition-citizens-assemblies">Law 2: Upgrade Representation With Sortition (Citizens&rsquo; Assemblies)</h3>
+<p>Let&rsquo;s cut the crap about modern electoral politics: first-past-the-post two-party systems combined with billionaire campaign finance don&rsquo;t produce deliberation; they produce permanent professional sports teams screaming at each other for donor clicks while polling shows 70% of actual humans agree on basic fixes that somehow never pass.</p>
+<p>Society 2.0 keeps elected legislatures (you still need accountable officials you can fire at the ballot box!)—<strong>and pairs them with ranked-choice / proportional voting plus permanent, randomly selected Citizens&rsquo; Assemblies (sortition).</strong></p>
+<p>This is not sci-fi utopian theory. In its landmark 2020 report <em>Innovative Citizen Participation and New Democratic Institutions</em>, the <strong>OECD</strong> documented a global &ldquo;deliberative wave&rdquo; across hundreds of real cases—most famously <strong>Ireland&rsquo;s Citizens&rsquo; Assembly</strong> (2016–2018), where ordinary randomly selected citizens—paid for their time, childcare, and travel so working people weren&rsquo;t excluded!—heard competing experts, cross-examined evidence without party whips or TV cameras turning them into performative clowns, and hammered out clear, humane constitutional proposals on deeply polarized issues (including marriage equality and abortion reform) that directly unlocked national referenda.<sup id="fnref:oecd-2020"><a class="footnote-ref" href="#fn:oecd-2020">2</a></sup></p>
+<p>Give randomly chosen, demographically representative citizen panels real agenda-setting and review power: force elected legislatures to vote on their proposals publicly and explain in writing whenever they reject them. Suddenly lobbyists can&rsquo;t buy the entire room before the meeting starts—because they don&rsquo;t know who&rsquo;s getting randomly drafted next Tuesday!</p>
+<h3 id="law-3-an-emergency-is-a-loan-of-power-never-a-crown">Law 3: An Emergency Is a Loan of Power, Never a Crown</h3>
+<p>Sometimes a dam is cracking at 2:00 a.m. and there isn&rsquo;t time for a citizen assembly. Good governance plans for emergencies <em>before</em> anyone is panicking: every emergency power carries an <strong>automatic short sunset</strong>, requires an <strong>independent body</strong> (never the person wielding the power!) to renew it, preserves the absolute right to criticize the emergency decision in public, and triggers an automatic post-mortem audit plus compensation for people whose property or livelihood took the hit for the group. An executive who can secretly renew their own &ldquo;temporary emergency&rdquo; indefinitely isn&rsquo;t running a republic; they found a cheat code for monarchy.</p>
+<hr />
+<h2 id="2-rights-you-can-actually-use-on-tuesday-killing-administrative-burden">2. Rights You Can Actually Use on Tuesday (Killing Administrative Burden)</h2>
+<p>A right written in gorgeous calligraphy on parchment occupies about two square inches of paper. What matters is how much room it actually occupies on a tired Tuesday afternoon.</p>
+<p>In 2018, public-policy scholars <strong>Pamela Herd and Donald Moynihan</strong> published <em>Administrative Burden: Policymaking by Other Means</em>.<sup id="fnref:herd-moynihan"><a class="footnote-ref" href="#fn:herd-moynihan">3</a></sup> Their core finding is something every ordinary person who has ever tried to appeal an insurance denial, apply for benefits, or navigate family court knows in their bones: <strong>bureaucratic friction is rarely just accidental incompetence. It is policymaking by stealth.</strong></p>
+<p>Herd and Moynihan break administrative burden into three taxes extracted straight out of ordinary citizens&rsquo; sanity:
+1. <strong>Learning costs</strong> (figuring out whether a rule or right even exists, buried inside 90 pages of legalese).
+2. <strong>Compliance costs</strong> (printing forms, hunting down notarized receipts from three agencies that refuse to talk to each other, taking unpaid afternoons off work to sit in windowless waiting rooms).
+3. <strong>Psychological costs</strong> (the humiliation, suspicion, and dread baked into proving you&rsquo;re deserving enough not to get kicked off a lifeline).</p>
+<p>Society 2.0 flips the default rule of the entire state: <strong>the institution absorbs the friction, not the human being.</strong>
+* <strong>Pre-populated &amp; automatic enrollment:</strong> The government already has your W-2s, 1099s, and registry records; making millions of people pay Intuit $120 a year to guess a tax number the IRS already knows is pure Baumol-style extraction. Auto-file taxes, auto-enroll eligible residents in baseline supports, and put the burden of proof on the agency before cutting anyone off.
+* <strong>Plain-language binding deadlines:</strong> Every public notice must state in eighth-grade English <em>what happened, why, what specific facts the agency relied on, and exactly how to contest it in two clicks or one phone call.</em> Every appeal has a binding turnaround deadline—and if two offices disagree over paperwork while a citizen&rsquo;s check or clinic slot is frozen, <strong>the state advances continuity first and settles its internal accounting later.</strong>
+* <strong>No black-box algorithmic denials:</strong> Drawing directly on the <strong>NIST AI Risk Management Framework (2023)</strong><sup id="fnref:nist"><a class="footnote-ref" href="#fn:nist">4</a></sup> and <strong>Obermeyer et al. (2019, <em>Science</em>)</strong>, no public agency or licensed essential service gets to hide behind <em>&ldquo;the proprietary algorithm flagged you.&rdquo;</em> If a system denies housing, benefits, parole, or medical care, the human being affected gets the concrete reason in plain words, a way to fix false data, and a live human reviewer with actual authority to override the machine.</p>
+<hr />
+<h2 id="3-justice-20-courts-that-dont-run-on-retainers">3. Justice 2.0: Courts That Don&rsquo;t Run on Retainers</h2>
+<p>Let&rsquo;s be brutally candid about one of the ugliest open secrets in modern democracies: <strong>in civil, housing, and family courts, &ldquo;equal justice under law&rdquo; is frequently a pay-to-play auction.</strong></p>
+<p>When one side can drop $400–$600 an hour on a law firm whose strategic superpower is filing slow-roll procedural delays, burying the opposing party in paperwork, and running out the clock—while the other side is working a full-time shift and trying to decode local court rules at 2:00 a.m.—the courtroom stops functioning as a truth-seeking machine and starts functioning as a <strong>war of attrition won by whoever has deeper pockets or higher tolerance for misery.</strong></p>
+<p>Society 2.0 redesigns justice around <strong>speed, symmetry, and evidence—not billable-hour exhaustion</strong>:
+* <strong>Civil Gideon / Asymmetric-Representation Triggers:</strong> In high-stakes civil disputes touching housing eviction, child custody, domestic safety, or disability rights, if one party brings retained counsel, the state funds competent counsel (or structured neutral case navigation) for the unrepresented party—or moves threshold disputes into simplified, inquisitorial, evidence-first dockets where the judge actively collects core records rather than rewarding whoever wrote the slickest procedural ambush.
+* <strong>Fast, Plain-English Triage + Real Enforcement Against Stall Tactics:</strong> Mandatory early disclosure of core objective facts, automatic fee-shifting or sanctions when either side engages in documented bad-faith stonewalling, and fast-track scheduling when kids or roofs are on the line—because a &ldquo;remedy&rdquo; that arrives nine months late after a child missed a season of their parent or a family already got evicted isn&rsquo;t justice; it&rsquo;s a post-mortem.
+* <strong>Restorative Where Safe, Swift Where Dangerous:</strong> Reserve cages strictly for genuine ongoing threats to physical safety—never as a warehouse for untreated addiction, mental health crises, or unpaid court fees—and treat rehabilitation, addiction medicine, and victim restitution as actual measurable outcomes rather than feeding a private-prison KPI.</p>
+<hr />
+<h2 id="4-information-commons-20-a-library-with-an-exit-not-a-casino-host">4. Information Commons 2.0: A Library With an Exit, Not a Casino Host</h2>
+<p>How does a democracy think if its public square is owned by three advertising casinos whose engagement models discovered that rage, tribal contempt, and synthetic slop keep eyeballs glued to the glass longest?</p>
+<p>Spoiler: it stops thinking and starts hallucinating.</p>
+<p>And this isn&rsquo;t just vibes—it&rsquo;s empirically verified. In a major randomized field experiment published in <strong><em>Nature</em> (2026)</strong>, <strong>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya</strong> randomly assigned U.S. users on X to either the algorithmically ranked feed or the chronological feed for roughly seven weeks—and documented measurable shifts in users&rsquo; reported policy priorities and political opinions driven strictly by flipping the feed-ranking switch, effects that didn&rsquo;t simply snap back the instant the setting was toggled off.<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">5</a></sup></p>
+<p>In <em>The Everything Heuristic</em> (Ch. 19), I framed the design fix around a dead-simple contrast: <strong>a librarian versus a casino host.</strong></p>
+<p>Both a librarian and a casino host can remember your tastes and recommend something awesome. The difference shows up at 11:00 p.m. when you want to go home. <strong>A librarian counts it as a roaring success when you find the exact book you needed and walk out the front door.</strong> A casino host gets fired if you leave with money still in your pocket.</p>
+<p>Society 2.0 builds an <strong>Information Commons designed like a library</strong>:
+1. <strong>Unbundled, User-Chosen Algorithms (Middleware):</strong> Separate the underlying social graph/hosting pipe from the ranking algorithm! By law, large platforms must expose open APIs so you can plug in a chronological feed, a chronological-minus-rage filter, a nonprofit curiosity recommender, or a family-only mode—and switch algorithms as easily as switching browsers.
+2. <strong>Default Privacy &amp; Anti-Addiction Hygiene:</strong> Zero non-consensual cross-site behavioral profiling; strict bans on dark-pattern infinite scroll and algorithmic amplification targeting minors; mandatory chronological/search-only modes one click away.
+3. <strong>Public-Interest Journalism &amp; Open Science Funded Like Water Mains:</strong> Local investigative reporting (the actual people sitting in city council meetings catching corrupt contracts!) cannot survive on banner ads. Fund local independent journalism via democratic <strong>civic journalism vouchers</strong> (every adult gets, say, $50–$100/year in public vouchers to direct to whichever accredited non-partisan local newsroom, science outlet, or investigative co-op they actually trust—zero government bureaucrats picking winners!). Make all publicly funded scientific research <strong>100% open access</strong> by default—zero tax-funded papers locked behind $45 Elsevier paywalls.</p>
+<hr />
+<h2 id="5-cities-commons-education-20-rooms-worth-growing-up-inside">5. Cities, Commons &amp; Education 2.0: Rooms Worth Growing Up Inside</h2>
+<p>Look at what we did to the physical fabric of American neighborhoods over the last seventy years: we outlawed corner cafes, duplexes, and walkable streets across 75% of residential land, stretched everything three miles apart across six-lane stroads, destroyed free <strong>&ldquo;third places&rdquo;</strong> (sociologist Ray Oldenburg&rsquo;s term for places that aren&rsquo;t home and aren&rsquo;t work where humans casually bump into neighbors without swiping a credit card), and then acted mystified when loneliness and teen anxiety hit historic records!</p>
+<p>Society 2.0 rebuilds physical and generational commons on three proven pillars:
+* <strong>Human-Scale Neighborhoods &amp; Real Third Places:</strong> Legalize mixed-use, walkable neighborhoods by right (small shops below apartments, backyard cottages, corner parks, funded public libraries that double as tool libraries, makerspaces, and warm gathering rooms). Invest in safe bike lanes and frequent transit so a twelve-year-old and an eighty-two-year-old can both cross town independently without begging a licensed driver for a ride!
+* <strong>Polycentric Commons (Elinor Ostrom&rsquo;s Playbook):</strong> In 2009, <strong>Elinor Ostrom</strong> became the first woman to win the Nobel Prize in Economics for demolishing the lazy myth of the &ldquo;Tragedy of the Commons.&rdquo; In <em>Governing the Commons</em> (1990), she proved across hundreds of real-world fisheries, forests, and irrigation systems that local communities consistently manage shared resources sustainably <strong>without</strong> either unchecked privatization <em>or</em> clumsy top-down central command—when eight clear design rules hold (clear boundaries, local rule-making, transparent monitoring, graduated sanctions, fast low-cost dispute resolution, and nested oversight).<sup id="fnref:ostrom"><a class="footnote-ref" href="#fn:ostrom">6</a></sup> Society 2.0 scales Ostrom&rsquo;s playbook to community land trusts, neighborhood energy microgrids, cooperative childcare, and open-source digital infrastructure.
+* <strong>Education for Agency, Not Factory Compliance:</strong> Modern public schooling was largely built on a nineteenth-century industrial template: sit in neat rows, obey the bell, memorize testable trivia, don&rsquo;t talk back. In an age where any phone can regurgitate trivia in 0.4 seconds, teaching kids to memorize facts for standardized bubbles is criminal malpractice. Rebuild schooling around <strong>curiosity, critical reading, statistical and probabilistic literacy (spotting bad maps and bogus averages!), hands-on craft/making, civic debate, emotional repair, and real unstructured play</strong>—with teachers paid like the master craftspeople they are and class sizes small enough that every kid actually gets noticed.</p>
+<hr />
+<h2 id="6-seats-for-people-who-havent-been-born-yet">6. Seats for People Who Haven&rsquo;t Been Born Yet</h2>
+<p>Here is the final design bug in almost every democracy on earth: <strong>future generations can&rsquo;t vote, can&rsquo;t donate to PACs, and can&rsquo;t yell at a city councilman.</strong></p>
+<p>So every two-year and four-year election cycle quietly incentivizes politicians to borrow against the next fifty years—deferring bridge maintenance, draining aquifers, pumping carbon into the sky, and starving long-term basic research—because the ribbon-cutting happens before November and the bill arrives after they&rsquo;ve retired to a think tank.</p>
+<p>We don&rsquo;t have to guess how to fix that—<strong>Wales already built a working prototype.</strong> Under the <strong><em>Well-being of Future Generations (Wales) Act 2015</em></strong>, Welsh public bodies are legally required to audit major decisions against long-term economic, social, environmental, and cultural sustainability, overseen by an independent <strong>Future Generations Commissioner</strong> whose literal statutory job is speaking up for people who aren&rsquo;t born yet.<sup id="fnref:wales-2015"><a class="footnote-ref" href="#fn:wales-2015">7</a></sup></p>
+<p>Scale that up into Society 2.0: give every legislature and major infrastructure authority an independent, well-funded <strong>Office of Long-Term Stewardship</strong> with mandatory public impact audits, binding ecological/fiscal debt guardrails, and standing to force a public supermajority override whenever today&rsquo;s officials try to finance a short-term stunt by torching tomorrow&rsquo;s foundation.</p>
+<hr />
+<p>Step back and look at <strong>Society 2.0</strong>. Notice there isn&rsquo;t a single glowing crystal pyramid or totalitarian utopia anywhere in the blueprint. It&rsquo;s just <strong>grown-up, evidence-backed institutional craftsmanship</strong>: local where possible, shared where necessary, citizen assemblies breaking partisan rot, plain-English rights without Kafka traps, courts you can actually use, libraries instead of rage casinos, walkable neighborhoods, and someone in the room checking whether the bridge will still stand for our grandkids.</p>
+<p>Before we step into the burning room of accelerating AI money fortresses (Part 8), there are two massive pieces of modern infrastructure that sit right at the heart of a functioning Society 2.0: <strong>how true information travels</strong> (Part 6: <em>Modern Enlightenment</em>) and <strong>how human culture gets shared and paid for</strong> (Part 7: <em>Yo-Ho, Yo-Ho</em>).</p>
+<p>Let&rsquo;s start by turning humanity&rsquo;s biggest video library and cognitive engines into public utilities. <strong>Part 6</strong> is next.</p>
+<hr />
+<h3 id="references-notes-part-5">References &amp; Notes (Part 5)</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:dewey">
+<p>John Dewey, <em>The Public and Its Problems</em> (New York: Henry Holt, 1927), esp. Ch. IV on publics formed by shared indirect consequences.&#160;<a class="footnote-backref" href="#fnref:dewey" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:oecd-2020">
+<p>OECD, <em>Innovative Citizen Participation and New Democratic Institutions: Catching the Deliberative Wave</em> (Paris: OECD Publishing, 2020), documenting sortition and Citizens&rsquo; Assemblies including Ireland&rsquo;s 2016–2018 Citizens&rsquo; Assembly.&#160;<a class="footnote-backref" href="#fnref:oecd-2020" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:herd-moynihan">
+<p>Pamela Herd and Donald P. Moynihan, <em>Administrative Burden: Policymaking by Other Means</em> (New York: Russell Sage Foundation, 2018).&#160;<a class="footnote-backref" href="#fnref:herd-moynihan" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nist">
+<p>National Institute of Standards and Technology (NIST), <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, authored by Elham Tabassi (2023).&#160;<a class="footnote-backref" href="#fnref:nist" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gauthier-2026">
+<p>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya, <em>&ldquo;The Political Effects of X&rsquo;s Feed Algorithm,&rdquo;</em> <em>Nature</em> 652 (2026): 416–423.&#160;<a class="footnote-backref" href="#fnref:gauthier-2026" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ostrom">
+<p>Elinor Ostrom, <em>Governing the Commons: The Evolution of Institutions for Collective Action</em> (Cambridge: Cambridge University Press, 1990).&#160;<a class="footnote-backref" href="#fnref:ostrom" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wales-2015">
+<p>National Assembly for Wales, <em>Well-being of Future Generations (Wales) Act 2015</em> (anaw 2), establishing statutory long-term sustainable-development duties and the independent Future Generations Commissioner for Wales.&#160;<a class="footnote-backref" href="#fnref:wales-2015" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="04-lets-cut-the-crap.html">&larr; Part 4: Let's Cut the Crap: Death to the Enshittification of Society</a>
+      <a href="06-modern-enlightenment.html">Part 6: Modern Enlightenment &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 10 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

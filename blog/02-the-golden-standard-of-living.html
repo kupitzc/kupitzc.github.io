@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2: The Golden Standard of Living — Honestly Auditing Modern Society</title>
+<meta name="description" content="Why being alive rules, why joy needs no business case, and how not to be awful to live with.">
+<meta property="og:title" content="Part 2: The Golden Standard of Living — Honestly Auditing Modern Society">
+<meta property="og:description" content="Why being alive rules, why joy needs no business case, and how not to be awful to live with.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/02-the-golden-standard-of-living.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/02-the-golden-standard-of-living.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 10 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Post navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#part-2-the-golden-standard-of-living">Part 2 · The Golden Standard of Living</a><ul>
+<li><a href="#why-being-alive-rules-why-joy-needs-no-business-case-and-how-not-to-be-awful-to-live-with">Why Being Alive Rules, Why Joy Needs No Business Case, and How Not to Be Awful to Live With</a></li>
+<li><a href="#1-joy-needs-no-business-case-give-the-bastard-the-solo">1. Joy Needs No Business Case (Give the Bastard the Solo)</a></li>
+<li><a href="#2-taming-your-free-will-goblin">2. Taming Your Free Will Goblin</a></li>
+<li><a href="#3-everybody-gets-an-inside-other-people-are-not-npcs">3. Everybody Gets an Inside (Other People Are Not NPCs)</a></li>
+<li><a href="#4-gold-is-a-verband-how-to-apologize-like-a-helldivers-2-squadmate">4. &ldquo;Gold&rdquo; Is a Verb—And How to Apologize Like a Helldivers 2 Squadmate</a></li>
+<li><a href="#5-the-road-was-always-better-than-the-curtain">5. The Road Was Always Better Than the Curtain</a><ul>
+<li><a href="#references-notes-part-2">References &amp; Notes (Part 2)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3>The 10-Part Series</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="active">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="04-lets-cut-the-crap.html" class="">4. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-society-2-0.html" class="">5. Society 2.0</a></li>
+<li><a href="06-modern-enlightenment.html" class="">6. Modern Enlightenment</a></li>
+<li><a href="07-yo-ho-yo-ho.html" class="">7. Yo-Ho, Yo-Ho</a></li>
+<li><a href="08-world-is-a-dumpster-fire-this-is-fine.html" class="">8. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="09-ride-the-lightning.html" class="">9. Ride the Lightning</a></li>
+<li><a href="10-politely-with-permission.html" class="">10. Politely, With Permission</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1 id="part-2-the-golden-standard-of-living">Part 2 · The Golden Standard of Living</h1>
+<h2 id="why-being-alive-rules-why-joy-needs-no-business-case-and-how-not-to-be-awful-to-live-with">Why Being Alive Rules, Why Joy Needs No Business Case, and How Not to Be Awful to Live With</h2>
+<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 2 of 10</em></p>
+<hr />
+<p>Part 1 was the operating system—maps, choice space, win conditions, cognitive science, and Nobel-winning capabilities theory. Very serious. Very sensible. Could wear a blazer to a faculty mixer without embarrassing anyone.</p>
+<p>Now take the blazer off and throw it on the couch, because <strong>Part 2 is about why any of that serious machinery is worth building in the first place.</strong></p>
+<p>Here is a secret that roughly 90% of philosophy books and 99% of hustle-culture podcasts manage to smother to death under a pillow: <strong>being alive, when the room isn&rsquo;t actively on fire, fucking rules.</strong></p>
+<p>Think about the absurd statistical lottery you won just to occupy a working mammal body on a Tuesday evening. Hot water comes straight out of the wall on demand. The universe happens to contain ripe peaches, dogs who lose their minds when you pick up a leash, electric guitars, cold beer, weirdly specific inside jokes with your kids, and video games where you can accidentally drop a 500-kilogram orbital airstrike on your best friend&rsquo;s head.</p>
+<p>If Part 1 (<em>The Everything Heuristic</em>) is the engineering spec for how to think cleanly, <strong>The Golden Standard of Living</strong> is the joyful, slightly feral user manual for <em>actually living well inside a real human Tuesday</em>—without turning your life into an optimization spreadsheet or becoming insufferable to the people sharing the planet with you.</p>
+<hr />
+<h2 id="1-joy-needs-no-business-case-give-the-bastard-the-solo">1. Joy Needs No Business Case (Give the Bastard the Solo)</h2>
+<p>Let&rsquo;s get a controversial objective fact on the record immediately: <strong>Airbourne is the best rock band on earth.</strong></p>
+<p>My peer-reviewed evidence is the exact acoustic perfection of hitting the rim of an innocent saucepan on the downbeat with a wooden spoon while <em>&ldquo;No Way but the Hard Way&rdquo;</em> is rattling the kitchen cabinets. If you rank rock bands differently, I have excellent news: the State takes zero interest in our dispute, and you are completely welcome to be wrong in your own kitchen. A great loud guitar hits somewhere just above the knees—there is a glorious two-second window where your feet completely understand the argument while your prefrontal cortex is still waiting for the meeting minutes.</p>
+<p>Wait—notice how thoroughly modern productivity culture has tried to ruin moments like that.</p>
+<p>Self-optimization gurus cannot leave a single ounce of human joy alone without slapping a lanyard around its neck and demanding to see its ROI:
+* Music gets a hall pass if it <em>&ldquo;aids emotional regulation and focus.&rdquo;</em>
+* Video games are acceptable if they <em>&ldquo;build transferable strategic problem-solving skills.&rdquo;</em>
+* Walking in the woods is marketed as <em>&ldquo;cortisol reduction to boost afternoon output.&rdquo;</em>
+* Two consenting adults having a genuinely great time in bed must apparently be executing some kind of <em>&ldquo;relational resilience protocol.&rdquo;</em></p>
+<p>Follow that logic to its finish line and you produce a nation of superbly regulated, hyper-optimized adults who spend eighty years maintaining themselves like museum pieces and never actually take the car out of the garage.</p>
+<p>Psychologists actually have a name for what happens when you turn intrinsic delight into an external scorecard: the <strong>overjustification effect</strong> (rooted directly in <strong>Ryan &amp; Deci&rsquo;s 2000</strong> Self-Determination Theory work).<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">1</a></sup> Take a kid who loves drawing ducks, start paying her points per duck and grading her output against a rubric, and watch her stop picking up crayons the minute the points stop. <strong>When you force joy to justify itself as productivity, you kill the joy.</strong></p>
+<p>Think about <strong>Chappell Roan&rsquo;s <em>Pink Pony Club</em></strong>—a kid discovering who she can actually become under stage lights in a way she never could standing stiffly in her parents&rsquo; kitchen. Think about a Friday night of <strong>Jackbox party games</strong> where five articulate grown-ups lose the physical capacity to breathe laughing at a drawing of a duck that looks like a wet potato. Think about <strong><em>Everything Everywhere All at Once</em></strong>—a frantic, dazzling multiverse movie whose entire emotional climax collapses onto two silent rocks sitting side by side on a cliff, where Waymond&rsquo;s &ldquo;silly,&rdquo; unstrategic kindness turns out to be the only move in the universe that actually reaches anybody.</p>
+<p>So rule #1 of The Golden Standard of Living is dead simple: <strong>let the peach be delicious. Let the guitar solo run sixteen bars too long. Let the potato-duck be funny.</strong> If your grand theory of living well has no room for a dented saucepan and a stupid laugh on a Tuesday night, throw out the theory and keep the saucepan.</p>
+<hr />
+<h2 id="2-taming-your-free-will-goblin">2. Taming Your Free Will Goblin</h2>
+<p>Before you try to live like a Zen monk, take an honest inventory of who actually lives inside your skull.</p>
+<p>Last night at 10:30 p.m., a deeply responsible, forward-thinking creature packed a lunch and taped a bright yellow sticky note to your front door reading <strong>TAKE LUNCH</strong>. This morning at 7:45 a.m., a groggy, semi-literate mammal stared straight through that neon note, walked out the door, and locked it. Ten minutes down the road, a third creature suddenly visualized the lunch bag, in crisp 4K high definition, sitting untouched on the middle shelf of the refrigerator.</p>
+<p>All three of these idiots share your legal name and driver&rsquo;s license.</p>
+<p>I call the pocket of local discretion inside this chaotic committee <strong>the Free Will Goblin</strong>. He is responsible for some of my best jokes, most of my coffee stains, and roughly half the dumbest decisions of my twenties. He is not an immortal immaterial ghost floating cleanly above biology; he is a squirrelly little negotiator operating inside a mammal assembled out of sleep debt, blood sugar, childhood memories, gut bacteria, genuine affection, and an urgent need for a sandwich.</p>
+<p>Philosophers have spent two thousand years debating whether the Big Bang already mathematically locked in whether you forgot your lunch. Fascinating seminar topic; zero impact on tomorrow morning. What <em>does</em> change tomorrow morning is putting your car keys <em>on top of the lunch bag in the fridge</em>. Yes, that move had prior causes too—and one of those causes was <em>you</em>, noticing how your brain actually behaves before caffeine and designing a smarter habitat for your goblin.</p>
+<p>Good self-mastery isn&rsquo;t white-knuckling your own nervous system with sheer Victorian willpower until you snap on Friday night. It is <strong>building a friendly enclosure for your goblin</strong>: hooks by the door, honest calendars, written checklists, snacks before hard conversations, and at least one cabinet where there may occasionally be glitter.</p>
+<p>And while you&rsquo;re managing your goblin, beware <strong>Chidi Anagonye Syndrome</strong> from <strong><em>The Good Place</em></strong>. Chidi is a brilliant, deeply decent moral philosopher who cares so fiercely about choosing the ethically optimal breakfast that everyone at the table turns to dust while he agonizes over a blueberry muffin. Caring deeply about getting life right is admirable—until perfectionist analysis paralysis becomes a tax paid by everyone waiting to eat with you. Practical virtue isn&rsquo;t an endless doctoral dissertation inside your own forehead; it is <strong>a reliable move under pressure</strong>—including knowing when you&rsquo;ve thought enough about the damn muffin.</p>
+<hr />
+<h2 id="3-everybody-gets-an-inside-other-people-are-not-npcs">3. Everybody Gets an Inside (Other People Are Not NPCs)</h2>
+<p>Walk up to a shopkeeper in a role-playing game and they repeat the exact same twelve-word dialogue line until the heat death of the universe. Great game design; catastrophic way to walk through a grocery store.</p>
+<p>When you ask a tired clerk where the tahini is, from your side it&rsquo;s a fresh, moderately urgent personal quest. From the clerk&rsquo;s side, you are Mammal #7 emitting the condiment prompt since lunch. Both of you could easily suspect the other was lazily scripted. Both of you are walking home tonight into vivid, aching, funny, private evenings the other person will never see.</p>
+<p><strong>Everybody gets an inside.</strong></p>
+<p>And here is the quiet scientific punchline that backs this up across an entire human lifespan:</p>
+<p>Since 1938, the <strong>Harvard Study of Adult Development</strong>—the longest longitudinal study of human well-being in history, synthesized by psychiatrist <strong>Robert Waldinger</strong> and psychologist <strong>Marc Schulz</strong> in <em>The Good Life</em> (2023)—has tracked over 700 original participants and thousands of their descendants across more than eighty years.<sup id="fnref:harvard-study"><a class="footnote-ref" href="#fn:harvard-study">2</a></sup> Want to know the single strongest predictor at age 50 of who would still be healthy, sharp, and genuinely happy at age 80?</p>
+<p>Not cholesterol levels. Not net worth. Not fame. Not social class. <strong>The warmth and security of their close relationships.</strong> Loneliness acts on the human body like slow poison; real, reliable human connection acts as a literal biological stress regulator.</p>
+<p>Pair that with a crisp behavioral economics experiment published in <em>Science</em> by <strong>Elizabeth Dunn, Lara Aknin, and Michael Norton (2008)</strong>, <em>&ldquo;Spending Money on Others Promotes Happiness.&rdquo;</em><sup id="fnref:dunn-2008"><a class="footnote-ref" href="#fn:dunn-2008">3</a></sup> Across a national survey, a longitudinal study of employees receiving work bonuses, and a randomized experiment handing strangers $5 or $20 bills, people who spent money <em>prosocially</em> (buying a coffee for a friend, getting a thoughtful gift, helping someone out) consistently reported <strong>significantly higher happiness</strong> than people who spent the exact same money on themselves.</p>
+<p>Translation from <em>Science</em> into plain English: <strong>status hoarding makes you weirdly miserable; showing up for other real insiders makes your own brain light up like a Christmas tree.</strong></p>
+<p>Now apply one small firmware upgrade to the classic Golden Rule (<em>&ldquo;treat others how you want to be treated&rdquo;</em>). I might genuinely enjoy being introduced to twelve enthusiastic strangers at a loud house party; you might view that exact same favor as airtight legal grounds to climb out the bathroom window. Treating you well means paying attention long enough to figure out which one of us is currently sizing up the window latch.</p>
+<p>And watch your ego when you try to help somebody! Suppose a close friend needs housing. You&rsquo;ve got a spare room, clean sheets, and a genuinely clever plan involving a tension-rod curtain for privacy. You pitch the whole brilliant setup. She listens gratefully and says, <em>&ldquo;I really appreciate it—honestly, I need to stay closer to my kids&rsquo; school.&rdquo;</em></p>
+<p>For one hideous, microscopic second, <strong>you can feel that tension-rod curtain inside your chest demanding to be installed.</strong></p>
+<p>Catch that second! That&rsquo;s the moment where <em>&ldquo;I want to help you&rdquo;</em> quietly tries to mutate into <em>&ldquo;I want to be the hero of your story.&rdquo;</em> Take a breath, respect that the future is hers, and say, <em>&ldquo;Makes total sense—want my spare moving boxes?&rdquo;</em> When someone asks later whether you solved her housing crisis, the honest answer is: <em>she solved it, and I brought boxes.</em> There was plenty of room for you in the story without stealing the steering wheel.</p>
+<hr />
+<h2 id="4-gold-is-a-verband-how-to-apologize-like-a-helldivers-2-squadmate">4. &ldquo;Gold&rdquo; Is a Verb—And How to Apologize Like a <em>Helldivers 2</em> Squadmate</h2>
+<p>I spent years refining a short phrase I kept repeating to myself: <strong>Gold isn&rsquo;t what you are—Gold is what you do with what you can see.</strong></p>
+<p>I deeply distrust any moral identity that lets you knock off work at noon once you&rsquo;ve verified your membership in the Good People Club. Calling yourself a good person is an adjective. Asking whether the community art center&rsquo;s electrical panel can actually handle the voltage <em>before</em> you drop off a giant donated kiln—so you don&rsquo;t accidentally stick the staff with storage fees for a two-ton metal paperweight—is a <strong>verb</strong>. Asking about the voltage before buying the gift is a shockingly intimate act of respect.</p>
+<p>And because every human being on earth eventually screws up—especially when tired, scared, or running on three hours of sleep—living well requires knowing how to repair cleanly.</p>
+<p>I call the real version <strong><em>Helldivers 2</em> repair</strong>.</p>
+<p>If you&rsquo;ve played <em>Helldivers 2</em>, you know the unforgettable spiritual experience of trying to help your squad clear a bug nest and accidentally calling a 500-kilogram orbital airstrike directly onto your best friend&rsquo;s skull. Your friend, currently distributed across three zip codes, has zero interest in a five-paragraph monologue about how pure your intentions were. Real repair has exactly four concrete steps:</p>
+<ol>
+<li><strong>Reinforce them immediately</strong> (fix the immediate mess you caused).</li>
+<li><strong>Give them space to pick their gear back up</strong> (don&rsquo;t crowd them demanding instant forgiveness).</li>
+<li><strong>Own the exact dumb button you pressed</strong>—no cowardly corporate passive voice (<em>&ldquo;mistakes were made in the vicinity of the stratagem beacon&rdquo;</em>).</li>
+<li><strong>Call out the warning <em>before</em> the sky turns orange next time</strong> (actually change what happens in the next match).</li>
+</ol>
+<p>When your friend drops back in, they are probably going to deliver a wildly unfair assessment of your intelligence over voice chat. Laugh if it&rsquo;s funny. <strong>Fake repair begs the person you flattened to reassure you that you&rsquo;re still a great teammate. Real repair changes Tuesday.</strong></p>
+<hr />
+<h2 id="5-the-road-was-always-better-than-the-curtain">5. The Road Was Always Better Than the Curtain</h2>
+<p>Think one last time about the Yellow Brick Road in <strong><em>The Wizard of Oz</em></strong>.</p>
+<p>The impressive guy behind the curtain handing out paper diplomas for brains and courage is mostly running a fog machine and a loudspeaker. The actual travelers built the brains, heart, and nerve they went looking for <em>out on the road</em>, walking alongside people who saw them scared and knew what they did anyway.</p>
+<p>That&rsquo;s The Golden Standard of Living in one breath: <strong>taste the peach, crank the guitar, build a sensible habitat for your goblin, treat strangers like real people with private Tuesdays, ask about the voltage before dropping off the kiln, own your orbital strikes cleanly, and invest fiercely in the people you love.</strong></p>
+<p>Now—here comes the obvious snag. You walk out of that warm, loud kitchen, pick up your phone, and watch twelve simultaneous global crises scroll past before your coffee cools. Suddenly you feel guilty for enjoying the guitar solo at all.</p>
+<p>Pull up a chair. That exact collision is what <strong>Part 3</strong> is for.</p>
+<hr />
+<h3 id="references-notes-part-2">References &amp; Notes (Part 2)</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:ryan-deci">
+<p>Richard M. Ryan and Edward L. Deci, <em>&ldquo;Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being,&rdquo;</em> <em>American Psychologist</em> 55, no. 1 (2000): 68–78.&#160;<a class="footnote-backref" href="#fnref:ryan-deci" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:harvard-study">
+<p>Robert Waldinger and Marc Schulz, <em>The Good Life: Lessons from the World&rsquo;s Longest Scientific Study of Happiness</em> (New York: Simon &amp; Schuster, 2023), synthesizing over 80 years of the Harvard Study of Adult Development.&#160;<a class="footnote-backref" href="#fnref:harvard-study" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:dunn-2008">
+<p>Elizabeth W. Dunn, Lara B. Aknin, and Michael I. Norton, <em>&ldquo;Spending Money on Others Promotes Happiness,&rdquo;</em> <em>Science</em> 319, no. 5870 (March 21, 2008): 1687–1688.&#160;<a class="footnote-backref" href="#fnref:dunn-2008" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="01-the-everything-heuristic.html">&larr; Part 1: The Everything Heuristic</a>
+      <a href="03-save-the-world-dishes-first.html">Part 3: I Want to Save the World (...But I've Got Dishes to Do First) &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 10 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

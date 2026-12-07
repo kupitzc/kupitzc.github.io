@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6: Modern Enlightenment — Honestly Auditing Modern Society</title>
+<meta name="description" content="Why positive propagation of true information is foundational—and why YouTube and AI should be public-access utilities.">
+<meta property="og:title" content="Part 6: Modern Enlightenment — Honestly Auditing Modern Society">
+<meta property="og:description" content="Why positive propagation of true information is foundational—and why YouTube and AI should be public-access utilities.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/06-modern-enlightenment.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/06-modern-enlightenment.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 10 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Post navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#part-6-modern-enlightenment">Part 6 · Modern Enlightenment</a><ul>
+<li><a href="#why-positive-propagation-of-true-information-is-foundationaland-why-youtube-and-ai-should-be-public-access-utilities">Why Positive Propagation of True Information Is Foundational—and Why YouTube and AI Should Be Public-Access Utilities</a></li>
+<li><a href="#1-democracies-already-knew-this-in-1792">1. Democracies Already Knew This in 1792</a></li>
+<li><a href="#2-part-a-youtube-should-be-a-public-access-utility">2. Part A: YouTube Should Be a Public-Access Utility</a></li>
+<li><a href="#3-part-b-ai-should-be-a-public-access-utility-too">3. Part B: AI Should Be a Public-Access Utility, Too</a></li>
+<li><a href="#4-the-second-enlightenment-isnt-a-museum-exhibit">4. The Second Enlightenment Isn&rsquo;t a Museum Exhibit</a><ul>
+<li><a href="#references-notes-part-6">References &amp; Notes (Part 6)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3>The 10-Part Series</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="04-lets-cut-the-crap.html" class="">4. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-society-2-0.html" class="">5. Society 2.0</a></li>
+<li><a href="06-modern-enlightenment.html" class="active">6. Modern Enlightenment</a></li>
+<li><a href="07-yo-ho-yo-ho.html" class="">7. Yo-Ho, Yo-Ho</a></li>
+<li><a href="08-world-is-a-dumpster-fire-this-is-fine.html" class="">8. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="09-ride-the-lightning.html" class="">9. Ride the Lightning</a></li>
+<li><a href="10-politely-with-permission.html" class="">10. Politely, With Permission</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1 id="part-6-modern-enlightenment">Part 6 · Modern Enlightenment</h1>
+<h2 id="why-positive-propagation-of-true-information-is-foundationaland-why-youtube-and-ai-should-be-public-access-utilities">Why Positive Propagation of True Information Is Foundational—and Why YouTube and AI Should Be Public-Access Utilities</h2>
+<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 6 of 10</em></p>
+<hr />
+<p>Step back from partisan news cycles for thirty seconds and ask a ridiculously basic engineering question: <strong>How does an eight-billion-person civilization even stay smart enough to keep the lights on?</strong></p>
+<p>Not by crossing our fingers and hoping truth magically wins a cage match against outrage bait in an unregulated advertising casino.</p>
+<p>Here is the core thesis of Part 6—something that sounds slightly radical right up until you remember how functioning democracies actually got built in the first place:</p>
+<blockquote>
+<p><strong>The positive propagation of true, verified, practically useful information should be treated as a foundational societal goal—funded, protected, and operated as public infrastructure on par with clean water, roads, and fire departments. In the twenty-first century, that means two specific things right out of the gate: (A) YouTube should be a public-access utility, and (B) AI should be one, too.</strong></p>
+</blockquote>
+<p>Wait—before anyone yells <em>&ldquo;Socialist takeover of tech!&rdquo;</em>, let&rsquo;s check a quick receipt from a well-known bunch of radicals: <strong>George Washington and the Second United States Congress.</strong></p>
+<hr />
+<h2 id="1-democracies-already-knew-this-in-1792">1. Democracies Already Knew This in 1792</h2>
+<p>On February 20, 1792, President George Washington signed the <strong>Postal Service Act of 1792</strong>.<sup id="fnref:postal-1792"><a class="footnote-ref" href="#fn:postal-1792">1</a></sup> Go look at the rate table inside that law—it is one of the smartest pieces of institutional design ever written in American history:</p>
+<ul>
+<li>Sending a private letter cost <strong>6 to 25 cents</strong> depending on distance—serious money in 1792.</li>
+<li>Sending a <strong>newspaper</strong> cost <strong>1 cent</strong> up to 100 miles, and <strong>1.5 cents</strong> anywhere beyond 100 miles—up to <strong>25 times cheaper</strong> than a private letter!</li>
+<li>Even better: <strong>newspaper printers were allowed to mail copies of their papers to <em>other</em> newspaper printers across the country completely free of charge.</strong></li>
+</ul>
+<p>Why did the early republic deliberately run a massive public subsidy to blast printed journalism into every frontier town in America? Because they understood a basic truth we somehow forgot in the era of ad-tech: <strong>a self-governing society cannot exist unless accurate, practical information travels faster, cheaper, and wider than rumor and private manipulation.</strong></p>
+<p>A century later, the exact same principle built <strong>public libraries</strong> across thousands of towns—free buildings where any kid, mechanic, or broke student could walk in off the street, borrow the accumulated knowledge of humanity without swiping a credit card or consenting to behavioral tracking, and walk back out smarter than they walked in.</p>
+<p>Now look at what we did when humanity invented the two greatest knowledge-distribution engines since the printing press—<strong>global streaming video</strong> and <strong>artificial intelligence</strong>:</p>
+<p><strong>We handed both of them straight to profit-maximizing extraction corporations, bolted them onto surveillance-advertising or rent-seeking paywalls, and acted shocked when society started losing its collective mind.</strong></p>
+<p>Let&rsquo;s fix both.</p>
+<hr />
+<h2 id="2-part-a-youtube-should-be-a-public-access-utility">2. Part A: YouTube Should Be a Public-Access Utility</h2>
+<p>Quick sanity check: when your kitchen sink starts spraying water under the cabinet at 9:30 p.m., or you need to swap an alternator on a 2008 Honda Civic, or your kid asks how differential equations actually work, or you want to watch a full unedited city council meeting, where do you go?</p>
+<p>You go to <strong>YouTube</strong>.</p>
+<p>This isn&rsquo;t anecdotal. In a landmark <strong>Pew Research Center</strong> survey (<em>&ldquo;Many Turn to YouTube for Children&rsquo;s Content, News, How-To Lessons&rdquo;</em>), <strong>51% of adult YouTube users</strong>—and <strong>53% of users ages 18 to 29</strong>—reported that YouTube is <em>&ldquo;very important&rdquo;</em> for helping them figure out how to do things they had never done before.<sup id="fnref:pew-youtube"><a class="footnote-ref" href="#fn:pew-youtube">2</a></sup></p>
+<p>Think about what YouTube actually <em>is</em> right now in human reality:
+* It is the <strong>Library of Alexandria for practical human skill</strong>—millions of plumbers, physicists, machinists, musicians, nurses, farmers, programmers, and historians freely showing strangers how the physical and intellectual world works.
+* It is also a <strong>societal audit pipe</strong>—one of the primary channels through which citizens observe public life, local journalism, technical critiques, and cultural drift (imperfect and shaped by platform mediation, yet indispensable as a public window).</p>
+<p>Now notice the complete absurdity of its current legal and economic ownership: <strong>humanity&rsquo;s single most important practical library is owned outright by an advertising conglomerate whose win condition is keeping you glued to a screen watching gambling ads and outrage loops.</strong></p>
+<p>Look at what happens because YouTube is an ad-casino instead of a public utility:
+1. Your toilet is actively flooding the bathroom, you click a 90-second video titled <em>&ldquo;How to Replace a Flapper Valve,&rdquo;</em> and Google forces you to watch <strong>two unskippable 15-second commercials</strong> for sports betting and mobile-game slop—unless you installed uBlock Origin (Part 4) or pay monthly ransom.
+2. The recommendation engine doesn&rsquo;t care whether a video is <strong>true</strong> or <strong>useful</strong>; it cares whether it triggers another click. A calm, rigorous forty-minute lecture by a climate scientist or a master electrician gets buried underneath a screaming thumbnail promising <em>&ldquo;THEY DON&rsquo;T WANT YOU TO KNOW THIS ONE TRICK!!&rdquo;</em>
+3. Creators who produce genuine public-interest education live at the mercy of opaque, unappealable demonetization bots and sudden algorithm tweaks that can wipe out their livelihood overnight.
+4. Worse, the entire audiovisual archive of the early twenty-first century can be altered, paywalled, geo-blocked, or deleted whenever a private board changes its quarterly strategy.</p>
+<p>What does treating <strong>YouTube (or an interoperable public-access audiovisual network at YouTube scale)</strong> as a <strong>public-access utility</strong> actually look like?
+* <strong>Common-Carrier Archival &amp; Streaming Rails:</strong> Free, ad-free, zero-tracking access to public-interest education, how-to tutorials, civic meetings, journalism, lectures, and cultural archives—funded like public libraries and PBS on steroids through progressive public finance rather than behavioral surveillance.
+* <strong>Librarian Search, Not Casino Feeds:</strong> Default chronological subscriptions, clean search-only mode, zero autoplay traps, and user-chosen open recommendation algorithms (see Part 5&rsquo;s Information Commons 2.0 + <strong>Gauthier et al. 2026 <em>Nature</em></strong> on how algorithmic ranking silently bends public opinion).<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">3</a></sup>
+* <strong>Real Pay for Real Teachers and Creators:</strong> Transparent public creator stipends/fellowships (weighted by verified educational utility, public-interest value, and user-directed civic vouchers—not rage engagement!) <em>plus</em> clean optional direct viewer patronage (no 30% platform tollbooth skimming every tip!).
+* <strong>Private Commercial Video Can Still Exist Under the Capitalist Ceiling!</strong> Want to run a private ad-supported entertainment network or Netflix competitor? Knock yourself out! Just don&rsquo;t hold humanity&rsquo;s shared audiovisual library and public town square hostage inside an ad company&rsquo;s walled garden.</p>
+<hr />
+<h2 id="3-part-b-ai-should-be-a-public-access-utility-too">3. Part B: AI Should Be a Public-Access Utility, Too</h2>
+<p>Everything we just said about YouTube applies to <strong>frontier AI</strong>—multiplied by ten.</p>
+<p>Pause and laugh bitterly at the greatest intellectual heist of the twenty-first century. How did frontier AI companies train the models they are now racing to lock inside $200/month subscriptions and trillion-dollar corporate IP fortresses?</p>
+<p><strong>They scraped the entire digitized output of the human species.</strong> Every open-source GitHub repository, every Wikipedia page, every Stack Overflow answer typed by a tired programmer helping a stranger at 2:00 a.m., every public-domain classic, every scientific preprint, every forum post, every medical textbook, every poem and song lyric human beings ever shared online.</p>
+<p>Then they ran that collective human inheritance through massive GPU clusters powered by public electrical grids, built atop decades of taxpayer-funded computer science and semiconductor research—and turned around to announce: <em>&ldquo;Cool, thanks for the substrate! That&rsquo;ll be a recurring enterprise seat license, we own the weights, we&rsquo;re keeping the logs of everything you type, and if you want the really smart model that gives you an edge over your neighbors, upgrade to Pro Max Ultra.&rdquo;</em></p>
+<p>Let&rsquo;s cut the crap. <strong>An intelligence amplifier trained on all of human knowledge is not just another consumer gadget like a fancy blender. It is cognitive electricity.</strong></p>
+<p>If we leave AI purely inside private money fortresses (Part 8), two disasters lock in immediately:
+1. <strong>Cognitive Class Stratification:</strong> Rich corporations and wealthy families get tireless, frontier-grade tutors, medical researchers, legal drafters, and coding agents; ordinary working families get ad-stuffed, lobotomized free tiers engineered to nudge them toward sponsored products while harvesting their private worries.
+2. <strong>Private Epistemic Control:</strong> Three CEOs get unilateral authority over how billions of people ask questions, learn history, write code, interpret law, and verify reality—with zero democratic accountability.</p>
+<p>Making <strong>AI a public-access utility</strong> means building a rock-solid <strong>Public AI Floor</strong> right underneath the commercial market:
+* <strong>Public Compute &amp; Open-Weight Foundation Models:</strong> Scale initiatives like the U.S. National Artificial Intelligence Research Resource (NAIRR) and international public-compute consortia (e.g., Europe&rsquo;s EuroHPC / Swiss public-model efforts) into permanent, well-funded civic infrastructure—training genuinely capable, transparent, <strong>open-weight</strong>, auditable public foundation models whose weights, training-data provenance, and evaluation suites belong to the public commons.
+* <strong>Universal Free Baseline Access (Zero Surveillance):</strong> Every resident, student, teacher, small-business owner, and pro se litigant gets clean, private, ad-free access to capable public AI assistants—as ordinary as walking into a public library or turning on municipal tap water—with ironclad legal privacy (your personal conversations cannot be logged, sold, or used to profile you).
+* <strong>Truth-Seeking &amp; Scientific Calibration Baked In:</strong> Evaluated continuously by independent public metrology teams (yes—using real statistical measurement, uncertainty calibration, and explicit <em>&ldquo;I don&rsquo;t know / here&rsquo;s what the map left out&rdquo;</em> honesty rather than corporate sycophancy optimized to flatter subscribers into renewing!).
+* <strong>Commercial AI Still Thrives Above the Floor:</strong> Private companies remain 100% free to build specialized industrial models, custom robotics, creative studios, and high-margin B2B tooling under the <strong>capitalist ceiling</strong>—paying fair royalties into the public Social Wealth Fund whenever they build on the human commons.</p>
+<hr />
+<h2 id="4-the-second-enlightenment-isnt-a-museum-exhibit">4. The Second Enlightenment Isn&rsquo;t a Museum Exhibit</h2>
+<p>The first Enlightenment wasn&rsquo;t just a handful of French guys in powdered wigs writing clever essays. It was an <strong>infrastructure revolution</strong>: cheap printing presses, coffeehouses, subsidized postal networks, public lending libraries, and open scientific societies that let true, testable ideas travel faster than kings and censors could bottle them up.</p>
+<p>A <strong>Modern Enlightenment</strong> means updating that exact infrastructure for 2026:
+* Free, clean, ad-free public video where anyone on earth can learn a trade, study physics, or audit their city council.
+* Free, private, open-weight public AI where every human being—not just billionaire funds—gets a world-class cognitive amplifier trained on our shared heritage.
+* Open-access publicly funded science with zero $45 journal paywalls.</p>
+<p>Make true information cheap, fast, private, and universally reachable—and watch how fast half the grifts holding modern extractionism together evaporate in broad daylight.</p>
+<p>Next up, grab an eyepatch—because in <strong>Part 7 (<em>Yo-Ho, Yo-Ho</em>)</strong>, we&rsquo;re taking the exact same commons-vs-tollbooth lens straight onto digital piracy, copyright length, and downloading a car.</p>
+<hr />
+<h3 id="references-notes-part-6">References &amp; Notes (Part 6)</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:postal-1792">
+<p><em>Postal Service Act of 1792</em> (1 Stat. 232, signed February 20, 1792), establishing heavily subsidized newspaper postage (1 cent under 100 miles, 1.5 cents over 100 miles vs. 6–25 cents for standard letters) and free printer-to-printer newspaper exchanges to accelerate democratic information flow.&#160;<a class="footnote-backref" href="#fnref:postal-1792" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pew-youtube">
+<p>Pew Research Center, <em>&ldquo;Many Turn to YouTube for Children&rsquo;s Content, News, How-To Lessons&rdquo;</em> (November 7, 2018), finding that 51% of adult YouTube users (and 53% of users ages 18–29) say the platform is &ldquo;very important&rdquo; for figuring out how to do things they have never done before.&#160;<a class="footnote-backref" href="#fnref:pew-youtube" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gauthier-2026">
+<p>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya, <em>&ldquo;The Political Effects of X&rsquo;s Feed Algorithm,&rdquo;</em> <em>Nature</em> 652 (2026): 416–423.&#160;<a class="footnote-backref" href="#fnref:gauthier-2026" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="05-society-2-0.html">&larr; Part 5: Society 2.0</a>
+      <a href="07-yo-ho-yo-ho.html">Part 7: Yo-Ho, Yo-Ho &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 10 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
