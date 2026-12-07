@@ -69,7 +69,7 @@
             Grounded in Model-based Integrative Data Analysis (MIDAS) from hierarchical cognitive modeling
             (Kupitz, 2020), <code>midas-eval</code> pairs pre-fit experimental-design identifiability auditing
             with exact trial-level Bayesian IRT, right-censored compute modeling, pairwise judge scaling, and
-            a zero-allocation fused Numba <code>WienerFPT</code> PyTensor kernel. Built alongside peer work
+            a low-allocation fused Numba <code>WienerFPT</code> PyTensor kernel. Built alongside peer work
             including UK AISI’s <code>HiBayES</code>, <code>tinyBenchmarks</code>, Krumdick et al. (2026),
             and Dubois et al. (2026).
           </p>
@@ -110,9 +110,9 @@
               <h3>Right-Censored Compute &amp; Confound Auditing</h3>
               <p>
                 Pre-fit bipartite auditing flags 0% <code>react</code>/<code>triframe</code> scaffold overlap
-                before sampling. Exact survival likelihoods (<code>pm.logccdf</code>) separate 997
-                <code>usageLimits</code> budget caps (48.9% of RE-Bench) from infrastructure crashes and
-                expose a 3×–5.5× task-adjusted token-burn regime split.
+                before sampling. Exact survival likelihoods (<code>pm.logccdf</code>) separate 997 explicit
+                <code>usageLimits</code> caps (30.8% of RE-Bench; 48.9% combined with elapsed-time ceilings)
+                from infrastructure crashes and expose a 3×–5.5× task-adjusted token-burn regime split.
               </p>
             </div>
             <a class="card-thumb" href="assets/figures/fig1_metr_frontier_midas.png">
@@ -154,13 +154,14 @@
 
           <article class="card">
             <div>
-              <div class="card-meta">PyMC 6 + PyTensor 3.3 + nutpie · 8.77 ms / 67k grad</div>
+              <div class="card-meta">PyMC 6 + PyTensor 3.3 + nutpie · 8.77 ms warmed single-call 67k kernel</div>
               <h3>Fused Numba <code>WienerFPT</code> Kernel</h3>
               <p>
-                Zero-allocation Navarro–Fuss PyTensor <code>Op</code> with exact analytical gradients
-                (<code>3.55e-15</code> logp accuracy, <code>1e-9</code> gradient error, <code>UQmat</code> cell
-                compression) compiling directly into <code>nutpie</code> with zero JAX or C++ toolchain—verified
-                on synthetic human–AI parameter recovery (7/8 90% CI).
+                Low-allocation fused Numba Navarro–Fuss PyTensor <code>Op</code> with exact analytical gradients
+                (<code>3.55e-15</code> log-likelihood agreement, <code>~1e-9</code> interior finite-difference
+                gradient error, <code>UQmat</code> cell compression) compiling directly into <code>nutpie</code>
+                with no JAX or C++ toolchain—validated on a synthetic human–AI parameter-recovery benchmark
+                (7/8 90% CI; not an empirical human–AI teaming study).
               </p>
             </div>
             <a class="card-thumb" href="assets/figures/fig4_track_b_wdm_recovery.png">
