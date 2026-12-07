@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Optimistic Builder &amp; the Adversarial Bouncer · Colin N. Kupitz, Ph.D.</title>
+  <meta name="description" content="How pairing optimistic, fast-moving modeling exploration with an immediate adversarial scientific bouncer (Mira Bouncer) prevents silent leakage and improves real statistical code without killing momentum.">
+  <meta property="og:title" content="The Optimistic Builder &amp; the Adversarial Bouncer">
+  <meta property="og:description" content="Keeping 'let's build the cool thing right now' alive while refusing to fool yourself: concrete receipts from DAIRA-20, midas-eval, and portable Mira Bouncer 0.1.1 skills.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kupitzc.github.io/optimistic-builder-adversarial-bouncer.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Colin N. Kupitz, Ph.D.</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#research">Research &amp; Code</a>
+        <a href="would-you-ship-it.html">Playable Demo</a>
+        <a href="sample-dossier.html">Sample Dossier</a>
+        <a href="mlb-market-midas.html">MLB Case Study</a>
+        <a href="daira20-amendment-1.1.html">DAIRA-20 v1.1</a>
+        <a href="mira-bouncer/">Mira Bouncer</a>
+        <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 48px 0 36px;">
+      <div class="container">
+        <p class="eyebrow">Workflow Note · Research Engineering &amp; Scientific Guardrails · December 7, 2026</p>
+        <h1 style="font-size: clamp(1.9rem, 3.8vw, 2.75rem); max-width: 26ch;">
+          The Optimistic Builder &amp; the Adversarial Bouncer
+        </h1>
+        <p class="hero-lead">
+          One of my favorite parts of quantitative modeling is the optimistic, <em>“let’s build the cool thing and run
+          the data right now”</em> mode of exploration. One of the easiest ways to ruin a real research project is
+          letting that exact same optimism run unchecked. Pairing fast exploration with an immediate, grumpy,
+          separate-context scientific bouncer—<a href="mira-bouncer/">Mira Bouncer</a>—turns out to give you the best
+          of both worlds: it keeps you from going off the rails, and half the time it surfaces cleaner math and edge
+          cases you wouldn’t have thought of on the first pass.
+        </p>
+        <div class="cta-row" style="margin-bottom: 0;">
+          <a class="btn" href="index.html">← Back to Overview</a>
+          <a class="btn btn-primary" href="mira-bouncer/">Mira Bouncer 0.1.1</a>
+          <a class="btn" href="daira20-amendment-1.1.html">DAIRA-20 Amendment v1.1</a>
+          <a class="btn" href="https://github.com/kupitzc/midas-eval/commit/21eaf3786ff3caf6a7e535e2042b9b4a06aa51d8">Commit <code>21eaf37</code> (GitHub)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">1 · The Core Tension</p>
+          <h2>Fast Exploration Isn’t the Enemy of Rigor—Unexamined Exploration Is</h2>
+        </div>
+
+        <p style="max-width: 72ch;">
+          Most workflows force an ugly choice. Either you stay in optimistic builder mode—shipping fast while quietly
+          accumulating subtle split leakage, silently unconverged baselines, or flattering denominators—or you drown
+          in committee-style process until nobody wants to run an experiment at all.
+        </p>
+        <p style="max-width: 72ch;">
+          While running <strong>DAIRA-20</strong> (a 20-domain robustness audit of
+          <a href="https://github.com/kupitzc/midas-eval"><code>midas-eval</code></a> spanning clinical network
+          meta-analysis, psychometrics, Lichess chess, and Eurovision voting), a different rhythm clicked:
+        </p>
+
+        <div class="offer-box" style="margin: 24px 0 32px;">
+          <ol class="clean-list" style="margin: 0;">
+            <li><strong>Build in optimistic mode.</strong> Prototype the model, write the executable contract, log every raw file hash and commit SHA honestly, and keep moving.</li>
+            <li><strong>Immediately attack your own work in a separate context.</strong> Don’t wait for a manuscript draft to look for holes—hand the exact commit, diff, and synthetic probes to an adversarial reviewer with zero attachment to your narrative.</li>
+            <li><strong>Pre-bounce locally before the big milestone audit.</strong> Because the bouncer instructions are just ~41.8 KB of plain-text Markdown, you can spin up a fresh, isolated local pre-audit agent on your own diff in ~3 minutes to catch mundane defects before burning a full review round-trip.</li>
+            <li><strong>Preserve the iteration trail verbatim.</strong> Never overwrite or silently relabel an earlier run when a later repair lands; keep pilot runs, Run-1 receipts, and post-audit repairs cleanly separated by version.</li>
+          </ol>
+        </div>
+
+        <div class="section-head">
+          <p class="section-kicker">2 · Concrete Receipts From One Day of Work</p>
+          <h2>What Adversarial Self-Auditing Actually Caught Today</h2>
+        </div>
+
+        <p style="max-width: 72ch;">
+          This isn’t abstract workflow philosophy. On December 7, 2026 alone, alternating optimistic execution with
+          adversarial Mira-Bouncer audits produced three very concrete payoffs on <code>midas-eval</code>
+          (commits <a href="https://github.com/kupitzc/midas-eval/commit/c370ce1313185981b2835b0e88e91986563783ce"><code>c370ce1</code></a>
+          → <a href="https://github.com/kupitzc/midas-eval/commit/21eaf3786ff3caf6a7e535e2042b9b4a06aa51d8"><code>21eaf37</code></a>):
+        </p>
+
+        <div class="offer-grid" style="margin: 22px 0 30px;">
+          <div class="spec-box">
+            <h3 style="margin-top: 0;">A. Stopped Us From Going Off the Rails</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Predicted a real dataset corruption before opening the CSV:</strong>
+                A purely synthetic pre-data audit probe (<code>R02-F04</code>) showed that our Eurovision
+                <code>keep="first"</code> duplicate handling could flip outcomes by row order. When we applied the
+                quarantine rule to the real 2016–2019 table, it immediately caught <strong>two unflagged conflicting
+                Belarus → Russia 2019 duplicate ballots</strong> (<code>0</code> vs <code>1</code> Jury; <code>0</code>
+                vs <code>12</code> Televote).
+              </li>
+              <li>
+                <strong>Caught missing headline diagnostics &amp; drug-name splitting on Cipriani NMA (<code>Q6</code>):</strong>
+                The audit caught that <code>theta</code> had been left out of <code>Q6_HEADLINE_VARS</code>, while
+                our per-fold <code>audit_entity_item_graph()</code> caught <code>venlafaxine XR 75-150mg</code> and
+                <code>venlafaxine IR 75-150mg</code> splitting off into a disconnected 2-drug island (<code>24 → 22</code>
+                canonical drugs fixed in <code>v1.1.2</code>).
+              </li>
+              <li>
+                <strong>Refused to award a fake win on Eurovision (<code>U3</code>):</strong>
+                All 15/15 folds of Run-1 finished with <code>0</code> divergences, yet <code>max_rhat</code> hit
+                <code>1.03–1.17</code> (<code>ess_bulk 22–181</code>) from a centered <code>ZeroSumNormal</code>
+                ridge across four disconnected yearly contests. Our strict gate returned
+                <code>CONVERGENCE_FAILED</code> → <code>UNAVAILABLE / UNAVAILABLE</code> instead of claiming a badge.
+              </li>
+            </ul>
+          </div>
+
+          <div class="spec-box">
+            <h3 style="margin-top: 0;">B. Improved Things We Didn’t See First Pass</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>~15× lossless engine speedup (<code>judge_bt_midas.py</code>):</strong>
+                Watching uncollapsed 52k-row Eurovision pairs crawl motivated opt-in sufficient-Binomial aggregation
+                (<code>use_binomial_aggregation=True</code>), collapsing repeated <code>(model_a, model_b, judge, self_pref)</code>
+                cells into exact <code>pm.Binomial(n, p)</code> counts with verified <code>compile_logp</code> and
+                <code>compile_dlogp</code> parity (<code>atol = 1e-11</code>) and a fail-fast guard against varying
+                style covariates.
+              </li>
+              <li>
+                <strong>3-minute local Mira-Bouncer pre-audit caught 6 defects before push:</strong>
+                Loading <a href="mira-bouncer/">Mira Bouncer 0.1.1</a>’s plain-text skills into a fresh local
+                read-only subagent on our own <code>v1.1.2</code> diff caught:
+                (1) a pandas float <code>1.0</code> duplicate-flag bug and missing 10-finalist ballot completeness check;
+                (2) a <code>794</code> vs <code>799</code> Cipriani direct-arm count mismatch &amp; hardcoded
+                <code>sheet1.xml</code> lookup;
+                (3) row-order sensitivity on <code>516</code> Lichess scientific-notation timestamp-rounded duplicates;
+                (4) <code>RUNTIME_CAPPED</code> / non-finite L2 edge cases;
+                (5) stale zero-access prose; and
+                (6) exact RV-name mismatches and a collinear subgroup-slope design in our pre-data Phase 3 spec.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="feature-figure" style="margin: 26px 0 32px;">
+          <a href="assets/figures/fig14_daira20_cannon2_confirmatory.png">
+            <img src="assets/figures/fig14_daira20_cannon2_confirmatory.png" alt="DAIRA-20 Cannon 2 Run-1 four-panel predictive NLL scorecard across Q2 VerbAgg, Q3 Lichess, Q6 Cipriani NMA, and U3 Eurovision.">
+          </a>
+          <figcaption>
+            <strong>Cannon 2 Run-1 Preserved Verbatim (<code>c370ce1</code>):</strong>
+            All three Tier I domains passed <code>VALID_CONVERGED</code> and achieved <code>NEAR-TIE</code> against
+            matched-information bespoke baselines—<code>Q2</code> VerbAgg (<code>0.5589</code> vs 1PL Rasch
+            <code>0.5637</code>), <code>Q3</code> Lichess (<code>0.6997</code> vs frozen BT <code>0.6912</code>;
+            richer-info pre-game Glicko ref <code>0.6271</code>), and <code>Q6</code> Cipriani NMA
+            (<code>0.6654</code> vs arm-based ridge NMA <code>0.6663</code>, pre-<code>theta</code>-gate caveat noted).
+            On Tier II <code>U3</code> Eurovision, the convergence gate caught the 4-year disconnected-graph ridge and
+            honestly marked bands <code>UNAVAILABLE</code>. All <code>v1.1.2</code> repairs (<code>46/46 pytest</code>)
+            are verified synthetically without overwriting Run-1.
+          </figcaption>
+        </figure>
+
+        <div class="section-head">
+          <p class="section-kicker">3 · What Mira Bouncer Is (and Isn’t)</p>
+          <h2>Portable Epistemological Guardrails, Honestly Bounded</h2>
+        </div>
+
+        <div class="note-box">
+          <p style="margin-top: 0;">
+            <a href="mira-bouncer/"><strong>Mira Bouncer 0.1.1</strong></a> packages six plain-text Markdown skill
+            files (<code>scientific-voice</code>, <code>scientific-audit</code>, <code>preregistration-review</code>,
+            <code>claims-and-writing</code>, <code>hypothesis-workshop</code>, <code>reproducible-handoff</code>;
+            <code>~41.8 KB</code> total, zero MCP servers or vendor lock-in) that can be dropped into any LLM or
+            separate-context agent workflow.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>What it is not:</strong> It is an instruction-only AI review aid within an author-directed workflow.
+            It does <em>not</em> constitute independent human peer review, certification, or proof that a model or
+            hypothesis is valid, and its recorded development checks remain bounded (six manually assessed synthetic
+            instruction rehearsals passing, nine unrun cases, untested installed-host invocation). Its value is much
+            simpler and more practical: turning <em>“try hard to break your own work before you brag about it”</em>
+            into a fast, repeatable habit.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Colin N. Kupitz, Ph.D. · Reno, NV</span>
+      <span><a href="index.html">Overview</a> · <a href="daira20-amendment-1.1.html">DAIRA-20 v1.1</a> · <a href="mira-bouncer/">Mira Bouncer 0.1.1</a> · <a href="https://github.com/kupitzc/midas-eval">midas-eval (Apache-2.0)</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
