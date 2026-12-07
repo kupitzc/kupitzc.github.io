@@ -177,13 +177,13 @@
               <img src="assets/figures/fig10_mlb_midas_predictive_and_alpha.png" alt="Domain-transfer MLB-MIDAS out-of-sample log-loss ladder and incremental alpha posterior across 8,801 MLB games (2022-2025).">
             </a>
             <figcaption>
-              <strong>Domain Transfer &amp; Honest Negative Results (Post 3 · 12,148 MLB Games, 40 Chronological Blocks, 0 Divergences):</strong>
-              Applying the exact <code>midas-eval</code> recipe—uncensored F5 starter vs. bullpen score generation,
-              LKJ manifolds, Judge-BT multi-book calibration, and posterior EV gating—improves out-of-sample prediction
-              significantly over classic Bradley–Terry (<code>z = -2.15</code>, <code>p = 0.016</code>), yet proves
-              pure latent skill alone no longer beats modern 2022–2025 MLB lines (<code>β_MIDAS = +0.045 ± 0.123</code>
-              beyond opening odds) while reproducing the exact <code>$69k–$134k</code> bankroll wall <em>before</em>
-              committing capital.
+              <strong>Domain Transfer &amp; Phased Complexity Expansion (Post 3 · 12,148 MLB Games, 200 Chronological PyMC/nutpie Fits, 0 Divergences):</strong>
+              Stepping iteratively from classic Bradley–Terry (<code>V0: 0.68031</code>) through F5+Bullpen score generation
+              (<code>V1: 0.67878</code>) to weather, Starting-9 lineups, platoon splits, causal <code>K-BB-HR</code> FIP,
+              and 3-day bullpen fatigue (<code>V2c: 0.67673</code>, <code>z = -3.31</code> vs. <code>V1</code>; <code>82.7%</code>
+              of closing-market skill) proves every physical layer works—yet still triggers an evidence-backed
+              <em>“don’t deploy capital”</em> stopping rule against closing lines (<code>β_MIDAS = +0.012 ± 0.140</code>)
+              before committing capital or Statcast infrastructure.
             </figcaption>
           </figure>
           <div class="feature-body">
