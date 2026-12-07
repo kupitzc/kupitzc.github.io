@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 4: Moral Imperative — Honestly Auditing Modern Society</title>
+<meta name="description" content="Shopping carts, inner paladins, a trombone case in a parking lot, and why helping when you easily can should be honor-bound.">
+<meta property="og:title" content="Part 4: Moral Imperative — Honestly Auditing Modern Society">
+<meta property="og:description" content="Shopping carts, inner paladins, a trombone case in a parking lot, and why helping when you easily can should be honor-bound.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/04-moral-imperative.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/04-moral-imperative.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Post navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#part-4-moral-imperative">Part 4 · Moral Imperative</a><ul>
+<li><a href="#shopping-carts-inner-paladins-a-trombone-case-in-a-parking-lot-and-why-helping-when-you-easily-can-should-be-honor-bound">Shopping Carts, Inner Paladins, a Trombone Case in a Parking Lot, and Why Helping When You Easily Can Should Be Honor-Bound</a></li>
+<li><a href="#1-the-shopping-cart-litmus-test">1. The Shopping Cart Litmus Test</a></li>
+<li><a href="#2-channel-your-inner-paladin-without-wrecking-your-own-life">2. Channel Your Inner Paladin (Without Wrecking Your Own Life)</a></li>
+<li><a href="#3-twenty-minutes-a-dollar-of-gas-and-a-trombone-case">3. Twenty Minutes, a Dollar of Gas, and a Trombone Case</a></li>
+<li><a href="#4-extrapolating-one-dollar-of-gas-straight-onto-billionaires">4. Extrapolating One Dollar of Gas Straight Onto Billionaires</a><ul>
+<li><a href="#entering-act-ii-aiming-that-exact-standard-at-the-machine">Entering Act II: Aiming That Exact Standard at the Machine</a></li>
+<li><a href="#references-notes-part-4">References &amp; Notes (Part 4)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3>The 14-Part Series</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="active">4. Moral Imperative</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="11-come-together.html" class="">11. Come Together</a></li>
+<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1 id="part-4-moral-imperative">Part 4 · Moral Imperative</h1>
+<h2 id="shopping-carts-inner-paladins-a-trombone-case-in-a-parking-lot-and-why-helping-when-you-easily-can-should-be-honor-bound">Shopping Carts, Inner Paladins, a Trombone Case in a Parking Lot, and Why Helping When You Easily Can Should Be Honor-Bound</h2>
+<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 4 of 14</em></p>
+<hr />
+<p>In Part 3 (<em>I Want to Save the World — But I&rsquo;ve Got Dishes to Do First</em>), I gave you full, guilt-free permission to wash your own spoon, guard your free hours, build your own good life first, and stop burning yourself to ash trying to single-handedly fix eight billion people&rsquo;s problems before dinner.</p>
+<p>I meant every word of that. Everyone needs to tend their own needs first—that is completely obvious.</p>
+<p><strong>Now here is the mirror rule that stops Part 3 from mutating into an excuse to be a selfish asshole:</strong></p>
+<blockquote>
+<p><strong>Whenever you can genuinely help another human being without any meaningful, damaging material cost to yourself, you should feel <em>honor-bound</em> to do it. You don&rsquo;t owe strangers your whole life or your sanity—keep living your normal life!—but when the leverage is sitting right in your hands and the cost is easily absorbable, walking past anyway is genuinely gross. And it is embarrassing as a society that more people don&rsquo;t think that way.</strong></p>
+</blockquote>
+<p>Let&rsquo;s unpack what this actually looks like on a real Tuesday afternoon—starting with a metal basket on four wobbly wheels, moving through a real parking lot from last week, and scaling straight up to why I will never, ever be a billionaire.</p>
+<hr />
+<h2 id="1-the-shopping-cart-litmus-test">1. The Shopping Cart Litmus Test</h2>
+<p>If you&rsquo;ve spent five minutes on the internet since 2020, you&rsquo;ve probably run across the famous <strong>Shopping Cart Theory</strong>—a viral civic litmus test that refuses to die because it slices straight through ten thousand pages of moral philosophy in two paragraphs.<sup id="fnref:shopping-cart"><a class="footnote-ref" href="#fn:shopping-cart">1</a></sup></p>
+<p>Here is the whole test: <strong>Do you (almost) always return your shopping cart properly to the corral?</strong></p>
+<p>Stop and think about why that absurdly tiny habit is weirdly revealing about a person&rsquo;s actual character:</p>
+<ul>
+<li>Returning the cart is <strong>objectively helpful</strong> (prevents stray carts from smashing someone&rsquo;s car door, blocking accessible parking spaces, or making an underpaid grocery clerk chase metal across an icy lot).</li>
+<li>Returning the cart takes <strong>fifteen to thirty seconds</strong> and costs zero dollars.</li>
+<li><strong>There is no law forcing you to do it.</strong> No cop is going to tackle you in the Trader Joe&rsquo;s lot if you shove the cart onto a curb island and drive away.</li>
+<li><strong>There is no trophy waiting if you do it.</strong> Nobody claps. Nobody hands you a medal. Nobody posts your heroism on LinkedIn.</li>
+</ul>
+<p>Which means returning the cart measures one pure, unfiltered variable: <strong>when nobody is watching, nobody is paying you, and nobody can punish you, do you still choose a trivial twenty-second inconvenience simply because it leaves the shared world slightly better for the next human being?</strong></p>
+<p>Of course there are real exceptions—a parent wrangling a screaming toddler in pouring rain, someone with severe mobility pain, a genuine emergency. That&rsquo;s why the honest phrasing is <strong>(almost) always</strong>. Nobody is handing out eternal damnation over one frantic afternoon.</p>
+<p><strong>But if a healthy, unhurried adult <em>routinely</em> leaves their cart jammed across a parking spot purely because &ldquo;somebody gets paid to collect those&rdquo; or &ldquo;not my problem,&rdquo; pay attention.</strong> They just handed you an unedited X-ray of their operating system: <em>I only cooperate when forced, watched, or bribed.</em></p>
+<hr />
+<h2 id="2-channel-your-inner-paladin-without-wrecking-your-own-life">2. Channel Your Inner Paladin (Without Wrecking Your Own Life)</h2>
+<p>Now scale that shopping-cart instinct up one notch into how you actually move through the world.</p>
+<p>In tabletop RPGs and fantasy games, a <strong>paladin</strong> gets teased sometimes for being a stiff, fun-hating hall monitor—but strip away the corny sermonizing and think about what actually makes the archetype awesome: <strong>somebody who carries real strength or spare capacity and treats using it to shield or lift someone in a jam as a point of personal honor.</strong></p>
+<p>That is the energy we&rsquo;re criminally starved for right now: <strong>channel your inner paladin whenever you actually can afford to.</strong></p>
+<p>Notice the crucial, grounded boundary right inside that sentence: <strong>&ldquo;whenever you actually can afford to.&rdquo;</strong></p>
+<ul>
+<li>It does <strong>not</strong> mean throwing your whole week away trying to be a full-time street saint.</li>
+<li>It does <strong>not</strong> mean letting manipulative users bleed your bank account dry or sacrificing your own family&rsquo;s stability.</li>
+<li>It does <strong>not</strong> mean canceling your hobbies, your rest, or your ordinary Tuesday joy (Parts 2 and 3 still stand 100%!).</li>
+</ul>
+<p>Philosopher <strong>Peter Singer</strong> famously framed the moral core of this in his 1972 essay <strong><em>&ldquo;Famine, Affluence, and Morality&rdquo;</em></strong> using the <strong>Shallow Pond</strong> thought experiment:<sup id="fnref:singer-1972"><a class="footnote-ref" href="#fn:singer-1972">2</a></sup> if you are walking past a shallow pond and see a small child drowning, wading in to pull them out ruins your nice shoes and makes you late—an easily absorbable nuisance—and walking past anyway because <em>&ldquo;nobody made me sign a contract to guard this pond&rdquo;</em> would be morally monstrous.</p>
+<p>Where extreme interpretations of Singer trip over real human psychology is the &ldquo;demandingness&rdquo; trap—trying to turn the Shallow Pond into an endless guilt machine demanding ordinary working people give away every spare cent until they&rsquo;re miserable too. <strong>Our Part 3 + Part 4 pairing fixes that cleanly:</strong> tend your own dishes, guard your baseline life, <strong>and</strong> when an actual shallow pond opens up right in front of your feet at a cost your life can easily absorb, step in without hesitating.</p>
+<p>You don&rsquo;t owe everyone everything. <strong>You just shouldn&rsquo;t need a courtroom subpoena to act like a decent human being when helping is right within your reach.</strong></p>
+<hr />
+<h2 id="3-twenty-minutes-a-dollar-of-gas-and-a-trombone-case">3. Twenty Minutes, a Dollar of Gas, and a Trombone Case</h2>
+<p>Let me drop the abstract philosophy and tell you what this actually looked like in ordinary, unglamorous reality—<strong>just last week.</strong></p>
+<p>I was walking out to my car after work, looking forward to guarding my very finite slice of free time like any tired adult. On my way across the lot, a gentleman carrying a <strong>trombone case</strong> stopped and asked if I could possibly help him get over to the Walmart about half a mile down the road. The pedestrian route was completely blocked off by construction for the next twenty minutes. He also mentioned he had <strong>nerve damage</strong>.</p>
+<p>My brain ran the geometry in about two seconds: if he had to walk all the way around that construction detour on foot carrying a trombone with nerve damage, his half-mile walk was about to turn into roughly an <strong>extra mile of painful slogging</strong>.</p>
+<p>Let&rsquo;s be completely honest about the social friction too, because pretending it doesn&rsquo;t exist makes the point weaker. He wasn&rsquo;t chaotic or disheveled, though his hygiene wasn&rsquo;t pristine. During the drive, he chatted politely and mentioned he&rsquo;d been a <strong>&ldquo;traveling street musician&rdquo; for the last thirty years</strong>—which I read as essentially professionally unhoused, making his way town to town with his horn.</p>
+<p>I thought about it for all of <strong>five seconds</strong> before saying <em>&ldquo;Hop in.&rdquo;</em></p>
+<p>Why? Not because I&rsquo;m auditioning for sainthood or chasing good-karma points. <strong>Simply because it was blatantly, obviously the right thing to do.</strong> I had a working car, a working heater, an empty passenger seat, and twenty minutes I could afford to lose. He had nerve damage, a blocked sidewalk, and a brass instrument.</p>
+<p>It cost me <strong>about twenty minutes of my precious free time and roughly a dollar of gas.</strong></p>
+<p>That&rsquo;s it. A price I could easily absorb without wrecking my week, my rent, or my sanity—so I absorbed it.</p>
+<p>Now ask yourself a brutally honest question—and I&rsquo;ll freely admit my answer here is pure speculation: <strong>out of a hundred random people walking to their cars in that exact lot, how many would have actually given that guy the ride?</strong></p>
+<p>I don&rsquo;t know the exact number. <strong>I can tell you with 100% certainty it isn&rsquo;t 100%—and I strongly suspect it is shockingly, depressingly low.</strong></p>
+<p>And social psychology actually backs up that depressing hunch. In one of the most famous field experiments in psychology—<strong>John Darley and C. Daniel Batson&rsquo;s 1973 <em>&ldquo;From Jerusalem to Jericho&rdquo;</em> study</strong>—researchers at Princeton sent seminary students across campus to deliver a talk (half of them <em>literally preparing a lecture on the biblical parable of the Good Samaritan!</em>) past a distressed stranger slumped and coughing in an alleyway.<sup id="fnref:darley-batson"><a class="footnote-ref" href="#fn:darley-batson">3</a></sup> When the students felt unhurried, <strong>63% stopped to help.</strong> When the students were simply told they were running a few minutes late, helping collapsed to <strong>10%</strong>—some literally stepped right over the coughing man on their way to preach about helping strangers!</p>
+<p>Yet notice what <em>another</em> landmark global study proved about our actual baseline capacity when we slow down and choose decency: in 2019, <strong>Alain Cohn, Michel André Maréchal, David Tannenbaum, and Christian Lukas Zünd</strong> published a massive field experiment in <strong><em>Science</em></strong> dropping <strong>17,303 &ldquo;lost&rdquo; wallets across 355 cities in 40 countries</strong>.<sup id="fnref:cohn-2019"><a class="footnote-ref" href="#fn:cohn-2019">4</a></sup> Against what cynical economists predicted, ordinary citizens across virtually every country were <strong>significantly <em>more</em> likely to return wallets when they contained <em>more</em> money</strong>—because real human beings carry an innate moral compass and genuinely hate viewing themselves as selfish opportunists when the stakes are staring them in the face!</p>
+<p>We <em>have</em> that inner paladin wired inside us. Modern hyper-hurried, atomized, distrust-soaked culture just trains us to mute it, stare at our phones, keep our windows rolled up, and walk past.</p>
+<hr />
+<h2 id="4-extrapolating-one-dollar-of-gas-straight-onto-billionaires">4. Extrapolating One Dollar of Gas Straight Onto Billionaires</h2>
+<p>Now zoom the camera out from one tired guy in an old Honda absorbing twenty minutes and a dollar of gas—and point it straight at <strong>the top of the economic pyramid.</strong></p>
+<p>Think about the scale math for five seconds:</p>
+<ul>
+<li>For an ordinary working adult, twenty minutes of evening free time and a dollar of gas is small, <em>real</em>, and noticeably felt—you actually give up a piece of your own finite afternoon.</li>
+<li>Now look at a <strong>billionaire</strong> sitting on <strong>$5,000,000,000</strong>—or <strong>$100,000,000,000</strong>—while three-quarters of a million Americans sleep on pavement, families drown in medical bills, and public schools crowdfund pencils.</li>
+</ul>
+<p>For a billionaire, funding permanent housing for an entire city&rsquo;s unhoused population, wiping out school-lunch debt across an entire state, or funding basic medical research costs <strong>infinitely less relative to their personal life than a single dollar of gas cost me in that parking lot.</strong> They wouldn&rsquo;t lose twenty minutes of sleep. They wouldn&rsquo;t miss a vacation, a meal, a doctor&rsquo;s visit, or a single luxury on planet Earth. Their day-to-day material comfort would change by <strong>literally 0.0000%.</strong></p>
+<p>And yet—instead of channeling even a microscopic fraction of an inner paladin, they spend billions fighting union drives, lobbying for tax loopholes, buying media networks, and racing to build a slightly bigger superyacht while lecturing the rest of us about &ldquo;personal responsibility.&rdquo;</p>
+<p><strong>That is why I will never, ever be a billionaire—ever.</strong> Not just because my statistical modeling career probably isn&rsquo;t handing me ten figures anytime soon, though that&rsquo;s true too—but because <strong>anyone with a functioning shopping-cart conscience would start giving away the obscene surplus long before the scoreboard ever came within a hundred miles of a billion dollars!</strong></p>
+<p>You don&rsquo;t necessarily owe anyone else your life. You don&rsquo;t owe strangers endless self-sacrifice. Tend your dishes, love your people, enjoy being alive.</p>
+<p><strong>And when the chips are down—when you&rsquo;re standing right next to someone hurting, holding real leverage you can use at a cost you can easily absorb—return the cart, unlock the passenger door, and act like a goddamn human being.</strong></p>
+<hr />
+<h3 id="entering-act-ii-aiming-that-exact-standard-at-the-machine">Entering Act II: Aiming That Exact Standard at the Machine</h3>
+<p>We just finished <strong>Act I</strong>: the operating system (<em>The Everything Heuristic</em>), the joy (<em>The Golden Standard of Living</em>), the honest bandwidth check (<em>Dishes First</em>), and the personal honor code (<em>Moral Imperative</em>).</p>
+<p>Now take that exact revulsion—comparing twenty minutes and a dollar of gas to ten-figure hoarding—and turn it full-blast onto the economic engine running modern civilization.</p>
+<p>Welcome to <strong>Act II</strong>. <strong>Part 5: <em>Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</em></strong> is next.</p>
+<hr />
+<h3 id="references-notes-part-4">References &amp; Notes (Part 4)</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:shopping-cart">
+<p>The viral <strong>&ldquo;Shopping Cart Theory&rdquo;</strong> (widely circulated across 4chan and Twitter/X in May 2020, commonly attributed to user <code>@ANTICHRISTJARED</code>), proposing cart return as the quintessential self-governance litmus test because it is objectively prosocial, carries trivial personal cost, and involves neither legal coercion nor external reward.&#160;<a class="footnote-backref" href="#fnref:shopping-cart" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:singer-1972">
+<p>Peter Singer, <em>&ldquo;Famine, Affluence, and Morality,&rdquo;</em> <em>Philosophy &amp; Public Affairs</em> 1, no. 3 (Spring 1972): 229–243, introducing the Shallow Pond analogy for low-cost moral duty to prevent severe harm when within one&rsquo;s power.&#160;<a class="footnote-backref" href="#fnref:singer-1972" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:darley-batson">
+<p>John M. Darley and C. Daniel Batson, <em>&ldquo;&lsquo;From Jerusalem to Jericho&rsquo;: A Study of Situational and Dispositional Variables in Helping Behavior,&rdquo;</em> <em>Journal of Personality and Social Psychology</em> 27, no. 1 (1973): 100–108, demonstrating that 63% of unhurried seminary students stopped to aid a slumped stranger versus just 10% of hurried students—even when walking to deliver a talk on the Good Samaritan.&#160;<a class="footnote-backref" href="#fnref:darley-batson" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cohn-2019">
+<p>Alain Cohn, Michel André Maréchal, David Tannenbaum, and Christian Lukas Zünd, <em>&ldquo;Civic honesty around the globe,&rdquo;</em> <em>Science</em> 365, no. 6448 (July 5, 2019): 70–73, dropping 17,303 lost wallets across 355 cities in 40 countries and finding citizens returned wallets significantly more often when they held greater sums of money.&#160;<a class="footnote-backref" href="#fnref:cohn-2019" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="03-save-the-world-dishes-first.html">&larr; Part 3: I Want to Save the World (...But I've Got Dishes to Do First)</a>
+      <a href="05-lets-cut-the-crap.html">Part 5: Let's Cut the Crap: Death to the Enshittification of Society &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
