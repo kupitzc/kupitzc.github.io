@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 10: Come Together — Honestly Auditing Modern Society</title>
+<meta name="description" content="Dumping civilization's resources ASAP into anti-aging and every medical domain—through universal healthcare—because even if we can't save everyone, it can't hurt to try.">
+<meta property="og:title" content="Part 10: Come Together — Honestly Auditing Modern Society">
+<meta property="og:description" content="Dumping civilization's resources ASAP into anti-aging and every medical domain—through universal healthcare—because even if we can't save everyone, it can't hurt to try.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/10-come-together.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/10-come-together.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 12 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Post navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#part-10-come-together">Part 10 · Come Together</a><ul>
+<li><a href="#dumping-civilizations-resources-into-anti-aging-and-every-medical-domain-through-universal-healthcare-because-even-if-we-cant-save-everyone-it-cant-hurt-to-try">Dumping Civilization&rsquo;s Resources Into Anti-Aging and Every Medical Domain — Through Universal Healthcare — Because Even If We Can&rsquo;t Save Everyone, It Can&rsquo;t Hurt to Try</a></li>
+<li><a href="#1-the-math-of-agency-biological-decay-is-the-ultimate-choice-space-thief">1. The Math of Agency: Biological Decay Is the Ultimate Choice-Space Thief</a></li>
+<li><a href="#2-why-this-must-run-through-the-lens-of-universal-healthcare">2. Why This Must Run Through the Lens of Universal Healthcare</a></li>
+<li><a href="#3-why-targeting-aging-every-medical-domain-is-the-greatest-investment-in-human-history">3. Why Targeting Aging + Every Medical Domain Is the Greatest Investment in Human History</a><ul>
+<li><a href="#receipt-1-aging-isnt-mystical-magicits-12-concrete-biological-engineering-problems">Receipt #1: Aging Isn&rsquo;t Mystical Magic—It&rsquo;s 12 Concrete Biological Engineering Problems</a></li>
+<li><a href="#receipt-2-the-frontier-toolkit-is-already-lighting-up">Receipt #2: The Frontier Toolkit Is Already Lighting Up</a></li>
+<li><a href="#receipt-3-the-economic-payoff-is-literally-hundreds-of-trillions-of-dollars">Receipt #3: The Economic Payoff Is Literally Hundreds of Trillions of Dollars</a></li>
+</ul>
+</li>
+<li><a href="#4-healthspan-agency-and-we-cant-save-everyoneso-lets-try-anyway">4. Healthspan, Agency, and &ldquo;We Can&rsquo;t Save Everyone—So Let&rsquo;s Try Anyway&rdquo;</a><ul>
+<li><a href="#next-up-crank-the-amp">Next Up: Crank the Amp</a></li>
+<li><a href="#references-notes-part-10">References &amp; Notes (Part 10)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3>The 12-Part Series</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="04-lets-cut-the-crap.html" class="">4. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-society-2-0.html" class="">5. Society 2.0</a></li>
+<li><a href="06-modern-enlightenment.html" class="">6. Modern Enlightenment</a></li>
+<li><a href="07-yo-ho-yo-ho.html" class="">7. Yo-Ho, Yo-Ho</a></li>
+<li><a href="08-world-is-a-dumpster-fire-this-is-fine.html" class="">8. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="09-seriously-though-guys-dont-look-up.html" class="">9. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-come-together.html" class="active">10. Come Together</a></li>
+<li><a href="11-ride-the-lightning.html" class="">11. Ride the Lightning</a></li>
+<li><a href="12-politely-with-permission.html" class="">12. Politely, With Permission</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1 id="part-10-come-together">Part 10 · Come Together</h1>
+<h2 id="dumping-civilizations-resources-into-anti-aging-and-every-medical-domain-through-universal-healthcare-because-even-if-we-cant-save-everyone-it-cant-hurt-to-try">Dumping Civilization&rsquo;s Resources Into Anti-Aging and Every Medical Domain — Through Universal Healthcare — Because Even If We Can&rsquo;t Save Everyone, It Can&rsquo;t Hurt to Try</h2>
+<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 10 of 12</em></p>
+<blockquote>
+<p><em>&ldquo;Come together, right now, over me.&rdquo;</em><br />
+— The Beatles, <em>Abbey Road</em> (1969)</p>
+</blockquote>
+<hr />
+<p>If you want to watch humanity instantly forget fifty different tribal culture wars and agree on something in under ten seconds, walk into any hospital waiting room on planet Earth.</p>
+<p>Nobody sitting under those buzzing fluorescent lights gives a damn what podcast you listen to, which tax bracket you voted for, or what flag hangs on your porch. Every single person in that room wants the exact same fiercely simple thing: <strong>they want the person they love to live, to stop hurting, to stay sharp, and to come home.</strong></p>
+<p>Now step back and look at the entire nine-essay map we&rsquo;ve built so far. In <strong>Part 1 (<em>The Everything Heuristic</em>)</strong>, we laid down our master compass: <strong>maximize real global human agency and choice space.</strong> In <strong>Part 2</strong>, we remembered <em>why</em>—because being alive, healthy, lucid, and sharing ordinary Tuesdays with people you love actually rules. In <strong>Parts 4 through 9</strong>, we tackled extractionism, civic institutions, public knowledge and AI utilities, cultural commons, AI money fortresses, and stabilizing the planet&rsquo;s climate.</p>
+<p>Now look straight at the other massive, continuous civilizational pivot point sitting right in front of our faces—an idea that flows so directly out of global agency maximization it feels crazy we treat it like a fringe hobby instead of our #1 shared Apollo Program:</p>
+<blockquote>
+<p><strong>Humanity should dump massive, Manhattan-Project-scale resources <em>ASAP</em> into anti-aging (geroscience) and every single medical domain—delivered strictly through the lens of universal healthcare. No, we obviously aren&rsquo;t going to save everyone. Entropy is real, biology is brutal, and nobody is handing out magic immortality potions next Tuesday. <em>But it sure as hell can&rsquo;t hurt to try anyway.</em></strong></p>
+</blockquote>
+<hr />
+<h2 id="1-the-math-of-agency-biological-decay-is-the-ultimate-choice-space-thief">1. The Math of Agency: Biological Decay Is the Ultimate Choice-Space Thief</h2>
+<p>Run our <strong>Part 1</strong> operating system on medicine and aging for thirty seconds and watch how blindingly obvious the math becomes.</p>
+<p>What does a severe chronic illness do to a human being&rsquo;s <strong>choice space</strong>? It shrinks your world from open highways, guitars, grandkids, and late-night conversations down to pill schedules, pain scales, and sterile waiting rooms. What does neurodegenerative decline do? It erases the very map of who you are while you&rsquo;re still sitting inside the body. And what does premature biological death do? <strong>It collapses an entire conscious universe&rsquo;s choice space permanently to zero.</strong></p>
+<p>Think about how absurdly asymmetric our priorities currently are.</p>
+<p>We burn hundreds of billions of dollars every year engineering slightly better weapons to kill each other faster, slightly more addictive slot-machine algorithms to hijack teenagers&rsquo; dopamine (Part 4), and slightly faster microwave towers so Wall Street high-frequency trading desks can shave three milliseconds off a stock order.</p>
+<p>Meanwhile, the total annual budget of the entire <strong>U.S. National Institutes of Health (NIH)</strong>—the flagship biomedical research engine of the wealthiest nation in human history—sits around <strong>$47 to $48.7 billion a year</strong>.<sup id="fnref:nih-dab"><a class="footnote-ref" href="#fn:nih-dab">1</a></sup> That is roughly <strong>5% of the U.S. defense budget</strong>, and less than <strong>1% of what Americans spend every year paying for healthcare mostly <em>after</em> their bodies have already broken down!</strong> Worse still, inside the NIH&rsquo;s National Institute on Aging, the <strong>Division of Aging Biology</strong>—the slice specifically targeting the underlying cellular aging clock that drives cancer, heart disease, stroke, Alzheimer&rsquo;s, and frailty <em>all at once</em>—historically receives just <strong>a few hundred million dollars a year.</strong></p>
+<p>Pause and let that sink in. We spend a few hundred million dollars studying why the entire human machine rusts out and breaks down, while spending trillions billing people for emergency repairs after the engine seizes!</p>
+<p>That isn&rsquo;t &ldquo;fiscal prudence.&rdquo; That&rsquo;s refusing to buy motor oil because the tow-truck lobby has great quarterly earnings.</p>
+<hr />
+<h2 id="2-why-this-must-run-through-the-lens-of-universal-healthcare">2. Why This <em>Must</em> Run Through the Lens of Universal Healthcare</h2>
+<p>Before a single longevity bro starts nodding excitedly about private plasma infusions in a Silicon Valley bunker, let&rsquo;s bolt down the single most important moral guardrail in this entire essay:</p>
+<p><strong>Dumping civilization&rsquo;s resources into anti-aging and frontier medicine ONLY works if it runs directly through universal healthcare.</strong></p>
+<p>Why? Picture the alternative. Imagine we cure half of all cancers, reverse vascular aging, and add thirty healthy, razor-sharp years to human life—and then lock those therapies inside Part 4&rsquo;s extractive for-profit healthcare cartel at $2 million a pop.</p>
+<p>Congratulations: you just built <strong><em>Altered Carbon</em></strong> and <strong><em>Elysium</em></strong> in real life. A tiny caste of 200-year-old corporate aristocrats compounding wealth and political dynasties across centuries while ordinary working families die at 68 rationing insulin and crowdfunding chemotherapy on GoFundMe. That doesn&rsquo;t maximize global agency—it turns biology itself into the ultimate permanent class wall!</p>
+<p>Now look at how catastrophically broken the current U.S. non-universal model <em>already</em> is—before longevity biotech even arrives:</p>
+<ul>
+<li>In its September 2024 <strong><em>Mirror, Mirror 2024</em></strong> report evaluating ten high-income peer countries (Australia, Canada, France, Germany, the Netherlands, New Zealand, Sweden, Switzerland, the UK, and the U.S.), the <strong>Commonwealth Fund</strong> ranked the United States <strong>dead last—10th out of 10 overall</strong>—despite spending vastly more per capita and a far higher share of GDP than any peer nation.<sup id="fnref:commonwealth-2024"><a class="footnote-ref" href="#fn:commonwealth-2024">2</a></sup> The U.S. posted the <strong>lowest life expectancy</strong>, the highest rates of preventable and treatable deaths, and rock-bottom scores on equity, access, and administrative efficiency.</li>
+<li>In <strong><em>The Lancet</em></strong> (2020), Yale epidemiologist <strong>Alison P. Galvani and colleagues</strong> modeled transitioning the United States to a universal single-payer healthcare system and found it would save <strong>more than 68,000 American lives every single year</strong> while cutting national healthcare spending by roughly 13%—saving <strong>over $450 billion annually</strong> mostly by eliminating parasitic insurance-billing bureaucracy.<sup id="fnref:galvani-2020"><a class="footnote-ref" href="#fn:galvani-2020">3</a></sup></li>
+</ul>
+<p>Think about that number for a second. <strong>Just fixing the billing extraction and making care universal frees up $450+ billion a year <em>by itself</em></strong>—nearly <strong>ten times the entire current NIH budget!</strong></p>
+<p>Put those two pieces together and the whole blueprint snaps into crystal focus:
+1. <strong>Universal Healthcare Floor:</strong> Every human being gets preventative care, diagnostics, mental health care, dental, medications, and frontier treatments based on medical need, zero medical bankruptcy, zero middlemen denying claims by algorithm.
+2. <strong>Publicly Funded Open-Science Biomedical Engine:</strong> Fund basic biology, clinical trials, open drug discovery, and geroscience massively as public infrastructure—rewarding breakthroughs with huge public prizes and open licensing rather than 20-year monopoly gouging on taxpayer-funded discoveries.
+3. <strong>Every Breakthrough Lifts the Whole Species:</strong> When a universal system cracks Alzheimer&rsquo;s, restores pancreatic function, or slows cellular senescence by ten years, <strong>your mom, your barista, a teacher in Ohio, and a farmer in Kenya all get the upgrade—not just three billionaires on a superyacht.</strong></p>
+<hr />
+<h2 id="3-why-targeting-aging-every-medical-domain-is-the-greatest-investment-in-human-history">3. Why Targeting Aging + Every Medical Domain Is the Greatest Investment in Human History</h2>
+<p>Skeptics love saying two things whenever someone mentions pouring serious resources into anti-aging and moonshot medicine: <em>&ldquo;Sounds like sci-fi hype&rdquo;</em> and <em>&ldquo;How could society possibly afford people living longer?!&rdquo;</em></p>
+<p>Let&rsquo;s bring the actual peer-reviewed receipts to both questions.</p>
+<h3 id="receipt-1-aging-isnt-mystical-magicits-12-concrete-biological-engineering-problems">Receipt #1: Aging Isn&rsquo;t Mystical Magic—It&rsquo;s 12 Concrete Biological Engineering Problems</h3>
+<p>In 2013—and updated in a landmark 2023 <strong><em>Cell</em></strong> review—biologists <strong>Carlos López-Otín and colleagues</strong> mapped biological aging into <strong>twelve concrete, interconnected cellular and molecular hallmarks</strong>: genomic instability, telomere attrition, epigenetic alterations, loss of proteostasis, disabled macroautophagy, deregulated nutrient sensing, mitochondrial dysfunction, cellular senescence, stem-cell exhaustion, altered intercellular communication, chronic inflammation (&ldquo;inflammaging&rdquo;), and dysbiosis.<sup id="fnref:lopez-otin-2023"><a class="footnote-ref" href="#fn:lopez-otin-2023">4</a></sup></p>
+<p>You don&rsquo;t need to memorize the Latin to grasp the tectonic shift here: <strong>aging isn&rsquo;t some supernatural hourglass carved by fate.</strong> It is cumulative molecular wear, signaling drift, and cellular garbage buildup—and across animal models, modifying these exact pathways already extends <em>healthy</em> lifespan dramatically. More importantly, aging is the #1 upstream risk factor for almost every killer we currently fight piecemeal: heart disease, cancer, Alzheimer&rsquo;s, kidney failure, stroke, osteoarthritis, and immune collapse.</p>
+<h3 id="receipt-2-the-frontier-toolkit-is-already-lighting-up">Receipt #2: The Frontier Toolkit Is <em>Already</em> Lighting Up</h3>
+<p>Ten years ago, calling for a moonshot across every medical domain would have meant groping around in the dark. Look at what <em>already</em> happened just in the last few years while we were barely funding it:</p>
+<ul>
+<li><strong>AlphaFold cracked a 50-year Grand Challenge:</strong> In 2021 (<strong>Jumper et al., <em>Nature</em></strong>; awarded the <strong>2024 Nobel Prize in Chemistry</strong>), DeepMind&rsquo;s AlphaFold 2 solved atomic-accuracy 3D protein-structure prediction across virtually all known proteins, collapsing years of wet-lab crystallography into minutes—followed rapidly by multimodal models predicting DNA, RNA, and small-molecule drug interactions.<sup id="fnref:alphafold-casgevy"><a class="footnote-ref" href="#fn:alphafold-casgevy">5</a></sup></li>
+<li><strong>CRISPR moved from sci-fi into FDA-approved cures:</strong> On December 8, 2023, the FDA approved <strong>Casgevy</strong>, the <strong>first-ever CRISPR/Cas9 gene-editing therapy</strong>, functionally curing severe sickle cell disease by editing patients&rsquo; own stem cells.<sup id="fnref2:alphafold-casgevy"><a class="footnote-ref" href="#fn:alphafold-casgevy">5</a></sup></li>
+<li><strong>mRNA platforms, CAR-T immunotherapies, personalized cancer vaccines, and metabolic breakthroughs</strong> are turning formerly lethal diagnoses into treatable—and increasingly curable—conditions right in front of our eyes.</li>
+</ul>
+<p>Now imagine pairing <strong>Part 6&rsquo;s public-utility AI</strong> (open biological foundation models running on massive public compute) with <strong>ten times the current global biomedical research budget</strong>, streamlined open clinical trials, and universal healthcare access—attacking cancer, neurodegeneration, autoimmune diseases, severe mental illness, spinal injury, organ regeneration, infectious disease, <em>and</em> the twelve hallmarks of aging all at once!</p>
+<h3 id="receipt-3-the-economic-payoff-is-literally-hundreds-of-trillions-of-dollars">Receipt #3: The Economic Payoff Is Literally Hundreds of Trillions of Dollars</h3>
+<p>Wait—would longer lives bankrupt Social Security and healthcare? <strong>The exact opposite, provided you target <em>healthspan</em> (slowing biological aging) rather than merely keeping frail bodies breathing longer!</strong></p>
+<p>In a jaw-dropping 2021 study in <strong><em>Nature Aging</em></strong>, economists <strong>Andrew J. Scott and Martin Ellison</strong> joined biologist <strong>David A. Sinclair</strong> to calculate the economic value of slowing biological aging itself (compressing morbidity so people stay healthy, sharp, and vigorous longer instead of spending their last decade in catastrophic hospital care).<sup id="fnref:scott-2021"><a class="footnote-ref" href="#fn:scott-2021">6</a></sup> Their calculation:
+* Slowing aging enough to add just <strong>1 healthy year</strong> of life expectancy is worth <strong>$38 trillion</strong> to the U.S. economy alone.
+* Adding <strong>10 healthy years</strong> is worth <strong>$367 trillion.</strong></p>
+<p>Why is the number so mind-bogglingly huge? Because healthy people aren&rsquo;t draining ICU budgets—they&rsquo;re creating art, mentoring kids, starting businesses, fixing cars, volunteering, falling in love, and enjoying being alive! <strong>Keeping human beings healthy is the ultimate economic engine, not a charity expense.</strong></p>
+<hr />
+<h2 id="4-healthspan-agency-and-we-cant-save-everyoneso-lets-try-anyway">4. Healthspan, Agency, and &ldquo;We Can&rsquo;t Save Everyone—So Let&rsquo;s Try Anyway&rdquo;</h2>
+<p>Let&rsquo;s keep our feet firmly planted in reality so nobody confuses this with creepy tech-bro immortality cultism.</p>
+<p><strong>First: Healthspan, not miserable extra years on a ventilator.</strong> Nobody wants to stretch age 92 into thirty agonizing years trapped inside a failing body unable to recognize their family. The target isn&rsquo;t grim duration; the target is <strong>vitality and choice space</strong>—giving an 80-year-old the strength, mental clarity, pain-free joints, and Saturday-night laughter of a 35-year-old, and compressing the end-of-life decline into as brief and painless a window as humanly possible. And remember Part 1: <em>agency always includes the exit door.</em> Nobody is forcing immortality on anyone; we&rsquo;re giving every person the freedom to stay healthy at the party as long as they still love dancing.</p>
+<p><strong>Second: Drop the perfectionism excuse.</strong> Somebody always raises a skeptical eyebrow and says: <em>&ldquo;Come on, you&rsquo;re never going to cure everything. People will still die of accidents, weird mutations, and entropy. You can&rsquo;t save everyone!&rdquo;</em></p>
+<p><strong>No shit.</strong> Obviously we aren&rsquo;t going to save everyone!</p>
+<p>Firefighters can&rsquo;t save every burning house either. Does any sane town respond to that fact by saying, <em>&ldquo;Well, since entropy wins eventually and some buildings still burn down, let&rsquo;s defund the fire department and spend the budget on sports-betting billboards instead&rdquo;</em>?!</p>
+<p>Of course not! You buy the best trucks, train the best crews, build better sprinklers, and save every single human life and healthy decade you possibly can—because every single Tuesday morning a kid gets to spend with a healthy grandparent, every brilliant artist who doesn&rsquo;t vanish at 42 to glioblastoma, every person freed from decades of crippling autoimmune pain or major depression is an <strong>incalculable expansion of real human flourishing.</strong></p>
+<p>We can&rsquo;t save everyone. We <em>can</em> save millions—maybe billions—of healthy human years, and strip away unimaginable oceans of preventable agony along the way. <strong>It sure as hell can&rsquo;t hurt to try anyway.</strong></p>
+<hr />
+<h3 id="next-up-crank-the-amp">Next Up: Crank the Amp</h3>
+<p>Pause and look at the scale of what Act III just laid on the table:
+* Accelerating AI inside private IP money fortresses (<strong>Part 8</strong>).
+* Mobilizing ~10% of global productive capacity to stabilize the climate before we cook our own house (<strong>Part 9</strong>).
+* Coming together through universal healthcare to dump civilization&rsquo;s engine into anti-aging and every medical domain (<strong>Part 10</strong>).</p>
+<p>Staring straight at stakes that huge without collapsing into cynicism—or mutating into a self-righteous control freak—takes serious personal nerve, fast honesty when you screw up, knowing when Gold needs teeth, and keeping enough rock-and-roll joy in your lungs to actually enjoy being alive while doing the work.</p>
+<p>Crank the amp. <strong>Part 11: <em>Ride the Lightning</em></strong> is next.</p>
+<hr />
+<h3 id="references-notes-part-10">References &amp; Notes (Part 10)</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:nih-dab">
+<p>U.S. National Institutes of Health (NIH) FY2024–FY2025 appropriations baseline (~$47.1B–$48.7B total across 27 Institutes and Centers, with the National Institute on Aging receiving ~$4.5B largely earmarked for Alzheimer&rsquo;s disease and related dementias, while basic geroscience under NIA&rsquo;s Division of Aging Biology historically receives only a few hundred million dollars annually—under 1% of NIH&rsquo;s budget and a tiny fraction of ~$4.9T annual U.S. national health expenditures).&#160;<a class="footnote-backref" href="#fnref:nih-dab" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:commonwealth-2024">
+<p>David Blumenthal, Evan D. Gumas, Arnav Shah, Munira Z. Gunja, and Reginald D. Williams II, <em>Mirror, Mirror 2024: A Portrait of the Failing U.S. Health System</em> (The Commonwealth Fund, September 19, 2024), ranking the United States 10th out of 10 high-income peer nations overall despite far higher per-capita and GDP spending, with the lowest life expectancy and highest rates of preventable and treatable mortality.&#160;<a class="footnote-backref" href="#fnref:commonwealth-2024" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:galvani-2020">
+<p>Alison P. Galvani, Alyssa S. Parpia, Eric M. Foster, Burton H. Singer, and Meagan C. Fitzpatrick, <em>&ldquo;Improving the prognosis of health care in the USA,&rdquo;</em> <em>The Lancet</em> 395, no. 10223 (February 15, 2020): 524–533, estimating that single-payer universal healthcare in the United States would save more than 68,000 lives annually and reduce national healthcare expenditure by ~13% (over $450 billion per year).&#160;<a class="footnote-backref" href="#fnref:galvani-2020" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lopez-otin-2023">
+<p>Carlos López-Otín, Maria A. Blasco, Linda Partridge, Manuel Serrano, and Guido Kroemer, <em>&ldquo;Hallmarks of aging: An expanding universe,&rdquo;</em> <em>Cell</em> 186, no. 2 (January 19, 2023): 243–278, updating the 2013 framework from nine to twelve interconnected, experimentally targetable cellular and molecular hallmarks of biological aging.&#160;<a class="footnote-backref" href="#fnref:lopez-otin-2023" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:alphafold-casgevy">
+<p>John Jumper et al., <em>&ldquo;Highly accurate protein structure prediction with AlphaFold,&rdquo;</em> <em>Nature</em> 596 (2021): 583–589 (recognized with the 2024 Nobel Prize in Chemistry); U.S. Food and Drug Administration (FDA), <em>&ldquo;FDA Approves First Gene Therapies to Treat Patients with Sickle Cell Disease&rdquo;</em> (December 8, 2023), approving Casgevy (exagamglogene autotemcel) as the first FDA-approved CRISPR/Cas9 genome-editing therapy.&#160;<a class="footnote-backref" href="#fnref:alphafold-casgevy" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:alphafold-casgevy" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:scott-2021">
+<p>Andrew J. Scott, Martin Ellison, and David A. Sinclair, <em>&ldquo;The economic value of targeting aging,&rdquo;</em> <em>Nature Aging</em> 1, no. 7 (July 2021): 616–623, calculating that slowing biological aging to increase healthy life expectancy by 1 year is worth $38 trillion to the U.S. economy, and by 10 years is worth $367 trillion.&#160;<a class="footnote-backref" href="#fnref:scott-2021" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="09-seriously-though-guys-dont-look-up.html">&larr; Part 9: Seriously Though, Guys — Don't Look Up</a>
+      <a href="11-ride-the-lightning.html">Part 11: Ride the Lightning &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 12 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

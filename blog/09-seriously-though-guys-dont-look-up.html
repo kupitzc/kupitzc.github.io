@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 9: Seriously Though, Guys — Don't Look Up — Honestly Auditing Modern Society</title>
+<meta name="description" content="Why climate change demands ~10% of global productive capacity right now, why nuclear/thorium/solar crush oil, and how Number Go Up keeps sabotaging the deflection mission.">
+<meta property="og:title" content="Part 9: Seriously Though, Guys — Don't Look Up — Honestly Auditing Modern Society">
+<meta property="og:description" content="Why climate change demands ~10% of global productive capacity right now, why nuclear/thorium/solar crush oil, and how Number Go Up keeps sabotaging the deflection mission.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/09-seriously-though-guys-dont-look-up.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/09-seriously-though-guys-dont-look-up.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 12 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Post navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#part-9-seriously-though-guys-dont-look-up">Part 9 · Seriously Though, Guys — Don&rsquo;t Look Up</a><ul>
+<li><a href="#why-climate-change-demands-10-of-global-productive-capacity-right-now-why-nuclear-thorium-and-solar-crush-oil-and-how-number-go-up-keeps-sabotaging-the-deflection-mission">Why Climate Change Demands ~10% of Global Productive Capacity Right Now, Why Nuclear, Thorium, and Solar Crush Oil, and How &ldquo;Number Go Up&rdquo; Keeps Sabotaging the Deflection Mission</a></li>
+<li><a href="#1-the-thermostat-isnt-waiting-for-our-election-cycles">1. The Thermostat Isn&rsquo;t Waiting for Our Election Cycles</a></li>
+<li><a href="#2-why-loosely-10-of-global-productive-capacity-isnt-radicalits-basic-home-maintenance">2. Why &ldquo;Loosely 10% of Global Productive Capacity&rdquo; Isn&rsquo;t Radical—It&rsquo;s Basic Home Maintenance</a></li>
+<li><a href="#3-oil-isnt-exactly-evilits-just-pretty-darn-close-now">3. Oil Isn&rsquo;t Exactly Evil—It&rsquo;s Just Pretty Darn Close Now</a></li>
+<li><a href="#4-build-the-actual-physics-stack-nuclear-thorium-solar-storagestop-the-tribal-wars">4. Build the Actual Physics Stack: Nuclear, Thorium, Solar, Storage—Stop the Tribal Wars</a><ul>
+<li><a href="#pillar-a-dirt-cheap-solar-wind-batteries-modern-grids">Pillar A: Dirt-Cheap Solar, Wind, Batteries &amp; Modern Grids</a></li>
+<li><a href="#pillar-b-modern-nuclear-next-gen-thorium-molten-salt-reactors">Pillar B: Modern Nuclear &amp; Next-Gen Thorium Molten-Salt Reactors</a></li>
+<li><a href="#pillar-c-the-rest-of-the-10-mobilization-portfolio">Pillar C: The Rest of the 10% Mobilization Portfolio</a></li>
+</ul>
+</li>
+<li><a href="#5-why-we-still-havent-pulled-the-lever-1-wrong-goal-strikes-again">5. Why We Still Haven&rsquo;t Pulled the Lever: #1 Wrong Goal Strikes Again</a><ul>
+<li><a href="#next-up-once-the-house-isnt-burning-down-lets-actually-keep-people-alive">Next Up: Once the House Isn&rsquo;t Burning Down, Let&rsquo;s Actually Keep People Alive</a></li>
+<li><a href="#references-notes-part-9">References &amp; Notes (Part 9)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3>The 12-Part Series</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="04-lets-cut-the-crap.html" class="">4. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-society-2-0.html" class="">5. Society 2.0</a></li>
+<li><a href="06-modern-enlightenment.html" class="">6. Modern Enlightenment</a></li>
+<li><a href="07-yo-ho-yo-ho.html" class="">7. Yo-Ho, Yo-Ho</a></li>
+<li><a href="08-world-is-a-dumpster-fire-this-is-fine.html" class="">8. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="09-seriously-though-guys-dont-look-up.html" class="active">9. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-come-together.html" class="">10. Come Together</a></li>
+<li><a href="11-ride-the-lightning.html" class="">11. Ride the Lightning</a></li>
+<li><a href="12-politely-with-permission.html" class="">12. Politely, With Permission</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1 id="part-9-seriously-though-guys-dont-look-up">Part 9 · Seriously Though, Guys — Don&rsquo;t Look Up</h1>
+<h2 id="why-climate-change-demands-10-of-global-productive-capacity-right-now-why-nuclear-thorium-and-solar-crush-oil-and-how-number-go-up-keeps-sabotaging-the-deflection-mission">Why Climate Change Demands ~10% of Global Productive Capacity Right Now, Why Nuclear, Thorium, and Solar Crush Oil, and How &ldquo;Number Go Up&rdquo; Keeps Sabotaging the Deflection Mission</h2>
+<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 9 of 12</em></p>
+<blockquote>
+<p><em>&ldquo;We really did have everything, didn&rsquo;t we? I mean, when you think about it.&rdquo;</em><br />
+— Dr. Randall Mindy, <em>Don&rsquo;t Look Up</em> (2021)</p>
+</blockquote>
+<hr />
+<p>Full disclosure before we take another step: leaving climate change out of my first pass at this series was a glaring oversight on my part. Let&rsquo;s fix that immediately—because if accelerating AI inside private money fortresses (Part 8) is the social and economic bonfire burning down the living room, <strong>climate change is the literal foundation catching fire underneath the house.</strong></p>
+<p>If you&rsquo;ve seen Adam McKay&rsquo;s 2021 satire <strong><em>Don&rsquo;t Look Up</em></strong>, you already know the punchline of modern climate politics. Astronomers discover a planet-killing comet headed straight for Earth with 99.78% mathematical certainty. Humanity actually <em>has</em> the engineering capacity to launch a deflection mission and save the entire species. And then—halfway to the launchpad—tech billionaire Peter Isherwell pulls the plug on the rescue rockets because the comet contains tens of trillions of dollars&rsquo; worth of rare-earth minerals, and <em>&ldquo;think of the jobs and shareholder value!&rdquo;</em></p>
+<p>Half the audience laughed because it felt absurd. The other half got heartburn because it wasn&rsquo;t satire at all. <strong>It was a documentary about our current energy system.</strong></p>
+<p>Here is my blunt thesis for Part 9:</p>
+<blockquote>
+<p><strong>Humanity needs a coordinated global reorganization putting loosely 10% of all current global productive capacity immediately onto climate stabilization, clean-energy buildout, and ecological repair. Making that a non-negotiable core priority of every country on Earth should be completely obvious—it is fucking infuriating that it isn&rsquo;t. Oil isn&rsquo;t cartoon-evil, but continuing to center civilization on it when vastly safer, cleaner nuclear, thorium, and solar stacks exist is pretty darn close—and it is yet another catastrophic consequence of society&rsquo;s #1 obviously wrong goal: <em>Number Go Up</em>.</strong></p>
+</blockquote>
+<hr />
+<h2 id="1-the-thermostat-isnt-waiting-for-our-election-cycles">1. The Thermostat Isn&rsquo;t Waiting for Our Election Cycles</h2>
+<p>Let&rsquo;s strip away the partisan shouting matches and look straight at the thermometer and the balance sheet.</p>
+<p>In early 2025, both the <strong>World Meteorological Organization (WMO)</strong> and the European Union&rsquo;s <strong>Copernicus Climate Change Service</strong> confirmed that <strong>2024 was the hottest year in recorded human history—and the first calendar year to breach the 1.5°C warming threshold</strong> above the 1850–1900 pre-industrial baseline (averaging roughly 1.55°C in the WMO&rsquo;s consolidated multi-dataset analysis and 1.60°C in Copernicus ERA5).<sup id="fnref:wmo-2025"><a class="footnote-ref" href="#fn:wmo-2025">1</a></sup> Yes, climate scientists correctly note that one single calendar year doesn&rsquo;t permanently lock in the twenty-year Paris average. That caveat is scientifically accurate—and roughly as comforting as your mechanic saying <em>&ldquo;Technically, the engine block hasn&rsquo;t cracked yet; the temperature gauge just hit red for the first time.&rdquo;</em></p>
+<p>Now look at what ignoring that gauge costs—not in sentimental poetry, in cold hard macroeconomics.</p>
+<p>In a landmark 2024 National Bureau of Economic Research paper, economists <strong>Adrien Bilal and Diego R. Känzig</strong> re-estimated the macroeconomic impact of global temperature shocks (rather than older models that naively looked only at isolated local weather blips). Their finding blew the doors off the old complacent spreadsheets: <strong>a 1°C rise in global average temperature reduces world GDP by roughly 12%</strong>—about six times larger than earlier consensus models assumed—because global warming drives correlated extreme heatwaves, droughts, agricultural shocks, storm destruction, and insurance collapses simultaneously across interconnected supply chains.<sup id="fnref:bilal-kanzig"><a class="footnote-ref" href="#fn:bilal-kanzig">2</a></sup> The implied damage is so massive that aggressive decarbonization pays for itself <em>even unilaterally</em> for major economies like the United States.</p>
+<p>Let that sink in. Even if you stripped out every ounce of empathy for coastal nations, wildlife, and your own grandkids, and evaluated climate change like a sociopathic hedge-fund spreadsheet, <strong>doing nothing is the single dumbest financial trade in human history.</strong></p>
+<p>And yet—look at where we are actually putting our money right now.</p>
+<hr />
+<h2 id="2-why-loosely-10-of-global-productive-capacity-isnt-radicalits-basic-home-maintenance">2. Why &ldquo;Loosely 10% of Global Productive Capacity&rdquo; Isn&rsquo;t Radical—It&rsquo;s Basic Home Maintenance</h2>
+<p>Whenever someone suggests reorganizing roughly <strong>10% of global productive capacity</strong>—engineering talent, steel, grid hardware, manufacturing lines, construction labor, R&amp;D budgets, and sovereign industrial policy—directly toward climate stabilization and clean energy right now, a chorus of very serious suits immediately clutches their pearls: <em>&ldquo;Ten percent of global output?! That&rsquo;s unrealistic! You&rsquo;d wreck the economy!&rdquo;</em></p>
+<p>Really? Let&rsquo;s check two real historical numbers that blow that excuse straight into orbit:</p>
+<ol>
+<li><strong>We are <em>already</em> burning over 7% of global GDP subsidizing the arson.</strong> According to the <strong>International Monetary Fund&rsquo;s 2023 global subsidy update</strong> (Black, Liu, Parry, &amp; Vernon), global fossil-fuel subsidies hit a staggering <strong>$7 trillion in 2022—equal to 7.1% of entire world GDP</strong> ($1.3 trillion in direct explicit subsidies plus $5.7 trillion in implicit subsidies from letting fossil companies dump carbon and toxic air pollution into the sky without paying for the resulting climate destruction and <strong>1.6 million premature air-pollution deaths every year</strong>).<sup id="fnref:imf-2023"><a class="footnote-ref" href="#fn:imf-2023">3</a></sup> Let me say that slower for the people in the back: <strong>humanity is already allocating seven percent of planetary output to cover the tab for keeping fossil fuels artificially cheap.</strong> Redirecting that existing 7% plus a few points of real industrial mobilization into fixing the problem isn&rsquo;t &ldquo;radical socialism&rdquo;—it&rsquo;s stopping yourself from writing a seven-trillion-dollar check to the guy lighting your carpet on fire.</li>
+<li><strong>We know what actual mobilization looks like when grown-ups take a threat seriously.</strong> During World War II (1943–1945), when the United States decided defeating fascism was non-negotiable, it didn&rsquo;t host twenty-eight non-binding annual conferences in luxury resorts to pledge voluntary tank reductions by 2050. It redirected <strong>37% to 41% of entire U.S. GDP</strong> into industrial war production almost overnight—retooling automobile factories into aircraft plants in months.<sup id="fnref:wwii-gdp"><a class="footnote-ref" href="#fn:wwii-gdp">4</a></sup></li>
+</ol>
+<p>Nobody is asking for 40% wartime rationing. Asking every major nation on Earth to dedicate <strong>roughly 10% of current productive capacity</strong>—coordinated globally, treated as core national security and civilizational survival regardless of which political party wins next November—is a quarter of what we mobilized in 1944, and barely above the 7.1% we <em>already</em> bleed into implicit fossil subsidies!</p>
+<p>And here&rsquo;s the kicker: unlike building artillery shells that explode once and leave craters behind, a 10% climate mobilization leaves humanity owning <strong>the cheapest, cleanest, most abundant energy and infrastructure grid in human history.</strong></p>
+<p>It is fucking infuriating that this isn&rsquo;t already treated as Job #1 in every capital on Earth. We have countries squabbling over marginal tax brackets and culture-war TikTok bans while the atmosphere quietly climbs past every guardrail our entire agricultural civilization evolved inside.</p>
+<hr />
+<h2 id="3-oil-isnt-exactly-evilits-just-pretty-darn-close-now">3. Oil Isn&rsquo;t Exactly Evil—It&rsquo;s Just Pretty Darn Close Now</h2>
+<p>Let&rsquo;s be fair and intellectually honest, because hyperbole gives lobbyists easy targets.</p>
+<p><strong>Oil itself isn&rsquo;t cartoon-evil.</strong> Chemically, petroleum is ridiculously energy-dense ancient sunlight packed into liquid form. Over the past 150 years, fossil fuels pulled billions of human beings out of brutal agrarian poverty, powered tractors that ended routine famines, lit hospitals, built semiconductors, and got us to the moon. Pretending hydrocarbons did nothing useful for humanity is ahistorical nonsense.</p>
+<p>So why do I say sticking with oil at the center of our economy is <strong>pretty darn close to evil</strong> right now?</p>
+<p>Two reasons: <strong>the body count</strong>, and <strong>the deliberate cover-up.</strong></p>
+<p>First, look at the raw human toll per unit of energy generated—combining both catastrophic accidents <em>and</em> day-to-day air pollution. Data compiled by <strong><em>Our World in Data</em></strong> from landmark epidemiology and energy-safety studies (<strong>Markandya &amp; Wilkinson, 2007, <em>The Lancet</em></strong>; <strong>Sovacool et al., 2016</strong>; and international nuclear safety assessments) puts the real math in neon lights:<sup id="fnref:owid-safety"><a class="footnote-ref" href="#fn:owid-safety">5</a></sup></p>
+<ul>
+<li><strong>Brown coal:</strong> ~32.7 deaths per terawatt-hour (TWh)</li>
+<li><strong>Coal:</strong> ~24.6 deaths per TWh</li>
+<li><strong>Oil:</strong> ~18.4 deaths per TWh</li>
+<li><strong>Natural gas:</strong> ~2.8 deaths per TWh</li>
+<li><strong>Wind:</strong> ~0.04 deaths per TWh</li>
+<li><strong>Nuclear:</strong> ~0.03 deaths per TWh <em>(yes—even including Chernobyl and Fukushima!)</em></li>
+<li><strong>Solar:</strong> ~0.02 deaths per TWh</li>
+</ul>
+<p>Read those numbers twice. <strong>Oil kills roughly 600 times more people per terawatt-hour than nuclear power, and roughly 900 times more than solar.</strong> Coal is even worse. Most of those victims don&rsquo;t die in dramatic cinematic explosions that get prestige HBO miniseries; they die quietly in hospital beds from particulate-driven heart attacks, strokes, asthma, and lung cancer, millions at a time.</p>
+<p>Second—and this is the part that pushes fossil extraction from &ldquo;outdated legacy tool&rdquo; squarely into &ldquo;pretty darn close to evil&rdquo;—<strong>the industry&rsquo;s own scientists knew decades ago, nailed the math, and leadership lied anyway.</strong></p>
+<p>In January 2023, researchers <strong>Geoffrey Supran, Stefan Rahmstorf, and Naomi Oreskes</strong> published a rigorous quantitative audit in <strong><em>Science</em></strong> analyzing every internal global-warming projection produced by Exxon and ExxonMobil scientists between 1977 and 2003.<sup id="fnref:supran-2023"><a class="footnote-ref" href="#fn:supran-2023">6</a></sup> Their finding was devastating: Exxon&rsquo;s internal climate models were <em>shockingly accurate</em>—matching or outperforming top academic and NASA models, correctly predicting roughly <strong>0.20°C of global warming per decade</strong>, correctly rejecting the 1970s &ldquo;coming ice age&rdquo; media myth, and accurately estimating the carbon budget needed to stay under 2°C.</p>
+<p>And what did executive leadership do with those astonishingly accurate internal scientific warnings? They spent the next thirty years pouring hundreds of millions of dollars into public-relations doubt campaigns, lobbying against clean standards, and telling the public the science was &ldquo;unsettled&rdquo;—purely to protect quarterly extraction rents.</p>
+<p>Using fire when fire is all you have is survival. <strong>Hiding the fire-marshal report for forty years while lobbying to ban sprinkler systems so you can sell more kerosene</strong> is pretty darn close to evil.</p>
+<hr />
+<h2 id="4-build-the-actual-physics-stack-nuclear-thorium-solar-storagestop-the-tribal-wars">4. Build the Actual Physics Stack: Nuclear, Thorium, Solar, Storage—Stop the Tribal Wars</h2>
+<p>One of the dumbest subplots of modern climate politics is watching well-meaning people fight religious wars between <em>&ldquo;100% solar and wind!&rdquo;</em> and <em>&ldquo;nuclear only!&rdquo;</em></p>
+<p>Cut the crap. <strong>Physics doesn&rsquo;t care about your bumper sticker.</strong> You deploy <em>every</em> clean, ultra-safe, high-leverage technology that works together—and right now the combined clean stack absolutely annihilates fossil fuels on safety, abundance, and long-run cost.</p>
+<h3 id="pillar-a-dirt-cheap-solar-wind-batteries-modern-grids">Pillar A: Dirt-Cheap Solar, Wind, Batteries &amp; Modern Grids</h3>
+<p>In a landmark 2022 study in <strong><em>Joule</em></strong>, Oxford researchers <strong>Rupert Way, Matthew C. Ives, Penny Mealy, and J. Doyne Farmer</strong> demonstrated why older economic models chronically got the energy transition wrong: they ignored <strong>Wright&rsquo;s Law</strong> (exponential cost drops from manufacturing scale).<sup id="fnref:way-2022"><a class="footnote-ref" href="#fn:way-2022">7</a></sup> Solar photovoltaic costs have plummeted by a factor of <strong>5,000 since 1958</strong>, with wind, batteries, and electrolyzers riding similar learning curves. Way et al. calculated that moving rapidly to a near-net-zero energy system by 2050 doesn&rsquo;t bankrupt the world—it generates <strong>at least $12 trillion in net global economic savings</strong> compared to sticking with fossil fuels, <em>even before counting a single penny of avoided climate damage or saved medical costs!</em></p>
+<p>Throw serious mobilization money into utility solar, distributed rooftop solar, offshore/onshore wind, sodium-ion/iron-air/lithium grid storage, heat pumps, electrified rail, and continental HVDC transmission lines, and clean daytime/intermittent electricity gets absurdly cheap.</p>
+<h3 id="pillar-b-modern-nuclear-next-gen-thorium-molten-salt-reactors">Pillar B: Modern Nuclear &amp; Next-Gen Thorium Molten-Salt Reactors</h3>
+<p>Solar and batteries are phenomenal—and you <em>still</em> want dense, weather-proof, 24/7 carbon-free firm power and high-temperature industrial heat for steel, cement, desalination, winter grids, and massive public compute (Part 6!).</p>
+<p>That means getting over our 1970s cinematic panic about <strong>nuclear power</strong>—statistically one of the three safest energy sources humans have ever invented (0.03 deaths/TWh)—and pushing hard on both standardized modern reactors <em>and</em> next-generation <strong>thorium molten-salt reactors (MSRs)</strong>.</p>
+<p>And before anybody rolls their eyes and mutters <em>&ldquo;Thorium is sci-fi vaporware&rdquo;</em>: check the calendar. Oak Ridge National Laboratory already ran an experimental molten-salt reactor smoothly for four years in the 1960s before Cold War funding pivoted to uranium/plutonium defense lines. More recently, the Shanghai Institute of Applied Physics built the <strong>TMSR-LF1</strong>—a 2-MW thermal experimental thorium molten-salt reactor in China&rsquo;s Gobi Desert—which achieved criticality in late 2023 and subsequently demonstrated the <strong>world&rsquo;s first conversion of thorium-232 into fissile uranium-233</strong> inside an operating liquid-salt system, complete with online refueling.<sup id="fnref:tmsr-lf1"><a class="footnote-ref" href="#fn:tmsr-lf1">8</a></sup></p>
+<p>Why should the entire planet be dumping billions into scaling thorium MSRs and advanced fission alongside solar?
+* <strong>Inherent passive safety:</strong> The fuel is dissolved in liquid fluoride salt at <strong>near-atmospheric pressure</strong>—meaning high-pressure steam explosions like Chernobyl or Fukushima are physically impossible. If power fails or temperature spikes, a frozen salt plug melts automatically and gravity drains the liquid fuel into an underground passively cooled catch tank. Physics shuts it down even if every operator walks off the job!
+* <strong>Massive fuel abundance &amp; far less waste:</strong> Thorium is several times more abundant in Earth&rsquo;s crust than uranium, can&rsquo;t easily be turned into weapons-grade plutonium, and molten-salt cycles burn far more of their fuel while generating a tiny fraction of the long-lived transuranic waste of legacy solid-rod reactors.</p>
+<h3 id="pillar-c-the-rest-of-the-10-mobilization-portfolio">Pillar C: The Rest of the 10% Mobilization Portfolio</h3>
+<p>Pair <strong>nuclear + thorium + solar + batteries</strong> with industrial decarbonization (green steel, low-carbon cement, clean maritime/aviation fuels), resilient urban adaptation, wetland/forest/soil restoration, and scaled direct air capture + enhanced rock weathering to start pulling legacy carbon <em>back out</em> of the sky.</p>
+<p>Notice what happens when you build this stack under a 10% global mobilization: <strong>we don&rsquo;t end up shivering in dark caves eating turnips.</strong> We end up in an <strong>energy-abundant, cleaner-air, lower-cost civilization</strong>—the exact material backbone needed to compress the true cost of living down to Part 4&rsquo;s Socialist Floor!</p>
+<hr />
+<h2 id="5-why-we-still-havent-pulled-the-lever-1-wrong-goal-strikes-again">5. Why We Still Haven&rsquo;t Pulled the Lever: #1 Wrong Goal Strikes Again</h2>
+<p>So pause and stare at the board.
+* Climate inaction wipes out ~12% of world GDP per degree of warming.
+* Fossil pollution quietly kills millions every year and drains 7.1% of global GDP in subsidies.
+* Nuclear, thorium, and solar are 600×–900× safer and save $12+ trillion over the transition.
+* We literally know how to mobilize at 4× this scale when we decide a threat is real.</p>
+<p>Why in the absolute hell are we still arguing about whether to look up at the comet?</p>
+<p><strong>Because of the #1 true, obviously wrong societal goal we indicted in Part 4: <em>Number Go Up</em>.</strong></p>
+<p>Think about the exact mechanics of <strong>Goodhart&rsquo;s Law</strong> (Part 1) running the biosphere into a brick wall:
+* <strong>Quarterly discount rates treat 2055 like it doesn&rsquo;t exist.</strong> If a corporation can pocket $40 billion in oil profits over the next eight quarters while pushing $400 billion in flooded ports, dead crops, and wrecked insurance markets onto <em>other people</em> twenty years from now, the spreadsheet marks the quarter a smashing triumph!
+* <strong>Stranded assets terrorize incumbents.</strong> Oil majors, petro-states, and Wall Street portfolios hold trillions of dollars of subterranean carbon booked as &ldquo;assets&rdquo; on today&rsquo;s balance sheets. Leaving that oil safely in the ground makes <em>Number Go Down</em> for the exact handful of people who finance campaigns, media networks, and think tanks.
+* <strong>The atmosphere is treated as a free garbage dump.</strong> Nobody pays the real bill for dumping CO₂ and soot into shared air—privatize the extraction bonus, socialize the hurricane!</p>
+<p>It is the <em>exact same bug</em> that turns websites into ad casinos, turns housing into speculative chips, and turns AI into closed corporate fortresses. <strong>You cannot protect a finite living biosphere using an operating system whose only verb is infinite quarterly extraction.</strong></p>
+<p>Fix the win condition (Part 1), put roughly 10% of global productive capacity on clean energy and planetary stabilization like adults who want to keep living here, and stop letting Peter Isherwell cancel the launch because the comet has great mineral rights.</p>
+<hr />
+<h3 id="next-up-once-the-house-isnt-burning-down-lets-actually-keep-people-alive">Next Up: Once the House Isn&rsquo;t Burning Down, Let&rsquo;s Actually Keep People Alive</h3>
+<p>Putting out the AI fortress fire (Part 8) and stabilizing the planet&rsquo;s thermostat (Part 9) keeps the stage standing.</p>
+<p>Now ask the next blatantly obvious question under <em>The Everything Heuristic</em>: if our core goal is <strong>maximizing global human agency and choice space</strong>, what is the single largest, most relentless thief quietly wiping out human choice space every single day—even on a cool, clean, peaceful planet?</p>
+<p><strong>Disease, preventable suffering, and biological aging.</strong></p>
+<p>Time to rally the whole human race around the one project nobody on Earth actually opposes. <strong>Part 10: <em>Come Together</em></strong> is next.</p>
+<hr />
+<h3 id="references-notes-part-9">References &amp; Notes (Part 9)</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:wmo-2025">
+<p>World Meteorological Organization (WMO), <em>&ldquo;WMO confirms 2024 as warmest year on record at about 1.55°C above pre-industrial level&rdquo;</em> (January 10, 2025); Copernicus Climate Change Service (C3S / ECMWF), <em>Global Climate Highlights 2024</em> (January 2025), reporting a 2024 global average surface air temperature of 1.60°C above the 1850–1900 pre-industrial baseline—the first calendar year to exceed 1.5°C.&#160;<a class="footnote-backref" href="#fnref:wmo-2025" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bilal-kanzig">
+<p>Adrien Bilal and Diego R. Känzig, <em>&ldquo;The Macroeconomic Impact of Climate Change: Global vs. Local Temperature,&rdquo;</em> NBER Working Paper No. 32450 (May 2024; updated November 2024), estimating that a 1°C increase in global temperature reduces world GDP by roughly 12%, implying a substantially higher social cost of carbon and making aggressive decarbonization cost-effective even unilaterally.&#160;<a class="footnote-backref" href="#fnref:bilal-kanzig" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:imf-2023">
+<p>Simon Black, Antung Liu, Ian Parry, and Nate Vernon, <em>&ldquo;IMF Fossil Fuel Subsidies Data: 2023 Update,&rdquo;</em> International Monetary Fund Working Paper WP/23/169 (August 2023), documenting $7 trillion in global explicit ($1.3T) and implicit ($5.7T) fossil fuel subsidies in 2022 (~7.1% of global GDP), and estimating that full efficient pricing would cut CO₂ emissions 43% below baseline by 2030 and prevent 1.6 million premature air-pollution deaths annually.&#160;<a class="footnote-backref" href="#fnref:imf-2023" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wwii-gdp">
+<p>Federal Reserve Bank of St. Louis (FRED) / U.S. Office of Management and Budget historical fiscal tables: U.S. national defense outlays reached roughly 37%–41% of GDP during peak World War II industrial mobilization (1943–1945).&#160;<a class="footnote-backref" href="#fnref:wwii-gdp" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:owid-safety">
+<p>Hannah Ritchie / <em>Our World in Data</em>, <em>&ldquo;What are the safest and cleanest sources of energy?&rdquo;</em> (synthesizing Anil Markandya and Paul Wilkinson, <em>&ldquo;Electricity generation and health,&rdquo;</em> <em>The Lancet</em> 370, no. 9591 (2007): 979–990; Benjamin K. Sovacool et al., <em>Journal of Cleaner Production</em> 2016; and UNSCEAR/WHO nuclear mortality assessments), documenting deaths per TWh from accidents and air pollution: brown coal (~32.72), coal (~24.62), oil (~18.43), natural gas (~2.82), wind (~0.04), nuclear (~0.03), and solar (~0.02).&#160;<a class="footnote-backref" href="#fnref:owid-safety" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:supran-2023">
+<p>Geoffrey Supran, Stefan Rahmstorf, and Naomi Oreskes, <em>&ldquo;Assessing ExxonMobil&rsquo;s global warming projections,&rdquo;</em> <em>Science</em> 379, no. 6628 (January 13, 2023): eabk0063, demonstrating quantitatively that internal Exxon/ExxonMobil scientific projections (1977–2003) accurately forecasted ~0.20°C/decade warming with skill matching independent academic/government models, directly contradicting decades of corporate public doubt messaging.&#160;<a class="footnote-backref" href="#fnref:supran-2023" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:way-2022">
+<p>Rupert Way, Matthew C. Ives, Penny Mealy, and J. Doyne Farmer, <em>&ldquo;Empirically grounded technology forecasts and the energy transition,&rdquo;</em> <em>Joule</em> 6, no. 9 (September 2022): 2057–2082, showing solar PV costs fell by a factor of ~5,000 since 1958 and projecting at least $12 trillion in net global economic savings by 2050 from a rapid clean-energy transition compared to fossil baseline, even before accounting for avoided climate or health damages.&#160;<a class="footnote-backref" href="#fnref:way-2022" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:tmsr-lf1">
+<p>Shanghai Institute of Applied Physics (SINAP), Chinese Academy of Sciences / <em>World Nuclear News</em> reporting on the 2-MWth <strong>TMSR-LF1</strong> thorium-based molten salt experimental reactor in Wuwei, Gansu Province (initial criticality late 2023; subsequent demonstration of online thorium fueling and the world&rsquo;s first conversion of thorium-232 to fissile uranium-233 in an operating molten-salt reactor system), building on Oak Ridge National Laboratory&rsquo;s 1965–1969 Molten-Salt Reactor Experiment (MSRE).&#160;<a class="footnote-backref" href="#fnref:tmsr-lf1" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="08-world-is-a-dumpster-fire-this-is-fine.html">&larr; Part 8: The World Is a Dumpster Fire: This Is Fine</a>
+      <a href="10-come-together.html">Part 10: Come Together &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 12 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
