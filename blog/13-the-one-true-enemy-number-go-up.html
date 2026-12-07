@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 13: The One True Enemy: Number Go Up — Honestly Auditing Modern Society</title>
+<meta name="description" content="GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel's ugly historical math, and the dark flip side of The Everything Heuristic.">
+<meta property="og:title" content="Part 13: The One True Enemy: Number Go Up — Honestly Auditing Modern Society">
+<meta property="og:description" content="GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel's ugly historical math, and the dark flip side of The Everything Heuristic.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/13-the-one-true-enemy-number-go-up.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/13-the-one-true-enemy-number-go-up.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 13 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Post navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#part-13-the-one-true-enemy-number-go-up">Part 13 · The One True Enemy: Number Go Up</a><ul>
+<li><a href="#gamestop-receipts-bipartisan-capture-ugly-historical-math-and-the-dark-flip-side-of-the-everything-heuristic">GameStop Receipts, Bipartisan Capture, Ugly Historical Math, and the Dark Flip Side of The Everything Heuristic</a></li>
+<li><a href="#1-exhibit-a-in-broad-daylight-how-the-casino-unplugged-gamestop">1. Exhibit A in Broad Daylight: How the Casino Unplugged GameStop</a><ul>
+<li><a href="#receipt-1-they-shorted-more-shares-than-literally-existedthen-turned-off-the-buy-button">Receipt 1: They Shorted More Shares Than Literally Existed—Then Turned Off the Buy Button</a></li>
+<li><a href="#receipt-2-a-world-of-pure-manipulation-the-plumbing-rsuperstonk-dragged-into-sunlight">Receipt 2: &ldquo;A World of Pure Manipulation&rdquo; — The Plumbing r/Superstonk Dragged Into Sunlight</a></li>
+</ul>
+</li>
+<li><a href="#2-why-politics-isnt-rescuing-us-both-parties-run-on-team-money-go-up">2. Why Politics Isn&rsquo;t Rescuing Us: Both Parties Run on Team Money Go Up</a></li>
+<li><a href="#3-the-ugly-historical-math-what-happens-if-the-money-men-refuse-to-play-nice">3. The Ugly Historical Math: What Happens If the Money Men Refuse to Play Nice</a></li>
+<li><a href="#4-closing-the-loop-the-ugly-side-of-the-everything-heuristic">4. Closing the Loop: The Ugly Side of The Everything Heuristic</a><ul>
+<li><a href="#references-notes-part-13">References &amp; Notes (Part 13)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3>The 13-Part Series</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="04-lets-cut-the-crap.html" class="">4. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-society-2-0.html" class="">5. Society 2.0</a></li>
+<li><a href="06-modern-enlightenment.html" class="">6. Modern Enlightenment</a></li>
+<li><a href="07-yo-ho-yo-ho.html" class="">7. Yo-Ho, Yo-Ho</a></li>
+<li><a href="08-world-is-a-dumpster-fire-this-is-fine.html" class="">8. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="09-seriously-though-guys-dont-look-up.html" class="">9. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-come-together.html" class="">10. Come Together</a></li>
+<li><a href="11-ride-the-lightning.html" class="">11. Ride the Lightning</a></li>
+<li><a href="12-politely-with-permission.html" class="">12. Politely, With Permission</a></li>
+<li><a href="13-the-one-true-enemy-number-go-up.html" class="active">13. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1 id="part-13-the-one-true-enemy-number-go-up">Part 13 · The One True Enemy: Number Go Up</h1>
+<h2 id="gamestop-receipts-bipartisan-capture-ugly-historical-math-and-the-dark-flip-side-of-the-everything-heuristic">GameStop Receipts, Bipartisan Capture, Ugly Historical Math, and the Dark Flip Side of <em>The Everything Heuristic</em></h2>
+<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 13 of 13 (Final Closer)</em></p>
+<blockquote>
+<p><em>&ldquo;Basically, there&rsquo;s no silver bullet. But considering the entire situation, no other model has any probability mass left.&rdquo;</em><br />
+— Me, ranting to friends in Discord, May 20, 2021 (right before posting a Willy Wonka meme: <em>&ldquo;Come with me and you&rsquo;ll be&hellip; in a world of pure manipulation&rdquo;</em>)</p>
+</blockquote>
+<hr />
+<p>Wait. Hold the door before you turn off the lights on Part 12.</p>
+<p>Remember the single most unforgiving rule from <strong>Part 1 (<em>The Everything Heuristic</em>)</strong>? <strong>Label the loss.</strong> Never hand someone a clean, uplifting model while sweeping its ugliest failure mode under the rug.</p>
+<p>In <strong>Part 12 (<em>Politely, With Permission</em>)</strong>, I meant every word: I am one broke dude doing his best, nobody owes me a goddamn thing, and the right way to upgrade civilization is by invitation, democratic consent, and zero authoritarian coercion.</p>
+<p>Now let&rsquo;s label the massive, terrifying loss sitting right behind that polite curtain call:</p>
+<p><strong>What happens when the people currently holding all the chips look at your polite invitation, laugh in your face, buy the referee, unplug the scoreboard, and keep driving the species straight into a wall anyway?</strong></p>
+<p>Across twelve installments, we kept bumping into the exact same villain wearing twelve different Halloween masks:</p>
+<ul>
+<li>Turning the open web into an ad-infested surveillance casino (Part 4).</li>
+<li>Letting 771,480 neighbors sleep on pavement while billionaire wealth swells into the trillions (Part 4).</li>
+<li>Burying public rights under Kafkaesque administrative burdens (Part 5).</li>
+<li>Putting two unskippable gambling ads in front of a 90-second video on fixing a flooding toilet (Part 6).</li>
+<li>Locking human culture in 95-year copyright vaults while deleting &ldquo;purchased&rdquo; movies (Part 7).</li>
+<li>Consolidating frontier AI inside private IP money fortresses (Part 8).</li>
+<li>Paying $7 trillion a year in fossil subsidies while ignoring a +1.5°C planetary fire alarm (Part 9).</li>
+<li>Spending $4.9 trillion a year billing sick Americans dead-last healthcare outcomes while starving basic anti-aging biology (Part 10).</li>
+</ul>
+<p>Stop calling those eight separate glitches. <strong>They are all one single operating-system enemy.</strong></p>
+<p><strong>Number Go Up.</strong></p>
+<p>And here is the ugly, stripped-down, unapologetically venomous closer to this entire series:</p>
+<blockquote>
+<p><strong>Current societal organization—subordinating human survival, truth, markets, democracy, and the biosphere to <em>Number Go Up</em>—is going to get us all killed if we don&rsquo;t dismantle it. The money men behind it—extractive hedge funds, oligarchic billionaires, private-equity vampires, and captured institutional cronies—have already concentrated so much power into so many fortified bastions that even if every polite idea in this blog goes <em>as well as it possibly could</em>, society may still face genuinely ugly, high-friction reckonings if they refuse to play nice and let the rest of humanity flourish. Fuck them all. For real.</strong></p>
+</blockquote>
+<hr />
+<h2 id="1-exhibit-a-in-broad-daylight-how-the-casino-unplugged-gamestop">1. Exhibit A in Broad Daylight: How the Casino Unplugged GameStop</h2>
+<p>People who haven&rsquo;t watched Wall Street&rsquo;s plumbing up close love calling this &ldquo;cynicism&rdquo; or &ldquo;conspiracy talk.&rdquo; They still believe in the high-school economics textbook fairytale where markets are neutral referees that punish reckless greed automatically.</p>
+<p>Alright. Let&rsquo;s talk about <strong>January 2021 and GameStop (GME).</strong></p>
+<p>Let me be crystal clear with my scientist hat bolted straight onto my skull: <strong>No, I cannot technically prove an illegal back-room phone call in a federal courtroom.</strong> I don&rsquo;t have wiretaps, and I won&rsquo;t pretend a Reddit thread equals a grand-jury indictment.</p>
+<p><strong>And I remain completely convinced that the January 2021 GameStop squeeze was the exact moment the <em>Number Go Up</em> asshats got caught with their pants completely around their ankles, cheated to high hell through rigged market plumbing to keep their own power, and basically walked away clean because—as always—<em>Number Go Up</em> protects its own.</strong></p>
+<p>Don&rsquo;t take my angry word for it. Look at the actual <strong>government reports, SEC enforcement orders, peer-reviewed finance papers, and on-camera confessions</strong> sitting right on the public record—paired with the exact points I was rattling off to my friends in Discord in May 2021 while watching the whole circus unfold in real time:</p>
+<h3 id="receipt-1-they-shorted-more-shares-than-literally-existedthen-turned-off-the-buy-button">Receipt 1: They Shorted More Shares Than Literally Existed—Then Turned Off the Buy Button</h3>
+<p>In October 2021, the <strong>U.S. Securities and Exchange Commission (SEC)</strong> published its official staff report confirming that GameStop&rsquo;s short interest peaked at <strong>122.97% of public float</strong> (with widely used financial-data feeds reporting roughly <strong>140%</strong> of available shares shorted)—making GME the only stock observed by SEC staff shorted beyond its entire pool of shares outstanding.<sup id="fnref:sec-2021"><a class="footnote-ref" href="#fn:sec-2021">1</a></sup></p>
+<p>Ordinary retail traders finally spotted an insanely over-leveraged institutional bet, piled in, and started forcing the house toward an existential margin call.</p>
+<p>And what happened on the morning of <strong>January 28, 2021</strong>—documented in black and white across 95,000+ internal pages by the <strong>U.S. House Committee on Financial Services majority staff report (<em>&ldquo;Game Stopped&rdquo;</em>, June 2022)</strong>?<sup id="fnref:house-gamestopped"><a class="footnote-ref" href="#fn:house-gamestopped">2</a></sup></p>
+<ol>
+<li>The clearinghouse (<strong>NSCC</strong>) hit Robinhood with an overnight collateral demand near <strong>$3 billion</strong>—including a punitive <strong>~$2.2 billion Excess Capital Premium (ECP)</strong> charge.</li>
+<li>Before markets opened, the NSCC <strong>waived</strong> that $2.2 billion Excess Capital Premium charge—and Robinhood <em>still</em> flipped GameStop and other surging stocks to <strong>Position Closing Only (PCO)</strong>.</li>
+<li><strong>Retail investors were literally locked out of clicking &ldquo;Buy&rdquo;—allowed <em>only</em> to click &ldquo;Sell.&rdquo;</strong></li>
+</ol>
+<p>Pause and appreciate the raw obscenity of that move. Imagine walking into a Las Vegas casino, playing blackjack completely by the printed rules, catching the house over-leveraged on a hot streak—and the pit boss shuts off the ability to place new bets, forces everyone to fold for half their chips, gets a quiet waiver from the gaming commission, and lectures you on CNBC about &ldquo;protecting retail investors from volatility&rdquo;!</p>
+<p>Even more revealing: the SEC&rsquo;s own October 2021 report explicitly concluded that late January&rsquo;s historic price spike was driven primarily by <strong>overwhelming retail buying, NOT short sellers closing out their positions</strong> (&ldquo;short covering accounted for a small fraction of overall buy volume&rdquo;).<sup id="fnref2:sec-2021"><a class="footnote-ref" href="#fn:sec-2021">1</a></sup> Which brings us straight to what I was pointing out to friends in May 2021:</p>
+<ul>
+<li><strong>Melvin Capital</strong>—one of the flagship short funds—needed a <strong>$2.75 billion emergency cash lifeline</strong> from Citadel and Point72 in late January, briefly claimed a February bounce, still ended <strong>Q1 2021 down roughly 49%</strong>, and ultimately <strong>blew up and permanently shut down in May 2022.</strong><sup id="fnref:melvin-collapse"><a class="footnote-ref" href="#fn:melvin-collapse">3</a></sup></li>
+<li>Meanwhile, corporate financial media literally ran <strong>paid promoted ads</strong> insisting Melvin had already closed out its shorts! As I wrote in Discord back in May 2021: <em>&ldquo;Stock market 101 is never give away positions if you don&rsquo;t have to. If it were true, they should have bought long, then dumped for profit to exploit the people who thought they&rsquo;d get squeezed.&rdquo;</em> Paying for PR ads begging retail traders to leave the table is not what confident winners do.</li>
+</ul>
+<h3 id="receipt-2-a-world-of-pure-manipulation-the-plumbing-rsuperstonk-dragged-into-sunlight">Receipt 2: &ldquo;A World of Pure Manipulation&rdquo; — The Plumbing <code>r/Superstonk</code> Dragged Into Sunlight</h3>
+<p>Now, let&rsquo;s be honest about <code>r/Superstonk</code>: like any massive internet crowd of hundreds of thousands of pissed-off people, plenty of wild tinfoil theories and missed hype dates floated through there (including my own May 2021 hope that a July 14 shareholder T+35 cycle would finally blow the lid off!). Label the loss honestly—not every Reddit theory panned out.</p>
+<p><strong>And yet</strong>, buried inside that wild crowd were some of the sharpest, most devastating <strong>&ldquo;what the actual fuck is going on here?!&rdquo;</strong> forensic breakdowns of modern Wall Street plumbing that regular citizens had ever read in one place—backed directly by SEC filings and finance journals:</p>
+<ol>
+<li><strong><em>House of Cards</em> &amp; Cede &amp; Co. (You Don&rsquo;t Actually Own Your Shares):</strong> Community researcher <code>atobitt</code>&rsquo;s landmark multi-part <em>House of Cards</em> series dragged <strong>Cede &amp; Co.</strong>—the Depository Trust Company (DTC) nominee—into public view.<sup id="fnref:superstonk-dd"><a class="footnote-ref" href="#fn:superstonk-dd">4</a></sup> Most Americans think buying a share in a brokerage app puts the share in their name. It doesn&rsquo;t. Legally, Cede &amp; Co. holds nearly all U.S. equities on a master ledger while brokers hold computerized &ldquo;beneficial entitlement&rdquo; IOUs—a giant opaque layer where share lending, rehypothecation, and settlement backlogs flourish out of sight. That discovery triggered the historic <strong>Direct Registration System (DRS)</strong> movement, where tens of thousands of regular investors pulled tens of millions of GME shares straight out of Wall Street street-name custody into their own legal names at <strong>Computershare</strong>—a count so massive GameStop began publishing exact Cede &amp; Co. vs. DRS totals directly inside its annual <strong>10-K SEC filings</strong>!<sup id="fnref2:superstonk-dd"><a class="footnote-ref" href="#fn:superstonk-dd">4</a></sup></li>
+<li><strong>The ETF Operational Shorting Shell Game:</strong> Remember Point #2 from my May 2021 Discord rant (<em>&ldquo;Someone figured out the ETF short shell game&rdquo;</em>)? That wasn&rsquo;t Reddit folklore—it is documented in peer-reviewed finance research by <strong>Richard B. Evans, Rabih Moussawi, Michael S. Pagano, and John Sedunov (<em>&ldquo;Operational Shorting and ETF Liquidity Provision&rdquo;</em>)</strong>, showing how Authorized Participants use regulatory exemptions on ETFs (notoriously retail baskets like <strong>XRT</strong>) to operationally short ETF shares ahead of creation and generate persistent <strong>Failures-to-Deliver (FTDs)</strong>.<sup id="fnref:evans-etf"><a class="footnote-ref" href="#fn:evans-etf">5</a></sup></li>
+<li><strong>Off-Exchange Dark Pools &amp; Payment for Order Flow (PFOF):</strong> The SEC&rsquo;s own 2021 report highlighted that huge chunks of individual retail market orders aren&rsquo;t even executed on public lit exchanges where they move supply and demand transparently—they are routed off-exchange to wholesale market makers paying brokers for order flow!</li>
+<li><strong>Cost-of-Doing-Business Fines (The &ldquo;Parking Ticket&rdquo; Regime):</strong> On September 22, 2023, the <strong>SEC fined Citadel Securities LLC $7 million</strong> for violating <strong>Regulation SHO Rule 200(g)</strong>—because a coding error caused the firm to <strong>mismark millions of short and long sales over a <em>five-year period</em> (2015–2020)</strong> and send corrupted blue-sheet data to regulators.<sup id="fnref:sec-citadel-2023"><a class="footnote-ref" href="#fn:sec-citadel-2023">6</a></sup> They settled <em>without admitting or denying wrongdoing</em>. Think about the math of a <strong>$7 million fine</strong> for five years of mismarking millions of trades at a multi-billion-dollar market-making juggernaut. <strong>When the penalty for breaking financial rules is a tiny rounding error compared to the revenue, it isn&rsquo;t a law—it&rsquo;s a cover charge.</strong></li>
+<li><strong>The 2006 Jim Cramer Tape (Saying the Quiet Part Out Loud):</strong> And whenever anyone acts shocked that major hedge funds would lean on compliant financial media to push narratives against retail, just pull up <strong>Jim Cramer&rsquo;s infamous December 2006 <em>TheStreet.com</em> video interview</strong>—the exact clip Jon Stewart roasted him with on <em>The Daily Show</em> in March 2009—where Cramer casually explained from his own hedge-fund days how funds <em>&ldquo;develop a fiction&rdquo;</em> and push rumors to reporters: <em>&ldquo;What&rsquo;s important when you are in that hedge-fund mode is to not do anything remotely truthful because the truth is so against your view&hellip;&rdquo;</em> adding that funds pull it off because <em>&ldquo;the SEC doesn&rsquo;t understand it.&rdquo;</em><sup id="fnref:cramer-2006"><a class="footnote-ref" href="#fn:cramer-2006">7</a></sup></li>
+</ol>
+<p>Look at all five receipts stacked on one table: <strong>122.97%+ short interest, an overnight Buy-button kill switch, a waived $2.2B clearinghouse penalty, ETF operational shorting, off-exchange retail routing, a $7M five-year Reg SHO slap on the wrist, a hedge fund blowing up after buying ads claiming it closed, and an ex-manager explaining media manipulation on videotape.</strong></p>
+<p>As a Bayesian statistician staring at that entire joint distribution, I stand by every syllable I typed in May 2021: <strong>there&rsquo;s no single Hollywood silver bullet—and yet no honest &ldquo;clean free market&rdquo; model has much probability mass left.</strong> They got caught, the house protected the house, and they mostly got away with it—because <strong>Number Go Up</strong> is the only law that actually has teeth on Wall Street.</p>
+<hr />
+<h2 id="2-why-politics-isnt-rescuing-us-both-parties-run-on-team-money-go-up">2. Why Politics Isn&rsquo;t Rescuing Us: Both Parties Run on Team Money Go Up</h2>
+<p>At this point, somebody always asks the obvious follow-up: <em>&ldquo;Okay, if Wall Street, monopolies, fossil giants, and private AI fortresses are clearly rigging the game, why doesn&rsquo;t Congress just pass laws and stop them?&rdquo;</em></p>
+<p>Because <strong>the political machinery itself was bought and bolted onto Team <em>Number Go Up</em> decades ago.</strong></p>
+<p>Again, drop partisan cable-news screaming and look at the cold empirical political science:</p>
+<ul>
+<li>In one of the most cited empirical studies in modern American political science (<strong>Martin Gilens &amp; Benjamin I. Page, 2014, <em>Perspectives on Politics</em></strong>), researchers analyzed <strong>1,779 federal policy decisions</strong> from 1981 to 2002 to measure whose preferences actually predict what becomes U.S. law.<sup id="fnref:gilens-page"><a class="footnote-ref" href="#fn:gilens-page">8</a></sup> Their finding was a gut punch to every high-school civics textbook: <strong>economic elites and organized business interest groups exert massive, statistically decisive influence over U.S. government policy, while average citizens and mass-based public groups have near-zero independent impact</strong> whenever their preferences collide with elite interests.</li>
+<li>In the <strong>2024 federal election cycle alone</strong>, nonpartisan tracker <strong>OpenSecrets</strong> recorded an all-time high of <strong>$15.9 billion</strong> poured into U.S. federal races—supercharged by post-<em>Citizens United</em> Super PACs and a tiny class of ultra-wealthy megadonors dumping hundreds of millions into shaping who even survives a primary.<sup id="fnref:opensecrets-2024"><a class="footnote-ref" href="#fn:opensecrets-2024">9</a></sup></li>
+</ul>
+<p>Look at what that money buys: <strong>functionally, regardless of whether the yard sign is red or blue, the institutional leadership of modern American politics runs on Team Money Go Up.</strong> One team openly celebrates slashing corporate taxes, gutting consumer agencies, and deregulating polluters; the other team wears nicer pins while quietly taking Wall Street, pharma, and tech-billionaire checks, watering down antitrust bills, and letting &ldquo;the parliamentarian&rdquo; or three rotating corporate-funded senators kill every structural threat to donor profits.</p>
+<p>Are there exceptions? <strong>Yes—a literal handful of people who at least look like they&rsquo;re earnestly trying to swing a hammer at <em>Number Go Up</em>.</strong> Outspoken economic populists like <strong>Bernie Sanders</strong>, <strong>Alexandria Ocasio-Cortez (AOC)</strong>, and <strong>Elizabeth Warren</strong> (along with a tiny scattering of genuine anti-monopoly voices elsewhere across the spectrum) actually stand up in hearings, call out billionaires, fight for consumer protection, push universal healthcare, and refuse corporate PAC money. You don&rsquo;t have to agree with every single policy bill they write—plenty of honest critics debate specific proposals or point out institutional compromises—to recognize the glaring structural contrast between <em>trying to fight oligarchy</em> and <em>working for it</em>.</p>
+<p><strong>And notice the punchline: they are <em>still</em> losing anyway!</strong></p>
+<p>Why? Because even when honest reformers win seats and bring real receipts, they are running uphill into a hurricane of <strong>captured information distribution:</strong></p>
+<ul>
+<li>The vast majority of legacy television, cable, and entertainment reach is consolidated under a handful of corporate mega-conglomerates (historically the &ldquo;Big Six&rdquo;), while major legacy newspapers like <em>The Washington Post</em> and <em>The Los Angeles Times</em> are privately owned directly by tech and biotech billionaires—who have repeatedly intervened in editorial direction when corporate or political stakes spiked.<sup id="fnref2:opensecrets-2024"><a class="footnote-ref" href="#fn:opensecrets-2024">9</a></sup></li>
+<li>Meanwhile, the digital public square—X, YouTube, Meta, TikTok—runs on the exact billionaire-owned attention-casino algorithms we audited in Parts 4, 5, and 6 (backed by <strong>Gauthier et al., 2026, <em>Nature</em></strong> proving algorithmic feeds quietly steer citizens&rsquo; political priorities).</li>
+</ul>
+<p>When Team <em>Number Go Up</em> owns the clearinghouses, funds both parties&rsquo; campaign war chests, <em>and</em> owns the megaphones deciding which stories reach 100 million eyeballs before dinner, <strong>polite incrementalism walks straight into a woodchipper.</strong></p>
+<hr />
+<h2 id="3-the-ugly-historical-math-what-happens-if-the-money-men-refuse-to-play-nice">3. The Ugly Historical Math: What Happens If the Money Men Refuse to Play Nice</h2>
+<p>Now comes the part nobody writing a polite LinkedIn thought-piece is willing to say out loud—and the exact reason this essay exists as the dark counterweight to Part 12.</p>
+<p>Even if <em>everything</em> I proposed across Parts 1 through 11—the Socialist Floor, uBlock-grade user self-defense, Citizens&rsquo; Assemblies, public YouTube and AI utilities, 10% climate mobilization, universal-healthcare longevity—caught fire tomorrow and went <strong>as well as humanly possible</strong>, look at the sheer wall of fortified bastions already erected against it:</p>
+<ul>
+<li>Multi-trillion-dollar asset managers and hedge funds controlling market plumbing.</li>
+<li>Private AI and IP fortresses capturing the next century&rsquo;s cognitive production capacity (Part 8).</li>
+<li>Petro-empires and megacorporations happy to cook the climate for eight more quarters of dividends (Part 9).</li>
+<li>Captured legislatures, captured courts, and captured media networks protecting every tollbooth.</li>
+</ul>
+<p>Do you honestly believe a class of people who shut off the Buy button over <em>one video-game retailer</em> are going to smile politely, read a nice blog post about human flourishing, and voluntarily hand over trillions in rent-extraction power?</p>
+<p><strong>Of course they fucking won&rsquo;t.</strong></p>
+<p>And here is the ice-cold historical receipt—not internet tough-guy fantasy, straight-up Stanford economic history. In <strong><em>The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century</em> (Princeton University Press, 2017)</strong>, historian <strong>Walter Scheidel</strong> surveyed ten thousand years of human civilization from ancient empires to the twenty-first century to ask one chilling question: <em>How have extreme, entrenched wealth concentrations actually been unwound in real history?</em><sup id="fnref:scheidel-2017"><a class="footnote-ref" href="#fn:scheidel-2017">10</a></sup></p>
+<p>Scheidel&rsquo;s verdict should terrify every billionaire on Earth—and wake up every comfortable liberal waiting for polite bipartisan committees to save us: <strong>extreme entrenched oligarchy almost <em>never</em> unwinds gently on its own.</strong> Across ten millennia, when ruling wealth bastions successfully blocked peaceful redistribution and hoarded the surplus while ordinary populations got squeezed to the bone, leveling arrived through what Scheidel calls <strong>the Four Horsemen</strong>: mass-mobilization war, transformative revolution, state collapse, or catastrophic plague.</p>
+<p>Let&rsquo;s be dead clear—zero ambiguity, zero glorifying bloodshed, keeping Part 11&rsquo;s <strong>Walter White guardrail</strong> bolted tight: <strong>nobody sane wants bloody collapse, civil war, or guillotines.</strong> Violence eats the innocent first, destroys hospitals and parks, and usually hands the wreckage to a brand-new set of psychopaths.</p>
+<p><strong>Which is <em>precisely</em> why &ldquo;ugly solutions&rdquo; in the real, urgent sense means refusing to bring polite nerf bats to a knife fight against entrenched extraction—before history&rsquo;s ugliest horsemen take the wheel out of everybody&rsquo;s hands!</strong></p>
+<p>What does hard, unapologetic, genuinely disruptive—yet still democratic and non-catastrophic—counter-power actually look like if the money men keep slamming every gentle door shut?</p>
+<ol>
+<li><strong>Merciless Antitrust &amp; Forced Structural Breakups:</strong> Not polite consent decrees—Teddy Roosevelt on rocket fuel. Break up banking/market-making conflicts of interest (zero vertically integrated broker/wholesaler/hedge-fund hybrids!), shatter media monopolies, bust private AI compute/IP monopolies, and ban Payment for Order Flow and opaque dark-pool retail routing cold.</li>
+<li><strong>Real Criminal Accountability—Prison Cells, Not $7 Million Parking Tickets:</strong> End &ldquo;neither admit nor deny&rdquo; corporate settlements. When executives deliberately falsify safety projections, systematically mismark trades for years, or commit fraud at scale, revoke corporate charters, claw back personal executive fortunes, and put decision-makers in actual prison—just like an ordinary person gets for stealing $2,000 from a cash register.</li>
+<li><strong>Confiscatory Anti-Oligarchy Taxation on Extreme Hoarding &amp; Windfall Extraction:</strong> Not mild marginal nibbles—structural wealth, inheritance, land-value, and automated-windfall taxes designed explicitly to make hoarding $100 billion while neighbors starve <em>mathematically impossible</em>.</li>
+<li><strong>Coordinated Mass Economic Disruption (General Strikes, Rent/Debt Strikes, Open-Source Boycotts):</strong> Remember uBlock Origin from Part 4? Scale that exact nonviolent refusal across the entire economy. Every billionaire&rsquo;s paper empire collapses to zero the exact Tuesday morning that workers, engineers, truckers, nurses, teachers, and consumers stop feeding the extraction machine together.</li>
+</ol>
+<p>Are those measures &ldquo;ugly,&rdquo; loud, economically bruising, and guaranteed to make Wall Street anchors cry on live television? <strong>Yes.</strong> Will the money men scream bloody murder and threaten capital flight the second real teeth appear? <strong>Guaranteed.</strong></p>
+<p>And if they <em>still</em> use their bought politicians, captured media, and private fortresses to crush every peaceful strike, every antitrust breakup, and every democratic ballot measure while AI displaces half the workforce and the planet cooks past +2°C? Then <strong>Scheidel&rsquo;s law kicks in whether anyone approves of it or not</strong>—because you cannot trap eight billion human beings inside a burning room with the doors welded shut and expect them to sit quietly drinking lukewarm coffee forever.</p>
+<hr />
+<h2 id="4-closing-the-loop-the-ugly-side-of-the-everything-heuristic">4. Closing the Loop: The Ugly Side of <em>The Everything Heuristic</em></h2>
+<p>Come all the way back to <strong>Part 1 (<em>The Everything Heuristic</em>)</strong>—where this entire forty-thousand-word audit began.</p>
+<p>In Part 1, we built the cleanest, brightest compass I know how to build:</p>
+<blockquote>
+<p><strong>Maximize real human (and sentient) agency and choice space. Compress honestly. Label the loss. Inspect the win condition before blaming human nature.</strong></p>
+</blockquote>
+<p>For eleven installments, we looked at the <strong>bright side</strong> of that compass:</p>
+<ul>
+<li>Joy, music, friendship, and ordinary Tuesdays (Part 2).</li>
+<li>Washing your dishes and guarding your bandwidth (Part 3).</li>
+<li>Building a Socialist Floor beneath a Capitalist Ceiling, fixing government, turning YouTube and AI into public utilities, keeping culture alive, stabilizing the climate, and coming together to beat aging and disease (Parts 4–10).</li>
+<li>Bringing high-voltage courage and radical, invitation-only humility (Parts 11–12).</li>
+</ul>
+<p>Now look straight at the <strong>ugly flip side</strong> of that <em>exact same heuristic</em>:</p>
+<p><strong>If your north star is expanding human agency and choice space across the planet, then any institutionalized machine that systematically <em>destroys</em> human agency, deletes truth, rigs markets, buys democracies, cooks the biosphere, and hoards survival behind paywalls so one abstract score can tick higher is not a &ldquo;competing political philosophy.&rdquo;</strong></p>
+<p><strong>It is an existential pathogen.</strong></p>
+<p>Its name is <strong>Number Go Up</strong>.</p>
+<p>Every hedge fund extracting rents while producing nothing of human value; every billionaire hoarding civilization&rsquo;s surplus while pretending homelessness is weather; every fossil executive hiding forty years of accurate warming math for one more dividend; every private-equity ghoul gutting a hospital or a local newspaper for parts; every bought politician smiling for the cameras while voting to keep the tollbooths bolted down—<strong>fuck them all. For real.</strong></p>
+<p>I still don&rsquo;t want to rule anybody. I still want to fix this <strong>politely, with permission</strong>, through open tools, sharp humor, honest science, democratic courage, and stubborn ordinary people refusing to play along with enshittification.</p>
+<p>But let&rsquo;s not lie to ourselves at the exit door. <strong>Politeness works only when the other side agrees to stay inside the shared human game.</strong> The longer the <em>Number Go Up</em> bastions cheat, capture, and lock the exits, the harsher the corrective medicine has to get—and the closer we drift toward historical breaks nobody wants to live through.</p>
+<p>Inspect the win condition. Name the enemy without flinching. Stop letting a dumb, broken scoreboard decide whether humanity gets a future.</p>
+<p>Kill <strong>Number Go Up</strong>—so real people can finally get on with living.</p>
+<hr />
+<h3 id="references-notes-part-13">References &amp; Notes (Part 13)</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:sec-2021">
+<p>U.S. Securities and Exchange Commission (SEC), <em>Staff Report on Equity and Options Market Structure Conditions in Early 2021</em> (October 14, 2021), confirming GameStop (GME) short interest peaked at 122.97% of public float (exceeding total shares outstanding), concluding that the late-January 2021 surge was driven primarily by retail buying rather than short covering, and examining off-exchange routing, payment for order flow (PFOF), and settlement failures-to-deliver (FTDs).&#160;<a class="footnote-backref" href="#fnref:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:house-gamestopped">
+<p>U.S. House Committee on Financial Services (Majority Staff Report), <em>Game Stopped: How the Meme Stock Market Event Exposed Troubling Business Practices, Inadequate Risk Management, and the Need for Regulatory and Legislative Reform</em> (June 24, 2022), based on &gt;95,000 pages of internal records documenting Robinhood&rsquo;s ~$3 billion January 28, 2021 NSCC collateral demand, the ~$2.2 billion Excess Capital Premium (ECP) charge subsequently waived by NSCC, and Robinhood&rsquo;s imposition of Position Closing Only (PCO) buying restrictions on retail customers.&#160;<a class="footnote-backref" href="#fnref:house-gamestopped" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:melvin-collapse">
+<p>Public investor disclosures and financial press records (2021–2022): Melvin Capital Management received a $2.75 billion emergency investment from Citadel and Point72 in January 2021 after losing ~53% that month, ended Q1 2021 down ~49% despite a brief February rebound, finished 2021 down ~39%, and formally announced permanent wind-down and liquidation in May 2022.&#160;<a class="footnote-backref" href="#fnref:melvin-collapse" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:superstonk-dd">
+<p>Community-sourced market-structure research compiled on <code>r/Superstonk</code> (2021–2024)—most notably <code>atobitt</code>&rsquo;s multi-part <em>House of Cards</em> series highlighting Cede &amp; Co. / Depository Trust Company (DTC) centralized street-name custody—and GameStop Corp. annual Form 10-K SEC filings (beginning FY2022/2023) explicitly disclosing share counts held by Cede &amp; Co. versus shares directly registered by individual record holders via Computershare (DRS).&#160;<a class="footnote-backref" href="#fnref:superstonk-dd" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:superstonk-dd" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:evans-etf">
+<p>Richard B. Evans, Rabih Moussawi, Michael S. Pagano, and John Sedunov, <em>&ldquo;Operational Shorting and ETF Liquidity Provision,&rdquo;</em> academic finance working paper / SSRN &amp; Wharton research series analyzing how Authorized Participants utilize regulatory exemptions to operationally short ETFs (such as retail baskets like XRT) ahead of share creation and generate systemic fails-to-deliver.&#160;<a class="footnote-backref" href="#fnref:evans-etf" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sec-citadel-2023">
+<p>U.S. Securities and Exchange Commission (SEC), Press Release No. 2023-192 &amp; Administrative Cease-and-Desist Order, <em>&ldquo;SEC Charges Citadel Securities for Violating Order Marking Requirements of Short Sale Regulations&rdquo;</em> (September 22, 2023), imposing a $7 million civil penalty for violating Reg SHO Rule 200(g) over a five-year period (September 2015–September 2020) by mismarking millions of short and long sales and providing inaccurate electronic blue-sheet data to regulators (settled without admitting or denying the findings).&#160;<a class="footnote-backref" href="#fnref:sec-citadel-2023" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cramer-2006">
+<p>Jim Cramer, video interview on <em>TheStreet.com</em> (&ldquo;Wall Street Confidential&rdquo; with Aaron Task, December 22, 2006)—subsequently aired and confronted by Jon Stewart on <em>The Daily Show</em> (March 12, 2009)—describing past hedge-fund tactics to push stocks by &ldquo;developing a fiction&rdquo; and planting stories with financial reporters while remarking that &ldquo;the SEC doesn&rsquo;t understand it.&rdquo;&#160;<a class="footnote-backref" href="#fnref:cramer-2006" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gilens-page">
+<p>Martin Gilens and Benjamin I. Page, <em>&ldquo;Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens,&rdquo;</em> <em>Perspectives on Politics</em> 12, no. 3 (September 2014): 564–581, analyzing 1,779 U.S. federal policy issues (1981–2002) and finding that economic elites and organized business interests exert substantial independent influence on policy outcomes while average citizens&rsquo; preferences have near-zero independent effect when diverging from elite preferences.&#160;<a class="footnote-backref" href="#fnref:gilens-page" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:opensecrets-2024">
+<p>OpenSecrets, <em>2024 Election Cycle Federal Spending Analysis</em> (reporting a record $15.9 billion in total 2024 federal election spending driven heavily by post-<em>Citizens United</em> Super PACs and billionaire megadonors); alongside documented U.S. media concentration across major corporate conglomerates and billionaire private ownership of flagship newsrooms (<em>The Washington Post</em>, <em>The Los Angeles Times</em>, etc.).&#160;<a class="footnote-backref" href="#fnref:opensecrets-2024" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:opensecrets-2024" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:scheidel-2017">
+<p>Walter Scheidel, <em>The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century</em> (Princeton, NJ: Princeton University Press, 2017), documenting across ten millennia of economic history that extreme entrenched wealth concentration has rarely unwound through gentle incrementalism alone, repeatedly culminating in catastrophic systemic ruptures (&ldquo;the Four Horsemen&rdquo;: mass-mobilization war, transformative revolution, state collapse, or plague) when elites block peaceful leveling.&#160;<a class="footnote-backref" href="#fnref:scheidel-2017" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="12-politely-with-permission.html">&larr; Part 12: Politely, With Permission</a>
+      <a href="index.html">Back to Series Hub &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 13 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
