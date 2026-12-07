@@ -25,6 +25,7 @@
         <a href="#research">Research &amp; Code</a>
         <a href="would-you-ship-it.html">Playable Demo</a>
         <a href="sample-dossier.html">Sample Dossier</a>
+        <a href="mlb-market-midas.html">MLB Case Study</a>
         <a href="#diagnostics">Release Diagnostics</a>
         <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
         <a href="#contact">Contact</a>
@@ -169,6 +170,36 @@
             </a>
           </article>
         </div>
+
+        <article class="feature-card" style="margin-top: 20px; margin-bottom: 0;">
+          <figure class="feature-figure">
+            <a href="mlb-market-midas.html">
+              <img src="assets/figures/fig10_mlb_midas_predictive_and_alpha.png" alt="Domain-transfer MLB-MIDAS out-of-sample log-loss ladder and incremental alpha posterior across 8,801 MLB games (2022-2025).">
+            </a>
+            <figcaption>
+              <strong>Domain Transfer &amp; Honest Negative Results (Post 3 · 12,148 MLB Games, 40 Chronological Blocks, 0 Divergences):</strong>
+              Applying the exact <code>midas-eval</code> recipe—uncensored F5 starter vs. bullpen score generation,
+              LKJ manifolds, Judge-BT multi-book calibration, and posterior EV gating—improves out-of-sample prediction
+              significantly over classic Bradley–Terry (<code>z = -2.15</code>, <code>p = 0.016</code>), yet proves
+              pure latent skill alone no longer beats modern 2022–2025 MLB lines (<code>β_MIDAS = +0.045 ± 0.123</code>
+              beyond opening odds) while reproducing the exact <code>$69k–$134k</code> bankroll wall <em>before</em>
+              committing capital.
+            </figcaption>
+          </figure>
+          <div class="feature-body">
+            <h3>Not a Magic Bullet—A Really Particularly Aimed Bullet</h3>
+            <p>
+              Shows how the same hierarchical measurement discipline adapts outside AI benchmarks and earns its keep
+              by delivering a rigorous <em>“don’t deploy capital”</em> verdict upfront, backed by ablation and
+              drawdown math.
+            </p>
+            <p>
+              <a href="mlb-market-midas.html">Read the MLB Case Study</a> ·
+              <a href="https://github.com/kupitzc/midas-eval/blob/main/docs/POST_03_MLB_MARKET_MIDAS.md">Technical Post (GitHub)</a> ·
+              <a href="https://github.com/kupitzc/midas-eval/blob/main/src/midas_eval/models/sports_midas.py"><code>sports_midas.py</code></a>
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 

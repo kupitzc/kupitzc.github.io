@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not a Magic Bullet — Testing MIDAS Latent Score Generators Against 8,801 MLB Betting Lines · Colin N. Kupitz, Ph.D.</title>
+  <meta name="description" content="A domain-transfer case study applying PyMC 6 + nutpie MIDAS hierarchical measurement to 12,148 real MLB games (2021–2025) and 6-book opening/closing odds—getting the honest 'don't deploy capital' answer before risking a dollar.">
+  <meta property="og:title" content="Not a Magic Bullet, Just a Particularly Aimed One: MLB-MIDAS Across 8,801 Betting Lines">
+  <meta property="og:description" content="40 chronological PyMC 6 + nutpie blocks, F5 starter vs. bullpen censoring decomposition, Judge-BT multi-book ablation, and Monte Carlo drawdown math across 2022–2025 MLB markets.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kupitzc.github.io/mlb-market-midas.html">
+  <meta property="og:image" content="https://kupitzc.github.io/assets/figures/fig10_mlb_midas_predictive_and_alpha.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Colin N. Kupitz, Ph.D.</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#research">Research &amp; Code</a>
+        <a href="would-you-ship-it.html">Playable Demo</a>
+        <a href="sample-dossier.html">Sample Dossier</a>
+        <a href="mlb-market-midas.html" style="color: var(--accent); font-weight: 600;">MLB Case Study</a>
+        <a href="index.html#diagnostics">Release Diagnostics</a>
+        <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 48px 0 36px;">
+      <div class="container">
+        <p class="eyebrow">Domain-Transfer Case Study · Post 3 · 12,148 MLB Games (2021–2025)</p>
+        <h1 style="font-size: clamp(1.95rem, 3.8vw, 2.75rem); max-width: 24ch;">
+          Not a Magic Bullet—Just a Really Particularly Aimed One
+        </h1>
+        <p class="hero-lead">
+          Back in grad school, I ran a personal pilot study testing whether a hierarchical Bayesian
+          <code>Team × Starting Pitcher</code> model could beat MLB betting lines by gating wagers on
+          <code>P(EV &gt; 0 | data) ≥ 0.75</code>. It looked promising (~6% ROI), but demanded roughly
+          <code>$70k</code> of bankroll I didn’t have. Here’s what happens when we modernize that exact idea with
+          the full <code>midas-eval</code> PyMC 6 + Rust <code>nutpie</code> stack across <strong>8,801 out-of-sample
+          MLB games (2022–2025)</strong>—and why getting a clean <em>“no”</em> before committing capital is the
+          entire point of statistical measurement.
+        </p>
+        <div class="cta-row" style="margin-bottom: 0;">
+          <a class="btn" href="index.html">← Back to Overview</a>
+          <a class="btn btn-primary" href="https://github.com/kupitzc/midas-eval/blob/main/docs/POST_03_MLB_MARKET_MIDAS.md">Full Technical Post on GitHub</a>
+          <a class="btn" href="https://github.com/kupitzc/midas-eval/blob/main/src/midas_eval/models/sports_midas.py">Inspect <code>sports_midas.py</code></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="offer-box" style="margin-bottom: 28px;">
+          <p class="offer-quote" style="margin-bottom: 12px;">
+            “Fine, we can’t beat modern MLB markets with a 10-minute latent-skill model—but we got that exact answer,
+            diagnosed <em>why</em>, and reproduced the $70k–$134k bankroll wall before risking a dollar.”
+          </p>
+          <p style="margin: 0; color: var(--ink-secondary); font-size: 0.95rem;">
+            <strong>Executive Verdict:</strong>
+            <span class="badge badge-pass">MEASUREMENT GAIN: PASS</span>
+            Upgrading binary Bradley–Terry Team × Pitcher (<code>M0</code>) into a 4-outcome <strong>First-5-Innings
+            (Starter) + Late-Innings (Bullpen) Negative Binomial Score Generator</strong> (<code>M1</code>) cuts
+            out-of-sample log-loss cleanly across 8,801 games (<code>0.68031 → 0.67878</code>, <code>z = -2.15</code>,
+            <code>p = 0.016</code>), boosts latent starting-pitcher spread <code>2.6×</code>, removes bottom-of-the-9th
+            walk-off censoring, and recovers <strong>~71% of modern closing-market skill</strong> without seeing a
+            single odds quote, Statcast pitch metric, lineup, or weather forecast.
+            &nbsp;<span class="badge badge-block">CAPITAL DEPLOYMENT: DO NOT BET PURE LATENT SKILL</span>
+            Modern opening (<code>0.67441</code>) and closing (<code>0.67372</code>) lines still beat pure <code>M1</code>
+            decisively (<code>z ≈ +3.9</code>), leaving <code>-2.1%</code> to <code>-3.3%</code> flat ROI at retail
+            single-book prices and zero statistically reliable residual alpha beyond market odds
+            (<code>β_MIDAS = +0.045 ± 0.123</code>, <code>P(&gt;0) = 0.644</code>).
+          </p>
+        </div>
+
+        <div class="section-head">
+          <p class="section-kicker">1 · Why the Same MIDAS Recipe Transfers Across Domains</p>
+          <h2>From Frontier AI Evals to Major League Baseball</h2>
+          <p class="section-intro">
+            Every design bug we audit in AI benchmark evaluation—censoring, diluted attribution, nuisance environments,
+            corrupted upstream records, heterogeneous raters, and uncalibrated point decisions—shows up verbatim in
+            sports markets.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><code>midas-eval</code> Principle (AI Evals / Cognitive Modeling)</th>
+                <th>Exact Structural Analog in MLB Sports Markets</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Match likelihood to the physical DGP</strong></td>
+                <td>Replace binary win/loss Bradley–Terry (<code>M0</code>) with a 4-outcome Negative Binomial <strong>latent score generator</strong> (<code>M1</code>) separating Innings 1–5 (Starting Pitcher) from Late Innings (Bullpen).</td>
+              </tr>
+              <tr>
+                <td><strong>Eliminate censoring without collider bias</strong></td>
+                <td>Winning home teams skip the bottom of the 9th (~4.5% run truncation). Modeling <strong>Home Innings 6–8 vs. Away Innings 6–9</strong> with fixed half-inning exposure uncovers the true uncensored home run advantage (<code>+9.5%</code> F5, <code>+7.5%</code> Late).</td>
+              </tr>
+              <tr>
+                <td><strong>Coupled LKJ-Cholesky manifolds &amp; nuisance controls</strong></td>
+                <td>Jointly couple Team Offense and Team Bullpen/Defense (<code>ρ ≈ +0.72–0.76</code>) while isolating zero-sum ballpark run factors across 42 venues.</td>
+              </tr>
+              <tr>
+                <td><strong>Pre-fit integrity auditing &amp; zero ghost parameters</strong></td>
+                <td>Check schedule and pitcher-by-team bipartite connectedness; reject <code>15</code> doubleheader score mismatches and drop <code>164</code> opening + <code>771</code> closing corrupted single-book quotes; eliminate 1-season pitcher collinearity ridges.</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-judge temperature calibration (<code>Judge-BT</code>)</strong></td>
+                <td>Treat six US retail sportsbooks (<code>FanDuel</code>, <code>DraftKings</code>, <code>Bet365</code>, <code>BetMGM</code>, <code>Caesars</code>, <code>BetRivers</code>) as noisy judges with chronologically calibrated sharpness and cross-book dispersion.</td>
+              </tr>
+              <tr>
+                <td><strong>Posterior decision gating before deployment</strong></td>
+                <td>Gate actions on <code>P(EV &gt; 0 | data) ≥ 1 - α</code>, evaluate Closing Line Value (CLV), and quantify exact Monte Carlo drawdown capital requirements <em>before</em> risking capital.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">2 · Strict Chronological Walk-Forward (80 PyMC 6 + nutpie Fits · 0 Divergences)</p>
+          <h2>71% of Market Predictive Power From Scores Alone—and Why the Last 29% Kills ROI</h2>
+          <p class="section-intro">
+            Using <strong>2021</strong> (2,429 games) purely as warm-up and evaluating <strong>2022–2025</strong>
+            (8,801 score-verified games with both opening and closing multi-book lines) across <strong>40 chronological
+            rolling blocks</strong> (14-day cadence in April, 21-day May–September; 2-year strictly past lookback),
+            every single one of the 80 HMC/NUTS fits sampled with <strong>zero divergences</strong>.
+          </p>
+        </div>
+
+        <article class="feature-card">
+          <figure class="feature-figure">
+            <a href="assets/figures/fig10_mlb_midas_predictive_and_alpha.png">
+              <img src="assets/figures/fig10_mlb_midas_predictive_and_alpha.png" alt="Figure 10: Out-of-sample binary log-loss ladder across B0, M0, M1, Open Market, M2 Residual, Close Market, and M3 Judge-BT alongside the posterior density of incremental MIDAS alpha beta_MIDAS.">
+            </a>
+            <figcaption>
+              <strong>Figure 10:</strong> Panel A shows the chronological out-of-sample log-loss ladder across 2022–2025.
+              Separating F5 starters from late-inning bullpens (<code>M1: 0.67878</code>) beats classic win/loss
+              Bradley–Terry (<code>M0: 0.68031</code>, <code>z = -2.15</code>, <code>p = 0.016</code>) and recovers
+              <code>70.9%</code> of the closing market’s gain over base rate—while correlating <code>r = 0.645</code>
+              with closing Over/Under lines. Panel B shows the strict out-of-sample residual test (<code>M2</code>):
+              once sportsbook odds are already in the model, pure latent skill adds no reliable orthogonal alpha
+              (<code>β_MIDAS = +0.045 ± 0.123</code> vs. Open; <code>+0.060 ± 0.115</code> vs. Close).
+            </figcaption>
+          </figure>
+          <div class="feature-body">
+            <h3>Why Isolating Innings 1–5 Matters Physically</h3>
+            <p>
+              In a naive full-game run model, four innings of bullpen relief dilute starting-pitcher signal
+              (<code>σ_sp = 0.0535</code>). Splitting games into Innings 1–5 (Starter) and uncensored Late Innings
+              (Home 6–8 / Away 6–9) boosted estimated starting-pitcher spread <strong>2.6×</strong>
+              (<code>σ_sp = 0.1371</code>) and verified clean synthetic parameter recovery
+              (Spearman <code>0.855</code> offense, <code>0.775</code> bullpen, <code>0.801</code> starting pitcher,
+              <code>0.752</code> ballpark; <code>max R-hat = 1.013</code>, 0 divergences). Yet modern books price
+              Statcast pitch movement, live batting lineups, injuries, bullpen fatigue, and ballpark wind—that exact
+              <code>0.0050</code> log-loss moat separates good sports physics from profitable betting.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">3 · Decision Gating, Adverse Selection &amp; The $70k Capital Wall</p>
+          <h2>Where Edge Actually Migrated—and Why It Still Bites Back</h2>
+          <p class="section-intro">
+            Applying the exact grad-school posterior gate <code>P(EV &gt; 0 | data) ≥ 0.75</code> (and sweeping up to
+            <code>0.95</code>) across single-book closing lines, 6-book line shopping, and multi-book Judge-BT
+            calibration exposes four sharp lessons that transfer straight back to real-world model deployment.
+          </p>
+        </div>
+
+        <article class="feature-card">
+          <figure class="feature-figure">
+            <a href="assets/figures/fig11_mlb_midas_decision_gates_and_capital.png">
+              <img src="assets/figures/fig11_mlb_midas_decision_gates_and_capital.png" alt="Figure 11: Four-panel MLB-MIDAS betting evaluation showing realized ROI and CLV across execution tiers, posterior gate sweep with 95% adverse-selection cliff, chronological flat-unit P&L curves, and Monte Carlo capital requirements.">
+            </a>
+            <figcaption>
+              <strong>Figure 11:</strong> (A) Pure <code>M0</code>/<code>M1</code> lose <code>-2.1%</code> to
+              <code>-3.3%</code> flat ROI at single-book closing lines (CLV <code>-5.7%</code> to <code>-6.1%</code>),
+              whereas multi-book opening calibration turns positive. (B) Pushing the confidence gate to <code>95%</code>
+              triggers a brutal adverse-selection cliff (<code>-6.6%</code> to <code>-16.1%</code>). (C) Chronological
+              flat-unit P&amp;L shows pure open-consensus line shopping (zero <code>M1</code>) matching or beating
+              <code>M3</code>. (D) Monte Carlo drawdown math independently reproduces the grad-school <code>~$70k</code>
+              capital barrier (<code>$68,667</code> for <code>+6%</code> ROI at 250 bets/season; <code>$134,088</code>
+              at a modern <code>+2.5%</code> edge).
+            </figcaption>
+          </figure>
+        </article>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-meta">Lesson 1 · Winner’s Curse &amp; Omitted Variables</div>
+              <h3>Higher Confidence Can Mean Worse Losses</h3>
+              <p>
+                On MLB Over/Under totals (where weather, wind, and daily lineups dominate), raising <code>M1</code>’s
+                confidence gate from <code>0.75 → 0.90</code> worsened ROI monotonically
+                (<code>-6.92% → -7.95% → -8.95%</code>). Even in multi-book Judge-BT (Panel B), the <code>0.95</code>
+                gate crashed to <code>-16.1%</code> because extreme single-book outliers often reflect the
+                <em>sharpest</em> book reacting first to breaking injury news—not a stale soft quote.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">Lesson 2 · Honest Ablation</div>
+              <h3>Don’t Credit Your Model for Execution Alpha</h3>
+              <p>
+                <code>M2_MIDAS_OpenRes</code> and <code>M3_JudgeBT_Open</code> both posted positive CLV
+                (<code>+2.5%</code> to <code>+2.9%</code>) and flat ROI (<code>+1.8%</code> to <code>+5.2%</code>)
+                on best opening lines. Stripping <code>M1</code> out completely (<code>Pure_OpenCons</code> at gate
+                <code>0.85</code>) <em>improved</em> results to <code>+6.88%</code> ROI (<code>+37.0u</code>,
+                CLV <code>+5.67%</code>, <code>p = 0.053</code>)—proving the surviving edge was cross-book price
+                discovery, not latent skill.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">Lesson 3 · Non-Stationarity &amp; Market Tightening</div>
+              <h3>Books Closed 75% of the Window After 2023</h3>
+              <p>
+                Across the six tracked US books, median best-book opening vig jumped from <code>1.32%–1.40%</code>
+                (2022–2023) to <code>2.38%</code> (2024–2025), collapsing cross-book opening arbitrage from
+                <code>18.9%–21.6%</code> down to <code>4.3%–4.8%</code> and shrinking <code>Pure_OpenCons</code>
+                (<code>0.85</code> gate) volume from <code>189–239</code> bets/yr to just <code>53–56</code> bets/yr—even
+                before asynchronous posting delays and retail account limiting.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">Lesson 4 · Decision-Theoretic Capital Math</div>
+              <h3>Why Variance Still Demands $69k–$134k+</h3>
+              <p>
+                Monte Carlo drawdown simulations (10,000 seasons/cell at odds <code>2.05</code>, targeting
+                <code>$10k/yr</code> with <code>&lt;5%</code> risk of a <code>≥25%</code> drawdown) confirm the exact
+                grad-school memory: even a real <code>+6.0%</code> ROI at <code>250</code> bets/yr requires
+                <code>103</code> units (<strong><code>$68,667</code></strong>) and still finishes negative
+                <code>17.1%</code> of seasons. At a realistic modern <code>+2.5%</code> edge (<code>500</code>
+                bets/yr), safe bankroll climbs to <strong><code>$134,088</code></strong> with a <code>28.7%</code>
+                losing-year risk.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="note-box">
+          <strong>Reproducibility &amp; Data Boundaries:</strong> All model code
+          (<code>src/midas_eval/models/sports_midas.py</code>), unit tests (<code>tests/test_sports_midas.py</code>),
+          and the end-to-end runner (<code>scripts/run_mlb_market_midas.py</code>) live under Apache-2.0 in
+          <a href="https://github.com/kupitzc/midas-eval"><code>kupitzc/midas-eval</code></a>. Raw MLB Stats API
+          schedules and SportsBookReview historical odds are excluded via <code>.gitignore</code> and fetched locally
+          from their respective upstream sources under upstream terms (see
+          <a href="https://github.com/kupitzc/midas-eval/blob/main/DATA_PROVENANCE.md"><code>DATA_PROVENANCE.md</code></a>).
+        </div>
+
+        <div class="cta-row" style="margin-top: 24px; margin-bottom: 0;">
+          <a class="btn" href="index.html">← Back to Overview</a>
+          <a class="btn" href="sample-dossier.html">Inspect AI Release-Decision Dossier</a>
+          <a class="btn btn-primary" href="https://github.com/kupitzc/midas-eval/blob/main/docs/POST_03_MLB_MARKET_MIDAS.md">Read Full Technical Post (GitHub)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Colin N. Kupitz, Ph.D. · Reno, NV</span>
+      <span>Static HTML · Zero tracking cookies · Open-source core under Apache-2.0</span>
+    </div>
+  </footer>
+
+</body>
+</html>
