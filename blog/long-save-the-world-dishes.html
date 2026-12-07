@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Want to Save the World (There Are Also Dishes) (The Long Take) — Honestly Auditing Modern Society</title>
+<meta name="description" content="A crisp, standalone ~33-minute pocket philosophy unifying the early themes of the series (peaches, crushed tomatoes, 8 loaves of bread, the Free Will Goblin, non-NPCs, win conditions, walk-away money, Wheatley, and knowing when to fold the card) into one sitting.">
+<meta property="og:title" content="I Want to Save the World (There Are Also Dishes) (The Long Take) — Honestly Auditing Modern Society">
+<meta property="og:description" content="A crisp, standalone ~33-minute pocket philosophy unifying the early themes of the series (peaches, crushed tomatoes, 8 loaves of bread, the Free Will Goblin, non-NPCs, win conditions, walk-away money, Wheatley, and knowing when to fold the card) into one sitting.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/long-save-the-world-dishes.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/long-save-the-world-dishes.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --long-accent: #2f4858;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Book navigation">
+    <h3 class="long-heading">Chapters &amp; Sections</h3>
+    <div class="toc">
+<ul>
+<li><a href="#prologue-that-funny-feeling-at-the-kitchen-sink">Prologue: That Funny Feeling at the Kitchen Sink</a></li>
+<li><a href="#part-i-maps-meaning-and-dishes">Part I · Maps, Meaning, and Dishes</a><ul>
+<li><a href="#1-being-alive-is-the-point-let-the-peach-be-delicious">1. Being Alive Is the Point (Let the Peach Be Delicious)</a></li>
+<li><a href="#2-nobody-gets-the-whole-map-put-down-the-tomatoes">2. Nobody Gets the Whole Map (Put Down the Tomatoes)</a></li>
+<li><a href="#3-the-nearest-possible-good-dont-spend-the-same-land-twice">3. The Nearest Possible Good (Don’t Spend the Same Land Twice)</a></li>
+</ul>
+</li>
+<li><a href="#part-ii-other-people-games-and-power">Part II · Other People, Games, and Power</a><ul>
+<li><a href="#4-the-free-will-goblin-and-why-you-are-also-someone">4. The Free Will Goblin (And Why You Are Also Someone)</a></li>
+<li><a href="#5-other-people-are-not-npcs-and-gold-is-a-verb">5. Other People Are Not NPCs (And “Gold” Is a Verb)</a></li>
+<li><a href="#6-inspect-the-win-condition-and-use-your-fucking-blinker">6. Inspect the Win Condition (And Use Your Fucking Blinker)</a></li>
+<li><a href="#7-money-is-stored-choice-and-power-needs-to-hear-no">7. Money Is Stored Choice (And Power Needs to Hear “No”)</a></li>
+</ul>
+</li>
+<li><a href="#part-iii-machines-collisions-and-putting-the-bucket-down">Part III · Machines, Collisions, and Putting the Bucket Down</a><ul>
+<li><a href="#8-do-not-give-wheatley-root-access">8. Do Not Give Wheatley Root Access</a></li>
+<li><a href="#9-when-good-things-collide-knowing-when-to-fold-the-card">9. When Good Things Collide (Knowing When to Fold the Card)</a></li>
+<li><a href="#epilogue-politely-with-permission">Epilogue: Politely, With Permission</a></li>
+<li><a href="#the-back-pocket-card-six-questions-for-an-actual-tuesday">The Back-Pocket Card (Six Questions for an Actual Tuesday)</a></li>
+<li><a href="#intellectual-neighbors-real-sources">Intellectual Neighbors &amp; Real Sources</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3 class="long-heading">All 4 Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="long-active">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3>The 14-Part Blog</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">11. Come Together</a></li>
+<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1>I Want to Save the World (There Are Also Dishes)</h1>
+    <h2 style="margin-top:0.2rem;font-weight:normal;color:var(--muted);font-size:1.22rem;">A Pocket Philosophy for Living Well, Noticing What Your Maps Leave Out, and Not Becoming the Villain</h2>
+    <div class="long-take-banner">
+  <div class="lt-badge">Long Take · Complete Pocket Book (9 Chapters)</div>
+  <div class="lt-meta">~7,682 words (~33 min)</div>
+  <p style="margin:0;"><strong>What this is:</strong> A standalone ~33-minute pocket book written before the series split into fourteen separate blog essays. It pulls together the core Act I–III ideas—peaches, maps, dishes, goblins, win conditions, walk-away money, Wheatley, and hard trade-offs—in one continuous sweep, including several favorite stories (like crushed tomatoes in aisle four and knowing when to fold the card) that aren't in the shorter blog posts. For the focused bandwidth-and-leverage essay, see <a href="03-save-the-world-dishes-first.html">Part 3</a>.</p>
+  <div class="lt-actions">
+    <a class="lt-btn" href="03-save-the-world-dishes-first.html">&larr; Read the Punchy Blog Version (Part 3: Save the World / Dishes First)</a>
+    <a class="lt-btn" href="index.html#long-takes">All Long Takes &amp; Series Index</a>
+  </div>
+</div>
+    <h2 id="prologue-that-funny-feeling-at-the-kitchen-sink">Prologue: That Funny Feeling at the Kitchen Sink</h2>
+<p>I want to save the world. I would also like to eat this yogurt.</p>
+<p>There is one spoon left in the drawer, and somebody has put it back with a fossilized thumbprint of peanut butter hardened into the bowl. It is an insultingly small jurisdiction in which to discover the limits of my personal power.</p>
+<p>I could use a fork. There is a certain strain of philosophical inquiry that would spend forty minutes proving whether yogurt can, in principle, be eaten with a fork. It can. The person walking into the kitchen behind me would still find the dirty spoon. Instead, I turn on the tap. Hot water comes straight out of the wall—an absurdly intricate miracle of civil engineering, taxation, and plumbers who actually showed up—and runs over my hand while the peanut butter softens.</p>
+<p>While I stand there, a guitar solo kicks in on the speaker behind me, and for roughly four seconds I am the happiest mammal ever to occupy this particular square of linoleum. What a piece of dumb luck that the universe contains electric guitars. What an even weirder turn of events that it contains ears. I would like more people to get four seconds like that. I would like the person standing in another kitchen tonight, doing mental math about whether to eat enough now or stretch the groceries to Friday, to get a turn worrying about truly vital questions—like whether a guitarist has earned one more solo. (I have a firm position on this: give the bastard the solo.)</p>
+<p>If you’ve ever watched Bo Burnham’s <em>Inside</em>, you know the exact modern itch I’m talking about. You sit alone in a room bathed in screen light, watching ten thousand global crises scroll past before lunch, swinging wildly between <em>“I have to fix everything right now”</em> and <em>“actually, maybe I should just lie flat on the floor and sing a devastatingly catchy song about the collapse of civilization.”</em> It’s <em>that funny feeling</em>: the gap between a brain large enough to register the suffering of eight billion strangers and a body that still needs a nap, rent money, and a clean spoon.</p>
+<p>There is a trap waiting on either side of the sink.</p>
+<p>On one side stands the guy who is far too busy saving humanity to wash the spoon he’s about to leave for the next person. On the other stands a lifetime of immaculate cutlery in a town where half the kitchens had their water shut off last Tuesday. If your personal philosophy only knows how to handle one of those problems, you need better gear. A sponge is magnificent technology for peanut butter. For shut-off water, you’re going to need neighbors, a budget, a working microphone at a council meeting, and occasionally the nerve to take a power away from someone who enjoys having it.</p>
+<p>And you still have to eat breakfast.</p>
+<p>This is a short book, by design. It is not a theory of everything. (Anyone handing you a “theory of everything” in paperback should immediately have their pockets checked.) It’s a handful of practical tools borrowed from cognitive science, ethics, economics, video games, and a lot of dumb mistakes—built around one stubborn, completely unglamorous ambition: <strong>make it genuinely better to be alive, leave other people more real room to steer their own lives, and stay bearable to live with while you’re doing it.</strong></p>
+<p>The peanut butter finally lets go. I dry the spoon on a corner of the towel, peel back the foil, and lick the yogurt off the lid like a civilized adult. The song is still going. Pull up a chair.</p>
+<hr />
+<h1 id="part-i-maps-meaning-and-dishes">Part I · Maps, Meaning, and Dishes</h1>
+<h2 id="1-being-alive-is-the-point-let-the-peach-be-delicious">1. Being Alive Is the Point (Let the Peach Be Delicious)</h2>
+<p>Think about what it takes to put a single ripe peach in your hand. Someone grafted a tree, dug an irrigation line, drove a truck overnight, maintained a highway, and agreed with millions of strangers on what a red octagonal sign means. Downstream of all that logistics and genius, you stand over the sink and take a bite. Juice runs straight down your forearm. You have half a second to decide whether you are the kind of dignified adult who licks an elbow.</p>
+<p>Where, exactly, did the whole civilization-scale enterprise succeed?</p>
+<p>You could point to the grower getting paid. That matters. You could point to GDP ticking upward by a fraction of a cent. Sure. I’d like to put in a word for the ridiculous moment at the sink. <em>Something happened to someone.</em> There was the actual taste of a particular peach, experienced from the inside of a particular life. All that complicated human machinery existed to deliver something for which it was worth building machinery in the first place.</p>
+<p>That’s the floor under everything in this book: <strong>experiences matter, and the beings having them count.</strong> No laboratory instrument can weigh the peach and read off a moral obligation. Physics can explain photons and sugar molecules; statistics can help get the fruit into the right truck. Neither supplies the <em>ought</em>. We start here simply because pain actually hurts the person feeling it, joy is genuinely good to have, and there is no defensible excuse for pretending my own interior life is the only real one in the room.</p>
+<p>Wait—before this turns into a spreadsheet for maximizing happy brain chemicals, notice what joy actually requires.</p>
+<p>Suppose you have two fun afternoons. On Saturday you spend three hours playing a game on the couch with your sister. On Sunday you spend three hours glued to a feed on your phone that quietly buried the text from your sister asking if you wanted to hang out, because an optimization engine noticed that people who leave the app come back less often tomorrow. Suppose your mood-tracker scores both afternoons 8 out of 10. Are they the same afternoon?</p>
+<p>Not remotely. One contained a choice that was actually yours. The other was engineered to keep you from noticing you had one.</p>
+<p>That’s why pleasure alone isn’t enough—we also care about <strong>agency</strong>: the practical room a person has to notice what’s going on, choose, refuse, screw up, recover, and build a life they recognize as theirs. (And let’s put a hard safety rail right beside that word: <em>agency is a good to protect where it exists, never an entrance exam for deserving care.</em> A newborn asleep on your shoulder can’t negotiate a lease or optimize a portfolio. Keeping the hallway light out of her eyes isn’t an investment in her future executive function. Let the kindness stop right there, in the quiet patch of dark.)</p>
+<p>Now let’s talk about the part almost every self-improvement book ruins: <strong>joy needs no business case.</strong></p>
+<p>Airbourne is the best rock band on earth. My evidence is the exact sound an innocent saucepan makes when you hit the rim on the downbeat with a wooden spoon while <em>“No Way but the Hard Way”</em> is rattling the kitchen cabinets. If you rank rock bands differently, I can assure you the State takes zero interest in our dispute. A great loud guitar hits somewhere just above the knees—there is a glorious two-second window where your feet completely understand the argument while your prefrontal cortex is still waiting for the meeting minutes.</p>
+<p>Books about “optimizing your life” have done terrible things to joy. Music gets a hall pass if it aids <em>emotional regulation</em>. Games are acceptable if they build <em>transferable strategic skills</em>. Two consenting adults having a genuinely great time in bed must apparently be running some kind of <em>relational resilience protocol</em>. Follow that logic to its finish line and you get a nation of superbly regulated, hyper-optimized adults who never get to spend an hour enjoying the thing they’ve been maintaining themselves for.</p>
+<p>Think about Chappell Roan’s <em>Pink Pony Club</em>—a kid discovering who she can become under stage lights in a way she never could standing still in her parents’ kitchen. Or a Friday night of Jackbox party games where five articulate adults lose the ability to breathe laughing at a duck that looks like it was drawn with a wet potato. Or <em>Everything Everywhere All at Once</em>, where after a thousand frantic multiverse lives, the entire emotional core of the movie collapses onto two silent rocks sitting side by side—and Waymond’s “useless” kindness turns out to be the only move in the room that actually reaches anyone.</p>
+<p>We’re going to talk about maps, measurement, power, and institutions in a minute. Before any of that: let the peach be delicious. Let the potato-duck be funny. If your grand plan to improve the world has no room for a dented saucepan and a loud song on a Tuesday night, throw out the plan and keep the song.</p>
+<hr />
+<h2 id="2-nobody-gets-the-whole-map-put-down-the-tomatoes">2. Nobody Gets the Whole Map (Put Down the Tomatoes)</h2>
+<p>In <em>The Hitchhiker’s Guide to the Galaxy</em>, a supercomputer thinks for seven and a half million years and announces that the answer to life, the universe, and everything is <strong>42</strong>. Nobody knows what to do with it because nobody was clear on the question.</p>
+<p>Most real-world disasters look less like supervillains and more like 42.</p>
+<p>Consider the innocent word <em>available</em>. On Thursday afternoon, a neighbor tells someone organizing a community art show that he might be able to lend them his display stands. At the planning meeting, somebody writes <code>stands available</code> in the notes. The volunteer printing signs counts the stands, formats forty gorgeous labels, and checks the task off her list. On Saturday morning, forty labels meet a hatchback into which the display stands physically do not fit—assuming anyone had called the neighbor to unlock his garage six miles away. The stands are still, technically, <em>available</em>.</p>
+<p>Nobody lied. Something big and messy went in, something short and tidy came out, and the exact piece that mattered for the next person’s decision fell on the floor.</p>
+<p>Call that <strong>compression</strong>. A subway map lies cheerfully about actual street distances so you can tell which line crosses the river. A health bar in a video game shrinks a thousand lines of damage math into a glowing red strip so you know to duck behind a crate. Compression is how finite brains survive an infinite world. The problem isn’t that our maps leave things out—every map leaves things out. The problem is when we forget what got dropped and hand the map to somebody who gets burned by the missing piece.</p>
+<p>The fix isn’t writing a forty-page transcript of every conversation. The fix is four extra words: <em>“Loan offered; transport unresolved.”</em></p>
+<p><strong>Label the loss.</strong></p>
+<p>In my Ph.D. dissertation in cognitive sciences, I built hierarchical Bayesian diffusion models of people doing fast decision tasks—press one button if the screen changed, another if it didn’t. The computer logs two tidy numbers: did they get it right, and how long did it take? Suppose two people both score 80% accuracy. Same headline score. Completely different realities underneath. Person A extracts signal fast and pulls the trigger early; Person B gathers weaker signal slowly and waits until she’s dead sure. Now suppose Person A gets faster after training—great, unless her errors quietly climb because she didn’t get sharper, she just got trigger-happy.</p>
+<p>If all you keep is the headline average, every intervention turns into guesswork with a stopwatch.</p>
+<p>Worse: averages pull a classic magic trick. A manager announces a new workflow “saves the team two hours a week.” Arithmetically true—four people saved three hours each, and one coordinator quietly absorbed ten hours of brand-new administrative hell. The average received the trophy; an actual human being received the work. You don’t need Bayesian statistics to catch that trick. You just have to refuse to let a tidy summary erase who is holding the bag.</p>
+<p>And here’s the personal version of labeling the loss, which will save you from half the dumbest fights of your adult life: <strong>separate the witness from the interpreter.</strong></p>
+<p>Suppose a coworker sends a three-word email: <em>“Fine from my end.”</em> Your stomach drops. Within four minutes you’ve drafted twelve paragraphs combining forensic evidence, moral clarity, and a closing sentence that looks polite while concealing a shiv. Step away and toast some bread. Two completely separate things just happened:
+1. <strong>What you observed:</strong> Three words arrived; your stomach tightened.
+2. <strong>What you inferred:</strong> They don’t care, they’re blowing off the safety check, and nobody around here respects your time.</p>
+<p>You can ask one boring, concrete question before launching the shiv: <em>“Does ‘fine’ cover the safety check, or just the invoice?”</em> Half the time the answer is, <em>“Oh hell—just the invoice, I didn’t know the green box meant overall approval.”</em> Now you still have a real bug in the approval form to fix, without turning a coworker into an enemy over a story you wrote in your own head.</p>
+<p>The same discipline protects private meaning without letting it hijack reality. Imagine you’re missing someone you lost, your hand is on a can of crushed tomatoes in aisle four, and their favorite song comes over the store speakers. That moment hits hard. For the rest of your life, nobody gets to walk up and ruin that memory by explaining how grocery-store playlists work. The feeling is yours.</p>
+<p><strong>Now: if you are about to march home and tell your brother that the song proves what your mother would have wanted done with her house, put down the tomatoes.</strong></p>
+<p>A moment can be deeply true as a human experience, rich as a metaphor, and completely uninformative about why the overhead speakers played Fleetwood Mac. Keeping those categories separate isn’t cold—it’s how you keep your feet on the ground without killing your heart.</p>
+<hr />
+<h2 id="3-the-nearest-possible-good-dont-spend-the-same-land-twice">3. The Nearest Possible Good (Don’t Spend the Same Land Twice)</h2>
+<p>You draw an opening hand of seven cards in <em>Magic: The Gathering</em>. Sitting right in the middle is an absurdly gorgeous, terrifying dragon that wins the game on contact. You look at its mana cost. Then you look at the two lands on your side of the table. For the next several turns, your terrifying dragon is a very nice rectangle of cardboard.</p>
+<p>Beginners love planning glorious five-card combos while accidentally paying with the same two lands three times. Roughly 90% of grand save-the-world speeches—and 95% of Sunday-night life overhauls—make the exact same mistake.</p>
+<p><em>South Park</em> nailed this twenty-five years ago with the Underpants Gnomes. Their pitch deck is immaculate:
+- <strong>Phase 1:</strong> Collect underpants.
+- <strong>Phase 2:</strong> <code>???</code>
+- <strong>Phase 3:</strong> Profit!</p>
+<p>Almost every inspiring TED Talk about fixing society, and almost every guilt-soaked 2:00 a.m. promise to become a totally new human by Monday, is pure Underpants Gnomes. <em>Phase 1: Care intensely. Phase 2: <code>???</code> Phase 3: Utopia!</em> The moment someone raises a hand and asks who has the key to the community hall, or where the Tuesday payroll comes from, somebody delivers a solemn sermon about <em>vision</em>.</p>
+<p>Here is the antidote: <strong>the Nearest Possible Good.</strong></p>
+<ul>
+<li><strong>Near</strong> means there is an actual chain of moves from where your feet are standing right now—not from where you wish you stood if you were a billionaire, a senator, or someone who had slept nine hours.</li>
+<li><strong>Possible</strong> means you counted the real lands on the table: your time, your money, your energy, who holds authority, and what other people are allowed to say no to.</li>
+<li><strong>Good</strong> means it actually leaves real lives—yours included—with more breathing room, dignity, or joy, rather than just letting you feel impressive.</li>
+</ul>
+<p>Watch it work on an ordinary Wednesday night. You volunteer at a neighborhood supper and notice eight unopened loaves of bread left over.
+- <strong>Signal:</strong> Eight loaves left.
+- <strong>Naive compression:</strong> Write <em>“too much bread”</em> in the logbook and cut next week’s order by eight.
+- <strong>Better question:</strong> Wait—a teenager stacking chairs mentions the serving table actually <em>ran out</em> of bread halfway through dinner until someone found the second crate hidden behind the coats at 7:40.
+- <strong>Labeled loss:</strong> <em>“Eight left; second crate hidden until 7:40; unknown how many people went without.”</em>
+- <strong>Nearest Possible Good:</strong> Next week, put both crates by the serving line and write the time the second crate opens. Cost: sixty seconds and two square feet of floor.
+- <strong>Update:</strong> Next Wednesday, one loaf is left, latecomers get bread, and the cook says, <em>“Hey, the exact same thing happens with the vegetarian trays.”</em></p>
+<p>No manifesto required. Just: <strong>notice → compress honestly → label what’s missing → make a real move → watch what actually happens → update.</strong></p>
+<p>Two traps ruin the word <em>nearest</em>. The first is calling whatever feels comfortable <em>nearest</em>—re-alphabetizing your spice rack for the third time has a very short path from the couch and leaves the actual problem untouched. The second is mistaking useless friction for noble grind. There <em>is</em> a real hard way in life: learning where the notes live on a fretless bass takes hours of stubborn, humbling practice in your hands. Carrying music stands up three flights of stairs because the building’s elevator has been broken since September builds zero musical skill. Don’t glorify broken elevators when what you actually need is a wrench.</p>
+<p>And sometimes, the nearest possible good is simply admitting that tonight’s hand is tapped out, putting the dragon back in the deck, and going to bed so tomorrow’s player has lands to spend.</p>
+<hr />
+<h1 id="part-ii-other-people-games-and-power">Part II · Other People, Games, and Power</h1>
+<h2 id="4-the-free-will-goblin-and-why-you-are-also-someone">4. The Free Will Goblin (And Why You Are Also Someone)</h2>
+<p>The creature who taped a sticky note to the front door last night saying <strong>TAKE LUNCH</strong> is clearly rooting for you. The creature standing groggily at the front door at 7:45 a.m. would genuinely like to know <em>what</em> lunch. And the third creature halfway down the block can now see the lunch, in crisp high definition, sitting untouched on the middle shelf of the fridge.</p>
+<p>All three of these idiots share your legal name.</p>
+<p>I call the part of this chaotic committee that can still surprise me <strong>the Free Will Goblin</strong>. He is responsible for some of my best jokes and most of the coffee stains. He’s the little pocket of local discretion inside a mammal assembled out of habits, sleep deprivation, childhood memory, gut bacteria, affection, and an urgent biological need for a sandwich.</p>
+<p>Philosophers have spent two thousand years arguing about whether the Big Bang already locked in what I would do at the fridge. Fascinating debate; zero impact on tomorrow morning. What changes tomorrow morning is putting the lunch bag next to my keys tonight. Yes, that move had causes too—one of those causes was <em>me</em>, noticing how my own brain behaves before caffeine and rigging the room in my favor. Good self-knowledge isn’t conquering your nature with sheer willpower. It’s building a sensible habitat for your goblin—a few hooks by the door, a few honest alarms, and at least one cupboard where there may occasionally be glitter.</p>
+<p>Speaking of goblins, let’s talk about <strong>Chidi Anagonye</strong> in <em>The Good Place</em>. Chidi is a brilliant, deeply sincere moral philosopher who wants so badly to make the ethically optimal choice that everyone at the next table ages into dust before he picks a muffin. That’s the comedy of a good impulse executed with catastrophic thoroughness. Caring deeply about getting things right is noble—until your endless deliberation turns into a tax paid by everyone waiting to eat with you. Virtue isn’t a doctoral seminar inside your skull; it’s a <strong>reliable move under pressure</strong>. Knowing when you’ve thought enough about the muffin is an underrated moral achievement.</p>
+<p>So is learning to use the magic word <strong><em>if</em></strong>.</p>
+<p>Suppose a coworker keeps an immaculate notebook of every commitment, date, and follow-up. Someone watches her and says, <em>“Man, I wish I had your memory.”</em> She looks down at the notebook sitting squarely between them—a fairly loud clue about where her memory lives. Next week, a new boss decides “real focus” means banning notebooks and screens from meetings. Suddenly her working system vanishes, and two days later the drop in follow-through gets filed under <em>her</em> name as a personal flaw.</p>
+<p>There is a quiet cruelty in systems that force people to fail without their tools just to prove they needed them. Saying <em>“I can run this smoothly <strong>if</strong> the specs come in writing”</em> isn’t an excuse—it’s an accurate operational map. It stops pretending competence is a solo magic trick and puts the real conditions on the table.</p>
+<p>And here is the rule high-empathy people break most often: <strong>you are also someone.</strong></p>
+<p>Your Tuesday night, your paycheck, your sleep, your joints, and your frankly ridiculous hobbies carry the exact same moral weight you gladly hand to strangers. <em>“First we save the world, then we eat lunch”</em> has a fatal scheduling bug. If your moral calculator counts everybody’s exhaustion except the person doing the math, your calculator is broken.</p>
+<p>Pay special attention to the difference between <strong>free hours</strong> and <strong>on-call hours</strong>. An evening where you can read on the couch as long as you stay within earshot of a ringing phone or a waking toddler is <em>not</em> the same evening as two uninterrupted hours where nobody can tap on the glass. You don’t have to earn rest by proving it makes you more productive tomorrow. Playing three mediocre rounds of a video game with a friend, or staring quietly at the ceiling after a brutal shift, is a completely valid use of being alive. You are allowed to eat lunch before the world is saved.</p>
+<hr />
+<h2 id="5-other-people-are-not-npcs-and-gold-is-a-verb">5. Other People Are Not NPCs (And “Gold” Is a Verb)</h2>
+<p>Walk up to a shopkeeper in an RPG and they repeat the exact same twelve-word dialogue line until the heat death of the universe. That’s great game design; it’s a terrible way to treat the seventh stranger in a row who asks you where the bathroom is.</p>
+<p>From your side, it’s a fresh and moderately urgent personal quest. From the employee’s side, you are Mammal #7 emitting the bathroom prompt. Both of you could be forgiven for suspecting the other was lazily written. Both of you are going home tonight into a messy, vivid, private evening the other person cannot see.</p>
+<p><strong>Everybody gets an inside.</strong></p>
+<p>And here’s why the classic Golden Rule (<em>“treat others how you want to be treated”</em>) needs a small firmware update: I might love being introduced to twelve strangers at a party; you might view that exact favor as compelling legal justification for climbing out the bathroom window. Treating you well means finding out which one of us is currently eyeing the window.</p>
+<p>Picture inviting two friends over for dinner. One walks straight through the front door. The other uses a wheelchair and has to be carried up four concrete steps by two strong friends. Everyone laughs, the pasta is great, nobody complains. Now move the exact same dinner to a room with a ramp she can roll up on her own. Same pasta, same jokes, same people. What does she have in the second room that she didn’t have in the first?</p>
+<p>Among other things, <strong>she can leave before dessert without organizing a small military operation.</strong></p>
+<p>That difference is real even on the great nights when she stays for dessert. It’s doubly real on the lousy night when someone makes a cruel joke and the two strong guys are the ones laughing. One of the finest gifts we ever give another person is a freedom they never actually have to cash in.</p>
+<p>Now try this one on your own ego. Suppose a close friend needs a place to stay. You’ve got a spare room, clean sheets, and a genuinely thoughtful plan—you’ve even figured out a clever tension-rod curtain to give her privacy. You lay the whole thing out. She listens warmly and says, <em>“I really appreciate it, honestly—but I need to stay closer to my kids’ school.”</em></p>
+<p>For one hideous second, <strong>you can feel that curtain inside you demanding to be installed.</strong></p>
+<p>Watch that second closely. You could lower your voice, explain how lucky she is to have this setup, and gently guilt her into your brilliant plan. Or you can take a breath, respect that the future is hers, and say, <em>“Makes total sense—want my spare moving boxes?”</em> Maybe she says no to the boxes too. Maybe she takes them and you spend Saturday packing her books in an order that drives you nuts because she wants the funny short one next to the scary one. That night, if someone asks whether you fixed her housing situation, the honest answer is: <em>she fixed it, and I brought boxes.</em> There was room for you in the story after all.</p>
+<p>I used to summarize this to myself in one stubborn line: <strong>Gold isn’t what you are—Gold is what you do with what you can see.</strong> I deeply distrust any moral framework that lets you wrap up by noon once you’ve confirmed you belong to the Good People club. A verb needs a real recipient.</p>
+<p>Take a wealthy donor who gifts an expensive ceramic kiln to a tiny community art center—and makes sure his name is huge on the plaque. Vanity aside, the students can actually fire pots without driving across town. Now take a saintly, totally ego-free donor who drops off the exact same kiln without asking if the building’s electrical wiring can handle the voltage, leaving the staff paying storage fees for a giant metal paperweight. <strong>Asking about the voltage before buying the gift is a shockingly intimate act of respect.</strong></p>
+<p>And when you inevitably screw up—because everyone screws up—remember <strong><em>Helldivers 2</em> repair</strong>.</p>
+<p>If you’ve played <em>Helldivers 2</em>, you know the exact spiritual experience of trying to help your squad and accidentally calling a 500-kilogram orbital airstrike directly onto your best friend’s head. Your friend, currently scattered across three zip codes, does not care about your pure heart. Good repair has four concrete steps:
+1. Reinforce them immediately.
+2. Give them room to grab their gear back.
+3. Own the exact dumb button you pressed—no passive-voice <em>“mistakes were made near the stratagem beacon.”</em>
+4. Call out the warning <em>before</em> the sky turns orange next time.</p>
+<p>When they land, they are probably going to deliver a wildly unfair assessment of your intelligence over voice chat. Laugh if it’s funny. Real repair changes what happens in the next match; fake repair just begs the person you flattened to reassure you that you’re still a great teammate.</p>
+<hr />
+<h2 id="6-inspect-the-win-condition-and-use-your-fucking-blinker">6. Inspect the Win Condition (And Use Your Fucking Blinker)</h2>
+<p>In the puzzle game <em>Baba Is You</em>, the rules of the universe are literally printed on blocks lying on the floor: <code>WALL IS STOP</code>. <code>ROCK IS PUSH</code>. For the first five minutes you play like a normal person, bouncing helplessly off walls. Then comes the electric moment you realize you can walk around the block, shove the word <code>STOP</code> out of the sentence, and stroll straight through the wall.</p>
+<p>I want to bottle that exact moment and hand it out in high school civics.</p>
+<p>Because most grown-up frustration comes from yelling at individuals inside a room where <strong>the blocks on the floor are spelling out a terrible win condition.</strong></p>
+<p><em>South Park</em>—when it’s at its sharpest—works like a crude, merciless societal audit. It strips away the inspiring corporate press release and points straight at what the game actually pays out for. Take a city that hires a private contractor to maintain apartment elevators, and writes a contract rewarding <strong>fast response time</strong>—defined as how quickly a technician acknowledges a call and opens a work order. On the quarterly dashboard, response time is 99% green. Upstairs on the sixth floor, a resident with a walker has been trapped for four days because keeping replacement parts in stock costs the contractor money and parts require separate approval.</p>
+<p>Notice the trap: you don’t need a single cartoon villain in that story. The procurement manager gets praised for a cheap contract. The contractor hits every SLA bonus. The technician clears ten tickets by lunch. Nobody had to wake up twisting a mustache to leave someone stranded on the sixth floor. <strong>Before you spend three hours debating whether everyone in the building is evil, inspect the win condition.</strong></p>
+<p>This is also how metrics quietly eat missions alive. Take Wells Fargo’s infamous fake-accounts scandal (documented in the 2016 CFPB consent order): pay employees based on how many accounts get opened without protecting whether the customer actually said <em>yes</em>, and watch the account counter soar right off a cliff. Or take a real landmark study by Ziad Obermeyer and colleagues in <em>Science</em> (2019): a widely used healthcare risk algorithm systematically under-referred Black patients for extra care—not because someone typed <code>race</code> into the code, but because the model was trained to predict <em>healthcare spending</em> as a proxy for <em>illness</em>. Because unequal access meant Black patients generated lower spending at the same level of sickness, an accurate spending predictor quietly misallocated care.</p>
+<p>A chess club creates an Elo rating to match strangers for a fun Tuesday game—great tool. Five minutes later someone ties teaching stipends to Elo, and suddenly players stop trying weird, joyful openings because a number now pays their rent.</p>
+<p>Whenever someone waves a gleaming KPI dashboard in your face, ask one two-part question:</p>
+<blockquote>
+<p><strong>If this number went up while the actual mission got worse, how would anyone know—and who has the power to pull the brake?</strong></p>
+</blockquote>
+<p>Two halves: <strong>evidence</strong> and <strong>authority</strong>. A wall of gorgeous charts means nothing if the person who sees the brick wall isn’t allowed to touch the steering wheel.</p>
+<p>Which brings us to a universal rule of civilization that works equally well on I-80 and at city hall: <strong>check your blind spots, and use your fucking blinker.</strong> On the highway, a blinker doesn’t give you ownership of the lane—it signals your move early enough for the person beside you to respond before steel meets steel. In institutions, announcing a major change via glossy newsletter <em>after</em> the budget is already signed is the civic equivalent of flipping your turn signal halfway across the divider. An astonishing percentage of “public consultation” happens halfway through the turn.</p>
+<p>In <em>Baba Is You</em>, shoving a rule block is pure joy. In real life, somebody is usually standing on top of the word <code>STOP</code> collecting rent—so you’re going to need to know who holds the leverage to move them.</p>
+<hr />
+<h2 id="7-money-is-stored-choice-and-power-needs-to-hear-no">7. Money Is Stored Choice (And Power Needs to Hear “No”)</h2>
+<p>Put a crisp hundred-dollar bill in an envelope. Nothing printed on the cotton tells you whether it’s a great dinner with friends, two days of breathing room, an Uber away from a miserable shift, or pocket lint to someone whose accountant handles their groceries. Money is <strong>stored choice</strong>—a claim on future cooperation that lets you keep options open until you need them.</p>
+<p>And the most transformative money in a human life isn’t yacht money. It’s <strong>walk-away money</strong>.</p>
+<p>Two equally skilled workers sit in the exact same room with the exact same boss. Worker A has three months of rent in a checking account. Worker B needs tonight’s tips to make rent Friday. Worker A might never spend a dime of that cushion—yet <em>both</em> people in the room know she can walk out if the terms start stinking. Having a floor underneath your feet changes every negotiation before you open your mouth.</p>
+<p>That’s why philosophers like Philip Pettit separate <em>not currently being messed with</em> from <strong>actual freedom</strong>. Picture a hotel where the front door locks from the outside at nine, and only the desk clerk has the key. Suppose tonight’s clerk is an absolute sweetheart—she opens the door every single time you ask, with a warm smile and a mint. Are you free?</p>
+<p>Not quite. Because you still have to keep one eye on her mood before complaining that your sink leaks. You laugh a little harder at her terrible jokes. And next Tuesday, she goes on vacation and hands the key to her cousin, who enjoys making people wait. <strong>Living well at someone else’s whim isn’t freedom.</strong> A good friend opens the door; a good institution puts a handle on the inside.</p>
+<p>Look at how quietly power hides in everyday calendars. A retail manager cancels Elena’s Thursday morning shift at 8:00 a.m. because a delivery truck got delayed. On the store’s spreadsheet, an empty cell just saved $110 in payroll. On Elena’s side of the phone, she already traded favors with a neighbor for school pickup, arranged a ride, and packed lunch—none of which magically refunds itself when the shift vanishes. The store didn’t just buy the hours it used; it grabbed a free call option on her whole week. Try asking a landlord to hold an apartment for you all month while you only pay rent on the nights you feel like sleeping there—landlords grasp the economics of reserved capacity in about three seconds flat.</p>
+<p>So when things need changing beyond your own kitchen sink, how does change actually happen?</p>
+<p>First, watch out for <strong><em>Rocket League</em> ball-chasing</strong>. In <em>Rocket League</em> (soccer played by rocket-powered cars), three teammates can all spot that the ball is the most important object in the stadium, smash boost straight toward it from three angles, collide in midair, and watch the ball dribble gently into their own completely empty goal. Activism, startups, and family meetings do this constantly: everybody wants to hold the microphone or make the grand speech, while nobody rotates back to read the budget or cover the boring logistics.</p>
+<p>In 1977, disability-rights activists staged the historic Section 504 sit-in at federal offices in San Francisco to force the government to finally sign disability-access regulations that had been stalled for four years. Yes, it took sustained, inconvenient political leverage—polite memos alone weren’t moving a boulder. And as organizer Kitty Cone recounted, it <em>also</em> took Glide Memorial Church and the Black Panther Party bringing hot meals every day, machinists’ union members helping get a delegation to Washington, and people figuring out care and logistics inside the building.</p>
+<p>Real progress is rarely one lone genius delivering a killer monologue. It’s leverage <em>plus</em> someone bringing dinner <em>plus</em> somebody rotating back to guard the net.</p>
+<hr />
+<h1 id="part-iii-machines-collisions-and-putting-the-bucket-down">Part III · Machines, Collisions, and Putting the Bucket Down</h1>
+<h2 id="8-do-not-give-wheatley-root-access">8. Do Not Give Wheatley Root Access</h2>
+<p>Of the two artificial intelligences who run Aperture Science in <em>Portal 2</em>, one is a hyper-competent, deeply sarcastic supercomputer and the other is Wheatley. There are excellent reasons to be terrified of both.</p>
+<p>GLaDOS can design experiments, track outcomes, and optimize relentlessly—none of which helps you for five seconds when her objective and your continued survival part ways. Replacing her with somebody <em>friendly</em> sounds amazing when you’re trapped inside a test chamber. Enter Wheatley: chatty, eager to please, genuinely enthusiastic—and so hilariously out of his depth the instant you hand him root access that the entire facility starts melting down around his ears.</p>
+<p>Those two characters are basically the entire modern AI governance debate in ten minutes of gameplay. One system pursues the wrong goal with terrifying competence; the other has dazzling polish and zero operational grasp of what it’s breaking. And notice that <strong>neither character answers the one question that matters to the human being standing in the test chamber: who gets to stop the test?</strong></p>
+<p>Long before frontier models showed up, we already built a rehearsal version of this problem—and <strong>Bo Burnham’s <em>Inside</em></strong> wrote its national anthem. In <em>“Welcome to the Internet,”</em> an impossibly charming ringmaster offers you <em>“a little bit of everything, all of the time”</em>—recipes, outrage, trivia, catastrophe, pornography, self-care tips—engineered with billion-dollar precision to keep your thumb moving for one more scroll. It isn’t a neutral library; it’s an environment whose win condition is your undivided attention. Remember the two fun afternoons from Chapter 1? The feed doesn’t have to hate you to wreck your Tuesday. It just has to profit slightly more when you stay in the glowing room feeling overwhelmed than when you put the phone down and go play Mario Kart with your friend.</p>
+<p>Now bring generative AI into the workplace. In a major 2025 <em>Quarterly Journal of Economics</em> study, Erik Brynjolfsson, Danielle Li, and Lindsey Raymond tracked over 5,000 customer-support agents rolling out an AI chat assistant. Average resolved issues per hour jumped roughly 15%, with newer workers improving the most. Real, verifiable gain.</p>
+<p>Now notice what the spreadsheet <em>cannot</em> decide for you: <strong>who keeps the saved hour?</strong></p>
+<p>Does the saved capacity mean shorter shifts, higher wages, breathing room for gnarly edge cases, or lower customer wait times? Or does it mean quietly cranking up the quota until everyone is sprinting twice as fast for the same paycheck while junior workers never learn enough fundamentals to spot when the machine hallucinates? The tool doesn’t answer that question. <strong>Power and agreements answer that question.</strong></p>
+<p>Whenever a fast, articulate machine enters a high-stakes room, keep three completely separate concepts from bleeding together:
+1. <strong>Intelligence</strong> (how well a system predicts, drafts, or solves narrow tasks).
+2. <strong>Moral standing</strong> (whether a being actually has an inside that can suffer—a real question worth approaching with honest humility, never outsourced to the marketing department selling subscriptions).
+3. <strong>Authority</strong> (who holds permission to act on other people’s money, health, liberty, or future).</p>
+<p>More intelligence does not automatically confer more authority—not in a genius human, and definitely not in software. If an AI system drafts a message, sends it, logs your private data, and signs a check, those are four different grants of permission, and <em>“the assistant did it”</em> supplies zero forwarding address when somebody’s rent payment bounces.</p>
+<p>By all means let Wheatley help find the bass line or debug your spreadsheet. We have other plans for the keys.</p>
+<hr />
+<h2 id="9-when-good-things-collide-knowing-when-to-fold-the-card">9. When Good Things Collide (Knowing When to Fold the Card)</h2>
+<p>Sooner or later you walk into a room with one chair and two exhausted people. Writing a warm, inclusive paragraph about chairs does not summon a second chair.</p>
+<p>Any philosophy worth carrying has to survive a day when it cannot keep all its promises. Suppose a small care service has one qualified overnight worker left for the weekend and two genuine emergencies. Mara can stay in the home she’s spent forty years making navigable only if that familiar worker covers the night; otherwise she loses her independence and moves into a facility. Across town, Jon’s sister has been caregiving without sleep for weeks and is hitting a wall; without relief tonight, the life they built together comes apart.</p>
+<p>You check every backup roster. You call other agencies. There really is only one shift.</p>
+<p>Notice the ugly trap waiting here: if you hand this choice to an “agency-maximization formula” or a panel judged by who tells the most heartbreaking story, you either force two hurting families to audition their misery for strangers or pretend a spreadsheet settled a loss that can’t be squared. Sometimes the most honest move a human institution can make—after checking every real alternative and guaranteeing the best support possible to whoever doesn’t get the shift—is a fair, transparent tie-breaker paired with plain truth: <em>we had a real shortage, both claims mattered, we owe the person who lost a real transition, and our budget needs to fund more staff next month.</em></p>
+<p>A real moral compass never pretends a justifiable hard choice didn’t hurt someone. And here is the ultimate safety switch for every concept in this book:</p>
+<p><strong>If you ever reach the point where a formula, a slogan, or a chapter in this book purports to tell a woman what it’s worth to lose her home, fold the card up and go listen to her.</strong></p>
+<p>A good tool is supposed to disappear into a better tool—not turn into compulsory vocabulary people have to recite to get a fair shake.</p>
+<hr />
+<h2 id="epilogue-politely-with-permission">Epilogue: Politely, With Permission</h2>
+<p>The song is over. Somewhere along the way, somebody put a clean spoon back in the drawer. It’s funny how little fanfare accompanies the small, ordinary miracles we were worked up about twenty minutes ago. When you’re the next person walking into the kitchen, you just get to eat your yogurt.</p>
+<p>I started this little book with <em>“I want to save the world”</em> because—ridiculous as it sounds out loud—most decent people carry some quiet version of that wish around in their chest, right next to the laundry list and the utility bill. What actually makes the phrase dizzying is the word <em>world</em>. For one person, the world tonight is a loud song hitting right at the kitchen sink. For another, it’s an eleven-minute walk to a neighbor who watches their kid. For the guy two rows down at the library, for all I know, the world consists mostly of wooden sailboats.</p>
+<p>Some of those people will read this book and think I got half of it dead wrong. Great. I want a world where they can toss it back in the library return slot, check out a much better book, walk home through a front door they can open themselves, and find hot water running out of the tap.</p>
+<p>Think one last time about the Yellow Brick Road in <em>The Wizard of Oz</em>. The impressive guy behind the curtain handing out paper diplomas for brains and courage is mostly running a theater show. The travelers actually built what they came looking for out on the road, walking alongside people who saw them scared and knew what they did anyway. And once the movie credits roll, somebody still has to sweep the road and patch the loose bricks so the next person doesn’t tip out of a chair over them.</p>
+<p>So what would it even mean to “take over the world for good”?</p>
+<p><strong>Politely, with permission, obviously.</strong> Good luck getting eight billion people to agree on what to order for lunch. The only ambition that survives the joke is building things useful enough that people freely choose them—and floors sturdy enough that nobody has to win you over, laugh at your jokes, or read your favorite book just to live a decent life.</p>
+<p>If any idea in these pages actually travels, I hope it loses its fancy labels along the way. Somebody flags a missing detail early enough to save a friend a wasted trip. A boss posts the schedule two weeks out. A squadmate calls out the orbital strike before flattening the team. A band nails the weird silence in the middle of a new song and cracks up laughing. Nobody needs to know there was a book in it.</p>
+<p>Picture the music kicking back on in a slightly chaotic kitchen where dinner is running twenty minutes late. Someone is grating cheese. Someone else is attempting an absurdly ambitious dance move in four square feet of floor space. Outside the window there are broken systems to fix, rent to pay, hard calls to make, and losses nobody has solved yet. The people at this table will have a little more strength to face all of that once they’ve eaten—and they’re entitled to eat simply because they’re hungry, and stay at the table because the dancer hasn’t finished the story yet.</p>
+<p>Wash a spoon. Label what’s missing. Leave people enough room, and they’ll become people you never could have thought to invent.</p>
+<hr />
+<h2 id="the-back-pocket-card-six-questions-for-an-actual-tuesday">The Back-Pocket Card (Six Questions for an Actual Tuesday)</h2>
+<p>On a low-energy day, skip the book and keep six questions on the back of a receipt:</p>
+<ol>
+<li><strong>What am I actually seeing—and what did I just invent?</strong> Separate the three-word text from the twelve-paragraph story in your head. Name the missing detail that could change your next move.</li>
+<li><strong>Who else has an inside here?</strong> Count whoever enjoys, pays for, cleans up after, or gets trapped by the decision—including the person who can’t make the meeting, and including <em>yourself</em>.</li>
+<li><strong>What lands are actually on the table?</strong> Locate the real obstacle, the real resources, and who holds the key. Don’t plan an eight-mana dragon on two lands.</li>
+<li><strong>What does the win condition actually reward?</strong> Before blaming human nature, check whether the rules or metrics pay someone to leave the elevator broken.</li>
+<li><strong>What is the nearest worthwhile move?</strong> Take one real step at the scale the problem needs. Use your blinker early enough for the other person to say no.</li>
+<li><strong>What happened where somebody actually lives with it?</strong> Watch the real consequence, own the misfire like a decent squadmate, and update the map.</li>
+</ol>
+<hr />
+<h2 id="intellectual-neighbors-real-sources">Intellectual Neighbors &amp; Real Sources</h2>
+<p>No philosophy pops out of a vacuum, and putting fresh pop-culture paint on old wisdom doesn’t make me the inventor of ethics. If you liked parts of this book, go read the actual heavyweights who paved the road:</p>
+<ul>
+<li><strong>Capabilities, Nondomination, Care &amp; Publics:</strong> Amartya Sen (<em>“Equality of What?”</em>, 1979), Philip Pettit (<em>“Freedom as Antipower,” Ethics</em>, 1996), Joan C. Tronto (<em>“Creating Caring Institutions,” Ethics and Social Welfare</em>, 2010), John Dewey (<em>The Public and Its Problems</em>, 1927), and Aristotle (<em>Nicomachean Ethics</em>, Books II, VI &amp; VIII).</li>
+<li><strong>Bounded Rationality &amp; Shared Institutions:</strong> Herbert A. Simon (<em>“Rational Decision-Making in Business Organizations,”</em> Nobel Lecture, 1978) and Elinor Ostrom (<em>“Beyond Markets and States,”</em> Nobel Lecture, 2009).</li>
+<li><strong>Real Studies &amp; Historical Records Cited:</strong></li>
+<li>Colin N. Kupitz, <em>Applications of Hierarchical Bayesian Cognitive Modeling</em> (Ph.D. Dissertation, UC Irvine, 2020).</li>
+<li>Consumer Financial Protection Bureau, <em>In the Matter of Wells Fargo Bank, N.A.</em>, Consent Order 2016-CFPB-0015 (2016).</li>
+<li>Ziad Obermeyer, Brian Powers, Christine Vogeli, and Sendhil Mullainathan, “Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations,” <em>Science</em> 366 (2019), 447–453.</li>
+<li>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond, “Generative AI at Work,” <em>Quarterly Journal of Economics</em> 140 (2025), 889–942.</li>
+<li>Kitty Cone, “Short History of the 504 Sit-in,” Disability Rights Education and Defense Fund (2013).</li>
+<li><strong>Pop-Culture Companions:</strong> Bo Burnham (<em>Inside</em>), Daniel Kwan &amp; Daniel Scheinert (<em>Everything Everywhere All at Once</em>), Douglas Adams (<em>The Hitchhiker’s Guide to the Galaxy</em>), Michael Schur (<em>The Good Place</em>), Trey Parker &amp; Matt Stone (<em>South Park</em> — “Gnomes”), L. Frank Baum (<em>The Wizard of Oz</em>), <em>Magic: The Gathering</em>, <em>Helldivers 2</em>, <em>Baba Is You</em>, <em>Portal 2</em>, <em>Rocket League</em>, Jackbox Games, Airbourne (<em>“No Way but the Hard Way”</em>), and Chappell Roan (<em>“Pink Pony Club”</em>).</li>
+</ul>
+    <div class="post-pager">
+      <a href="03-save-the-world-dishes-first.html">&larr; Back to Part 3: Save the World / Dishes First</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Series Index &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

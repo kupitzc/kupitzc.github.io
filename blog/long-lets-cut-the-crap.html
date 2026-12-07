@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let&#x27;s Cut the Crap: Death to the Enshittification of Society (The Long Take) — Honestly Auditing Modern Society</title>
+<meta name="description" content="The complete, unabridged three-part, ten-chapter economic companion: Baumol vs. extractionism, GDP Goodhart failure, uBlock Origin &amp; Manifest V3, billionaire moral math, all 8 UBI studies in full detail, five cost-compression pillars, Socialist Floor / Capitalist Ceiling, and post-scarcity readiness.">
+<meta property="og:title" content="Let&#x27;s Cut the Crap: Death to the Enshittification of Society (The Long Take) — Honestly Auditing Modern Society">
+<meta property="og:description" content="The complete, unabridged three-part, ten-chapter economic companion: Baumol vs. extractionism, GDP Goodhart failure, uBlock Origin &amp; Manifest V3, billionaire moral math, all 8 UBI studies in full detail, five cost-compression pillars, Socialist Floor / Capitalist Ceiling, and post-scarcity readiness.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/long-lets-cut-the-crap.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kupitzc.github.io/blog/long-lets-cut-the-crap.html">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1a1917;
+    --muted: #5a564f;
+    --accent: #9b2226;
+    --long-accent: #2f4858;
+    --rule: #ddd6c8;
+    --panel: #f2eee6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #24130c;
+    border-radius: 10px;
+    border: 2px solid #9b2226;
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Book navigation">
+    <h3 class="long-heading">Chapters &amp; Sections</h3>
+    <div class="toc">
+<ul>
+<li><a href="#prologue-the-back-half-of-the-bucket">Prologue: The Back Half of the Bucket</a></li>
+<li><a href="#part-i-the-extraction-machine">Part I · The Extraction Machine</a><ul>
+<li><a href="#1-capitalism-vs-extractionism-do-not-confuse-the-lemon-stand-with-the-tollbooth">1. Capitalism vs. Extractionism (Do Not Confuse the Lemon Stand with the Tollbooth)</a></li>
+<li><a href="#2-number-go-up-is-a-societal-suicide-pact">2. Number Go Up Is a Societal Suicide Pact</a></li>
+<li><a href="#3-ublock-origin-and-the-greatest-boycott-in-human-history">3. uBlock Origin and the Greatest Boycott in Human History</a></li>
+</ul>
+</li>
+<li><a href="#part-ii-the-moral-math-of-extremes">Part II · The Moral Math of Extremes</a><ul>
+<li><a href="#4-billionaires-are-a-structural-failure-mode">4. Billionaires Are a Structural Failure Mode</a></li>
+<li><a href="#5-measuring-what-actually-matters-without-turning-flourishing-into-another-kpi-prison">5. Measuring What Actually Matters (Without Turning Flourishing Into Another KPI Prison)</a></li>
+</ul>
+</li>
+<li><a href="#part-iii-engineering-the-post-scarcity-floor">Part III · Engineering the Post-Scarcity Floor</a><ul>
+<li><a href="#6-what-happens-when-you-just-give-people-money-an-honest-audit-of-the-evidence">6. What Happens When You Just Give People Money? (An Honest Audit of the Evidence)</a></li>
+<li><a href="#7-compress-the-cost-of-living-why-sending-checks-into-a-tollbooth-fails">7. Compress the Cost of Living (Why Sending Checks Into a Tollbooth Fails)</a></li>
+<li><a href="#8-the-socialist-floor-and-the-capitalist-ceiling">8. The Socialist Floor and the Capitalist Ceiling</a></li>
+<li><a href="#9-designing-for-post-scarcity-before-the-bill-hits">9. Designing for Post-Scarcity Before the Bill Hits</a></li>
+<li><a href="#10-how-we-actually-kill-enshittification-no-underpants-gnomes">10. How We Actually Kill Enshittification (No Underpants Gnomes)</a></li>
+<li><a href="#epilogue-getting-our-heads-out-of-our-asses">Epilogue: Getting Our Heads Out of Our Asses</a></li>
+<li><a href="#the-anti-enshittification-audit-card-six-questions-for-any-company-policy-or-pitch">The Anti-Enshittification Audit Card (Six Questions for Any Company, Policy, or Pitch)</a></li>
+<li><a href="#verified-references-empirical-notes">Verified References &amp; Empirical Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3 class="long-heading">All 4 Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="long-active">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3>The 14-Part Blog</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">11. Come Together</a></li>
+<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+  </nav>
+  <main>
+    <h1>Let&#x27;s Cut the Crap: Death to the Enshittification of Society</h1>
+    <h2 style="margin-top:0.2rem;font-weight:normal;color:var(--muted);font-size:1.22rem;">Extractionism, Attention Hijacking, and Designing a Socialist Floor Under a Capitalist Ceiling — Complete Edition</h2>
+    <div class="long-take-banner">
+  <div class="lt-badge">Long Take · Full Short Book (10 Chapters)</div>
+  <div class="lt-meta">~13,279 words (~58 min) &middot; 22 verified notes/sources</div>
+  <p style="margin:0;"><strong>What this is:</strong> The complete, unabridged ten-chapter edition of <em>Let's Cut the Crap</em> (22 verified primary citations)—originally written as the fiery economic back half to <a href="long-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>. If you want the tight ~19-minute version that fits the rhythm of the 14-part blog series, read <a href="05-lets-cut-the-crap.html">Part 5</a>.</p>
+  <div class="lt-actions">
+    <a class="lt-btn" href="05-lets-cut-the-crap.html">&larr; Read the Punchy Blog Version (Part 5: Let&#x27;s Cut the Crap)</a>
+    <a class="lt-btn" href="index.html#long-takes">All Long Takes &amp; Series Index</a>
+  </div>
+</div>
+    <h2 id="prologue-the-back-half-of-the-bucket">Prologue: The Back Half of the Bucket</h2>
+<p>In <a href="long-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>, I tried very hard to be the calm, reasonable guy in the room.</p>
+<p>I walked patiently through how maps leave things out, why averages hide who is holding the bag, how prices carry real information about lemons, and why any sane society needs both a floor beneath ordinary people and real latitude above it. I spent pages giving every institutional arrangement a fair shake. I carefully separated honest mistakes from misaligned incentives. I kept my voice down so the people in the back wouldn&rsquo;t mistake analysis for a rant.</p>
+<p>Consider this book the other side of that coin. The back half of the heuristic. The part where we stop politely clearing our throats while somebody quietly strips the copper wiring out of the walls.</p>
+<p>Because here is the unvarnished truth that polite economic language spends billions of dollars trying to obscure: <strong>a vast, dominant share of modern capitalism is no longer in the business of making life better. It is in the business of extraction.</strong></p>
+<p>Not everywhere. Not every baker, mechanic, nurse, coder, or small shop trying to solve a real problem for a neighbor. We will be very careful about that distinction—because throwing away markets for orange cake along with private-equity nursing homes is how you trade one disaster for another. The problem isn&rsquo;t trade. The problem isn&rsquo;t ambition. The problem isn&rsquo;t paying somebody more because they stayed late, took a real risk, or invented a quieter refrigerator.</p>
+<p>The problem is an economic operating system whose highest-paid skill is finding something human beings already need, enjoy, or depend on, wedging a tollbooth into the middle of it, degrading the service by 15% every quarter until everyone hates using it, calling the resulting margin &ldquo;value creation,&rdquo; and handing the proceeds to people who already own enough claims on civilization to buy small countries.</p>
+<p>Cory Doctorow gave the digital version of this rot its proper technical name: <strong>enshittification</strong>.<sup id="fnref:doctorow"><a class="footnote-ref" href="#fn:doctorow">1</a></sup> First platforms are good to their users; then they abuse their users to please business customers; then they abuse their business customers to claw every last scrap back for shareholders; then they die. What we have been painfully slow to admit is that enshittification is not a quirk of social media or Amazon search results. It is the logical endpoint of letting <strong>Number Go Up</strong> serve as the master objective function of an entire civilization.</p>
+<p>Look around. Your grocery app wants your behavioral profile before it gives you the non-insulting price on chicken. Your car wants a monthly subscription to turn on the seat heaters already bolted into the chassis. Your landlord uses algorithmic pricing software to discover how much rent he can extract before you break. Your healthcare is chained to your employer so quitting a bad job doubles as a medical gamble. Your search engine buries the actual answer beneath four sponsored traps and an AI summary that confidently hallucinates a felony. Meanwhile, in the richest country on earth, more than three-quarters of a million human beings slept without a home on a single winter night in 2024<sup id="fnref:hud-2024"><a class="footnote-ref" href="#fn:hud-2024">2</a></sup> while roughly a thousand American billionaires sat on somewhere between $6.6 trillion and $8.1 trillion in net worth.<sup id="fnref:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">3</a></sup></p>
+<p>And when anyone points at that ledger and says, <em>&ldquo;Hey, this looks completely morally indefensible,&rdquo;</em> somebody in a Patagonia vest inevitably walks up to the microphone to explain that we simply don&rsquo;t understand capital allocation, marginal incentives, or how hard it is to liquidate founder shares.</p>
+<p>Let&rsquo;s cut the crap.</p>
+<p>You don&rsquo;t need a Ph.D. in cognitive sciences or Bayesian statistics to look at a civilization where hundreds of thousands of people sleep on concrete while a handful of men race private rockets into low Earth orbit and conclude that the win condition is broken. Though, as it happens, I <em>do</em> have a Ph.D. in cognitive sciences and build hierarchical Bayesian measurement models for a living—and the mathematical case is even harsher than the moral one.</p>
+<p>When you run a complex human society on a crude, uncalibrated scalar metric—quarterly margin, shareholder return, raw GDP—Goodhart&rsquo;s Law doesn&rsquo;t politely nudge you off course. It eats the mission alive. Worse, we are now slamming straight into an automation and artificial-intelligence transition that is about to collapse the link between <em>&ldquo;how many hours can a company bill you for?&rdquo;</em> and <em>&ldquo;do you get to eat and keep a roof over your kids?&rdquo;</em> If we don&rsquo;t collectively get our heads out of our asses and start engineering for a post-scarcity—or at least near-post-scarcity—world right now, the bill for running civilization on Number Go Up is going to come due faster and uglier than almost anyone in charge is willing to admit.</p>
+<p>This long-form companion is more serious than <a href="long-save-the-world-dishes.html"><em>I Want to Save the World (There Are Also Dishes)</em></a>. The jokes are still here—if you can&rsquo;t laugh at the sheer absurdity of watching Google rewrite the web browser to stop one volunteer programmer from blocking pop-ups, you&rsquo;ll lose your mind—but the stakes are dead serious. We are going to do four things without blinking:</p>
+<ol>
+<li><strong>Name extractionism for what it is</strong>—separating genuine market discovery from the rent-seeking, cognitive strip-mining, and platform decay now eating public life alive.</li>
+<li><strong>Make the plain moral and empirical case</strong> for why Number Go Up is catastrophic, why uBlock Origin is the greatest boycott in human history, and why being a billionaire in practice while homelessness exists is morally indefensible.</li>
+<li><strong>Audit the actual science</strong>—not slogans—on human flourishing measurement and basic-income experiments, including the uncomfortable studies that don&rsquo;t flatter anyone&rsquo;s poster.</li>
+<li><strong>Lay out the engineering blueprint for what comes next:</strong> a <strong>socialist floor</strong> that guarantees your right to exist in society <em>while aggressively driving down the true required cost of that existence</em>, topped by a <strong>capitalist ceiling</strong> that genuinely rewards people willing to work harder, build better things, and take real risks—without letting anyone turn success into domination.</li>
+</ol>
+<p>No Underpants Gnomes. No utopian hand-waving. No pretending a spreadsheet can substitute for a conscience. Let&rsquo;s inspect the machine, cut the crap, and talk about how to build something worth living inside.</p>
+<hr />
+<h1 id="part-i-the-extraction-machine">Part I · The Extraction Machine</h1>
+<h2 id="1-capitalism-vs-extractionism-do-not-confuse-the-lemon-stand-with-the-tollbooth">1. Capitalism vs. Extractionism (Do Not Confuse the Lemon Stand with the Tollbooth)</h2>
+<p>Before we burn anything down, let&rsquo;s check which buildings actually have food inside them.</p>
+<p>In <a href="long-the-everything-heuristic.html#ch14"><em>The Everything Heuristic</em> (Ch. 14)</a>, I started the economics section in a grocery store in the rain. You walk in, grab a lemon, tap your card, and go home to make soup without needing to attend a regional committee meeting on citrus logistics. If a frost hits one valley, prices shift, growers plant differently, and a neighborhood baker decides to test an orange cake nobody at a ministry ever had to approve. Hayek was genuinely right about one huge thing: decentralized prices compress vast amounts of dispersed, local, fast-changing knowledge into a tiny usable signal.<sup id="fnref:hayek"><a class="footnote-ref" href="#fn:hayek">4</a></sup></p>
+<p>That part of market economies—permissionless experimentation, decentralized feedback, rewarding somebody who genuinely figures out how to grow a better lemon or fix a broken transmission faster—is not the enemy. In fact, any anti-capitalist manifesto that tries to replace every corner bakery and guitar-pedal workshop with a five-year planning committee is going to deliver gray bread, endless forms, and a thriving black market by Thursday afternoon.</p>
+<p>The great sleight of hand of modern corporate ideology is pretending that <strong>everything wearing a suit and a stock ticker is just a scaled-up lemon stand.</strong></p>
+<p>It isn&rsquo;t. And economists themselves proved the distinction decades ago—then watched corporate PR spend thirty years burying it under glossy brochures about &ldquo;innovation.&rdquo;</p>
+<p>In 1990, the economist William Baumol published a classic paper in the <em>Journal of Political Economy</em> titled <em>&ldquo;Entrepreneurship: Productive, Unproductive, and Destructive.&rdquo;</em><sup id="fnref:baumol"><a class="footnote-ref" href="#fn:baumol">5</a></sup> Baumol noticed a puzzle across history: smart, ambitious, energetic people exist in roughly constant proportions in every era. So why do some societies get steam engines, vaccines, and great restaurants while others get feudal tax-farming, endless turf wars, and predatory monopolies?</p>
+<p>Because <strong>talent flows toward whatever the rules of the game pay the most for.</strong></p>
+<p>Baumol split enterprise into three buckets:
+* <strong>Productive entrepreneurship:</strong> Building something genuinely new, better, or cheaper through real skill—solving a problem that used to cost society more time, material, or pain.
+* <strong>Unproductive entrepreneurship:</strong> Using the exact same intelligence and hustle to capture an existing slice of the pie without enlarging it—monopoly tollbooths, regulatory capture, patent trolling, tax-shelter engineering, junk fees, forced arbitration clauses, and buying up all the competing clinics in a county so you can hike prices without improving care.
+* <strong>Destructive entrepreneurship:</strong> Enriching yourself by actively shrinking the pie—strip-mining public trust, addicting teenagers to rage loops, gutting a functioning company with leveraged debt and walking away with management fees while the workers and pensioners hold the smoldering crater.</p>
+<p>Now step back and ask an honest question about the highest-compensated tiers of the modern economy. Which bucket is getting the biggest trophy?</p>
+<p>Take two companies that both report a 20% jump in quarterly profit.
+* <strong>Company A</strong> redesigns a heat pump so it uses 30% less electricity, lasts fifteen years, and can be serviced by any local HVAC technician with standard tools.
+* <strong>Company B</strong> buys up three competing software tools, locks your files into a proprietary format, fires half the support team, replaces them with a looping chatbot engineered to make you give up on requesting a refund, adds an &ldquo;AI assistant&rdquo; banner you can&rsquo;t permanently close, and raises the subscription 40% because migrating your data out now costs more than swallowing the hike.</p>
+<p>On Wall Street&rsquo;s scoreboard, <strong>Company B often gets the higher valuation.</strong> Why? Because Company A sells a durable product in a competitive market where customers can leave whenever they want. Company B has built a <strong>moat</strong>—corporate English for <em>a locked door with a toll collector standing outside it.</em></p>
+<p>This is what I mean when I say modern capitalism in practice has mutated into <strong>extractionism</strong>, and why I find the prevailing version of it mostly morally indefensible.</p>
+<p>Extractionism is not a bug inside late-stage corporate capitalism; it is what happens whenever unconstrained capital-return maximization meets network effects, consolidation, debt leverage, and weak exit rights. Look at the exact lifecycle Cory Doctorow mapped out in his 2023 <em>Wired</em> essay and his 2025 book <em>Enshittification: Why Everything Suddenly Got Worse and What to Do About It</em>:<sup id="fnref2:doctorow"><a class="footnote-ref" href="#fn:doctorow">1</a></sup></p>
+<ol>
+<li><strong>Stage 1 (The Bait):</strong> Be genuinely awesome to users. Subsidize the rides, make search miraculously clean, offer free unlimited storage, ship things fast with zero friction. Pull everyone in and kill off the independent alternatives.</li>
+<li><strong>Stage 2 (The Squeeze):</strong> Once users are locked in—their friends, their files, their work habits, their local infrastructure all live inside your walled garden—start degrading the user experience to hand surplus to business customers and advertisers. Cram the feed with ads, bury organic results, sell top placement to whoever pays the rake.</li>
+<li><strong>Stage 3 (The Strip-Mine):</strong> Once businesses are equally locked in because all the customers are stuck inside your walls, squeeze <em>them</em> too. Take 30% off the top, charge them pay-to-play protection money just to reach their own followers, copy their best-selling products and clone them under your house brand, and funnel every extracted dollar back to shareholders and executive comp.</li>
+<li><strong>Stage 4 (The Husk):</strong> The whole thing becomes an unusable pile of garbage that everybody despises and nobody can quite escape yet.</li>
+</ol>
+<p>Doctorow wrote primarily about digital platforms. Now widen the lens and watch the exact same playbook eating the physical world:</p>
+<ul>
+<li><strong>Housing:</strong> Institutional investors and consolidated corporate landlords buy up starter homes and apartment stock in tight markets, deploy algorithmic rent-optimization tools, add &ldquo;valet trash&rdquo; and mandatory &ldquo;convenience fees&rdquo; you can&rsquo;t decline, defer maintenance while measuring ticket-open speed, and charge families 45% of their paycheck for the privilege of not sleeping in a Civic.</li>
+<li><strong>Healthcare:</strong> Private equity rolls up regional hospitals and physician practices—remember Elena Prager and Matt Schmitt&rsquo;s 2021 <em>American Economic Review</em> finding that local hospital mergers slow wage growth for specialized healthcare workers<sup id="fnref:prager"><a class="footnote-ref" href="#fn:prager">6</a></sup>—strips staffing to the bone, layers on billing intermediaries whose sole job is contesting claims until exhausted patients pay out of pocket, and calls the resulting margin &ldquo;operational efficiency.&rdquo;</li>
+<li><strong>Consumer goods:</strong> Printers that brick themselves if you use third-party ink or stop paying a subscription. Appliances glued shut so a $4 plastic gear totals a $900 machine. Cars that treat hardware you already bought as a hostage behind a paywall.</li>
+<li><strong>Labor:</strong> Just-in-time scheduling software that cancels a retail worker&rsquo;s shift two hours before it starts so the store saves $110 on payroll while stealing a free call option on her childcare, transportation, and entire week—what in <em>The Everything Heuristic</em> we called <strong>cost shifting disguised as efficiency</strong>.</li>
+</ul>
+<p>Notice the moral inversion at the center of extractionism. In the textbook fairy tale of capitalism, profit is supposed to be a receipt proving you created more value for other people than you consumed. In extractionism, profit is increasingly a receipt proving <strong>you found a bottleneck where other people couldn&rsquo;t easily say no.</strong></p>
+<p>If you make a living taking things that already work, making them worse, trapping the people who rely on them, offloading the hidden costs onto workers, customers, or the public commons, and pocketing the difference—I don&rsquo;t care how crisp your pitch deck is or how many times you say <em>&ldquo;synergy&rdquo;</em> on an earnings call. You are not building civilization. You are running a protection racket with better spreadsheets.</p>
+<p>And here is the catch that makes people uncomfortable when they try to defend the status quo: you don&rsquo;t even need the executives running these machines to be comic-book psychopaths. Most of them are perfectly pleasant people who love their dogs and donate to the local symphony. They are simply sitting inside a legal and financial structure where <strong>failing to extract every legally extractable dollar gets you replaced by someone who will.</strong></p>
+<p>Which brings us straight to the master bug in the whole operating system.</p>
+<hr />
+<h2 id="2-number-go-up-is-a-societal-suicide-pact">2. Number Go Up Is a Societal Suicide Pact</h2>
+<p>In my Ph.D. work in cognitive sciences, I built hierarchical Bayesian diffusion models of human decision-making—simple tasks where people look at a noisy visual display and press one button or another. Even in a tiny laboratory task with two buttons, if you collapse a human being down to a single headline score—say, <em>&ldquo;average response speed&rdquo;</em>—you immediately break your understanding of what&rsquo;s happening. Somebody can make their speed number go up dramatically just by smashing the button blindfolded. Accuracy craters, the underlying cognitive process turns to mush, and the speed chart shoots straight up to the moon.</p>
+<p>In <em>The Everything Heuristic</em>, I called honest simplification <strong>process-preserving compression</strong>—a map that shrinks reality while keeping the structural relationships you actually need to steer, and explicitly <strong>labeling the loss</strong> so nobody forgets what got thrown overboard.</p>
+<p>Now look at how modern society steers itself.</p>
+<p>We took eight billion intricate, fragile, creative, grieving, laughing human lives—plus a biosphere that took four billion years to tune—compressed the entire thing into a handful of uncalibrated scalar numbers (<strong>GDP, quarterly earnings per share, stock-market capitalization, daily active engagement</strong>), threw away the loss label, wired the whole reward structure of our institutions directly into making those numbers climb forever, and acted shocked when everything started tasting like cardboard and anxiety.</p>
+<p>Economists and social scientists have had two names for this exact failure mode for half a century:
+* <strong>Goodhart&rsquo;s Law:</strong> <em>When a measure becomes a target, it ceases to be a good measure.</em>
+* <strong>Campbell&rsquo;s Law:</strong> <em>The more any quantitative social indicator is used for social decision-making, the more subject it will be to corruption pressures and the more apt it will be to distort and corrupt the social processes it is intended to monitor.</em></p>
+<p>At the level of a single firm, Goodhart&rsquo;s Law gives you Wells Fargo employees secretly opening millions of fake bank accounts to hit sales quotas (documented in the 2016 CFPB consent order)<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">7</a></sup> or an apartment-elevator contractor boasting a 99% &ldquo;rapid response&rdquo; metric while a resident with a walker sits trapped on the sixth floor for four days waiting for a part.</p>
+<p>At the level of an entire society, <strong>Number Go Up</strong> is infinitely more dangerous—because the metric actively <em>rewards</em> destroying the things that make life worth living.</p>
+<p>In 2009, Nobel laureates Joseph Stiglitz and Amartya Sen, together with French economist Jean-Paul Fitoussi, published the landmark report <em>Mismeasuring Our Lives: Why GDP Doesn&rsquo;t Add Up</em>, commissioned in the wreckage of the 2008 financial crisis.<sup id="fnref:ssf"><a class="footnote-ref" href="#fn:ssf">8</a></sup> Their diagnosis was devastatingly plain—and almost completely ignored by the financial press because acknowledging it ruins the party:</p>
+<p><strong>GDP is not a measure of human well-being. It is a cash-register tally of monetized throughput.</strong></p>
+<p>Read what GDP actually counts as a triumph:
+* If a refinery leaks poison into a river and society spends $400 million on cleanup crews, oncology wards, and lawyers, <strong>GDP goes up.</strong>
+* If a neighborhood tears down a free public park where kids played all afternoon and builds a subscription-only indoor play facility charging $28 a head, <strong>GDP goes up.</strong>
+* If two parents work so many hours to make rent that neither has time to cook dinner or watch their kids, so they buy processed takeout and pay for extra childcare and anxiety medication, <strong>GDP goes up three separate times.</strong>
+* If a tech platform designs an algorithm that keeps a teenager awake until 2:30 a.m. in a state of low-grade panic so it can serve her 400 more ads, <strong>GDP goes up.</strong>
+* If you make a washing machine that lasts twenty-five years and can be fixed with a $12 belt, GDP yawns. If you make a sealed piece of junk that dies in year four so the customer has to buy six of them across twenty-five years—<strong>GDP throws a parade.</strong></p>
+<p>Meanwhile, what does GDP price at <strong>literally zero</strong>?
+* Reading a story to your kid before bed.
+* Taking care of an aging parent in your own home.
+* A clean river nobody had to sue to scrub.
+* Four quiet hours on a Sunday afternoon where nobody can monetize your eyeballs.
+* Community trust, sleep, mental sanity, and the sheer dignity of knowing a blown wheel bearing won&rsquo;t put your family in a shelter.</p>
+<p>And notice the second statistical trick hiding inside Number Go Up: <strong>averages lie when the distribution is skewed.</strong> Stiglitz, Sen, and Fitoussi hammered this point too. If ten people sit in a diner and Jeff Bezos walks through the door, average net worth in the diner explodes by tens of billions of dollars. Nobody&rsquo;s coffee got warmer. Nobody&rsquo;s rent got cheaper. Yet every quarter, pundits point at aggregate GDP growth and record equity indices and wonder aloud why ordinary people seem so inexplicably grumpy about a &ldquo;booming economy.&rdquo;</p>
+<p>They aren&rsquo;t confused. They are living in the denominator while the numerator floats off into space.</p>
+<p>And here is why we cannot keep kicking this can down the road with polite op-eds about &ldquo;stakeholder capitalism&rdquo;: <strong>the bill is about to come due.</strong></p>
+<p>We are not talking about some vague sci-fi century. Look at what is happening <em>right now</em> at the intersection of Number Go Up and frontier AI / automation. In a major 2025 <em>Quarterly Journal of Economics</em> study, Erik Brynjolfsson, Danielle Li, and Lindsey Raymond tracked more than 5,000 customer-support agents adopting a generative AI assistant and documented roughly a 15% jump in issues resolved per hour, with the steepest gains among less-experienced workers.<sup id="fnref:brynjolfsson"><a class="footnote-ref" href="#fn:brynjolfsson">9</a></sup> That is just one early, relatively primitive deployment in a single occupation—before agentic workflows, multimodal robotics, and automated white-collar pipelines finish chewing through coding, legal review, accounting, logistics, design, analytics, and entry-level knowledge work.</p>
+<p>In a sane society, machines taking over tedious, repetitive work would be the greatest liberation event in human history. Fewer forced hours! Shorter weeks! More time for kids, art, craft, care, science, and fixing the potholes!</p>
+<p>Inside a <strong>Number Go Up</strong> extraction economy, what happens instead?</p>
+<p>Ask the <em>Everything Heuristic</em> question: <strong>who keeps the saved hour?</strong></p>
+<p>Under our current win condition, the firm that uses AI to cut a twenty-person team down to six pockets the saved payroll, cranks up the output expectations on the remaining six, eliminates the junior ladder where the next generation used to learn judgment, and sends the margin straight into stock buybacks. Multiply that across dozens of sectors simultaneously while healthcare, housing, and groceries are still gated behind having a W-2 paycheck.</p>
+<p>Wait—what happens to an economy whose consumer base runs on wages once its corporations aggressively automate wages out of the cost structure while refusing to lower the cost of living or share the productivity dividend?</p>
+<p>You don&rsquo;t get a lean, thriving utopia. You get a hollowed-out barbell: a tiny class of capital and compute owners trading assets among themselves at record valuations, surrounded by a vast, precarious population competing for shrinking scraps of gig work, drowning in debt, watching their institutions rot, and losing every ounce of faith that the social contract has anything left in it for them.</p>
+<p>Acting like Number Go Up should steer human civilization was always intellectually lazy and morally hollow. In an age of accelerating automation, climate strain, housing failure, and institutional exhaustion, it is <strong>catastrophically wrong at the societal level.</strong> Keep driving with your eyes glued to the speedometer while the bridge is out, and you don&rsquo;t get partial credit for hitting a record speed right before you go airborne.</p>
+<hr />
+<h2 id="3-ublock-origin-and-the-greatest-boycott-in-human-history">3. uBlock Origin and the Greatest Boycott in Human History</h2>
+<p>If you want to see extractionism at its purest—and simultaneously see the single greatest proof that ordinary people are not helpless—you don&rsquo;t need to look at a textbook. Just open a modern webpage without an ad blocker.</p>
+<p>Wait three seconds. Watch what happens to your screen.</p>
+<p>A cookie consent banner engineered with dark-pattern buttons tries to trick you into clicking &ldquo;Accept All.&rdquo; A newsletter popup slides over the text offering 10% off something you never asked for. An auto-playing video with the sound on shrinks into the bottom corner and follows you down the page like a rabid Chihuahua. Four sponsored links impersonate the article you actually clicked on. Invisible tracking scripts quietly fingerprint your browser, cross-reference your location, and auction off your attention in milliseconds to data brokers you have never heard of, in transactions you never consented to, to fund an industry whose literal business model is finding the exact psychological lever that keeps you anxious, clicking, or buying junk you don&rsquo;t need.</p>
+<p>Pause and marvel at the sheer audacity of <strong>the attentional capture premise</strong>.</p>
+<p>For almost all of human history, the inside of your own skull was at least somewhat private property. You walked down a street, saw a painted sign on a bakery, and moved on. Over the past twenty years, some of the brightest minds in computer science, behavioral psychology, and machine learning—paid half a million dollars a year by the richest corporations ever assembled—were aimed squarely at the human nervous system like an industrial strip-mining rig.</p>
+<p>Your boredom? Monetizable resource.
+Your loneliness? Engagement opportunity.
+Your outrage? Gold mine—anger drives higher dwell time and click-through than calm reflection.
+Your child&rsquo;s developing dopamine pathways? Daily active user retention.</p>
+<p>We got so numb to this that people actually repeat the corporate slogan <em>&ldquo;If you&rsquo;re not paying for the product, you&rsquo;re the product&rdquo;</em> with a shrug, as if discovering that a stranger is picking your pocket is a cool piece of street wisdom rather than a reason to slap their hand away. Worse, even when you <em>do</em> pay for the product—streaming services, smart TVs, news subscriptions, operating systems, cars—they now stick ads and telemetry inside the paid tier anyway, then invent an &ldquo;ad-free platinum tier&rdquo; so you can pay ransom twice for the privilege of not being yelled at in your own living room.</p>
+<p>And now look at what happened in response.</p>
+<p>No senator passed a sweeping federal privacy bill. No billionaire had a sudden crisis of conscience and shut down behavioral targeting. No corporate ethics board voluntarily left $50 billion on the table out of respect for human cognition.</p>
+<p>Instead, an independent developer named <strong>Raymond Hill (<code>gorhill</code>)</strong> wrote a clean, lightweight, open-source content blocker called <strong>uBlock Origin</strong>.<sup id="fnref:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup></p>
+<p>Stop for a second and appreciate the sheer moral beauty of Raymond Hill&rsquo;s design philosophy. He didn&rsquo;t take venture capital. He didn&rsquo;t sell out to an &ldquo;Acceptable Ads&rdquo; program that takes bribes from giant ad networks to let their ads slip through the cracks. <strong>He literally refuses donations.</strong> He built a free, blazingly fast piece of software whose entire purpose is to stand at the threshold of your browser and tell the multi-hundred-billion-dollar surveillance-advertising complex: <em>No. You do not get to execute unauthorized code on my machine, harvest my behavior, or hijack my eyeballs just because I wanted to read a recipe for chili.</em></p>
+<p>Before Google moved to cripple it on Chrome, <strong>uBlock Origin reached roughly 30 to 40 million active users</strong>—joining a broader global ad-blocking movement numbering in the hundreds of millions.<sup id="fnref2:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup></p>
+<p>I will say this completely seriously: <strong>uBlock Origin is the most effective boycott to ever take place in human history.</strong></p>
+<p>Think about why ordinary consumer boycotts almost always fizzle out. Somebody announces a boycott of a giant conglomerate on Monday. By Wednesday, you&rsquo;re exhausted after a ten-hour shift, your kids are hungry, the conglomerate secretly owns forty-two sub-brands you&rsquo;d need a forensic chart to memorize, and moral willpower collapses under the friction of Tuesday night. Extraction engines <em>count</em> on your exhaustion. Their entire defense strategy is making refusal tedious.</p>
+<p>uBlock Origin flipped the geometry of friction completely upside down.</p>
+<ul>
+<li><strong>Cost to join the boycott:</strong> Two clicks and five seconds.</li>
+<li><strong>Ongoing willpower required:</strong> Zero. It runs silently on every single tab, every single day, for years.</li>
+<li><strong>Immediate reward for participating:</strong> Your pages load faster, your battery lasts longer, your CPU stops spinning like a jet turbine, your malware exposure drops, and your nervous system stops getting ambushed by flashing garbage every time you check the weather.</li>
+<li><strong>Economic hit to the extraction engine:</strong> Massive, direct, unignorable, and completely immune to PR spin. You can&rsquo;t run a glossy &ldquo;We Hear You&rdquo; ad campaign at somebody who blocked the ad server at the network layer.</li>
+</ul>
+<p>Want absolute proof of how terrifyingly effective this boycott was? Look at what <strong>Google</strong>—an advertising empire that also happens to control the world&rsquo;s dominant web browser—did next.</p>
+<p>Google rolled out <strong>Manifest V3</strong>, deprecating the blocking <code>webRequest</code> API that allowed full-strength uBlock Origin to inspect and filter hostile traffic dynamically, replacing it with the crippled, cap-limited <code>declarativeNetRequest</code> API.<sup id="fnref3:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup> They wrapped the whole thing in soothing press releases about &ldquo;security, privacy, and performance&rdquo;—which is roughly like a casino welding the exit doors shut out of deep concern for fire safety. Raymond Hill stated plainly that a true, full-strength uBlock Origin cannot exist under Chrome&rsquo;s MV3 restrictions, releasing a stripped-down <em>uBlock Origin Lite</em> for Chromium users while <strong>Mozilla Firefox</strong> kept the blocking <code>webRequest</code> API alive so full uBlock Origin continues running at 100% power.<sup id="fnref4:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup></p>
+<p>Millions of people promptly migrated off Chrome to Firefox and privacy browsers like Brave.</p>
+<p>Read that whole episode through the lens of <em>The Everything Heuristic</em>. Remember <em>Baba Is You</em>—where you discover you can walk around the room and shove the rule block <code>WALL IS STOP</code> out of the way? uBlock Origin was millions of ordinary people pushing the block <code>ATTENTION IS EXTRACTABLE</code> right off the board. And Google&rsquo;s Manifest V3 was the monopolist noticing that the peasants had moved the block, walking over in a suit, and bolting <code>BROWSER IS OWNED BY THE AD COMPANY</code> straight into the concrete floor.</p>
+<p>Here is the deeper societal lesson we have to tattoo onto the inside of our eyelids—because it applies far beyond web browsers:</p>
+<p><strong>You do not defeat enshittification by shaming individuals into heroic daily willpower. You defeat enshittification by building refusal into defaults, tools, and public infrastructure.</strong></p>
+<p>Nobody should have to become a cybersecurity hobbyist just to read the news without getting tracked by 140 third-party scripts. Nobody should have to become a labor lawyer just to keep a predictable shift schedule. Nobody should have to negotiate like a hostage negotiator just to get a medical bill that isn&rsquo;t made up. uBlock Origin worked because it proved a glorious engineering principle: <strong>give human beings a low-friction shield that protects their dignity automatically, and tens of millions of them will use it before dinner.</strong></p>
+<p>Now imagine applying that exact principle to the rest of society.</p>
+<hr />
+<h1 id="part-ii-the-moral-math-of-extremes">Part II · The Moral Math of Extremes</h1>
+<h2 id="4-billionaires-are-a-structural-failure-mode">4. Billionaires Are a Structural Failure Mode</h2>
+<p>Let&rsquo;s get this one out in the open with zero hedging, zero euphemisms, and zero nervous throat-clearing:</p>
+<p><strong>I find it morally indefensible to be a billionaire in practice when homeless people exist.</strong></p>
+<p>Not &ldquo;mildly suboptimal.&rdquo; Not &ldquo;an interesting distributional tradeoff for seminar discussion.&rdquo; <strong>Morally indefensible.</strong></p>
+<p>Before somebody immediately jumps up waving a highlighter and shouting <em>&ldquo;Envy! Politics of resentment! They earned it!&rdquo;</em>, sit down and look at the actual numbers on the table in the United States right now.</p>
+<p>According to the U.S. Department of Housing and Urban Development&rsquo;s 2024 Annual Homelessness Assessment Report (Point-in-Time count), <strong>771,480 human beings</strong> experienced homelessness on a single night in January 2024—an <strong>18% jump in a single year</strong> and the highest number recorded since federal tracking began in 2007.<sup id="fnref2:hud-2024"><a class="footnote-ref" href="#fn:hud-2024">2</a></sup> That is not an abstract macro trend. That is nearly eight hundred thousand real people—including families with kids, veterans, elderly people priced out of fixed-income apartments, and people working full-time jobs out of their cars—spending a January night without a secure front door they can lock behind them.</p>
+<p>In that exact same country, during that exact same window (2024–2025), roughly <strong>920 to 1,135 U.S. billionaires</strong> collectively controlled somewhere between <strong>$6.6 trillion and $8.1 trillion</strong> in net worth—an ~18% surge of its own.<sup id="fnref2:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">3</a></sup></p>
+<p>Pause and let the scale of a single billion sink in, because human brains are famously terrible at orders of magnitude.
+* One million seconds is <strong>11.5 days</strong>.
+* One billion seconds is <strong>31.7 years</strong>.
+* A hundred billion seconds is <strong>3,170 years</strong>—roughly back to the Bronze Age.</p>
+<p>If you have <strong>$10 million</strong>, you are extraordinarily wealthy by every historical and global standard. You never have to worry about a hospital bill, a broken transmission, a layoff, or rent for the rest of your natural life. You can fly first class, fund your kids&rsquo; education, take a year off to write a terrible novel, and eat absurdly good peaches in January.</p>
+<p>If you have <strong>$100 million</strong>, you have ten times that.</p>
+<p>If you have <strong>$1,000 million—one billion dollars</strong>—you have crossed completely out of the realm of &ldquo;personal comfort&rdquo; and straight into the realm of <strong>unaccountable private power over other human beings&rsquo; lives.</strong> And yet in 2026 we have individuals walking around with <strong>two hundred, three hundred, four hundred times <em>that</em>.</strong></p>
+<p>Now let&rsquo;s run the <strong>empirical cognitive science</strong> on this—not just moral outrage, actual peer-reviewed measurement of human well-being.</p>
+<p>For more than a decade, psychologists argued over two competing studies about money and happiness. Daniel Kahneman and Angus Deaton (2010) reported that day-to-day emotional well-being rose with income up to roughly $75,000 and then flattened out. Matthew Killingsworth (2021), using real-time smartphone experience sampling, found that emotional well-being kept rising steadily past $75,000 with no plateau.</p>
+<p>In 2023, in a remarkable <strong>adversarial collaboration</strong> published in <em>Proceedings of the National Academy of Sciences (PNAS)</em>, Matthew Killingsworth, Daniel Kahneman, and facilitator Barbara Mellers jointly re-analyzed the data and settled the dispute.<sup id="fnref:killingsworth-2023"><a class="footnote-ref" href="#fn:killingsworth-2023">11</a></sup> Here is what they actually found:
+1. For the <strong>least happy 20% of people</strong> (those dealing with severe distress, grief, depression, or misery), Kahneman and Deaton were right: emotional well-being rises with income up to roughly <strong>$100,000</strong>, and then <strong>completely plateaus</strong>. Money removes the agony of poverty, eviction, and scarcity—and past ~$100k, extra dollars cannot cure deeper emotional pain.
+2. For the <strong>other 80% of people</strong>, Killingsworth was right: emotional well-being continues rising—even accelerating slightly among the happiest tier.</p>
+<p>Now look at the <strong>mathematical curve</strong> inside <em>both</em> halves of that paper—the detail that defenders of extreme wealth mysteriously forget to mention when they cite Killingsworth&rsquo;s headline:</p>
+<p><strong>Emotional well-being scales linearly with log(income), not linear dollars.</strong></p>
+<p>Do the elementary logarithm math. On a log scale, <strong>proportional</strong> jumps buy similar gains in human well-being:
+* Going from <strong>$20,000 to $40,000</strong> is one doubling. Cost: <strong>$20,000.</strong> Real human outcome: you move out of your car, fix your teeth, stop skipping meals, and sleep through the night.
+* Going from <strong>$40,000 to $80,000</strong> is one doubling. Cost: <strong>$40,000.</strong> Real human outcome: stable apartment, reliable car, savings cushion, kids in soccer, actual walk-away power at a bad job.
+* Going from <strong>$1,000,000,000 to $2,000,000,000</strong> is also one doubling. Cost: <strong>$1,000,000,000</strong>—enough money to double the annual income of <strong>fifty thousand</strong> struggling households at $20,000.</p>
+<p>Even if you grant the <em>most generous possible empirical curve</em> from Killingsworth, Kahneman, and Mellers—even if you assume the billionaire isn&rsquo;t in the miserable 20% and keeps getting real personal joy out of every log-unit forever—the marginal human flourishing purchased by adding another billion dollars to a billionaire&rsquo;s ledger is <strong>astronomically, laughably dwarfed</strong> by what that same productive capacity buys at the bottom of the curve.</p>
+<p>Now let&rsquo;s knock down the three favorite defenses you hear every time someone says this out loud.</p>
+<p><strong>Defense #1: &ldquo;They created that value! Nobody lost anything!&rdquo;</strong>
+Bullshit—on two separate counts. First, no human being in history has ever generated a billion dollars solo. Every single billionaire fortune rides on top of publicly funded infrastructure: the internet (DARPA/NSF), GPS (taxpayers), microprocessors and foundational math (public universities), educated workers (public schools), highways, courts, patent protection, stable currency, and emergency bailouts whenever the financial casino catches fire. You built an impressive storefront on top of a ten-trillion-dollar public foundation—great, take a handsome reward. Pretending the foundation owes <em>you</em> a feudal kingdom is a hallucination. Second, as Baumol showed, massive chunks of modern billionaire wealth come not from productive invention, but from <strong>monopoly rents, network lock-in, tax-code arbitrage, and squeezing workers and suppliers who lack exit options.</strong></p>
+<p><strong>Defense #2: &ldquo;It&rsquo;s not cash in a Scrooge McDuck vault—it&rsquo;s paper stock! You can&rsquo;t feed homeless people with equity shares!&rdquo;</strong>
+Anyone repeating this talking point either doesn&rsquo;t know how billionaire finance works or hopes <em>you</em> don&rsquo;t. Billionaires routinely monetize &ldquo;illiquid paper stock&rdquo; via <strong>buy-borrow-die</strong> securities-backed credit lines at rock-bottom interest rates—buying megayachts, entire Hawaiian islands, social-media platforms, and political campaigns without ever realizing taxable income. And equity shares are <strong>legally enforceable claims on real society-wide labor, land, steel, energy, and productive output.</strong> When an economy allocates tens of thousands of skilled engineers, shipbuilders, and real-estate parcels to building a billionaire&rsquo;s fourth compound and backup support yacht instead of housing and clinics, that isn&rsquo;t &ldquo;abstract paper&rdquo;—that is real concrete and real human hours diverted out of the commons.</p>
+<p><strong>Defense #3: &ldquo;Wait—what about generous billionaires who give to charity?&rdquo;</strong>
+Remember Philip Pettit&rsquo;s locked hotel door from <a href="long-the-everything-heuristic.html"><em>The Everything Heuristic</em></a> and <a href="long-save-the-world-dishes.html"><em>There Are Also Dishes</em></a>. Suppose the desk clerk holding the only key to your front door is an absolute sweetheart who opens it with a smile every time you knock. Are you free? <strong>No.</strong> Living decently at the personal whim of a benevolent patron is not freedom—it&rsquo;s feudalism with nicer PR. Worse, billionaire philanthropy lets a single unelected person override democratic priorities, steer public health and education according to personal pet theories, dodge taxes on the donation, and get their name carved in marble on the hospital wing while their own company lobbies against the tax base that would have funded ten hospitals without asking their permission.</p>
+<p>And that brings us to the deepest reason billionaires are intolerable even <em>after</em> homelessness is solved: <strong>extreme wealth converts directly into private jurisdiction.</strong></p>
+<p>Once one person can buy a major newspaper, buy a global town-square platform, bankroll primary challengers against any politician who threatens their tax loophole, buy the land on both sides of the highway, and fund think tanks whose full-time job is publishing studies explaining why lowering their taxes is actually good for the janitor—you no longer have a democracy with rich citizens. You have an <strong>oligarchy holding occasional opinion polls.</strong></p>
+<p>Becoming a billionaire isn&rsquo;t proof of superhuman virtue. It is a <strong>structural failure mode</strong>—a warning light flashing bright red on the dashboard telling you that your tax system, antitrust enforcement, labor bargaining rules, and corporate governance have all failed simultaneously. Keeping that failure mode alive while 771,480 of our neighbors sleep without a home isn&rsquo;t just bad economics. It is moral cowardice dressed up in a Bloomberg terminal.</p>
+<hr />
+<h2 id="5-measuring-what-actually-matters-without-turning-flourishing-into-another-kpi-prison">5. Measuring What Actually Matters (Without Turning Flourishing Into Another KPI Prison)</h2>
+<p>If you walk into a room, throw the <strong>Number Go Up</strong> dashboard out the window, and yell <em>&ldquo;Let&rsquo;s care about human flourishing instead!&rdquo;</em>, any serious engineer or skeptic has every right to ask: <strong>Okay, smartass—how do you actually measure human flourishing without turning it into vague poetry or another rigged scoreboard?</strong></p>
+<p>Fair question. And thankfully, serious measurement scientists have already done massive, rigorous work here—so we don&rsquo;t have to invent it on a napkin.</p>
+<p>First, look at the <strong>Global Flourishing Study (GFS)</strong>, whose landmark flagship profile and initial results were published in <em>Nature Mental Health</em> in 2025 by Tyler VanderWeele (Harvard&rsquo;s Human Flourishing Program), Byron Johnson (Baylor), and an international team partnering with Gallup and the Center for Open Science.<sup id="fnref:gfs-2025"><a class="footnote-ref" href="#fn:gfs-2025">12</a></sup></p>
+<p>This isn&rsquo;t a tiny college-sophomore survey. The Global Flourishing Study tracks <strong>over 200,000 nationally representative participants across 22 countries</strong> spanning all six populated continents—representing roughly <strong>64% of the world&rsquo;s population</strong>—longitudinally over multiple years.<sup id="fnref2:gfs-2025"><a class="footnote-ref" href="#fn:gfs-2025">12</a></sup></p>
+<p>Crucially, instead of collapsing human life down to a single dollar figure or a shallow &ldquo;did you smile today?&rdquo; score, the GFS tracks <strong>six distinct, concrete domains</strong> of human flourishing:
+1. <strong>Happiness and Life Satisfaction</strong> (actually enjoying being alive and evaluating your life as worthwhile)
+2. <strong>Physical and Mental Health</strong> (bodily vitality, absence of preventable suffering, psychological resilience)
+3. <strong>Meaning and Purpose</strong> (feeling your days matter and point somewhere you recognize as yours)
+4. <strong>Character and Virtue</strong> (living with integrity, kindness, and the ability to act for the common good without getting punished for it)
+5. <strong>Close Social Relationships</strong> (having trusted, loving, supportive ties to family, friends, and community—not isolation behind a glowing feed)
+6. <strong>Financial and Material Stability</strong> (having secure enough resources to meet basic needs without chronic panic)</p>
+<p>Pair that empirical measurement program with <strong>Amartya Sen and Martha Nussbaum&rsquo;s Capabilities Approach</strong><sup id="fnref:sen-nussbaum"><a class="footnote-ref" href="#fn:sen-nussbaum">13</a></sup> and the <strong>Stiglitz-Sen-Fitoussi</strong> recommendations:<sup id="fnref2:ssf"><a class="footnote-ref" href="#fn:ssf">8</a></sup> measure not just <em>median</em> outcomes, but the <strong>bottom of the distribution</strong> (who is actually falling through the floor?), <strong>non-market time and care</strong> (how many genuinely free, non-on-call hours do ordinary people have?), <strong>environmental sustainability</strong> (are we financing today&rsquo;s party by burning our kids&rsquo; furniture?), and <strong>agency / exit rights</strong> (can you actually leave a bad job, a bad landlord, or a predatory platform without ruining your life?).</p>
+<p>Look at what happens the instant you look at modern America through VanderWeele&rsquo;s six domains instead of the S&amp;P 500:
+* Domain 6 (Financial &amp; Material Stability): Fracturing—half of households one surprise $1,000 car repair away from crisis; 771,480 unhoused.
+* Domain 5 (Close Social Relationships): Epidemic loneliness, eroded third places, parents working conflicting shifts with zero overlap.
+* Domain 2 (Physical &amp; Mental Health): Skyrocketing anxiety and burnout, declining life expectancy relative to peer wealthy nations despite spending vastly more per capita on healthcare.
+* Domain 3 (Meaning &amp; Purpose): Millions trapped in what David Graeber famously called bullshit jobs—or squeezed inside real care jobs (teaching, nursing, EMTs) stripped of the time and staffing needed to do them with pride.</p>
+<p>Under <strong>GDP</strong>, everything looks &ldquo;resilient.&rdquo; Under <strong>human flourishing measurement</strong>, the check-engine light is blinking so hard it&rsquo;s melting the plastic.</p>
+<p>Now—here is where <em>The Everything Heuristic</em> stops us from getting naive and falling into the next trap.</p>
+<p><strong>A prettier dashboard with no brake pedal is just decorative wallpaper.</strong></p>
+<p>Look at countries and cities that have launched &ldquo;wellbeing budgets&rdquo; or published gorgeous multi-domain quality-of-life indices (from New Zealand&rsquo;s 2019 Wellbeing Budget to the OECD Better Life Index). Measuring real human outcomes is a massive upgrade over flying blind on GDP—<strong>as long as two hard rules stay bolted to the wall</strong>:</p>
+<ol>
+<li><strong>Never collapse the six domains back into a single scalar score you optimize blindly.</strong> The moment a politician gets graded on a single composite &ldquo;Flourishing Index,&rdquo; Goodhart&rsquo;s Law wakes right back up. A government can juice &ldquo;average happiness&rdquo; by ignoring a neglected minority, or claim &ldquo;meaning&rdquo; went up while clinics closed. Keep the domains <strong>separate and disaggregated</strong>—especially tracking the worst-off deciles—so you can never trade away somebody&rsquo;s housing security for a bump in somebody else&rsquo;s stock portfolio and call it a wash.</li>
+<li><strong>Pair measurement with authority and exit rights.</strong> Remember the two-part audit question from <em>The Everything Heuristic</em>:<blockquote>
+<p><em>If this number went up while actual human lives got worse, how would anyone know—and who has the power to pull the brake?</em></p>
+</blockquote>
+</li>
+</ol>
+<p>You don&rsquo;t fix society by handing corporate executives a nicer feelings spreadsheet and hoping they get misty-eyed. You fix it by wiring flourishing metrics into <strong>binding public standards, funding triggers, worker and tenant bargaining power, and a rock-solid material floor</strong>—so ordinary people don&rsquo;t have to beg a statistician to prove they&rsquo;re suffering before they can walk away from a terrible deal.</p>
+<p>Which brings us directly to the evidence on what actually happens when you lay down that floor.</p>
+<hr />
+<h1 id="part-iii-engineering-the-post-scarcity-floor">Part III · Engineering the Post-Scarcity Floor</h1>
+<h2 id="6-what-happens-when-you-just-give-people-money-an-honest-audit-of-the-evidence">6. What Happens When You Just Give People Money? (An Honest Audit of the Evidence)</h2>
+<p>Whenever anyone proposes guaranteeing every resident enough money to live without terror, the exact same cartoon objection gets wheeled out on cable news before the sentence finishes:</p>
+<p><em>&ldquo;If you give people unconditional money, nobody will work, everyone will buy booze and flat-screen TVs, and civilization will collapse into a giant couch by Tuesday.&rdquo;</em></p>
+<p>It&rsquo;s a wonderfully dramatic story. It also happens to be testable. And over the past fifty years—especially in the last decade—economists, physicians, and public-health researchers have run some of the largest, cleanest randomized controlled trials and natural experiments in social science to see what real human beings actually do when you hand them unconditional cash.</p>
+<p>Let&rsquo;s audit the actual evidence—<strong>all of it</strong>, including the uncomfortable study that advocates try to sweep under the rug. Because if our framework can&rsquo;t survive honest data, it belongs in the trash.</p>
+<h3 id="1-direct-cash-to-unhoused-people-the-vancouver-new-leaf-project-pnas-2023">1. Direct Cash to Unhoused People: The Vancouver New Leaf Project (<em>PNAS</em>, 2023)</h3>
+<p>If the &ldquo;people will just blow it on drugs and booze&rdquo; stereotype were true anywhere, critics swore it would be true among people actively experiencing homelessness. So Ryan Dwyer, Anita Palepu, Claire Williams, Daniel Daly-Grafstein, and Jiaying Zhao ran a cluster-randomized controlled trial in Vancouver—the <strong>New Leaf Project</strong>, published in <em>PNAS</em> in 2023.<sup id="fnref:newleaf"><a class="footnote-ref" href="#fn:newleaf">14</a></sup> Fifty unhoused individuals received a one-time unconditional cash transfer of <strong>CAD $7,500</strong>; sixty-five individuals served as the control group.</p>
+<p>What happened over the next year?
+* Cash recipients spent <strong>fewer days homeless</strong> and transitioned into <strong>stable housing faster</strong>.
+* They <strong>increased savings and essential spending</strong>—with <strong>zero increase in spending on temptation goods</strong> like alcohol or drugs.
+* Even more humiliating for the &ldquo;we can&rsquo;t afford compassion&rdquo; crowd: by reducing emergency shelter stays, the unconditional transfer generated <strong>net societal savings of CAD $777 per recipient</strong>. Giving human beings dignity and agency was literally <em>cheaper</em> than managing their misery through emergency shelters.</p>
+<h3 id="2-the-town-with-no-poverty-dauphin-manitoba-mincome-canadian-public-policy-2011">2. The Town With No Poverty: Dauphin, Manitoba MINCOME (<em>Canadian Public Policy</em>, 2011)</h3>
+<p>Between 1974 and 1979, Canada ran the <strong>MINCOME</strong> guaranteed annual income experiment in Dauphin, Manitoba. Decades later, economist Evelyn Forget dug into the province&rsquo;s universal health administration records and published her landmark 2011 analysis.<sup id="fnref:mincome"><a class="footnote-ref" href="#fn:mincome">15</a></sup></p>
+<p>The result: compared to matched controls, Dauphin experienced an <strong>8.5% drop in hospitalization rates</strong>—driven heavily by fewer hospitalizations for <strong>accidents, injuries, and mental health conditions</strong>—alongside fewer physician visits for mental health and <strong>higher high-school completion rates</strong> among teenagers who no longer had to drop out to rescue their parents&rsquo; rent. When you stop crushing families with financial terror, they stop ending up in the ER. Shocking, I know.</p>
+<h3 id="3-the-kids-grow-up-differently-great-smoky-mountains-cherokee-casino-dividend-aej-applied-economics-2010">3. The Kids Grow Up Differently: Great Smoky Mountains / Cherokee Casino Dividend (<em>AEJ: Applied Economics</em>, 2010)</h3>
+<p>Sometimes reality hands scientists a clean natural experiment. Starting in 1996, the Eastern Band of Cherokee Indians began distributing an unconditional annual per-capita cash dividend (roughly <strong>$4,000 per year</strong>) from tribal casino revenues to every enrolled member. Randall Akee, William Copeland, Gordon Keeler, Adrian Angold, and E. Jane Costello tracked the children longitudinally (<em>AEJ: Applied Economics</em>, 2010).<sup id="fnref:cherokee"><a class="footnote-ref" href="#fn:cherokee">16</a></sup></p>
+<p>For children in the poorest households, that unconditional floor produced roughly <strong>one full additional year of educational attainment by age 21</strong> and a <strong>substantial drop in adolescent minor crime</strong>—purely from taking chronic economic stress off the parents&rsquo; shoulders, with zero bureaucrats lecturing them about budgeting.</p>
+<h3 id="4-breathing-room-in-real-america-stockton-seed-journal-of-urban-health-2023">4. Breathing Room in Real America: Stockton SEED (<em>Journal of Urban Health</em>, 2023)</h3>
+<p>In Stockton, California, Stacia West and Amy Castro ran a randomized controlled trial giving <strong>131 residents</strong> living in lower-income census tracts <strong>$500 per month unconditionally for two years</strong> (2019–2021), compared to <strong>200 controls</strong>.<sup id="fnref:stockton"><a class="footnote-ref" href="#fn:stockton">17</a></sup></p>
+<p>Recipients saw significantly <strong>lower month-to-month income volatility</strong> (e.g., 19% vs. 26% across key measurement intervals), <strong>lower psychological distress</strong>, and <strong>better energy and physical functioning</strong>—acting as an actual shock absorber right through the middle of the COVID-19 pandemic.</p>
+<h3 id="5-finland-alaska-national-stress-testing-macro-offsets">5. Finland &amp; Alaska: National Stress-Testing &amp; Macro Offsets</h3>
+<ul>
+<li><strong>Finland&rsquo;s two-year national experiment</strong> (2017–2018, evaluated by Kela and the Ministry of Social Affairs and Health in 2020) gave unconditional basic income to unemployed recipients and found <strong>small employment effects alongside markedly better perceived economic security and mental well-being</strong>.<sup id="fnref:finland"><a class="footnote-ref" href="#fn:finland">18</a></sup></li>
+<li><strong>Alaska&rsquo;s Permanent Fund Dividend</strong>—a real, permanent, universal yearly resident transfer running for decades—allowed economists Damon Jones and Ioana Marinescu (<em>American Economic Journal: Economic Policy</em>, 2022) to test what happens across an <em>entire regional economy</em>, not just an isolated handful of households. Comparing Alaska to synthetic control states, they found <strong>no detectable drop in aggregate employment</strong> and a modest increase in part-time work—because when <em>everyone</em> gets cash, local demand rises and businesses hire more people to serve them.<sup id="fnref:alaska"><a class="footnote-ref" href="#fn:alaska">19</a></sup></li>
+</ul>
+<h3 id="6-long-term-entrepreneurship-under-security-givedirectly-kenya">6. Long-Term Entrepreneurship Under Security: GiveDirectly Kenya</h3>
+<p>In one of the largest UBI RCTs ever conducted, Abhijit Banerjee, Michael Faye, Alan Krueger, Paul Niehaus, and Tavneet Suri evaluated GiveDirectly&rsquo;s rural Kenya trials comparing a <strong>12-year guaranteed basic income</strong>, a <strong>2-year transfer</strong>, and an equivalent <strong>upfront lump sum</strong> against controls.<sup id="fnref:kenya-ubi"><a class="footnote-ref" href="#fn:kenya-ubi">20</a></sup></p>
+<p>Did people collapse onto couches? <strong>Overall labor supply did not drop.</strong> Instead, people shifted <em>out</em> of precarious wage labor and into <strong>starting their own non-agricultural small businesses</strong>, expanding local enterprise revenues—and when COVID-19 hit, UBI recipients experienced significantly less hunger and better mental health. Security didn&rsquo;t kill enterprise; <strong>security unlocked enterprise for people who previously couldn&rsquo;t afford to fail once.</strong></p>
+<h3 id="7-now-the-sobering-counterweight-openresearch-us-two-state-rct-qje-2026">7. Now the Sobering Counterweight: OpenResearch U.S. Two-State RCT (<em>QJE</em>, 2026)</h3>
+<p>Now let&rsquo;s put the hardest, least flattering result right in the center of the table. In 2026, Eva Vivalt, Elizabeth Rhodes, Alexander Bartik, David Broockman, Patrick Krause, and Sarah Miller published their major <em>Quarterly Journal of Economics</em> study of low-income adults in two U.S. states randomly assigned to receive <strong>$1,000/month</strong> versus <strong>$50/month</strong> for three years.<sup id="fnref:vivalt"><a class="footnote-ref" href="#fn:vivalt">21</a></sup></p>
+<p>Here is what happened—and don&rsquo;t flinch: <strong>paid work hours fell modestly, and the study found no measurable improvement in the quality of jobs people took.</strong></p>
+<p>Watch how bad-faith commentators spin that paper: <em>&ldquo;See?! Basic income fails! People worked slightly less and didn&rsquo;t magically land executive jobs!&rdquo;</em></p>
+<p>Now apply <em>The Everything Heuristic</em> and look at what that result <em>actually</em> proves:
+1. <strong>First, demanding that the freedom to breathe must increase paid work hours is an insane standard.</strong> If an exhausted parent working two grueling jobs uses $1,000/month to drop three brutal night shifts so she can actually see her kids, sleep six hours, or care for a sick relative, <strong>that is a massive human flourishing gain</strong>, even if a GDP spreadsheet cries about fewer billed hours! Remember VanderWeele&rsquo;s six domains: unpaid care, health, and close relationships are <em>the point</em>.
+2. <strong>Second—and this is the massive engineering insight of this entire book—cash alone cannot fix a rigged market.</strong> Handing an individual $1,000/month in two U.S. states where rents are inflated by housing scarcity, healthcare is chained to employers, transit is broken, and local employers hold monopsony power gives her real breathing room—<strong>but it doesn&rsquo;t build a single apartment, unchain health insurance from payroll, or force bad employers to offer better jobs!</strong></p>
+<p>Which brings us straight to the single most underrated idea in progressive and market economics alike.</p>
+<hr />
+<h2 id="7-compress-the-cost-of-living-why-sending-checks-into-a-tollbooth-fails">7. Compress the Cost of Living (Why Sending Checks Into a Tollbooth Fails)</h2>
+<p>Suppose your house has a gaping hole in the roof and a broken furnace running full blast into the January snow. One political faction yells, <em>&ldquo;Turn off the heat—people need to learn thermal resilience!&rdquo;</em> The other faction yells, <em>&ldquo;Double the propane deliveries!&rdquo;</em></p>
+<p>Meanwhile, a reasonably awake human being walks in with a ladder, points at the sky visible through the living-room ceiling, and says: <strong><em>&ldquo;Hey—maybe patch the damn hole too?&rdquo;</em></strong></p>
+<p>That is the exact mistake almost every UBI debate makes. It argues endlessly about <strong>how big the monthly check should be</strong> while completely ignoring the denominator: <strong>the artificially bloated, extraction-inflated cost of simply existing in modern society.</strong></p>
+<p>Think about what happens if you mail every American adult $1,500 a month tomorrow morning without touching the underlying extraction machine:
+* In supply-constrained cities where zoning makes building apartments practically illegal, <strong>landlords immediately absorb a huge chunk of the check in higher rent.</strong>
+* In a healthcare system run by middlemen, PBMs, and consolidated hospital monopolies, <strong>premiums and deductibles soak up another chunk.</strong>
+* In car-mandatory suburbs with zero functional transit, <strong>auto loans, insurance, gas, and $1,400 repairs on intentionally unrepairable cars eat the rest.</strong>
+* Add planned-obsolescence appliances, predatory internet monopolies, junk fees, and subscription creep—and suddenly your shiny $1,500 socialist floor just became a <strong>government-funded stimulus package for rent-seekers.</strong></p>
+<p>So here is the design mandate we have to pair with every single word about basic income:</p>
+<blockquote>
+<p><strong>Guarantee the floor of existence in society—AND aggressively minimize the true required cost of that existence.</strong></p>
+</blockquote>
+<p>Think about how radical—and how fiscally smart—that two-sided move is.</p>
+<p>When you drive down the <em>true physical and monetary cost</em> of a dignified baseline life, two miraculous things happen at once:
+1. <strong>Every dollar of the floor buys dramatically more real freedom.</strong> You don&rsquo;t need an impossibly huge tax bite to guarantee that nobody freezes, starves, or loses their mind over a dental bill when housing, energy, healthcare, food staples, and connectivity aren&rsquo;t carrying 40% monopoly and middleman markups!
+2. <strong>You starve extractionism of its hostages.</strong> Extraction works only when necessities are scarce, fragile, and locked behind tollbooths. Make necessities abundant, durable, and cheap, and the toll collectors have to go back to actually making things people <em>want</em> to buy.</p>
+<p>Here are the <strong>five concrete cost-compression pillars</strong> of a serious anti-enshittification society:</p>
+<h3 id="pillar-1-housing-abundance-publicsocial-housing-competition">Pillar 1: Housing Abundance + Public/Social Housing Competition</h3>
+<p>Shelter is the #1 black hole devouring ordinary paychecks—and the #1 driver of the 771,480 homelessness count. We compress housing costs from both directions simultaneously:
+* <strong>Legalize building:</strong> Smash exclusionary single-family zoning near jobs and transit, streamline permitting with binding decision deadlines, and tax speculative vacant land (land-value discipline so hoarding empty lots stops paying off).
+* <strong>Build a permanent public / non-market social housing option:</strong> Look at Vienna&rsquo;s social housing model—mixed-income, dignified, permanently insulated from speculative resale, competing directly with private landlords. When a private landlord knows a tenant can move into a clean, affordable municipal or cooperative apartment across town, algorithmic rent gouging dies on contact.</p>
+<h3 id="pillar-2-universal-employer-independent-healthcare">Pillar 2: Universal, Employer-Independent Healthcare</h3>
+<p>Chaining health coverage to a specific employer is one of the dumbest, cruelest institutional accidents in modern history. It traps workers in abusive jobs, penalizes anyone who wants to start a small business or take time off to care for a parent, and burns hundreds of billions of dollars a year on billing armies whose sole economic product is denying claims. Pool essential healthcare universally through progressive public finance—independent of employment, independent of address—and watch both administrative bloat and worker terror plummet overnight.</p>
+<h3 id="pillar-3-abundant-clean-energy-public-transit-open-digital-rails">Pillar 3: Abundant Clean Energy, Public Transit &amp; Open Digital Rails</h3>
+<p>Energy and bandwidth are the master inputs to almost every other price in the economy. Massively overbuild cheap solar, storage, grid interconnects, and nuclear/geothermal baseload so electricity gets dirt cheap rather than a scarce monopoly rent. Fund reliable public transit and bikeable/walkable infrastructure so owning a $35,000 depreciating metal box with $250/month insurance is a <em>choice</em>, not a mandatory entry ticket to hold a job. Treat broadband and basic digital identity/payment rails like water mains and public roads—open, neutral, interoperable, zero surveillance-ad tax.</p>
+<h3 id="pillar-4-anti-enshittification-right-to-repair-standards">Pillar 4: Anti-Enshittification &amp; Right-to-Repair Standards</h3>
+<p>Remember why GDP loves breaking your washing machine in year four. Fix the win condition in law:
+* <strong>Mandatory Right to Repair:</strong> Spare parts, schematics, and diagnostic tools available to owners and independent repair shops at fair prices for a defined lifespan. No parts-pairing DRM bricking a tractor, phone, or fridge because you replaced a battery yourself.
+* <strong>Mandatory Data Portability &amp; Adversarial Interoperability:</strong> Want to leave a social platform, cloud vendor, or software ecosystem? You take your files, contacts, and history out in an open standard format with one click. Kill lock-in, and Stage 2 and Stage 3 of Doctorow&rsquo;s enshittification cycle become commercially suicidal overnight.
+* <strong>Default Cognitive Self-Defense:</strong> Ban behavioral surveillance tracking by default (opt-in only, zero dark patterns, no degrading essential services for refusing tracking)—turning the uBlock Origin principle from a clever browser hack into the baseline law of the digital commons.</p>
+<h3 id="pillar-5-direct-unconditional-cash-floor-with-zero-humiliation-traps">Pillar 5: Direct Unconditional Cash Floor (With Zero Humiliation Traps)</h3>
+<p><em>Now</em> layer a regular, reliable, unconditional base income (paired with retained disability and high-need care supplements, following <a href="long-the-everything-heuristic.html#ch15"><em>The Everything Heuristic</em> (Ch. 15)</a>—never ripping away targeted disability support to fund a flat poster check!) on top of those compressed living costs.</p>
+<p>Watch the math snap into place: when housing isn&rsquo;t rigged, healthcare isn&rsquo;t chained to your boss, transit works, appliances last fifteen years, and a modest automatic cash floor hits every resident&rsquo;s account every month without a caseworker interrogating your grocery cart, <strong>nobody in America has to beg a billionaire or an abusive manager for permission to exist.</strong></p>
+<p>And notice what we still haven&rsquo;t done: <strong>we haven&rsquo;t told anyone they can&rsquo;t get rich by building something genuinely awesome.</strong></p>
+<hr />
+<h2 id="8-the-socialist-floor-and-the-capitalist-ceiling">8. The Socialist Floor and the Capitalist Ceiling</h2>
+<p>Here is where both ideological tribes usually lose their minds—which is usually a pretty reliable sign you&rsquo;re standing close to reality.</p>
+<p>Pure market fundamentalists hear <em>&ldquo;socialist floor&rdquo;</em> and start hyperventilating about Soviet breadlines and nobody ever inventing another guitar amplifier. Pure command-economy socialists hear <em>&ldquo;capitalist ceiling&rdquo;</em> and worry we&rsquo;re leaving the door cracked open for the vampires to crawl back inside.</p>
+<p>Let&rsquo;s cut the crap on both sides.</p>
+<p><strong>Human beings are not identical ants, and pretending we all want to contribute the exact same effort—or should get the exact same rewards regardless of effort—is just as delusional as pretending homeless people chose concrete because they lack grit.</strong></p>
+<p>Think about an ordinary Tuesday.
+* Person A wants a calm, quiet, low-consumption life. She contributes twenty hours a week at a neighborhood library, helps care for her aging uncle, plays acoustic guitar poorly on her porch, reads forty books a year, and has zero interest in managing a startup or chasing a promotion. Under a sane society, <strong>Person A deserves full, unhumiliated membership in civilization</strong>—a safe place to live, healthcare, good food, free evenings, and zero panic.
+* Person B is wired differently. Maybe he&rsquo;s obsessed with designing a better open-source medical sensor, or running a killer ramen shop open until midnight, or working fifty intense hours a week mastering Bayesian computation or cabinetmaking because he genuinely loves the grind and wants a bigger house, a serious home studio, travel, and the thrill of building something people gladly pay for.</p>
+<p>Ask yourself honestly: <strong>Should Person B&rsquo;s extra effort, risk, craft, and willingness to do hard, valuable work be rewarded?</strong></p>
+<p><strong>Hell yes, it should.</strong></p>
+<p>That is the exact synthesis I laid out in <em>The Everything Heuristic</em> and want carved in six-foot letters over the entrance to the twenty-first century:</p>
+<blockquote>
+<p><strong>A Socialist Floor beneath human dignity. A Capitalist Ceiling above it.</strong></p>
+</blockquote>
+<p>Let&rsquo;s be crystal clear about how the two halves interlock—and where the <strong>hard structural guardrails</strong> sit so the ceiling can never collapse back onto the floor.</p>
+<h3 id="what-lives-on-the-socialist-floor-non-negotiable-de-commodified-low-cost">What Lives on the Socialist Floor (Non-Negotiable, De-Commodified, Low-Cost)</h3>
+<ul>
+<li><strong>The right to exist without coercion:</strong> Housing security, universal healthcare, basic food security, clean water and utilities, education, basic connectivity, transit access, disability/care support, and an unconditional base income floor.</li>
+<li><strong>The operational test:</strong> Can any ordinary adult say <em>&ldquo;No&rdquo;</em> to an abusive partner, a wage-stealing manager, a predatory contract, or an unsafe workplace without facing homelessness or medical ruin? If the answer is no, the floor has a hole in it. Patch it.</li>
+</ul>
+<h3 id="what-lives-under-the-capitalist-ceiling-dynamic-permissionless-effort-rewarding">What Lives Under the Capitalist Ceiling (Dynamic, Permissionless, Effort-Rewarding)</h3>
+<ul>
+<li><strong>Genuine upside for real work and creation:</strong> Above the floor, people are completely free to work harder, specialize, start companies, build worker cooperatives, take creative risks, trade freely, earn significantly higher incomes, accumulate real comfort and generational cushion, and enjoy the fruits of solving problems other people willingly pay them to solve.</li>
+<li><strong>No national lemon bureaucracy:</strong> You do not need a permit from the Ministry of Taste to open a weird taco truck, launch an indie game studio, or sell hand-wired bass pedals. Markets stay alive where markets actually excel: decentralized discovery, variety, craft, and matching willing buyers with willing builders.</li>
+<li><strong>Even better markets <em>because</em> of the floor:</strong> Remember the Kenya UBI study and <a href="long-the-everything-heuristic.html#ch14"><em>The Everything Heuristic</em>&rsquo;s Chapter 14</a>! Right now, most brilliant working-class inventors never launch anything because one failed prototype means eviction and losing their kid&rsquo;s insulin. <strong>A socialist floor doesn&rsquo;t kill entrepreneurship—it stops entrepreneurship from being a rich-kid monopoly.</strong></li>
+</ul>
+<h3 id="where-the-hard-ceiling-bolts-in-anti-extraction-anti-billionaire-guardrails">Where the Hard Ceiling Bolts In (Anti-Extraction, Anti-Billionaire Guardrails)</h3>
+<p>Notice the word <strong>ceiling</strong>. It doesn&rsquo;t just mean &ldquo;sky&rsquo;s the limit above the floor.&rdquo; In a literal house, a ceiling also stops somebody from knocking out the load-bearing beams and collapsing the roof onto everyone downstairs.</p>
+<p>So how do you reward extraordinary productive effort generously—say, letting a genuinely brilliant founder, surgeon, artist, or builder become genuinely wealthy (millions, even tens of millions of dollars)—while making <strong>extractive billionaire hoards and private jurisdiction structurally impossible</strong>?</p>
+<p>You don&rsquo;t rely on begging rich people to feel guilty. You engineer four boring, durable institutional valves:
+1. <strong>Steeply progressive taxation on extreme income, capital gains, wealth windfalls, and dynastic inheritance</strong>—closing the buy-borrow-die loophole (treating giant securities-backed lifestyle loans as realization events) and taxing capital returns at least on par with actual sweat-of-your-brow labor income. If you make $500,000 working your ass off as a master builder or researcher, keep a healthy majority of it. Once your wealth crosses into hundreds of millions—where Killingsworth&rsquo;s log curve is flatlining into pure power-hoarding—marginal rates climb sharply toward an effective structural cap, recycling extreme concentration straight back into the floor and public R&amp;D.
+2. <strong>Ruthless antitrust, interoperability, and anti-lock-in enforcement:</strong> Break up tollbooth monopolies <em>before</em> they reach Stage 2 of enshittification. Ban non-competes, enforce data portability, block horizontal labor-market mergers (remember Prager &amp; Schmitt&rsquo;s hospital-merger wage suppression), and make sure every market remains genuinely contestable.
+3. <strong>Worker voice and shared productivity gains:</strong> Sector-level scheduling and wage floors (building on Kesavan et al.&rsquo;s Gap randomized scheduling trial showing stable schedules actually improved store sales and productivity!),<sup id="fnref:gap-study"><a class="footnote-ref" href="#fn:gap-study">22</a></sup> protected union organizing, and employee equity/co-op conversion financing so when a company succeeds, the people who actually built the product share the upside instead of watching a private-equity fund strip the copper.
+4. <strong>Hard firewalls between money and democracy:</strong> Public campaign finance, strict lobbying transparency, diverse ownership rules for information and media channels, and zero private tollbooths over essential civic infrastructure. Wealth can buy a nicer kitchen and a louder guitar rig. It can <strong>never</strong> buy a senator, a judge, or the town square.</p>
+<p>Notice how utterly sane that architecture is once you cut the crap. We keep the engine that makes lemons arrive and orange cakes get invented. We reward the people who put in the extra sweat. We guarantee every human being a secure, dignified, low-cost place to stand. And we make it structurally impossible for a handful of toll collectors to turn the entire planet into their private Monopoly board.</p>
+<hr />
+<h2 id="9-designing-for-post-scarcity-before-the-bill-hits">9. Designing for Post-Scarcity Before the Bill Hits</h2>
+<p>Now let&rsquo;s look five to fifteen years straight ahead—because this is where &ldquo;wouldn&rsquo;t that be nice&rdquo; turns into <strong>survival-level systems engineering</strong>.</p>
+<p>For ten thousand years of agricultural and industrial history, human societies operated under one brutal physical constraint: <strong>material scarcity coupled tightly to human muscle and human attention.</strong> If enough people didn&rsquo;t spend forty to sixty hours a week plowing fields, forging steel, typing ledgers, and driving trucks, everybody starved. Under <em>genuine</em> physical scarcity, tying survival tightly to paid labor was harsh, often cruel, but at least loosely connected to an actual logistical bottleneck.</p>
+<p><strong>That physical constraint is breaking right in front of our eyes.</strong></p>
+<p>Not completely overnight—plumbers, nurses, carpenters, childcare workers, teachers, and people wiping peanut butter off a kitchen spoon aren&rsquo;t turning into software next Tuesday. Real physical bottlenecks (care work, skilled trades, housing materials, energy grids, ecological limits) remain completely real. Anyone promising magic Star Trek replicators by next quarter is selling crypto-bro fairy dust.</p>
+<p><em>However</em>, across vast swaths of information work, software, design, logistics optimization, customer operations, manufacturing automation, and routine analysis, <strong>the marginal cost of producing another unit of output is collapsing toward the price of electricity and compute.</strong></p>
+<p>Stop and run the system dynamics of that collision!</p>
+<p>Suppose over the next decade, AI systems and automation double—or quadruple—the real productive output per human labor hour across half the economy. Think of two completely different futures built from the <strong>exact same technology</strong>:</p>
+<ul>
+<li><strong>Future A (Number Go Up + Extractionism):</strong> Compute, models, robotics, and IP are owned by five mega-conglomerates and a few hundred billionaires. Millions of white-collar and routine service workers get squeezed out or pushed into hyper-precarious, algorithmically surveilled gig work. Wages fall as a share of national output. Because housing, healthcare, and food are still gated behind private payroll, economic desperation spikes right alongside record corporate profits. Consumption craters, debt explodes, politics turns into permanent tribal arson, and the people holding the keys build literal luxury bunkers in New Zealand while wondering why the public seems so hostile to &ldquo;progress.&rdquo;</li>
+<li><strong>Future B (Post-Scarcity Floor + Capitalist Ceiling):</strong> We recognize <em>right now</em> that when machines built on the accumulated knowledge of all humanity (trained literally on the collective text, art, code, and science of our species!) multiply productive capacity, <strong>the baseline dividend belongs to the public that created the substrate.</strong> We tax automated windfall rents and compute/data-commons extraction into a <strong>Social Wealth Fund</strong> (think Alaska&rsquo;s Permanent Fund scaled up to an entire modern technological civilization), compress the real cost of housing, energy, healthcare, and education, shrink the standard full-time workweek from 40 hours toward 30 or 24 without slashing living standards, pay human care work (nursing, teaching, childcare, elder care—the work machines <em>shouldn&rsquo;t</em> replace!) like the civilization-sustaining craft it actually is, and let ordinary people spend their newly freed hours raising their kids, building art, inventing weird things, volunteering, studying, or launching ambitious projects under the capitalist ceiling.</li>
+</ul>
+<p>Ask yourself: <strong>Which future sounds like an actual civilization, and which one sounds like a dystopian sci-fi movie everybody walks out of thinking, &ldquo;How were the people in that world dumb enough to let that happen?&rdquo;</strong></p>
+<p>We are <em>currently</em> the people in that movie, sitting in minute twelve while the scientist at the whiteboard is waving her arms and everybody on the board is staring at their quarterly stock options.</p>
+<p>Here is the brutal timing problem: <strong>you cannot wait until unemployment hits 25% and half the middle class is underwater to start sketching the landing pad.</strong> By the time an institutional crisis hits full panic, demagogues and opportunists write the rules in a week, and they never write them in favor of ordinary people.</p>
+<p>Designing for post-scarcity—or <em>abundance-backed dignity</em>—starts <strong>now</strong>, while we still have functioning institutions and enough economic slack to build the bridge before pulling up the old plank:
+* Build <strong>portable, automatic public payment rails</strong> now so direct dividends can reach every resident—housed or unhoused, banked or unbanked—without six months of bureaucratic triage.
+* Establish <strong>public equity / social-dividend stakes</strong> in frontier automation infrastructure and public-funded R&amp;D (if taxpayers funded the foundational research and our collective cultural archive trained the models, the public gets a permanent royalty slice—not just a thank-you note in the appendix).
+* Reprice <strong>human care work</strong> upward aggressively. As routine digital labor gets cheap, genuine human presence—caring for toddlers, elders, sick patients, students, and struggling neighbors—becomes <em>more</em> precious, not less. Fund it directly as core public infrastructure.
+* Stop treating <strong>fewer required labor hours</strong> as an economic tragedy! Keynes predicted back in 1930 that our grandchildren might work fifteen-hour weeks once productivity multiplied; he underestimated only our astonishing collective talent for inventing unnecessary middle-management layers and fake urgency to keep everybody exhausted for forty-five hours anyway. If automation buys humanity back ten hours a week, <strong>take the ten hours!</strong> Let people go to the park with their kids, play music, cook actual food, and rest without feeling like defective cogs.</p>
+<hr />
+<h2 id="10-how-we-actually-kill-enshittification-no-underpants-gnomes">10. How We Actually Kill Enshittification (No Underpants Gnomes)</h2>
+<p>Alright. Deep breath. Now put down the megaphone and check the mana on the table.</p>
+<p>In <a href="long-save-the-world-dishes.html"><em>I Want to Save the World (There Are Also Dishes)</em></a>, I mocked the Underpants Gnomes problem:
+* <strong>Phase 1:</strong> Write a blistering critique of late-stage capitalism.
+* <strong>Phase 2:</strong> <code>???</code>
+* <strong>Phase 3:</strong> Post-scarcity socialist floor under a capitalist ceiling!</p>
+<p>Nobody gets a free pass past Phase 2—especially not me. If you actually want to kill enshittification instead of just feeling righteous about how much it sucks, what does <strong>Phase 2</strong> actually look like from where our feet are standing today?</p>
+<p>It runs on <strong>four concrete tracks simultaneously</strong>—because no single track can carry the whole boulder alone, and everybody doesn&rsquo;t need to be chasing the same ball in midair like a bad <em>Rocket League</em> match.</p>
+<h3 id="track-1-scale-the-ublock-principle-user-owned-self-defense-right-now">Track 1: Scale the uBlock Principle (User-Owned Self-Defense Right Now)</h3>
+<p>Don&rsquo;t wait for Congress to discover what a browser API is. Build, adopt, fund, and evangelize <strong>anti-extractive infrastructure today</strong>:
+* Switch off monopolistic surveillance browsers (run Firefox + uBlock Origin; teach your parents and friends how in ninety seconds—it is genuinely one of the highest-ROI favors you can do another human being).
+* Support open-source software, local-first tools where you actually own your files, interoperable protocols, independent repair shops, credit unions, local libraries, and community-owned utilities.
+* Remember the <em>Everything Heuristic</em> leverage rule: <strong>credible exit changes the negotiation even for people who never leave.</strong> Every million users who refuse locked-in garbage weakens the moat.</p>
+<h3 id="track-2-organize-where-extraction-collects-its-rent-labor-tenants">Track 2: Organize Where Extraction Collects Its Rent (Labor &amp; Tenants)</h3>
+<p>Individual willpower doesn&rsquo;t defeat a national chain or a corporate landlord syndicate. <strong>Collective bargaining does.</strong>
+* Support unionization, sector-wide scheduling and wage standards, and tenant unions.
+* Remember Gap&rsquo;s randomized scheduling trial (Kesavan et al., 2022) and the 1977 Section 504 sit-in: real institutional wins happen when organized leverage meets concrete, workable operational alternatives (and somebody remembers to bring dinner and cover logistics).
+* Demand that workplace AI deployments come with <strong>shared-gain agreements</strong> <em>before</em> rollout—shorter hours at full pay, higher wages, retraining, or worker profit-sharing—never silent quota inflation.</p>
+<h3 id="track-3-municipal-state-proof-of-work-stop-waiting-for-dc-to-wake-up">Track 3: Municipal &amp; State Proof-of-Work (Stop Waiting for D.C. to Wake Up)</h3>
+<p>Federal gridlock is real—and it is a terrible excuse for doing nothing at the city and state level, where housing, transit, utilities, labor rules, and pilot floors are actually built:
+* Fight locally for <strong>housing abundance</strong> (upzoning, permitting deadlines, public/social housing authorities, tenant protections, vacancy taxes). Showing up to one boring Tuesday-night city council zoning hearing often moves more real shelter than ten thousand angry social-media posts.
+* Expand <strong>proven guaranteed-income and housing-first cash programs</strong> (citing Vancouver&rsquo;s net-savings New Leaf RCT, Stockton SEED, and Dauphin&rsquo;s 8.5% hospitalization drop directly in budget hearings—not as &ldquo;charity,&rdquo; as verifiable fiscal and public-health ROI!).
+* Pass state-level <strong>Right to Repair</strong>, <strong>data-privacy defaults</strong>, <strong>junk-fee bans</strong>, and <strong>public broadband / municipal energy options</strong>.</p>
+<h3 id="track-4-change-the-macro-rules-of-the-game-when-political-windows-open">Track 4: Change the Macro Rules of the Game (When Political Windows Open)</h3>
+<p>Keep the serious, airtight legislative blueprint ready <em>before</em> the next economic or AI-displacement shock opens a political window:
+* Universal employer-independent healthcare.
+* National automatic base income floor funded by progressive income/capital-gains parity, windfall/monopoly-rent taxes, closing buy-borrow-die, and an AI/data-commons Social Wealth Fund.
+* Aggressive antitrust enforcement treating <strong>lock-in, self-preferencing, and labor monopsony</strong> as core harms—not just short-term retail sticker price.
+* Mandatory <strong>multi-domain human flourishing accounting</strong> (tracking VanderWeele&rsquo;s domains, bottom-decile stability, and housing access alongside GDP) published by independent budget offices with binding public review—so politicians can never again point at a surging stock ticker while homelessness jumps 18% and call it a victory lap.</p>
+<p>Notice the pattern across all four tracks. None of them asks human beings to suddenly become angels. All of them do the one thing that actually works in reality: <strong>shove the rule blocks on the floor so that doing right by human beings stops fighting gravity, and extracting misery stops paying out.</strong></p>
+<hr />
+<h2 id="epilogue-getting-our-heads-out-of-our-asses">Epilogue: Getting Our Heads Out of Our Asses</h2>
+<p>At the end of <a href="long-save-the-world-dishes.html"><em>I Want to Save the World (There Are Also Dishes)</em></a>, I stood at a kitchen sink washing peanut butter off a spoon while a loud guitar solo kicked in on the speaker. That kitchen sink is still the entire point of this much angrier, more serious book.</p>
+<p>Economics isn&rsquo;t a religion. Markets aren&rsquo;t sacred idols we are obligated to feed our children into whenever a quarterly forecast looks nervous. An economy is <strong>plumbing</strong>. Its sole legitimate purpose is getting food, shelter, medicine, energy, tools, music, and free afternoons to actual living human beings—with as much dignity, fairness, ecological sanity, and creative room as we know how to engineer.</p>
+<p>When the plumbing starts flooding your basement with raw sewage while charging you a monthly &ldquo;hydration subscription&rdquo; to hold a bucket, you do not write a solemn essay thanking the pipes for their historical contributions to seventeenth-century Dutch trade. <strong>You shut off the valve, rip out the rotted section, and lay down better pipe.</strong></p>
+<p>We know how to build better pipe. We have the empirical evidence from Vancouver, Dauphin, Stockton, Alaska, Finland, Kenya, and the Global Flourishing Study. We have the cognitive-science measurement tools to stop letting a single broken scalar hijack our civilization. We have the physical technology to compress the cost of basic human existence to a fraction of what extractionism currently extorts from us. And we have thirty-to-forty million people running uBlock Origin as living proof that the moment you give ordinary folks a clean way to say <em>&ldquo;No&rdquo;</em> to garbage, they don&rsquo;t hesitate for five seconds.</p>
+<p>What we don&rsquo;t have anymore is endless time to pretend this is all fine.</p>
+<p>The AI wave is already breaking over the bow. Homelessness just hit a modern record while billionaire wealth blew past $7 trillion. People are tired to their bones—not because humanity ran out of talent, courage, or resources, but because an extractive machine is skimming the margin off every hour they&rsquo;re awake and selling them back a worse version of their own lives at a markup.</p>
+<p>Let&rsquo;s cut the crap.</p>
+<p>Build the socialist floor. Compress the real cost of living until nobody has to beg a toll collector for shelter, healthcare, or groceries. Reward the people who want to push harder, build cooler things, and take real creative risks under an honest capitalist ceiling—and bolt a hard cap at the top so nobody can ever again hoard private jurisdiction while their neighbors sleep in the cold. Measure actual human flourishing, give ordinary people the power to pull the brake, and install a civilization-scale ad blocker against every institution that treats human lives as strip-mining terrain.</p>
+<p>Death to the enshittification of society. Let&rsquo;s get our heads out of our asses and build a world worth actually waking up inside.</p>
+<hr />
+<h2 id="the-anti-enshittification-audit-card-six-questions-for-any-company-policy-or-pitch">The Anti-Enshittification Audit Card (Six Questions for Any Company, Policy, or Pitch)</h2>
+<p>Keep these six questions handy the next time an executive, politician, or glossy dashboard tries to sell you extraction dressed up as progress:</p>
+<ol>
+<li><strong>Creation or Tollbooth? (Baumol Test)</strong> Does this make money by solving a real problem better/cheaper—or by locking people in, raising switching costs, and collecting rent where they can&rsquo;t easily say no?</li>
+<li><strong>Who Held the Bag? (Missing-Cost Test)</strong> When the spreadsheet claims &ldquo;efficiency,&rdquo; did real work disappear—or did it just get shoved unpaid onto workers, customers, families, or the environment?</li>
+<li><strong>Which Enshittification Stage Are We In? (Doctorow Test)</strong> Are users still the customer, are business clients the customer, or are both now being strip-mined for shareholders?</li>
+<li><strong>Can You Actually Say No? (Walk-Away / uBlock Test)</strong> How fast, cheaply, and safely can an ordinary exhausted person walk away with their data, health coverage, roof, and dignity intact?</li>
+<li><strong>What Happens to the Bottom Decile? (Flourishing Test)</strong> Forget the average—what happened to housing stability, mental health, free non-on-call hours, and material security for the bottom 20%?</li>
+<li><strong>Who Keeps the Saved Hour? (Post-Scarcity Test)</strong> When a new tool or AI system cuts labor hours by 20%, does that surplus compress the cost of existence and expand human freedom—or does it just feed Number Go Up at the top?</li>
+</ol>
+<hr />
+<h2 id="verified-references-empirical-notes">Verified References &amp; Empirical Notes</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:doctorow">
+<p>Cory Doctorow, <em>&ldquo;The &lsquo;Enshittification&rsquo; of TikTok&rdquo;</em> (originally published January 2023, <em>Wired</em>), outlining the three-stage platform-decay cycle (good to users → abuse users for business customers → abuse business customers for shareholders → die); expanded in Cory Doctorow, <em>Enshittification: Why Everything Suddenly Got Worse and What to Do About It</em> (MCD / Farrar, Straus and Giroux; UK: Verso Books, 2025).&#160;<a class="footnote-backref" href="#fnref:doctorow" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:doctorow" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:hud-2024">
+<p>U.S. Department of Housing and Urban Development (HUD), <em>The 2024 Annual Homelessness Assessment Report (AHAR) to Congress, Part 1: Point-in-Time Estimates of Homelessness</em> (December 2024), recording <strong>771,480 people</strong> experiencing homelessness on a single night in January 2024—an 18% single-year increase and the highest total since PIT tracking began in 2007.&#160;<a class="footnote-backref" href="#fnref:hud-2024" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:hud-2024" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ubs-billionaires">
+<p>U.S. billionaire wealth and population estimates spanning 2024–2025 across UBS Global Wealth Management (<em>Billionaire Ambitions Report</em>, tracking ~924–1,009 U.S. billionaires with collective net worth rising ~18% to ~$6.9 trillion), Altrata (~1,135 U.S. billionaires), and <em>Forbes</em> / Institute for Policy Studies tracking ($6.6 trillion to $8.1 trillion cumulative U.S. billionaire net worth by late 2025).&#160;<a class="footnote-backref" href="#fnref:ubs-billionaires" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ubs-billionaires" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:hayek">
+<p>Friedrich A. Hayek, <em>&ldquo;The Use of Knowledge in Society,&rdquo;</em> <em>American Economic Review</em> 35, no. 4 (1945): 519–530.&#160;<a class="footnote-backref" href="#fnref:hayek" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:baumol">
+<p>William J. Baumol, <em>&ldquo;Entrepreneurship: Productive, Unproductive, and Destructive,&rdquo;</em> <em>Journal of Political Economy</em> 98, no. 5, Part 1 (October 1990): 893–921.&#160;<a class="footnote-backref" href="#fnref:baumol" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:prager">
+<p>Elena Prager and Matt Schmitt, <em>&ldquo;Employer Consolidation and Wages: Evidence from Hospitals,&rdquo;</em> <em>American Economic Review</em> 111, no. 2 (2021): 397–427.&#160;<a class="footnote-backref" href="#fnref:prager" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cfpb">
+<p>Consumer Financial Protection Bureau (CFPB), <em>In the Matter of Wells Fargo Bank, N.A.</em>, Consent Order 2016-CFPB-0015 (September 8, 2016).&#160;<a class="footnote-backref" href="#fnref:cfpb" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ssf">
+<p>Joseph E. Stiglitz, Amartya Sen, and Jean-Paul Fitoussi, <em>Mismeasuring Our Lives: Why GDP Doesn&rsquo;t Add Up</em> (Report by the Commission on the Measurement of Economic Performance and Social Progress, 2009; New Press, 2010).&#160;<a class="footnote-backref" href="#fnref:ssf" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ssf" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:brynjolfsson">
+<p>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond, <em>&ldquo;Generative AI at Work,&rdquo;</em> <em>Quarterly Journal of Economics</em> 140, no. 2 (2025): 889–942 (tracking over 5,000 customer-support agents; ~15% average increase in issues resolved per hour, largest gains among newer workers).&#160;<a class="footnote-backref" href="#fnref:brynjolfsson" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ublock">
+<p>Raymond Hill (<code>gorhill</code>), <em>uBlock Origin</em> open-source content blocker (~30–40 million active users across Chrome and Firefox prior to Google Chrome&rsquo;s Manifest V2 deprecation); Chrome&rsquo;s Manifest V3 transition replaced the blocking <code>webRequest</code> API with the cap-limited <code>declarativeNetRequest</code> API (prompting <em>uBlock Origin Lite</em> on Chromium while Mozilla Firefox retained blocking <code>webRequest</code> support for full uBlock Origin).&#160;<a class="footnote-backref" href="#fnref:ublock" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ublock" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:ublock" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:ublock" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:killingsworth-2023">
+<p>Matthew A. Killingsworth, Daniel Kahneman, and Barbara Mellers, <em>&ldquo;Income and emotional well-being: A conflict resolved,&rdquo;</em> <em>Proceedings of the National Academy of Sciences (PNAS)</em> 120, no. 10 (2023): e2208661120 (adversarial collaboration finding emotional well-being scales with log(income) continuously for ~80% of respondents, while plateauing around ~$100,000 for the least happy 20%).&#160;<a class="footnote-backref" href="#fnref:killingsworth-2023" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gfs-2025">
+<p>Tyler J. VanderWeele, Byron R. Johnson, et al., <em>&ldquo;The Global Flourishing Study: Study Profile and Initial Results on Flourishing,&rdquo;</em> <em>Nature Mental Health</em> 3 (2025): 636–653 (longitudinal probability-sampled panel of &gt;200,000 participants across 22 countries representing ~64% of global population, evaluating six core domains: happiness/life satisfaction, physical/mental health, meaning/purpose, character/virtue, close social relationships, and financial/material stability).&#160;<a class="footnote-backref" href="#fnref:gfs-2025" title="Jump back to footnote 12 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:gfs-2025" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sen-nussbaum">
+<p>Amartya Sen, <em>Development as Freedom</em> (New York: Alfred A. Knopf, 1999); Martha C. Nussbaum, <em>Creating Capabilities: The Human Development Approach</em> (Cambridge, MA: Belknap Press of Harvard University Press, 2011).&#160;<a class="footnote-backref" href="#fnref:sen-nussbaum" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:newleaf">
+<p>Ryan Dwyer, Anita Palepu, Claire Williams, Daniel Daly-Grafstein, and Jiaying Zhao, <em>&ldquo;Unconditional cash transfers reduce homelessness,&rdquo;</em> <em>Proceedings of the National Academy of Sciences (PNAS)</em> 120, no. 36 (2023): e2222103120 (New Leaf Project, Vancouver, BC: CAD $7,500 one-time unconditional cash transfer to 50 unhoused recipients vs. 65 controls; fewer days homeless, faster move to stable housing, increased savings, no rise in temptation goods, and CAD $777 net societal savings per recipient via reduced emergency shelter use).&#160;<a class="footnote-backref" href="#fnref:newleaf" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:mincome">
+<p>Evelyn L. Forget, <em>&ldquo;The Town with No Poverty: The Health Effects of a Canadian Guaranteed Annual Income Field Experiment,&rdquo;</em> <em>Canadian Public Policy</em> 37, no. 3 (2011): 283–305 (Dauphin, Manitoba MINCOME 1974–1979: 8.5% drop in hospitalizations—especially accidents, injuries, and mental health—fewer mental-health physician visits, and higher high-school retention).&#160;<a class="footnote-backref" href="#fnref:mincome" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cherokee">
+<p>Randall K. Q. Akee, William E. Copeland, Gordon Keeler, Adrian Angold, and E. Jane Costello, <em>&ldquo;Parents&rsquo; Incomes and Children&rsquo;s Outcomes: A Quasi-experiment Using Transfer Payments from Casino Profits,&rdquo;</em> <em>American Economic Journal: Applied Economics</em> 2, no. 1 (2010): 86–115 (Eastern Band of Cherokee Indians per-capita casino dividend, ~$4,000/yr: roughly one additional year of educational attainment by age 21 and substantial reduction in adolescent minor crime among poorest families).&#160;<a class="footnote-backref" href="#fnref:cherokee" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:stockton">
+<p>Stacia West and Amy Castro, <em>&ldquo;Impact of Guaranteed Income on Health, Finances, and Agency: Findings from the Stockton Randomized Controlled Trial,&rdquo;</em> <em>Journal of Urban Health</em> 100, no. 2 (2023): 227–244 (Stockton SEED: $500/month unconditional for 2 years, 131 treatment vs. 200 control; reduced month-to-month income volatility, lower psychological distress, improved energy and physical functioning).&#160;<a class="footnote-backref" href="#fnref:stockton" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:finland">
+<p>Finland Ministry of Social Affairs and Health &amp; Kela, <em>&ldquo;Results of the Basic Income Experiment: Small Employment Effects, Better Perceived Economic Security and Mental Wellbeing&rdquo;</em> (Final Evaluation Summary, May 2020).&#160;<a class="footnote-backref" href="#fnref:finland" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:alaska">
+<p>Damon Jones and Ioana Marinescu, <em>&ldquo;The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund,&rdquo;</em> <em>American Economic Journal: Economic Policy</em> 14, no. 2 (2022): 315–340 (no detectable reduction in aggregate employment and a modest increase in part-time work).&#160;<a class="footnote-backref" href="#fnref:alaska" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kenya-ubi">
+<p>Abhijit Banerjee, Michael Faye, Alan Krueger, Paul Niehaus, and Tavneet Suri, <em>&ldquo;Universal Basic Income: Short-Term Results from a Long-Term Experiment in Kenya&rdquo;</em> (GiveDirectly rural Kenya RCT comparing 12-year UBI, 2-year UBI, and lump-sum transfers vs. controls: no drop in aggregate labor supply, shift from wage labor into non-agricultural self-employment/enterprises, and stronger food security and mental wellbeing during COVID shocks); see also Abhijit Banerjee, Paul Niehaus, and Tavneet Suri, <em>&ldquo;Universal Basic Income in the Developing World,&rdquo;</em> <em>Annual Review of Economics</em> 11 (2019): 959–983 (NBER WP 25598).&#160;<a class="footnote-backref" href="#fnref:kenya-ubi" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:vivalt">
+<p>Eva Vivalt, Elizabeth Rhodes, Alexander W. Bartik, David Broockman, Patrick Krause, and Sarah Miller, <em>&ldquo;The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States,&rdquo;</em> <em>Quarterly Journal of Economics</em> 141, no. 4 (2026): 2675–2734 (OpenResearch U.S. RCT comparing $1,000/month vs. $50/month for 3 years: modest reduction in paid work hours and no measured improvement in job quality).&#160;<a class="footnote-backref" href="#fnref:vivalt" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gap-study">
+<p>Saravanan Kesavan, Susan J. Lambert, Joan C. Williams, and Pradeep K. Pendem, <em>&ldquo;Doing Well by Doing Good: Improving Retail Store Performance with Responsible Scheduling Practices at the Gap, Inc.,&rdquo;</em> <em>Management Science</em> 68, no. 11 (2022): 7818–7836.&#160;<a class="footnote-backref" href="#fnref:gap-study" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <div class="post-pager">
+      <a href="05-lets-cut-the-crap.html">&larr; Back to Part 5: Let&#x27;s Cut the Crap</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Series Index &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

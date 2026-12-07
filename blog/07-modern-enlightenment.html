@@ -17,6 +17,7 @@
     --ink: #1a1917;
     --muted: #5a564f;
     --accent: #9b2226;
+    --long-accent: #2f4858;
     --rule: #ddd6c8;
     --panel: #f2eee6;
   }
@@ -93,21 +94,32 @@
     text-transform: uppercase;
     color: var(--accent);
   }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
   nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
   nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
   nav.sidebar li { margin: 0.28rem 0; }
   nav.sidebar a { color: var(--ink); text-decoration: none; }
   nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
   .series-nav-box {
     margin-top: 1.2rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
   }
   main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
   h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
   h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
   h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
   p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
   blockquote {
     margin: 1.35rem 0;
     padding: 0.85rem 1.2rem;
@@ -127,6 +139,89 @@
   }
   sup { font-size: 0.72em; line-height: 0; }
   sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
   .footnote {
     margin-top: 1.8rem;
     padding-top: 0.8rem;
@@ -187,6 +282,18 @@
     color: var(--muted);
     margin: 2rem 0 0.6rem;
   }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
   .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
   .post-card {
     display: block;
@@ -198,6 +305,10 @@
     border-radius: 8px;
     padding: 1.1rem 1.3rem;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
   }
   .post-card:hover {
     transform: translateY(-1px);
@@ -211,6 +322,22 @@
     color: var(--accent);
     font-weight: 700;
     margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
   }
   .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
   .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
@@ -257,7 +384,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -283,18 +410,25 @@
       <h3>The 14-Part Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="active">7. Modern Enlightenment</a></li>
 <li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
 <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
 <li><a href="11-come-together.html" class="">11. Come Together</a></li>
 <li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
 <li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
 <li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="long-heading">The Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
     </div>
   </nav>
   <main>
@@ -327,26 +461,20 @@
 <p>Quick sanity check: when your kitchen sink starts spraying water under the cabinet at 9:30 p.m., or you need to swap an alternator on a 2008 Honda Civic, or your kid asks how differential equations actually work, or you want to watch a full unedited city council meeting, where do you go?</p>
 <p>You go to <strong>YouTube</strong>.</p>
 <p>This isn&rsquo;t anecdotal. In a landmark <strong>Pew Research Center</strong> survey (<em>&ldquo;Many Turn to YouTube for Children&rsquo;s Content, News, How-To Lessons&rdquo;</em>), <strong>51% of adult YouTube users</strong>—and <strong>53% of users ages 18 to 29</strong>—reported that YouTube is <em>&ldquo;very important&rdquo;</em> for helping them figure out how to do things they had never done before.<sup id="fnref:pew-youtube"><a class="footnote-ref" href="#fn:pew-youtube">2</a></sup></p>
-<p>Think about what YouTube actually <em>is</em> right now in human reality:</p>
-<ul>
-<li>It is the <strong>Library of Alexandria for practical human skill</strong>—millions of plumbers, physicists, machinists, musicians, nurses, farmers, programmers, and historians freely showing strangers how the physical and intellectual world works.</li>
-<li>It is also a <strong>societal audit pipe</strong>—one of the primary channels through which citizens observe public life, local journalism, technical critiques, and cultural drift (imperfect and shaped by platform mediation, yet indispensable as a public window).</li>
-</ul>
+<p>Think about what YouTube actually <em>is</em> right now in human reality:
+* It is the <strong>Library of Alexandria for practical human skill</strong>—millions of plumbers, physicists, machinists, musicians, nurses, farmers, programmers, and historians freely showing strangers how the physical and intellectual world works.
+* It is also a <strong>societal audit pipe</strong>—one of the primary channels through which citizens observe public life, local journalism, technical critiques, and cultural drift (imperfect and shaped by platform mediation, yet indispensable as a public window).</p>
 <p>Now notice the complete absurdity of its current legal and economic ownership: <strong>humanity&rsquo;s single most important practical library is owned outright by an advertising conglomerate whose win condition is keeping you glued to a screen watching gambling ads and outrage loops.</strong></p>
-<p>Look at what happens because YouTube is an ad-casino instead of a public utility:</p>
-<ol>
-<li>Your toilet is actively flooding the bathroom, you click a 90-second video titled <em>&ldquo;How to Replace a Flapper Valve,&rdquo;</em> and Google forces you to watch <strong>two unskippable 15-second commercials</strong> for sports betting and mobile-game slop—unless you installed uBlock Origin (Part 5) or pay monthly ransom.</li>
-<li>The recommendation engine doesn&rsquo;t care whether a video is <strong>true</strong> or <strong>useful</strong>; it cares whether it triggers another click. A calm, rigorous forty-minute lecture by a climate scientist or a master electrician gets buried underneath a screaming thumbnail promising <em>&ldquo;THEY DON&rsquo;T WANT YOU TO KNOW THIS ONE TRICK!!&rdquo;</em></li>
-<li>Creators who produce genuine public-interest education live at the mercy of opaque, unappealable demonetization bots and sudden algorithm tweaks that can wipe out their livelihood overnight.</li>
-<li>Worse, the entire audiovisual archive of the early twenty-first century can be altered, paywalled, geo-blocked, or deleted whenever a private board changes its quarterly strategy.</li>
-</ol>
-<p>What does treating <strong>YouTube (or an interoperable public-access audiovisual network at YouTube scale)</strong> as a <strong>public-access utility</strong> actually look like?</p>
-<ul>
-<li><strong>Common-Carrier Archival &amp; Streaming Rails:</strong> Free, ad-free, zero-tracking access to public-interest education, how-to tutorials, civic meetings, journalism, lectures, and cultural archives—funded like public libraries and PBS on steroids through progressive public finance rather than behavioral surveillance.</li>
-<li><strong>Librarian Search, Not Casino Feeds:</strong> Default chronological subscriptions, clean search-only mode, zero autoplay traps, and user-chosen open recommendation algorithms (see Part 6&rsquo;s Information Commons 2.0 + <strong>Gauthier et al. 2026 <em>Nature</em></strong> on how algorithmic ranking silently bends public opinion).<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">3</a></sup></li>
-<li><strong>Real Pay for Real Teachers and Creators:</strong> Transparent public creator stipends/fellowships (weighted by verified educational utility, public-interest value, and user-directed civic vouchers—not rage engagement!) <em>plus</em> clean optional direct viewer patronage (no 30% platform tollbooth skimming every tip!).</li>
-<li><strong>Private Commercial Video Can Still Exist Under the Capitalist Ceiling!</strong> Want to run a private ad-supported entertainment network or Netflix competitor? Knock yourself out! Just don&rsquo;t hold humanity&rsquo;s shared audiovisual library and public town square hostage inside an ad company&rsquo;s walled garden.</li>
-</ul>
+<p>Look at what happens because YouTube is an ad-casino instead of a public utility:
+1. Your toilet is actively flooding the bathroom, you click a 90-second video titled <em>&ldquo;How to Replace a Flapper Valve,&rdquo;</em> and Google forces you to watch <strong>two unskippable 15-second commercials</strong> for sports betting and mobile-game slop—unless you installed uBlock Origin (Part 5) or pay monthly ransom.
+2. The recommendation engine doesn&rsquo;t care whether a video is <strong>true</strong> or <strong>useful</strong>; it cares whether it triggers another click. A calm, rigorous forty-minute lecture by a climate scientist or a master electrician gets buried underneath a screaming thumbnail promising <em>&ldquo;THEY DON&rsquo;T WANT YOU TO KNOW THIS ONE TRICK!!&rdquo;</em>
+3. Creators who produce genuine public-interest education live at the mercy of opaque, unappealable demonetization bots and sudden algorithm tweaks that can wipe out their livelihood overnight.
+4. Worse, the entire audiovisual archive of the early twenty-first century can be altered, paywalled, geo-blocked, or deleted whenever a private board changes its quarterly strategy.</p>
+<p>What does treating <strong>YouTube (or an interoperable public-access audiovisual network at YouTube scale)</strong> as a <strong>public-access utility</strong> actually look like?
+* <strong>Common-Carrier Archival &amp; Streaming Rails:</strong> Free, ad-free, zero-tracking access to public-interest education, how-to tutorials, civic meetings, journalism, lectures, and cultural archives—funded like public libraries and PBS on steroids through progressive public finance rather than behavioral surveillance.
+* <strong>Librarian Search, Not Casino Feeds:</strong> Default chronological subscriptions, clean search-only mode, zero autoplay traps, and user-chosen open recommendation algorithms (see Part 6&rsquo;s Information Commons 2.0 + <strong>Gauthier et al. 2026 <em>Nature</em></strong> on how algorithmic ranking silently bends public opinion).<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">3</a></sup>
+* <strong>Real Pay for Real Teachers and Creators:</strong> Transparent public creator stipends/fellowships (weighted by verified educational utility, public-interest value, and user-directed civic vouchers—not rage engagement!) <em>plus</em> clean optional direct viewer patronage (no 30% platform tollbooth skimming every tip!).
+* <strong>Private Commercial Video Can Still Exist Under the Capitalist Ceiling!</strong> Want to run a private ad-supported entertainment network or Netflix competitor? Knock yourself out! Just don&rsquo;t hold humanity&rsquo;s shared audiovisual library and public town square hostage inside an ad company&rsquo;s walled garden.</p>
 <hr />
 <h2 id="3-part-b-ai-should-be-a-public-access-utility-too">3. Part B: AI Should Be a Public-Access Utility, Too</h2>
 <p>Everything we just said about YouTube applies to <strong>frontier AI</strong>—multiplied by ten.</p>
@@ -354,27 +482,21 @@
 <p><strong>They scraped the entire digitized output of the human species.</strong> Every open-source GitHub repository, every Wikipedia page, every Stack Overflow answer typed by a tired programmer helping a stranger at 2:00 a.m., every public-domain classic, every scientific preprint, every forum post, every medical textbook, every poem and song lyric human beings ever shared online.</p>
 <p>Then they ran that collective human inheritance through massive GPU clusters powered by public electrical grids, built atop decades of taxpayer-funded computer science and semiconductor research—and turned around to announce: <em>&ldquo;Cool, thanks for the substrate! That&rsquo;ll be a recurring enterprise seat license, we own the weights, we&rsquo;re keeping the logs of everything you type, and if you want the really smart model that gives you an edge over your neighbors, upgrade to Pro Max Ultra.&rdquo;</em></p>
 <p>Let&rsquo;s cut the crap. <strong>An intelligence amplifier trained on all of human knowledge is not just another consumer gadget like a fancy blender. It is cognitive electricity.</strong></p>
-<p>If we leave AI purely inside private money fortresses (Part 9), two disasters lock in immediately:</p>
-<ol>
-<li><strong>Cognitive Class Stratification:</strong> Rich corporations and wealthy families get tireless, frontier-grade tutors, medical researchers, legal drafters, and coding agents; ordinary working families get ad-stuffed, lobotomized free tiers engineered to nudge them toward sponsored products while harvesting their private worries.</li>
-<li><strong>Private Epistemic Control:</strong> Three CEOs get unilateral authority over how billions of people ask questions, learn history, write code, interpret law, and verify reality—with zero democratic accountability.</li>
-</ol>
-<p>Making <strong>AI a public-access utility</strong> means building a rock-solid <strong>Public AI Floor</strong> right underneath the commercial market:</p>
-<ul>
-<li><strong>Public Compute &amp; Open-Weight Foundation Models:</strong> Scale initiatives like the U.S. National Artificial Intelligence Research Resource (NAIRR) and international public-compute consortia (e.g., Europe&rsquo;s EuroHPC / Swiss public-model efforts) into permanent, well-funded civic infrastructure—training genuinely capable, transparent, <strong>open-weight</strong>, auditable public foundation models whose weights, training-data provenance, and evaluation suites belong to the public commons.</li>
-<li><strong>Universal Free Baseline Access (Zero Surveillance):</strong> Every resident, student, teacher, small-business owner, and pro se litigant gets clean, private, ad-free access to capable public AI assistants—as ordinary as walking into a public library or turning on municipal tap water—with ironclad legal privacy (your personal conversations cannot be logged, sold, or used to profile you).</li>
-<li><strong>Truth-Seeking &amp; Scientific Calibration Baked In:</strong> Evaluated continuously by independent public metrology teams (yes—using real statistical measurement, uncertainty calibration, and explicit <em>&ldquo;I don&rsquo;t know / here&rsquo;s what the map left out&rdquo;</em> honesty rather than corporate sycophancy optimized to flatter subscribers into renewing!).</li>
-<li><strong>Commercial AI Still Thrives Above the Floor:</strong> Private companies remain 100% free to build specialized industrial models, custom robotics, creative studios, and high-margin B2B tooling under the <strong>capitalist ceiling</strong>—paying fair royalties into the public Social Wealth Fund whenever they build on the human commons.</li>
-</ul>
+<p>If we leave AI purely inside private money fortresses (Part 9), two disasters lock in immediately:
+1. <strong>Cognitive Class Stratification:</strong> Rich corporations and wealthy families get tireless, frontier-grade tutors, medical researchers, legal drafters, and coding agents; ordinary working families get ad-stuffed, lobotomized free tiers engineered to nudge them toward sponsored products while harvesting their private worries.
+2. <strong>Private Epistemic Control:</strong> Three CEOs get unilateral authority over how billions of people ask questions, learn history, write code, interpret law, and verify reality—with zero democratic accountability.</p>
+<p>Making <strong>AI a public-access utility</strong> means building a rock-solid <strong>Public AI Floor</strong> right underneath the commercial market:
+* <strong>Public Compute &amp; Open-Weight Foundation Models:</strong> Scale initiatives like the U.S. National Artificial Intelligence Research Resource (NAIRR) and international public-compute consortia (e.g., Europe&rsquo;s EuroHPC / Swiss public-model efforts) into permanent, well-funded civic infrastructure—training genuinely capable, transparent, <strong>open-weight</strong>, auditable public foundation models whose weights, training-data provenance, and evaluation suites belong to the public commons.
+* <strong>Universal Free Baseline Access (Zero Surveillance):</strong> Every resident, student, teacher, small-business owner, and pro se litigant gets clean, private, ad-free access to capable public AI assistants—as ordinary as walking into a public library or turning on municipal tap water—with ironclad legal privacy (your personal conversations cannot be logged, sold, or used to profile you).
+* <strong>Truth-Seeking &amp; Scientific Calibration Baked In:</strong> Evaluated continuously by independent public metrology teams (yes—using real statistical measurement, uncertainty calibration, and explicit <em>&ldquo;I don&rsquo;t know / here&rsquo;s what the map left out&rdquo;</em> honesty rather than corporate sycophancy optimized to flatter subscribers into renewing!).
+* <strong>Commercial AI Still Thrives Above the Floor:</strong> Private companies remain 100% free to build specialized industrial models, custom robotics, creative studios, and high-margin B2B tooling under the <strong>capitalist ceiling</strong>—paying fair royalties into the public Social Wealth Fund whenever they build on the human commons.</p>
 <hr />
 <h2 id="4-the-second-enlightenment-isnt-a-museum-exhibit">4. The Second Enlightenment Isn&rsquo;t a Museum Exhibit</h2>
 <p>The first Enlightenment wasn&rsquo;t just a handful of French guys in powdered wigs writing clever essays. It was an <strong>infrastructure revolution</strong>: cheap printing presses, coffeehouses, subsidized postal networks, public lending libraries, and open scientific societies that let true, testable ideas travel faster than kings and censors could bottle them up.</p>
-<p>A <strong>Modern Enlightenment</strong> means updating that exact infrastructure for 2026:</p>
-<ul>
-<li>Free, clean, ad-free public video where anyone on earth can learn a trade, study physics, or audit their city council.</li>
-<li>Free, private, open-weight public AI where every human being—not just billionaire funds—gets a world-class cognitive amplifier trained on our shared heritage.</li>
-<li>Open-access publicly funded science with zero $45 journal paywalls.</li>
-</ul>
+<p>A <strong>Modern Enlightenment</strong> means updating that exact infrastructure for 2026:
+* Free, clean, ad-free public video where anyone on earth can learn a trade, study physics, or audit their city council.
+* Free, private, open-weight public AI where every human being—not just billionaire funds—gets a world-class cognitive amplifier trained on our shared heritage.
+* Open-access publicly funded science with zero $45 journal paywalls.</p>
 <p>Make true information cheap, fast, private, and universally reachable—and watch how fast half the grifts holding modern extractionism together evaporate in broad daylight.</p>
 <p>Next up, grab an eyepatch—because in <strong>Part 8 (<em>Yo-Ho, Yo-Ho</em>)</strong>, we&rsquo;re taking the exact same commons-vs-tollbooth lens straight onto digital piracy, copyright length, and downloading a car.</p>
 <hr />
@@ -402,7 +524,7 @@
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

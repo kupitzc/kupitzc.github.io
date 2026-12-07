@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Part 11: Come Together — Honestly Auditing Modern Society</title>
-<meta name="description" content="Dumping civilization's resources ASAP into anti-aging and every medical domain—through universal healthcare—because even if we can't save everyone, it can't hurt to try.">
+<meta name="description" content="Dumping civilization&#x27;s resources ASAP into anti-aging and every medical domain—through universal healthcare—because even if we can&#x27;t save everyone, it can&#x27;t hurt to try.">
 <meta property="og:title" content="Part 11: Come Together — Honestly Auditing Modern Society">
-<meta property="og:description" content="Dumping civilization's resources ASAP into anti-aging and every medical domain—through universal healthcare—because even if we can't save everyone, it can't hurt to try.">
+<meta property="og:description" content="Dumping civilization&#x27;s resources ASAP into anti-aging and every medical domain—through universal healthcare—because even if we can&#x27;t save everyone, it can&#x27;t hurt to try.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/11-come-together.html">
 <meta name="twitter:card" content="summary">
@@ -17,6 +17,7 @@
     --ink: #1a1917;
     --muted: #5a564f;
     --accent: #9b2226;
+    --long-accent: #2f4858;
     --rule: #ddd6c8;
     --panel: #f2eee6;
   }
@@ -93,21 +94,32 @@
     text-transform: uppercase;
     color: var(--accent);
   }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
   nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
   nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
   nav.sidebar li { margin: 0.28rem 0; }
   nav.sidebar a { color: var(--ink); text-decoration: none; }
   nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
   .series-nav-box {
     margin-top: 1.2rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
   }
   main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
   h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
   h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
   h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
   p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
   blockquote {
     margin: 1.35rem 0;
     padding: 0.85rem 1.2rem;
@@ -127,6 +139,89 @@
   }
   sup { font-size: 0.72em; line-height: 0; }
   sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
   .footnote {
     margin-top: 1.8rem;
     padding-top: 0.8rem;
@@ -187,6 +282,18 @@
     color: var(--muted);
     margin: 2rem 0 0.6rem;
   }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
   .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
   .post-card {
     display: block;
@@ -198,6 +305,10 @@
     border-radius: 8px;
     padding: 1.1rem 1.3rem;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
   }
   .post-card:hover {
     transform: translateY(-1px);
@@ -211,6 +322,22 @@
     color: var(--accent);
     font-weight: 700;
     margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
   }
   .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
   .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
@@ -257,7 +384,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -289,18 +416,25 @@
       <h3>The 14-Part Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
 <li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
 <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
 <li><a href="11-come-together.html" class="active">11. Come Together</a></li>
 <li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
 <li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
 <li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="long-heading">The Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
     </div>
   </nav>
   <main>
@@ -340,12 +474,10 @@
 <li>In <strong><em>The Lancet</em></strong> (2020), Yale epidemiologist <strong>Alison P. Galvani and colleagues</strong> modeled transitioning the United States to a universal single-payer healthcare system and found it would save <strong>more than 68,000 American lives every single year</strong> while cutting national healthcare spending by roughly 13%—saving <strong>over $450 billion annually</strong> mostly by eliminating parasitic insurance-billing bureaucracy.<sup id="fnref:galvani-2020"><a class="footnote-ref" href="#fn:galvani-2020">3</a></sup></li>
 </ul>
 <p>Think about that number for a second. <strong>Just fixing the billing extraction and making care universal frees up $450+ billion a year <em>by itself</em></strong>—nearly <strong>ten times the entire current NIH budget!</strong></p>
-<p>Put those two pieces together and the whole blueprint snaps into crystal focus:</p>
-<ol>
-<li><strong>Universal Healthcare Floor:</strong> Every human being gets preventative care, diagnostics, mental health care, dental, medications, and frontier treatments based on medical need, zero medical bankruptcy, zero middlemen denying claims by algorithm.</li>
-<li><strong>Publicly Funded Open-Science Biomedical Engine:</strong> Fund basic biology, clinical trials, open drug discovery, and geroscience massively as public infrastructure—rewarding breakthroughs with huge public prizes and open licensing rather than 20-year monopoly gouging on taxpayer-funded discoveries.</li>
-<li><strong>Every Breakthrough Lifts the Whole Species:</strong> When a universal system cracks Alzheimer&rsquo;s, restores pancreatic function, or slows cellular senescence by ten years, <strong>your mom, your barista, a teacher in Ohio, and a farmer in Kenya all get the upgrade—not just three billionaires on a superyacht.</strong></li>
-</ol>
+<p>Put those two pieces together and the whole blueprint snaps into crystal focus:
+1. <strong>Universal Healthcare Floor:</strong> Every human being gets preventative care, diagnostics, mental health care, dental, medications, and frontier treatments based on medical need, zero medical bankruptcy, zero middlemen denying claims by algorithm.
+2. <strong>Publicly Funded Open-Science Biomedical Engine:</strong> Fund basic biology, clinical trials, open drug discovery, and geroscience massively as public infrastructure—rewarding breakthroughs with huge public prizes and open licensing rather than 20-year monopoly gouging on taxpayer-funded discoveries.
+3. <strong>Every Breakthrough Lifts the Whole Species:</strong> When a universal system cracks Alzheimer&rsquo;s, restores pancreatic function, or slows cellular senescence by ten years, <strong>your mom, your barista, a teacher in Ohio, and a farmer in Kenya all get the upgrade—not just three billionaires on a superyacht.</strong></p>
 <hr />
 <h2 id="3-why-targeting-aging-every-medical-domain-is-the-greatest-investment-in-human-history">3. Why Targeting Aging + Every Medical Domain Is the Greatest Investment in Human History</h2>
 <p>Skeptics love saying two things whenever someone mentions pouring serious resources into anti-aging and moonshot medicine: <em>&ldquo;Sounds like sci-fi hype&rdquo;</em> and <em>&ldquo;How could society possibly afford people living longer?!&rdquo;</em></p>
@@ -363,11 +495,9 @@
 <p>Now imagine pairing <strong>Part 7&rsquo;s public-utility AI</strong> (open biological foundation models running on massive public compute) with <strong>ten times the current global biomedical research budget</strong>, streamlined open clinical trials, and universal healthcare access—attacking cancer, neurodegeneration, autoimmune diseases, severe mental illness, spinal injury, organ regeneration, infectious disease, <em>and</em> the twelve hallmarks of aging all at once!</p>
 <h3 id="receipt-3-the-economic-payoff-is-literally-hundreds-of-trillions-of-dollars">Receipt #3: The Economic Payoff Is Literally Hundreds of Trillions of Dollars</h3>
 <p>Wait—would longer lives bankrupt Social Security and healthcare? <strong>The exact opposite, provided you target <em>healthspan</em> (slowing biological aging) rather than merely keeping frail bodies breathing longer!</strong></p>
-<p>In a jaw-dropping 2021 study in <strong><em>Nature Aging</em></strong>, economists <strong>Andrew J. Scott and Martin Ellison</strong> joined biologist <strong>David A. Sinclair</strong> to calculate the economic value of slowing biological aging itself (compressing morbidity so people stay healthy, sharp, and vigorous longer instead of spending their last decade in catastrophic hospital care).<sup id="fnref:scott-2021"><a class="footnote-ref" href="#fn:scott-2021">6</a></sup> Their calculation:</p>
-<ul>
-<li>Slowing aging enough to add just <strong>1 healthy year</strong> of life expectancy is worth <strong>$38 trillion</strong> to the U.S. economy alone.</li>
-<li>Adding <strong>10 healthy years</strong> is worth <strong>$367 trillion.</strong></li>
-</ul>
+<p>In a jaw-dropping 2021 study in <strong><em>Nature Aging</em></strong>, economists <strong>Andrew J. Scott and Martin Ellison</strong> joined biologist <strong>David A. Sinclair</strong> to calculate the economic value of slowing biological aging itself (compressing morbidity so people stay healthy, sharp, and vigorous longer instead of spending their last decade in catastrophic hospital care).<sup id="fnref:scott-2021"><a class="footnote-ref" href="#fn:scott-2021">6</a></sup> Their calculation:
+* Slowing aging enough to add just <strong>1 healthy year</strong> of life expectancy is worth <strong>$38 trillion</strong> to the U.S. economy alone.
+* Adding <strong>10 healthy years</strong> is worth <strong>$367 trillion.</strong></p>
 <p>Why is the number so mind-bogglingly huge? Because healthy people aren&rsquo;t draining ICU budgets—they&rsquo;re creating art, mentoring kids, starting businesses, fixing cars, volunteering, falling in love, and enjoying being alive! <strong>Keeping human beings healthy is the ultimate economic engine, not a charity expense.</strong></p>
 <hr />
 <h2 id="4-healthspan-agency-and-we-cant-save-everyoneso-lets-try-anyway">4. Healthspan, Agency, and &ldquo;We Can&rsquo;t Save Everyone—So Let&rsquo;s Try Anyway&rdquo;</h2>
@@ -380,12 +510,10 @@
 <p>We can&rsquo;t save everyone. We <em>can</em> save millions—maybe billions—of healthy human years, and strip away unimaginable oceans of preventable agony along the way. <strong>It sure as hell can&rsquo;t hurt to try anyway.</strong></p>
 <hr />
 <h3 id="next-up-crank-the-amp">Next Up: Crank the Amp</h3>
-<p>Pause and look at the scale of what Act III just laid on the table:</p>
-<ul>
-<li>Accelerating AI inside private IP money fortresses (<strong>Part 9</strong>).</li>
-<li>Mobilizing ~10% of global productive capacity to stabilize the climate before we cook our own house (<strong>Part 10</strong>).</li>
-<li>Coming together through universal healthcare to dump civilization&rsquo;s engine into anti-aging and every medical domain (<strong>Part 11</strong>).</li>
-</ul>
+<p>Pause and look at the scale of what Act III just laid on the table:
+* Accelerating AI inside private IP money fortresses (<strong>Part 9</strong>).
+* Mobilizing ~10% of global productive capacity to stabilize the climate before we cook our own house (<strong>Part 10</strong>).
+* Coming together through universal healthcare to dump civilization&rsquo;s engine into anti-aging and every medical domain (<strong>Part 11</strong>).</p>
 <p>Staring straight at stakes that huge without collapsing into cynicism—or mutating into a self-righteous control freak—takes serious personal nerve, fast honesty when you screw up, knowing when Gold needs teeth, and keeping enough rock-and-roll joy in your lungs to actually enjoy being alive while doing the work.</p>
 <p>Crank the amp. <strong>Part 12: <em>Ride the Lightning</em></strong> is next.</p>
 <hr />
@@ -414,7 +542,7 @@
 </ol>
 </div>
     <div class="post-pager">
-      <a href="10-seriously-though-guys-dont-look-up.html">&larr; Part 10: Seriously Though, Guys — Don't Look Up</a>
+      <a href="10-seriously-though-guys-dont-look-up.html">&larr; Part 10: Seriously Though, Guys — Don&#x27;t Look Up</a>
       <a href="12-ride-the-lightning.html">Part 12: Ride the Lightning &rarr;</a>
     </div>
   </main>
@@ -422,7 +550,7 @@
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

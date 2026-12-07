@@ -17,6 +17,7 @@
     --ink: #1a1917;
     --muted: #5a564f;
     --accent: #9b2226;
+    --long-accent: #2f4858;
     --rule: #ddd6c8;
     --panel: #f2eee6;
   }
@@ -93,21 +94,32 @@
     text-transform: uppercase;
     color: var(--accent);
   }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
   nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
   nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
   nav.sidebar li { margin: 0.28rem 0; }
   nav.sidebar a { color: var(--ink); text-decoration: none; }
   nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
   .series-nav-box {
     margin-top: 1.2rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
   }
   main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
   h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
   h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
   h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
   p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
   blockquote {
     margin: 1.35rem 0;
     padding: 0.85rem 1.2rem;
@@ -127,6 +139,89 @@
   }
   sup { font-size: 0.72em; line-height: 0; }
   sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
   .footnote {
     margin-top: 1.8rem;
     padding-top: 0.8rem;
@@ -187,6 +282,18 @@
     color: var(--muted);
     margin: 2rem 0 0.6rem;
   }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
   .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
   .post-card {
     display: block;
@@ -198,6 +305,10 @@
     border-radius: 8px;
     padding: 1.1rem 1.3rem;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
   }
   .post-card:hover {
     transform: translateY(-1px);
@@ -211,6 +322,22 @@
     color: var(--accent);
     font-weight: 700;
     margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
   }
   .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
   .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
@@ -257,7 +384,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -287,18 +414,25 @@
       <h3>The 14-Part Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
 <li><a href="08-yo-ho-yo-ho.html" class="active">8. Yo-Ho, Yo-Ho</a></li>
 <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
 <li><a href="11-come-together.html" class="">11. Come Together</a></li>
 <li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
 <li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
 <li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="long-heading">The Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
     </div>
   </nav>
   <main>
@@ -323,23 +457,19 @@
 <p>Let&rsquo;s bring the actual peer-reviewed economics to the pirate ship—because the empirical data is <em>wildly</em> funnier than Hollywood&rsquo;s lobbyists want you to know.</p>
 <hr />
 <h2 id="1-rivalrous-atoms-vs-non-rivalrous-bits-and-what-the-data-actually-shows">1. Rivalrous Atoms vs. Non-Rivalrous Bits (And What the Data Actually Shows)</h2>
-<p>Start with Economics 101:</p>
-<ul>
-<li>A physical loaf of bread or a physical car is <strong>rivalrous</strong>. If I take yours, you don&rsquo;t have one anymore.</li>
-<li>A digital file—an MP3, an EPUB, an MKV movie file—is <strong>non-rivalrous</strong>. Copying it costs approximately $0.00001 in electricity and leaves the original owner with 100% of their file intact.</li>
-</ul>
+<p>Start with Economics 101:
+* A physical loaf of bread or a physical car is <strong>rivalrous</strong>. If I take yours, you don&rsquo;t have one anymore.
+* A digital file—an MP3, an EPUB, an MKV movie file—is <strong>non-rivalrous</strong>. Copying it costs approximately $0.00001 in electricity and leaves the original owner with 100% of their file intact.</p>
 <p>Now, does that mean nobody should ever pay for digital media? <strong>Of course not!</strong> Writing a great novel, recording an album, coding an indie video game, or shooting a film takes immense human time, risk, gear, and craft. If creators have zero way to get paid—especially in a world that doesn&rsquo;t yet have Part 5&rsquo;s Socialist Floor!—fewer awesome things get made. So granting creators a <strong>limited temporary window</strong> to recoup their investment and earn a great living is totally sensible institutional design.</p>
 <p>Where modern corporate capitalism drove straight off a cliff is confusing <strong>&ldquo;give creators a fair window to make money&rdquo;</strong> with <strong>&ldquo;treat every sequence of bits as eternal private real estate and squeeze every last human being on earth for a hundred years.&rdquo;</strong></p>
 <p>Want proof of how badly Hollywood and record labels have exaggerated the &ldquo;piracy destroys everything&rdquo; panic? Look at the <strong>empirical evidence</strong>:</p>
 <h3 id="1-the-360000-eu-study-they-quietly-hid-in-a-drawer-ecorys-van-der-ende-et-al-20152017">1. The €360,000 EU Study They Quietly Hid in a Drawer (Ecorys / van der Ende et al., 2015/2017)</h3>
 <p>In 2014–2015, the European Commission paid the Dutch research firm <strong>Ecorys</strong> and the Institute for Information Law roughly <strong>€360,000</strong> to produce a massive 304-page empirical study answering one question: <em>Does online piracy actually displace legal sales of music, books, video games, and movies?</em><sup id="fnref:eu-ecorys"><a class="footnote-ref" href="#fn:eu-ecorys">1</a></sup></p>
 <p>The study was finished in 2015—and then mysteriously vanished into a bureaucratic filing cabinet until September 2017, when Member of the European Parliament <strong>Julia Reda</strong> pried it loose with an EU freedom-of-information request! Why had officials sat on it for two years?</p>
-<p>Read the report&rsquo;s own bottom-line conclusion:</p>
-<ul>
-<li>Across <strong>music, books, and video games</strong>, the researchers found <strong>no robust statistical evidence that online copyright infringement displaced legal sales.</strong></li>
-<li>In fact, for <strong>video games</strong>, the data suggested unauthorized downloads were linked to a slight <strong>increase</strong> in legal sales (try-before-you-buy sampling, word-of-mouth buzz, and network effects—players who loved a game went out and bought it legally!).</li>
-<li><strong>AND LOOK AT THE ONE CLEAR EXCEPTION:</strong> For <strong>brand-new blockbuster films during their fresh release window</strong>, the study found a real displacement rate of roughly <strong>40%</strong> (about four lost legal viewings per ten pirated views)—<strong>which dropped sharply for older titles.</strong><sup id="fnref2:eu-ecorys"><a class="footnote-ref" href="#fn:eu-ecorys">1</a></sup></li>
-</ul>
+<p>Read the report&rsquo;s own bottom-line conclusion:
+* Across <strong>music, books, and video games</strong>, the researchers found <strong>no robust statistical evidence that online copyright infringement displaced legal sales.</strong>
+* In fact, for <strong>video games</strong>, the data suggested unauthorized downloads were linked to a slight <strong>increase</strong> in legal sales (try-before-you-buy sampling, word-of-mouth buzz, and network effects—players who loved a game went out and bought it legally!).
+* <strong>AND LOOK AT THE ONE CLEAR EXCEPTION:</strong> For <strong>brand-new blockbuster films during their fresh release window</strong>, the study found a real displacement rate of roughly <strong>40%</strong> (about four lost legal viewings per ten pirated views)—<strong>which dropped sharply for older titles.</strong><sup id="fnref2:eu-ecorys"><a class="footnote-ref" href="#fn:eu-ecorys">1</a></sup></p>
 <p>Pause and savor how completely that EU study validates common sense: <strong>pirating a brand-new movie during opening month actually eats real ticket sales; downloading a twelve-year-old blockbuster that already grossed $1.5 billion barely registers as a rounding error!</strong></p>
 <h3 id="2-earlier-empirical-work-gabe-newells-law">2. Earlier Empirical Work &amp; Gabe Newell&rsquo;s Law</h3>
 <ul>
@@ -361,11 +491,9 @@
 <li><strong>Rufus Pollock (2009), <em>&ldquo;Forever Minus a Day? Calculating Optimal Copyright Term&rdquo;</em>:</strong> Using mathematical welfare modeling calibrated on historical book and recording revenue decay curves, Pollock calculated the <strong>socially optimal copyright term</strong> balancing creator incentives against public access loss. His answer? <strong>Roughly 15 years</strong> (virtually identical to 1790!).<sup id="fnref:pollock-2009"><a class="footnote-ref" href="#fn:pollock-2009">4</a></sup> Because almost all commercial revenue for 99% of books, movies, and albums arrives in the first few years, years 20 through 95 generate almost zero extra creative incentive on day one—while locking millions of works behind monopoly tollbooths for a century!</li>
 <li><strong>Paul Heald (2014, <em>Journal of Empirical Legal Studies</em>), <em>&ldquo;How Copyright Keeps Works Disappeared&rdquo;</em>:</strong> Corporate lobbyists claimed long copyright keeps old works commercially available. Heald actually checked Amazon&rsquo;s catalog across decades—and discovered the exact opposite! <strong>A reader was literally <em>more</em> likely to find an affordable, newly printed copy of a book from the 1910s (in the public domain) than a book from the 1980s (trapped under copyright)!</strong><sup id="fnref:heald-2014"><a class="footnote-ref" href="#fn:heald-2014">5</a></sup> Why? Because publishers let most books go out of print after a few years, and copyright makes it illegal for anyone else to digitize, print, or share them for another eighty years!</li>
 </ol>
-<p>Here is the sane, human-scale rule for <strong>temporal gating</strong>:</p>
-<ul>
-<li><strong>Short, Clean Commercial Window:</strong> Let creators and studios gate brand-new releases temporally—say <strong>5 to 15 years</strong> (with an even cleaner argument for <strong>shorter public-domain graduation</strong> once a mega-hit becomes embedded in the shared global zeitgeist and has already cleared hundreds of millions in profit!).</li>
-<li><strong>Use It or Lose It:</strong> If a corporate rights-holder stops making a movie, album, or classic video game legally purchasable DRM-free for more than two consecutive years—or deletes it for a tax write-off—its exclusive digital monopoly immediately forfeits to the public archive. No corporation gets to erase shared human culture just to tweak its quarterly tax bill!</li>
-</ul>
+<p>Here is the sane, human-scale rule for <strong>temporal gating</strong>:
+* <strong>Short, Clean Commercial Window:</strong> Let creators and studios gate brand-new releases temporally—say <strong>5 to 15 years</strong> (with an even cleaner argument for <strong>shorter public-domain graduation</strong> once a mega-hit becomes embedded in the shared global zeitgeist and has already cleared hundreds of millions in profit!).
+* <strong>Use It or Lose It:</strong> If a corporate rights-holder stops making a movie, album, or classic video game legally purchasable DRM-free for more than two consecutive years—or deletes it for a tax write-off—its exclusive digital monopoly immediately forfeits to the public archive. No corporation gets to erase shared human culture just to tweak its quarterly tax bill!</p>
 <hr />
 <h2 id="3-put-the-real-money-weight-where-reality-lives">3. Put the Real Money Weight Where Reality Lives</h2>
 <p>Once you accept that infinite frictionless copying of old digital files is simply a physical property of the internet—and stop wasting billions of dollars on broken DRM that only punishes paying customers—look how obvious the healthier economic model for art and media becomes!</p>
@@ -378,12 +506,10 @@
 </ol>
 <hr />
 <h2 id="4-a-simple-sailors-code-for-2026">4. A Simple Sailor&rsquo;s Code for 2026</h2>
-<p>Until copyright law catches up with basic math and stops acting like a century-long corporate vault:</p>
-<ul>
-<li><strong>Pay indie creators enthusiastically.</strong> Buy the indie game, buy the small band&rsquo;s vinyl and T-shirt at the merch table, buy the independent author&rsquo;s book, support working artists directly. That&rsquo;s where the money actually keeps art alive.</li>
-<li><strong>Respect fresh release windows</strong> when a service treats you like an adult (clean DRM-free buy, fair theater ticket, non-insulting price).</li>
-<li><strong>And if a mega-conglomerate wants to lock a thirty-year-old cultural classic behind a fifth $22 ad-stuffed subscription tier—or vault it out of existence entirely?</strong> Don&rsquo;t let a 2004 DVD commercial guilt-trip you into pretending copying ones and zeros is grand theft auto. Culture belongs to the human beings who live inside it.</li>
-</ul>
+<p>Until copyright law catches up with basic math and stops acting like a century-long corporate vault:
+* <strong>Pay indie creators enthusiastically.</strong> Buy the indie game, buy the small band&rsquo;s vinyl and T-shirt at the merch table, buy the independent author&rsquo;s book, support working artists directly. That&rsquo;s where the money actually keeps art alive.
+* <strong>Respect fresh release windows</strong> when a service treats you like an adult (clean DRM-free buy, fair theater ticket, non-insulting price).
+* <strong>And if a mega-conglomerate wants to lock a thirty-year-old cultural classic behind a fifth $22 ad-stuffed subscription tier—or vault it out of existence entirely?</strong> Don&rsquo;t let a 2004 DVD commercial guilt-trip you into pretending copying ones and zeros is grand theft auto. Culture belongs to the human beings who live inside it.</p>
 <p>Yo-ho, yo-ho—support real artists, build better public archives, keep temporal gates short, and if somebody ever invents a way to download a reliable used Honda Civic, send me the magnet link.</p>
 <p>Alright—enough fun on the high seas. Time to grab your coffee mug and walk straight into the burning room, because in <strong>Part 9 (<em>The World Is a Dumpster Fire: This Is Fine</em>)</strong>, we confront how fast the AI and money-fortress collision is actually coming.</p>
 <hr />
@@ -417,7 +543,7 @@
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

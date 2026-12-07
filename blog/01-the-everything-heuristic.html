@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Part 1: The Everything Heuristic — Honestly Auditing Modern Society</title>
-<meta name="description" content="Why maximizing global human agency and choice space is the smartest overall metric we've got.">
+<meta name="description" content="Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.">
 <meta property="og:title" content="Part 1: The Everything Heuristic — Honestly Auditing Modern Society">
-<meta property="og:description" content="Why maximizing global human agency and choice space is the smartest overall metric we've got.">
+<meta property="og:description" content="Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/01-the-everything-heuristic.html">
 <meta name="twitter:card" content="summary">
@@ -17,6 +17,7 @@
     --ink: #1a1917;
     --muted: #5a564f;
     --accent: #9b2226;
+    --long-accent: #2f4858;
     --rule: #ddd6c8;
     --panel: #f2eee6;
   }
@@ -93,21 +94,32 @@
     text-transform: uppercase;
     color: var(--accent);
   }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
   nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
   nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
   nav.sidebar li { margin: 0.28rem 0; }
   nav.sidebar a { color: var(--ink); text-decoration: none; }
   nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
   .series-nav-box {
     margin-top: 1.2rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
   }
   main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
   h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
   h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
   h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
   p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
   blockquote {
     margin: 1.35rem 0;
     padding: 0.85rem 1.2rem;
@@ -127,6 +139,89 @@
   }
   sup { font-size: 0.72em; line-height: 0; }
   sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
   .footnote {
     margin-top: 1.8rem;
     padding-top: 0.8rem;
@@ -187,6 +282,18 @@
     color: var(--muted);
     margin: 2rem 0 0.6rem;
   }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
   .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
   .post-card {
     display: block;
@@ -198,6 +305,10 @@
     border-radius: 8px;
     padding: 1.1rem 1.3rem;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
   }
   .post-card:hover {
     transform: translateY(-1px);
@@ -211,6 +322,22 @@
     color: var(--accent);
     font-weight: 700;
     margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
   }
   .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
   .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
@@ -257,7 +384,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -283,18 +410,25 @@
       <h3>The 14-Part Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="active">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
 <li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
 <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
 <li><a href="11-come-together.html" class="">11. Come Together</a></li>
 <li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
 <li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
 <li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="long-heading">The Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
     </div>
   </nav>
   <main>
@@ -302,6 +436,12 @@
 <h2 id="why-maximizing-human-agency-and-choice-space-is-the-smartest-overall-metric-weve-got">Why Maximizing Human Agency and Choice Space Is the Smartest Overall Metric We&rsquo;ve Got</h2>
 <p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 1 of 14</em></p>
 <hr />
+<aside class="long-take-callout" aria-label="Long-form companion edition">
+  <div class="lt-kicker">Optional Long Take Available</div>
+  <p>This essay is the crisp 12-minute distillation of the operating system. If you want the full 22-chapter literary-analytical book underneath Parts 1, 6, 9, and 13—complete with recurring characters, deep institutional and economic arguments, 36 endnotes, and a full bibliography—you can read it standalone here.</p>
+  <p><a class="lt-link" href="long-the-everything-heuristic.html">Read the full book: The Everything Heuristic (~72,700 words · 22 chapters) &rarr;</a></p>
+</aside>
+
 <p>If you want to audit a civilization without losing your mind—or turning into the insufferable guy at the party yelling slogans nobody can test—you need one thing before you open your mouth: <strong>a halfway decent ruler.</strong></p>
 <p>Most public arguments fail before the second sentence because everybody in the room is secretly measuring a different universe with a broken tape measure. One person says society is thriving because the S&amp;P 500 hit a new record. Another says it&rsquo;s collapsing because housing takes half their paycheck. A third insists everything comes down to &ldquo;maximizing happiness,&rdquo; until someone points out you could technically maximize brain-chemistry happiness by strapping humanity into warm pods full of morphine. A fourth waves a constitution around as if ink on parchment magically feeds a kid whose town lost its bus line.</p>
 <p>So before we get to living well (Part 2), surviving Tuesday&rsquo;s dishes (Part 3), torching extractive capitalism (Part 5), redesigning government (Part 6), or panicking appropriately about AI money fortresses (Part 9), let&rsquo;s lay down the <strong>operating system</strong> underneath all of it.</p>
@@ -316,11 +456,9 @@
 <p>Hundreds of strangers cooperated to put that peach in your hand—botanists, farmworkers, truck drivers, highway engineers, grocery clerks, and millions of commuters agreeing on what a red octagon means. Where, exactly, did that entire civilization-scale enterprise succeed? Sure, people got paid, and GDP ticked up by a fraction of a cent. But the <em>point</em>—the thing for which it was worth building roads and trucks in the first place—happened when <strong>something good happened to someone from the inside of a real life.</strong></p>
 <p>Experiences matter, and the beings having them count.</p>
 <p>Wait: if experiences are the foundation, why not just use raw &ldquo;pleasure&rdquo; or &ldquo;happiness&rdquo; as our master metric and go home early?</p>
-<p>Run a quick thought experiment. Compare two pleasant afternoons:</p>
-<ul>
-<li><strong>Afternoon A:</strong> You spend three hours playing a game on the couch with your sister, laughing until your ribs hurt.</li>
-<li><strong>Afternoon B:</strong> You spend three hours scrolling a hyper-optimized feed on your phone that quietly suppressed the text from your sister asking to hang out, because an engagement model calculated that users who leave the app come back less often tomorrow.</li>
-</ul>
+<p>Run a quick thought experiment. Compare two pleasant afternoons:
+* <strong>Afternoon A:</strong> You spend three hours playing a game on the couch with your sister, laughing until your ribs hurt.
+* <strong>Afternoon B:</strong> You spend three hours scrolling a hyper-optimized feed on your phone that quietly suppressed the text from your sister asking to hang out, because an engagement model calculated that users who leave the app come back less often tomorrow.</p>
 <p>Suppose a mood tracker scores both afternoons an 8 out of 10. Are they morally identical?</p>
 <p><strong>Not remotely.</strong> Afternoon A contained a real choice that belonged to you. Afternoon B was engineered to keep you from noticing you had one.</p>
 <p>That gap is why <strong>agency and choice space</strong> is the superior master metric. <em>Agency</em> is the effective, real-world room a person has to notice what is happening, learn, choose, create, refuse, leave a bad arrangement, recover from a mistake, and steer a life they actually recognize as theirs.</p>
@@ -344,11 +482,9 @@
 <p>Good thinking isn&rsquo;t refusing to simplify—finite brains <em>have</em> to simplify an infinite world. A subway map lies cheerfully about street distances so you can tell which line crosses the river. Good thinking is <strong>process-preserving compression</strong>: shrinking reality into a map that preserves the actual causal levers you need to steer, paired with one four-word habit that saves civilizations and marriages alike:</p>
 <p><strong>Label the loss.</strong></p>
 <p>You don&rsquo;t need a forty-page transcript of the Thursday phone call. You need four extra words: <em>&ldquo;Loan offered; transport unresolved.&rdquo;</em></p>
-<p>Look at what happens in the real world when institutions refuse to label the loss:</p>
-<ul>
-<li><strong>The Average Mirage:</strong> A manager announces a software rollout &ldquo;saves the team two hours per week.&rdquo; Arithmetically true—four executives saved three hours each while one operations coordinator absorbed ten hours of brand-new administrative hell. The average got the trophy; a real human being got buried.</li>
-<li><strong>The Proxy Collapse:</strong> In a landmark 2019 <em>Science</em> study, <strong>Ziad Obermeyer and colleagues</strong> audited a widely deployed U.S. healthcare risk algorithm and found it systematically under-referred Black patients for extra medical care—not because anyone typed <code>race</code> into the model, but because the algorithm was trained to predict <em>healthcare spending</em> as a proxy for <em>illness</em>.<sup id="fnref:obermeyer"><a class="footnote-ref" href="#fn:obermeyer">5</a></sup> Because unequal healthcare access meant equally sick Black patients generated lower medical bills, an &ldquo;accurate&rdquo; spending model quietly misallocated life-saving care.</li>
-</ul>
+<p>Look at what happens in the real world when institutions refuse to label the loss:
+* <strong>The Average Mirage:</strong> A manager announces a software rollout &ldquo;saves the team two hours per week.&rdquo; Arithmetically true—four executives saved three hours each while one operations coordinator absorbed ten hours of brand-new administrative hell. The average got the trophy; a real human being got buried.
+* <strong>The Proxy Collapse:</strong> In a landmark 2019 <em>Science</em> study, <strong>Ziad Obermeyer and colleagues</strong> audited a widely deployed U.S. healthcare risk algorithm and found it systematically under-referred Black patients for extra medical care—not because anyone typed <code>race</code> into the model, but because the algorithm was trained to predict <em>healthcare spending</em> as a proxy for <em>illness</em>.<sup id="fnref:obermeyer"><a class="footnote-ref" href="#fn:obermeyer">5</a></sup> Because unequal healthcare access meant equally sick Black patients generated lower medical bills, an &ldquo;accurate&rdquo; spending model quietly misallocated life-saving care.</p>
 <p>Whenever someone hands you a tidy number, a KPI dashboard, or a sweeping ideological slogan, run the compression check immediately: <strong>What got thrown away to produce this headline, and who is paying for the missing piece?</strong></p>
 <hr />
 <h2 id="3-inspect-the-win-condition-the-baba-is-you-rule">3. Inspect the Win Condition (The <em>Baba Is You</em> Rule)</h2>
@@ -367,29 +503,25 @@
 <h2 id="4-the-nearest-possible-good-no-spending-the-same-land-twice">4. The Nearest Possible Good (No Spending the Same Land Twice)</h2>
 <p>Here is the final piece of the operating system—the piece that turns philosophy into movement instead of paralysis.</p>
 <p>In <em>Magic: The Gathering</em>, beginners love staring at a gorgeous eight-mana dragon in their opening hand while holding two lands on the table, planning five-card combos by accidentally counting the same two lands three times. Almost every grand ideological manifesto makes the exact same accounting error.</p>
-<p>Instead, steer by the <strong>Nearest Possible Good</strong>:</p>
-<ol>
-<li><strong>Near:</strong> There is an actual, unbroken chain of real steps from where your feet are standing today—not from an imaginary universe where you&rsquo;re a benevolent dictator or already have ten billion dollars.</li>
-<li><strong>Possible:</strong> You honestly counted the real lands on the table: time, money, energy, authority, local knowledge, and what other people are allowed to say no to.</li>
-<li><strong>Good:</strong> It measurably expands real dignity, breathing room, joy, or choice space—not just your own sense of moral superiority.</li>
-</ol>
+<p>Instead, steer by the <strong>Nearest Possible Good</strong>:
+1. <strong>Near:</strong> There is an actual, unbroken chain of real steps from where your feet are standing today—not from an imaginary universe where you&rsquo;re a benevolent dictator or already have ten billion dollars.
+2. <strong>Possible:</strong> You honestly counted the real lands on the table: time, money, energy, authority, local knowledge, and what other people are allowed to say no to.
+3. <strong>Good:</strong> It measurably expands real dignity, breathing room, joy, or choice space—not just your own sense of moral superiority.</p>
 <p>The whole Everything Heuristic fits on the back of a cocktail napkin as a six-step loop:</p>
 <p><strong>Notice reality → Compress honestly → Label what&rsquo;s missing → Inspect the win condition → Execute the Nearest Possible Good → Watch what actually happens and update.</strong></p>
-<p>Notice how this same tiny engine scales cleanly across every single installment coming next in this series:</p>
-<ul>
-<li>In <strong>Part 2 (<em>The Golden Standard of Living</em>)</strong>, we turn it inward toward joy, pop culture, friendship, and why being alive actually rules.</li>
-<li>In <strong>Part 3 (<em>Save the World, Dishes First</em>)</strong>, we apply the mana-curve check to ordinary exhausted humans trying not to drown in global guilt.</li>
-<li>In <strong>Part 4 (<em>Moral Imperative</em>)</strong>, we bolt on the mirror rule—returning the shopping cart, channeling your inner paladin whenever the cost is easily absorbable, and extrapolating a dollar of gas straight onto billionaires.</li>
-<li>In <strong>Part 5 (<em>Let&rsquo;s Cut the Crap</em>)</strong>, we aim the win-condition audit straight at modern extractive capitalism, uBlock Origin, billionaires, and the Socialist Floor / Capitalist Ceiling.</li>
-<li>In <strong>Part 6 (<em>Society 2.0</em>)</strong>, we use it to blueprint governments, courts, cities, and algorithms that actually answer to the people living inside them.</li>
-<li>In <strong>Parts 7 and 8 (<em>Modern Enlightenment</em> &amp; <em>Yo-Ho, Yo-Ho</em>)</strong>, we tackle knowledge, YouTube, AI as public utilities, and why digital culture shouldn&rsquo;t be locked in 95-year corporate vaults.</li>
-<li>In <strong>Part 9 (<em>This Is Fine</em>)</strong>, we confront what happens when accelerating AI collides with broken win conditions inside private IP money fortresses.</li>
-<li>In <strong>Part 10 (<em>Seriously Though, Guys — Don&rsquo;t Look Up</em>)</strong>, we stare straight at the planetary climate emergency—why loosely 10% of global productive capacity belongs on nuclear, thorium, solar, and stabilization right now.</li>
-<li>In <strong>Part 11 (<em>Come Together</em>)</strong>, we follow agency maximization straight into dumping massive resources ASAP into anti-aging and every medical domain through universal healthcare.</li>
-<li>In <strong>Part 12 (<em>Ride the Lightning</em>)</strong>, we talk courage, owning mistakes, and knowing when Gold needs teeth.</li>
-<li>In <strong>Part 13 (<em>Politely, With Permission</em>)</strong>, we apply the ultimate check—humility—to ourselves.</li>
-<li>And in our final closer, <strong>Part 14 (<em>The One True Enemy: Number Go Up</em>)</strong>, we label the ugliest loss of all—facing the dark flip side of <em>The Everything Heuristic</em> head-on.</li>
-</ul>
+<p>Notice how this same tiny engine scales cleanly across every single installment coming next in this series:
+* In <strong>Part 2 (<em>The Golden Standard of Living</em>)</strong>, we turn it inward toward joy, pop culture, friendship, and why being alive actually rules.
+* In <strong>Part 3 (<em>Save the World, Dishes First</em>)</strong>, we apply the mana-curve check to ordinary exhausted humans trying not to drown in global guilt.
+* In <strong>Part 4 (<em>Moral Imperative</em>)</strong>, we bolt on the mirror rule—returning the shopping cart, channeling your inner paladin whenever the cost is easily absorbable, and extrapolating a dollar of gas straight onto billionaires.
+* In <strong>Part 5 (<em>Let&rsquo;s Cut the Crap</em>)</strong>, we aim the win-condition audit straight at modern extractive capitalism, uBlock Origin, billionaires, and the Socialist Floor / Capitalist Ceiling.
+* In <strong>Part 6 (<em>Society 2.0</em>)</strong>, we use it to blueprint governments, courts, cities, and algorithms that actually answer to the people living inside them.
+* In <strong>Parts 7 and 8 (<em>Modern Enlightenment</em> &amp; <em>Yo-Ho, Yo-Ho</em>)</strong>, we tackle knowledge, YouTube, AI as public utilities, and why digital culture shouldn&rsquo;t be locked in 95-year corporate vaults.
+* In <strong>Part 9 (<em>This Is Fine</em>)</strong>, we confront what happens when accelerating AI collides with broken win conditions inside private IP money fortresses.
+* In <strong>Part 10 (<em>Seriously Though, Guys — Don&rsquo;t Look Up</em>)</strong>, we stare straight at the planetary climate emergency—why loosely 10% of global productive capacity belongs on nuclear, thorium, solar, and stabilization right now.
+* In <strong>Part 11 (<em>Come Together</em>)</strong>, we follow agency maximization straight into dumping massive resources ASAP into anti-aging and every medical domain through universal healthcare.
+* In <strong>Part 12 (<em>Ride the Lightning</em>)</strong>, we talk courage, owning mistakes, and knowing when Gold needs teeth.
+* In <strong>Part 13 (<em>Politely, With Permission</em>)</strong>, we apply the ultimate check—humility—to ourselves.
+* And in our final closer, <strong>Part 14 (<em>The One True Enemy: Number Go Up</em>)</strong>, we label the ugliest loss of all—facing the dark flip side of <em>The Everything Heuristic</em> head-on.</p>
 <p>Keep the ruler in your pocket. Now let&rsquo;s go remember what all this serious machinery is actually <em>for</em>.</p>
 <hr />
 <h3 id="references-notes-part-1">References &amp; Notes (Part 1)</h3>
@@ -425,7 +557,7 @@
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

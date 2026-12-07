@@ -17,6 +17,7 @@
     --ink: #1a1917;
     --muted: #5a564f;
     --accent: #9b2226;
+    --long-accent: #2f4858;
     --rule: #ddd6c8;
     --panel: #f2eee6;
   }
@@ -93,21 +94,32 @@
     text-transform: uppercase;
     color: var(--accent);
   }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
   nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
   nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
   nav.sidebar li { margin: 0.28rem 0; }
   nav.sidebar a { color: var(--ink); text-decoration: none; }
   nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
   .series-nav-box {
     margin-top: 1.2rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
   }
   main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
   h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
   h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
   h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
   p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
   blockquote {
     margin: 1.35rem 0;
     padding: 0.85rem 1.2rem;
@@ -127,6 +139,89 @@
   }
   sup { font-size: 0.72em; line-height: 0; }
   sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
   .footnote {
     margin-top: 1.8rem;
     padding-top: 0.8rem;
@@ -187,6 +282,18 @@
     color: var(--muted);
     margin: 2rem 0 0.6rem;
   }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
   .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
   .post-card {
     display: block;
@@ -198,6 +305,10 @@
     border-radius: 8px;
     padding: 1.1rem 1.3rem;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
   }
   .post-card:hover {
     transform: translateY(-1px);
@@ -211,6 +322,22 @@
     color: var(--accent);
     font-weight: 700;
     margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
   }
   .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
   .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
@@ -257,7 +384,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -284,18 +411,25 @@
       <h3>The 14-Part Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="active">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
 <li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
 <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
 <li><a href="11-come-together.html" class="">11. Come Together</a></li>
 <li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
 <li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
 <li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="long-heading">The Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
     </div>
   </nav>
   <main>
@@ -303,6 +437,12 @@
 <h2 id="why-being-alive-rules-why-joy-needs-no-business-case-and-how-not-to-be-awful-to-live-with">Why Being Alive Rules, Why Joy Needs No Business Case, and How Not to Be Awful to Live With</h2>
 <p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 2 of 14</em></p>
 <hr />
+<aside class="long-take-callout" aria-label="Long-form companion edition">
+  <div class="lt-kicker">Optional Long Take Available</div>
+  <p>This essay hits the joyful essentials in 10 minutes. If you want the longer essays on what &#x27;Gold&#x27; actually means as a verb, virtues with their sleeves rolled up, joy without a business case, why Gold can have teeth, and civilization&#x27;s maintenance costs—curated from the earlier Golden Standard manuscript with zero overlap against The Everything Heuristic—read the Long Take here.</p>
+  <p><a class="lt-link" href="long-the-golden-standard.html">Read the extended companion: The Golden Standard — Selected Essays (~8,700 words · 6 essays) &rarr;</a></p>
+</aside>
+
 <p>Part 1 was the operating system—maps, choice space, win conditions, cognitive science, and Nobel-winning capabilities theory. Very serious. Very sensible. Could wear a blazer to a faculty mixer without embarrassing anyone.</p>
 <p>Now take the blazer off and throw it on the couch, because <strong>Part 2 is about why any of that serious machinery is worth building in the first place.</strong></p>
 <p>Here is a secret that roughly 90% of philosophy books and 99% of hustle-culture podcasts manage to smother to death under a pillow: <strong>being alive, when the room isn&rsquo;t actively on fire, fucking rules.</strong></p>
@@ -313,13 +453,11 @@
 <p>Let&rsquo;s get a controversial objective fact on the record immediately: <strong>Airbourne is the best rock band on earth.</strong></p>
 <p>My peer-reviewed evidence is the exact acoustic perfection of hitting the rim of an innocent saucepan on the downbeat with a wooden spoon while <em>&ldquo;No Way but the Hard Way&rdquo;</em> is rattling the kitchen cabinets. If you rank rock bands differently, I have excellent news: the State takes zero interest in our dispute, and you are completely welcome to be wrong in your own kitchen. A great loud guitar hits somewhere just above the knees—there is a glorious two-second window where your feet completely understand the argument while your prefrontal cortex is still waiting for the meeting minutes.</p>
 <p>Wait—notice how thoroughly modern productivity culture has tried to ruin moments like that.</p>
-<p>Self-optimization gurus cannot leave a single ounce of human joy alone without slapping a lanyard around its neck and demanding to see its ROI:</p>
-<ul>
-<li>Music gets a hall pass if it <em>&ldquo;aids emotional regulation and focus.&rdquo;</em></li>
-<li>Video games are acceptable if they <em>&ldquo;build transferable strategic problem-solving skills.&rdquo;</em></li>
-<li>Walking in the woods is marketed as <em>&ldquo;cortisol reduction to boost afternoon output.&rdquo;</em></li>
-<li>Two consenting adults having a genuinely great time in bed must apparently be executing some kind of <em>&ldquo;relational resilience protocol.&rdquo;</em></li>
-</ul>
+<p>Self-optimization gurus cannot leave a single ounce of human joy alone without slapping a lanyard around its neck and demanding to see its ROI:
+* Music gets a hall pass if it <em>&ldquo;aids emotional regulation and focus.&rdquo;</em>
+* Video games are acceptable if they <em>&ldquo;build transferable strategic problem-solving skills.&rdquo;</em>
+* Walking in the woods is marketed as <em>&ldquo;cortisol reduction to boost afternoon output.&rdquo;</em>
+* Two consenting adults having a genuinely great time in bed must apparently be executing some kind of <em>&ldquo;relational resilience protocol.&rdquo;</em></p>
 <p>Follow that logic to its finish line and you produce a nation of superbly regulated, hyper-optimized adults who spend eighty years maintaining themselves like museum pieces and never actually take the car out of the garage.</p>
 <p>Psychologists actually have a name for what happens when you turn intrinsic delight into an external scorecard: the <strong>overjustification effect</strong> (rooted directly in <strong>Ryan &amp; Deci&rsquo;s 2000</strong> Self-Determination Theory work).<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">1</a></sup> Take a kid who loves drawing ducks, start paying her points per duck and grading her output against a rubric, and watch her stop picking up crayons the minute the points stop. <strong>When you force joy to justify itself as productivity, you kill the joy.</strong></p>
 <p>Think about <strong>Chappell Roan&rsquo;s <em>Pink Pony Club</em></strong>—a kid discovering who she can actually become under stage lights in a way she never could standing stiffly in her parents&rsquo; kitchen. Think about a Friday night of <strong>Jackbox party games</strong> where five articulate grown-ups lose the physical capacity to breathe laughing at a drawing of a duck that looks like a wet potato. Think about <strong><em>Everything Everywhere All at Once</em></strong>—a frantic, dazzling multiverse movie whose entire emotional climax collapses onto two silent rocks sitting side by side on a cliff, where Waymond&rsquo;s &ldquo;silly,&rdquo; unstrategic kindness turns out to be the only move in the universe that actually reaches anybody.</p>
@@ -386,14 +524,14 @@
 </div>
     <div class="post-pager">
       <a href="01-the-everything-heuristic.html">&larr; Part 1: The Everything Heuristic</a>
-      <a href="03-save-the-world-dishes-first.html">Part 3: I Want to Save the World (...But I've Got Dishes to Do First) &rarr;</a>
+      <a href="03-save-the-world-dishes-first.html">Part 3: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First) &rarr;</a>
     </div>
   </main>
 </div>
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

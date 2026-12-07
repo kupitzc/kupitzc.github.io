@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 3: I Want to Save the World (...But I've Got Dishes to Do First) — Honestly Auditing Modern Society</title>
-<meta name="description" content="Why fixing society should be everyone's goal—and why maximizing your own life comes first anyway.">
-<meta property="og:title" content="Part 3: I Want to Save the World (...But I've Got Dishes to Do First) — Honestly Auditing Modern Society">
-<meta property="og:description" content="Why fixing society should be everyone's goal—and why maximizing your own life comes first anyway.">
+<title>Part 3: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First) — Honestly Auditing Modern Society</title>
+<meta name="description" content="Why fixing society should be everyone&#x27;s goal—and why maximizing your own life comes first anyway.">
+<meta property="og:title" content="Part 3: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First) — Honestly Auditing Modern Society">
+<meta property="og:description" content="Why fixing society should be everyone&#x27;s goal—and why maximizing your own life comes first anyway.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/03-save-the-world-dishes-first.html">
 <meta name="twitter:card" content="summary">
@@ -17,6 +17,7 @@
     --ink: #1a1917;
     --muted: #5a564f;
     --accent: #9b2226;
+    --long-accent: #2f4858;
     --rule: #ddd6c8;
     --panel: #f2eee6;
   }
@@ -93,21 +94,32 @@
     text-transform: uppercase;
     color: var(--accent);
   }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
   nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
   nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
   nav.sidebar li { margin: 0.28rem 0; }
   nav.sidebar a { color: var(--ink); text-decoration: none; }
   nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
   .series-nav-box {
     margin-top: 1.2rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
   }
   main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: #6d1619; }
   h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
   h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
   h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
   p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
   blockquote {
     margin: 1.35rem 0;
     padding: 0.85rem 1.2rem;
@@ -127,6 +139,89 @@
   }
   sup { font-size: 0.72em; line-height: 0; }
   sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: #f3f5f7;
+    border: 1px solid #cdd6dd;
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #243038;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
   .footnote {
     margin-top: 1.8rem;
     padding-top: 0.8rem;
@@ -187,6 +282,18 @@
     color: var(--muted);
     margin: 2rem 0 0.6rem;
   }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
   .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
   .post-card {
     display: block;
@@ -198,6 +305,10 @@
     border-radius: 8px;
     padding: 1.1rem 1.3rem;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fafbfc;
   }
   .post-card:hover {
     transform: translateY(-1px);
@@ -211,6 +322,22 @@
     color: var(--accent);
     font-weight: 700;
     margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e7eef2;
+    color: var(--long-accent);
+    border: 1px solid #c5d3dc;
+    font-weight: 700;
   }
   .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
   .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
@@ -257,7 +384,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -283,18 +410,25 @@
       <h3>The 14-Part Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="active">3. I Want to Save the World (...But I've Got Dishes to Do First)</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="active">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let's Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
 <li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
 <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don't Look Up</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
 <li><a href="11-come-together.html" class="">11. Come Together</a></li>
 <li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
 <li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
 <li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="long-heading">The Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li></ul>
     </div>
   </nav>
   <main>
@@ -302,6 +436,12 @@
 <h2 id="why-fixing-society-should-be-everyones-goaland-why-maximizing-your-own-life-comes-first-anyway">Why Fixing Society Should Be Everyone&rsquo;s Goal—And Why Maximizing Your Own Life Comes First Anyway</h2>
 <p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 3 of 14</em></p>
 <hr />
+<aside class="long-take-callout" aria-label="Long-form companion edition">
+  <div class="lt-kicker">Optional Long Take Available</div>
+  <p>Originally written as a standalone ~33-minute pocket philosophy unifying the early themes of this series—agency, joy, maps, dishes, win conditions, walk-away money, Wheatley, and hard collisions—into one single sitting, with several stories that didn&#x27;t make the shorter blog cuts.</p>
+  <p><a class="lt-link" href="long-save-the-world-dishes.html">Read the pocket book: I Want to Save the World (There Are Also Dishes) (~7,700 words) &rarr;</a></p>
+</aside>
+
 <p>I want to save the world. I would also like to eat this yogurt.</p>
 <p>There is one spoon left in the drawer, and somebody has put it back with a fossilized thumbprint of peanut butter hardened into the bowl. It is an insultingly small jurisdiction in which to discover the limits of my personal power.</p>
 <p>If you&rsquo;ve ever watched <strong>Bo Burnham&rsquo;s <em>Inside</em></strong>, you know the exact modern itch waiting right beside that sink. You sit alone in a room bathed in screen light, watching ten thousand global crises scroll past before lunch, swinging wildly between <em>&ldquo;I need to fix human civilization by Thursday&rdquo;</em> and <em>&ldquo;actually, maybe I should just lie flat on the linoleum and sing a devastatingly catchy song about societal collapse.&rdquo;</em> It&rsquo;s <em>that funny feeling</em>: the wrenching mismatch between a primate brain large enough to register the suffering of eight billion strangers and a mammal body that still needs rent money, eight hours of sleep, and a clean spoon.</p>
@@ -320,29 +460,23 @@
 <h2 id="2-the-reality-check-count-the-lands-actually-on-your-table">2. The Reality Check: Count the Lands Actually on Your Table</h2>
 <p>Now look at the other side of the sink—the part where guilt-tripping internet activism turns decent people into miserable wrecks.</p>
 <p>Go grab your deck of <em>Magic: The Gathering</em> cards. You&rsquo;re holding a glorious eight-mana dragon that solves climate change, ends homelessness, and reforms the Senate on contact. Now look down at your side of the table. You have <strong>two lands</strong>. You&rsquo;re working forty to fifty hours a week, trying to keep your car running, paying rent in an inflated market, taking care of your kids or aging parents, and trying not to develop an ulcer before forty.</p>
-<p>Calling yourself a bad person because you haven&rsquo;t personally toppled an extractive financial empire before Friday is pure <strong><em>South Park</em> Underpants Gnomes</strong>:</p>
-<ul>
-<li><strong>Phase 1:</strong> Care intensely and doomscroll until 2:30 a.m.</li>
-<li><strong>Phase 2:</strong> <code>???</code></li>
-<li><strong>Phase 3:</strong> Save humanity!</li>
-</ul>
+<p>Calling yourself a bad person because you haven&rsquo;t personally toppled an extractive financial empire before Friday is pure <strong><em>South Park</em> Underpants Gnomes</strong>:
+* <strong>Phase 1:</strong> Care intensely and doomscroll until 2:30 a.m.
+* <strong>Phase 2:</strong> <code>???</code>
+* <strong>Phase 3:</strong> Save humanity!</p>
 <p>There is a real, peer-reviewed cognitive science reason why demanding heroic systemic transformation from exhausted, financially squeezed people backfires catastrophically.</p>
 <p>In a landmark 2013 paper published in <em>Science</em> (<em>&ldquo;Poverty impedes cognitive function&rdquo;</em>), <strong>Anandi Mani, Sendhil Mullainathan, Eldar Shafir, and Jiaying Zhao</strong> tested individuals under acute financial pressure—both shoppers in a New Jersey mall contemplating a surprise car repair and Indian sugarcane farmers before versus after harvest.<sup id="fnref:mani-2013"><a class="footnote-ref" href="#fn:mani-2013">1</a></sup> Their finding should be tattooed onto the forehead of every politician and guilt-mongering pundit on earth: <strong>the sheer mental bandwidth consumed by chronic financial scarcity drops fluid cognitive performance by the equivalent of roughly 13 IQ points</strong>—roughly the same hit as pulling an all-nighter without sleep!</p>
 <p>Expanded in Mullainathan and Shafir&rsquo;s book <em>Scarcity</em> (2013), the mechanism is called <strong>tunneling</strong>: when your roof, groceries, or kids&rsquo; well-being are on the line <em>this week</em>, your brain&rsquo;s operating system automatically diverts almost all working memory into surviving the tunnel right in front of your face.<sup id="fnref:scarcity"><a class="footnote-ref" href="#fn:scarcity">2</a></sup></p>
-<p>Read what that empirical result actually means for your own life:</p>
-<ul>
-<li>If you are broke, sleep-deprived, drowning in personal chaos, and barely holding your own household together, <strong>burning your last two drops of bandwidth agonizing over macroeconomic headlines you cannot control doesn&rsquo;t save a single stranger.</strong> It just wrecks your mood, ruins dinner with your kids, and guarantees you&rsquo;ll have zero gas left the day a real local opportunity actually shows up.</li>
-<li>Worse, it creates <strong>the martyr at the sink</strong>: the person so busy saving humanity in the abstract that they leave dirty spoons, broken promises, and emotional wreckage behind for every actual human being who has to share a roof with them.</li>
-</ul>
+<p>Read what that empirical result actually means for your own life:
+* If you are broke, sleep-deprived, drowning in personal chaos, and barely holding your own household together, <strong>burning your last two drops of bandwidth agonizing over macroeconomic headlines you cannot control doesn&rsquo;t save a single stranger.</strong> It just wrecks your mood, ruins dinner with your kids, and guarantees you&rsquo;ll have zero gas left the day a real local opportunity actually shows up.
+* Worse, it creates <strong>the martyr at the sink</strong>: the person so busy saving humanity in the abstract that they leave dirty spoons, broken promises, and emotional wreckage behind for every actual human being who has to share a roof with them.</p>
 <hr />
 <h2 id="3-you-are-also-someone-the-rule-high-empathy-people-break-first">3. You Are Also Someone (The Rule High-Empathy People Break First)</h2>
 <p>Here is the cleanest moral correction I know, straight out of <em>The Everything Heuristic</em>: <strong>you are also someone.</strong></p>
 <p>If your ethical worldview says <em>&ldquo;Every human being deserves dignity, rest, joy, play, and room to breathe—except me, because I haven&rsquo;t fixed the world yet,&rdquo;</em> your calculator has a fatal bug. Your Tuesday night, your paycheck, your joints, your sleep, your kids&rsquo; laughter, and your ridiculous hobbies carry the <strong>exact same moral weight</strong> as any stranger&rsquo;s.</p>
-<p>Pay razor-sharp attention to the difference between <strong>free hours</strong> and <strong>on-call hours</strong>:</p>
-<ul>
-<li>Sitting on the couch reading while waiting for a work text, an urgent crisis, or a guilt alarm in your own head is <strong>on-call time</strong>.</li>
-<li>Two uninterrupted hours where nobody can tap on the glass—where you play three mediocre rounds of a video game, cook something stupidly delicious, practice bass, or stare peacefully at the ceiling—is <strong>actual rest</strong>. You do not owe the universe a productivity invoice to justify taking it.</li>
-</ul>
+<p>Pay razor-sharp attention to the difference between <strong>free hours</strong> and <strong>on-call hours</strong>:
+* Sitting on the couch reading while waiting for a work text, an urgent crisis, or a guilt alarm in your own head is <strong>on-call time</strong>.
+* Two uninterrupted hours where nobody can tap on the glass—where you play three mediocre rounds of a video game, cook something stupidly delicious, practice bass, or stare peacefully at the ceiling—is <strong>actual rest</strong>. You do not owe the universe a productivity invoice to justify taking it.</p>
 <p>Maximizing your own life—getting your finances off the cliff, building real skills, taking care of your body, showing up 100% for your kids and friends, laughing loudly, and washing your own damn dishes—is <strong>not abandoning the goal of a better society.</strong> It is literally <strong>step one of making yourself useful.</strong></p>
 <p>Think of the airplane oxygen mask cliché—except with actual cognitive science behind it. A stable, rested, financially buffered, skilled human being who has their own house in order has <strong>slack</strong>. And slack is the only thing that lets you look past the end of the tunnel when a real lever <em>does</em> appear.</p>
 <hr />
@@ -351,12 +485,10 @@
 <p>First, stop <strong><em>Rocket League</em> ball-chasing</strong>. In <em>Rocket League</em> (soccer played by rocket-powered cars), three enthusiastic teammates all see the giant shiny ball in the middle of the arena, smash boost straight toward it from three angles, collide midair, and watch the ball gently roll into their own completely undefended goal. Online politics is 95% ball-chasing: millions of people boosting loudly toward the exact same national outrage thread while zero people show up to the Tuesday-night city zoning hearing, the school board budget vote, the local union drive, or the neighbor who needs a ride to the clinic.</p>
 <p>Look at how actual historic change happened in the <strong>1977 Section 504 sit-in</strong>, when disability-rights activists occupied federal offices in San Francisco to force the government to sign stalled disability-access regulations. Yes, it required sustained political courage and inconvenient leverage—polite memos alone weren&rsquo;t moving a boulder. And as organizer <strong>Kitty Cone</strong> documented, it <em>also</em> succeeded because Glide Memorial Church and the Black Panther Party brought hot meals every single day, machinists&rsquo; union allies helped fund a delegation to Washington, and unglamorous people handled logistics inside the building.<sup id="fnref:section504"><a class="footnote-ref" href="#fn:section504">3</a></sup></p>
 <p>Notice the division of labor: <strong>somebody holds the mic, somebody brings dinner, and somebody rotates back to guard the net.</strong></p>
-<p>So here is your sanity contract for living in an imperfect world:</p>
-<ol>
-<li><strong>Build your own good life unapologetically first.</strong> Sleep, earn, learn, play, love your people, wash the spoon. You are not required to light yourself on fire to keep a broken system warm.</li>
-<li><strong>Don&rsquo;t lie to yourself about broken systems either.</strong> Just because you can&rsquo;t personally fix housing markets or AI governance before lunch doesn&rsquo;t mean you have to pretend they&rsquo;re fine. Keep your eyes open and keep your compass straight.</li>
-<li><strong>Spend whatever real surplus mana you actually have on the Nearest Possible Good</strong>—the local board meeting, the friend&rsquo;s moving boxes, the union card, the open-source tool, the honest conversation, the well-timed vote, the essay that clarifies a foggy room.</li>
-</ol>
+<p>So here is your sanity contract for living in an imperfect world:
+1. <strong>Build your own good life unapologetically first.</strong> Sleep, earn, learn, play, love your people, wash the spoon. You are not required to light yourself on fire to keep a broken system warm.
+2. <strong>Don&rsquo;t lie to yourself about broken systems either.</strong> Just because you can&rsquo;t personally fix housing markets or AI governance before lunch doesn&rsquo;t mean you have to pretend they&rsquo;re fine. Keep your eyes open and keep your compass straight.
+3. <strong>Spend whatever real surplus mana you actually have on the Nearest Possible Good</strong>—the local board meeting, the friend&rsquo;s moving boxes, the union card, the open-source tool, the honest conversation, the well-timed vote, the essay that clarifies a foggy room.</p>
 <p>Wash the spoon. Eat the yogurt. Build a life you actually love living. And then—once we&rsquo;ve got our feet under us and stopped hating ourselves for needing breakfast—let&rsquo;s turn around together and take an axe to the extractive machine that&rsquo;s been making Tuesday night so needlessly hard for everybody else.</p>
 <p>First, though, let&rsquo;s bolt on the exact mirror rule that keeps &ldquo;tend your own dishes first&rdquo; from ever rotting into petty selfishness: what you honor-bound owe when helping costs you almost nothing. That&rsquo;s <strong>Part 4: <em>Moral Imperative</em></strong>—and right after it, we aim a flamethrower straight at extractionism in <strong>Part 5: <em>Let&rsquo;s Cut the Crap</em>.</strong></p>
 <hr />
@@ -384,7 +516,7 @@
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>
