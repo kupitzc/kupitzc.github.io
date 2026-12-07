@@ -205,12 +205,14 @@
         <div class="note-box" style="margin-top: 20px;">
           <strong>DAIRA-20 Robustness Audit &amp; AI-Assisted Methodological Review (Mira Bouncer 0.1.1):</strong>
           Ongoing cross-domain robustness work on <code>midas-eval</code> is governed by
-          <a href="https://github.com/kupitzc/midas-eval/blob/main/docs/DAIRA20_AMENDMENT_V1_1.md">DAIRA-20 Amendment v1.1</a>
-          and its <a href="https://github.com/kupitzc/midas-eval/blob/main/docs/DAIRA20_ACCESS_AND_DEVIATIONS.md">Access &amp; Deviations Log</a>
-          (currently 4 exploratory pilot domains <code>Q1, U2, U4, U10</code>, 4 drafted contracts awaiting sign-off, and 12 explicitly blocked domains).
+          <a href="daira20-amendment-1.1.html">DAIRA-20 Amendment v1.1</a>
+          (<a href="https://github.com/kupitzc/midas-eval/blob/main/docs/DAIRA20_AMENDMENT_V1_1.md">GitHub Markdown</a> ·
+          <a href="https://github.com/kupitzc/midas-eval/blob/main/docs/DAIRA20_ACCESS_AND_DEVIATIONS.md">Access &amp; Deviations Log</a>;
+          currently 4 exploratory pilot domains <code>Q1, U2, U4, U10</code>, 4 drafted contracts awaiting sign-off, and 12 explicitly blocked domains).
           Following the separate-context AI-assisted review of original checkpoint <code>d3508d0</code> (not an installed-plugin run and not human peer review),
           the reusable review-instruction workflow was packaged subsequently as <a href="mira-bouncer/">Mira Bouncer 0.1.1</a>—an instruction-only review aid
-          whose involvement does not constitute peer-review acceptance, certification, or proof that hypotheses or models are valid.
+          whose six plain-text Markdown skills (<code>~41.8 KB</code>, zero server/MCP or vendor tool lock-in) are portable to any LLM,
+          and whose involvement does not constitute peer-review acceptance, certification, or proof that hypotheses or models are valid.
           Public webpage and portable package (<a href="mira-bouncer/mira-bouncer-0.1.1.zip"><code>mira-bouncer-0.1.1.zip</code></a>) are live now;
           a clean 0.1.1 draft uploaded to the OpenAI directory has not been submitted or directory-published due to the portal’s current skills-only intake restriction.
           Recorded development checks consist of six manually assessed synthetic instruction rehearsals passing, nine unrun cases, and untested installed-host invocation.
