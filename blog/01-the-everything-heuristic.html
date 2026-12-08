@@ -130,6 +130,28 @@
   ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
   li { margin-bottom: 0.38rem; }
   hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
   code {
     font-family: Consolas, "Courier New", monospace;
     font-size: 0.86em;
@@ -384,7 +406,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -407,11 +429,12 @@
 </div>
 
     <div class="series-nav-box">
-      <h3>The 14-Part Series</h3>
+      <h3>The Blog Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="active">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
 <li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
 <li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
@@ -429,6 +452,7 @@
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
@@ -465,7 +489,7 @@
 <p>Suppose a mood tracker scores both afternoons an 8 out of 10. Are they morally identical?</p>
 <p><strong>Not remotely.</strong> Afternoon A contained a real choice that belonged to you. Afternoon B was engineered to keep you from noticing you had one.</p>
 <p>That gap is why <strong>agency and choice space</strong> is the superior master metric. <em>Agency</em> is the effective, real-world room a person has to notice what is happening, learn, choose, create, refuse, leave a bad arrangement, recover from a mistake, and steer a life they actually recognize as theirs.</p>
-<p>And put one non-negotiable guardrail right next to that definition: <strong>agency is a good to protect and expand, never an entrance exam for deserving care.</strong> A newborn baby, a person with severe dementia, or a neighbor hit by a drunk driver cannot negotiate a lease or optimize a career plan. Protecting them—and giving them whatever sliver of comfort, voice, and dignity remains reachable—doesn&rsquo;t wait for a productivity audit.</p>
+<p>And put one non-negotiable guardrail right next to that definition: <strong>agency is a good to protect and expand, never an entrance exam for deserving care.</strong> A newborn baby, a person with severe dementia, or a neighbor hit by a drunk driver cannot negotiate a lease or optimize a career plan. Protecting them—and giving them whatever sliver of comfort, voice, and dignity remains reachable—doesn&rsquo;t wait for a productivity audit. (And if you&rsquo;re already asking the obvious follow-up—<em>&ldquo;Wait: which beings count as sentient perspectives, and how much moral weight do dogs, cows, mosquitoes, current LLMs, or future androids actually get?&rdquo;</em>—we dedicate the entire <strong><a href="interlude-who-counts.html">Interlude: Who Counts? (And How Much?)</a></strong> at the close of Act I to laying down a functionalist four-axis ruler for exactly that.)</p>
 <p>Here is the kicker: I didn&rsquo;t just pull &ldquo;agency and choice space&rdquo; out of my ass on a long drive. Across psychology, welfare economics, and political philosophy, independent lines of serious research keep converging on this exact structure:</p>
 <ul>
 <li><strong>Self-Determination Theory (Psychology):</strong> In their landmark <em>American Psychologist</em> synthesis, <strong>Richard Ryan and Edward Deci (2000)</strong> demonstrated across cultures that sustained human motivation, mental health, and psychological well-being rest on three universal core needs: <strong>autonomy</strong> (feeling your actions are genuinely yours, not coerced or hijacked), <strong>competence</strong> (having real mastery and efficacy in your world), and <strong>relatedness</strong> (meaningful connection to other people).<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">1</a></sup> Strip away autonomy, and even well-fed humans wilt.</li>
@@ -516,6 +540,7 @@
 * In <strong>Part 2 (<em>The Golden Standard of Living</em>)</strong>, we turn it inward toward joy, pop culture, friendship, and why being alive actually rules.
 * In <strong>Part 3 (<em>Save the World, Dishes First</em>)</strong>, we apply the mana-curve check to ordinary exhausted humans trying not to drown in global guilt.
 * In <strong>Part 4 (<em>Moral Imperative</em>)</strong>, we bolt on the mirror rule—returning the shopping cart, channeling your inner paladin whenever the cost is easily absorbable, and extrapolating a dollar of gas straight onto billionaires.
+* In the <strong><a href="interlude-who-counts.html">Act I Interlude (<em>Who Counts? And How Much?</em>)</a></strong>, we answer the foundational scope question head-on using a functionalist <strong>Complexity–Agency–Perspective–Stakes</strong> scale covering current AI pain levers, future backed-up androids, dogs, burgers, and mosquitoes.
 * In <strong>Part 5 (<em>Let&rsquo;s Cut the Crap</em>)</strong>, we aim the win-condition audit straight at modern extractive capitalism, uBlock Origin, billionaires, and the Socialist Floor / Capitalist Ceiling.
 * In <strong>Part 6 (<em>Society 2.0</em>)</strong>, we use it to blueprint governments, courts, cities, and algorithms that actually answer to the people living inside them.
 * In <strong>Parts 7 and 8 (<em>Modern Enlightenment</em> &amp; <em>Yo-Ho, Yo-Ho</em>)</strong>, we tackle knowledge, YouTube, AI as public utilities, and why digital culture shouldn&rsquo;t be locked in 95-year corporate vaults.
@@ -560,7 +585,7 @@
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All Essays</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

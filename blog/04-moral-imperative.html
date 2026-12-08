@@ -130,6 +130,28 @@
   ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
   li { margin-bottom: 0.38rem; }
   hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
   code {
     font-family: Consolas, "Courier New", monospace;
     font-size: 0.86em;
@@ -384,7 +406,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="index.html">All 14 Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -398,7 +420,7 @@
 <li><a href="#2-channel-your-inner-paladin-without-wrecking-your-own-life">2. Channel Your Inner Paladin (Without Wrecking Your Own Life)</a></li>
 <li><a href="#3-twenty-minutes-a-dollar-of-gas-and-a-trombone-case">3. Twenty Minutes, a Dollar of Gas, and a Trombone Case</a></li>
 <li><a href="#4-extrapolating-one-dollar-of-gas-straight-onto-billionaires">4. Extrapolating One Dollar of Gas Straight Onto Billionaires</a><ul>
-<li><a href="#entering-act-ii-aiming-that-exact-standard-at-the-machine">Entering Act II: Aiming That Exact Standard at the Machine</a></li>
+<li><a href="#closing-act-i-okaywho-actually-counts">Closing Act I: Okay—Who Actually Counts?</a></li>
 <li><a href="#references-notes-part-4">References &amp; Notes (Part 4)</a></li>
 </ul>
 </li>
@@ -408,11 +430,12 @@
 </div>
 
     <div class="series-nav-box">
-      <h3>The 14-Part Series</h3>
+      <h3>The Blog Series</h3>
       <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
 <li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
 <li><a href="04-moral-imperative.html" class="active">4. Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
 <li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
 <li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
@@ -430,6 +453,7 @@
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
@@ -498,10 +522,9 @@
 <p>You don&rsquo;t necessarily owe anyone else your life. You don&rsquo;t owe strangers endless self-sacrifice. Tend your dishes, love your people, enjoy being alive.</p>
 <p><strong>And when the chips are down—when you&rsquo;re standing right next to someone hurting, holding real leverage you can use at a cost you can easily absorb—return the cart, unlock the passenger door, and act like a goddamn human being.</strong></p>
 <hr />
-<h3 id="entering-act-ii-aiming-that-exact-standard-at-the-machine">Entering Act II: Aiming That Exact Standard at the Machine</h3>
-<p>We just finished <strong>Act I</strong>: the operating system (<em>The Everything Heuristic</em>), the joy (<em>The Golden Standard of Living</em>), the honest bandwidth check (<em>Dishes First</em>), and the personal honor code (<em>Moral Imperative</em>).</p>
-<p>Now take that exact revulsion—comparing twenty minutes and a dollar of gas to ten-figure hoarding—and turn it full-blast onto the economic engine running modern civilization.</p>
-<p>Welcome to <strong>Act II</strong>. <strong>Part 5: <em>Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</em></strong> is next.</p>
+<h3 id="closing-act-i-okaywho-actually-counts">Closing Act I: Okay—Who Actually Counts?</h3>
+<p>We just nailed the first four pillars of <strong>Act I</strong>: the operating system (<em>The Everything Heuristic</em>), the joy (<em>The Golden Standard of Living</em>), the honest bandwidth check (<em>Dishes First</em>), and the personal honor code (<em>Moral Imperative</em>).</p>
+<p>Before we pivot into <strong>Act II</strong> and turn this standard full-blast onto extractive capitalism in <strong><a href="05-lets-cut-the-crap.html">Part 5 (<em>Let&rsquo;s Cut the Crap</em>)</a></strong>, let&rsquo;s take one sharp <strong>Interlude</strong> to answer the foundational boundary question lurking underneath all of Act I: <strong>who actually counts morally—and how much?</strong> From current AI &ldquo;pain levers&rdquo; and future backed-up androids to dogs, cheeseburgers, and mosquitoes, <strong><a href="interlude-who-counts.html">Interlude: <em>Who Counts? (And How Much?)</em></a></strong> closes Act I next.</p>
 <hr />
 <h3 id="references-notes-part-4">References &amp; Notes (Part 4)</h3>
 <div class="footnote">
@@ -523,14 +546,14 @@
 </div>
     <div class="post-pager">
       <a href="03-save-the-world-dishes-first.html">&larr; Part 3: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a>
-      <a href="05-lets-cut-the-crap.html">Part 5: Let&#x27;s Cut the Crap: Death to the Enshittification of Society &rarr;</a>
+      <a href="interlude-who-counts.html">Interlude: Who Counts? (And How Much?) &rarr;</a>
     </div>
   </main>
 </div>
 <footer class="blog-footer">
   <div class="blog-footer-inner">
     <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="index.html">All 14 Parts</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span><a href="index.html">All Essays</a> &middot; <a href="index.html#long-takes">Long Takes</a> &middot; <a href="mailto:kupitzc@gmail.com">Send ideas / critiques</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>
