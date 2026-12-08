@@ -46,7 +46,7 @@
 
     .sim-tab.active {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(15, 92, 110, 0.15);
+      box-shadow: 0 0 0 2px rgba(0, 95, 96, 0.16);
       background: #ffffff;
     }
 
@@ -328,11 +328,11 @@
     }
 
     .bar-fill.model-a {
-      background: #0f5c6e;
+      background: #005f60;
     }
 
     .bar-fill.model-b {
-      background: #a67c33;
+      background: #f78104;
     }
 
     .bar-fill.winner-glow {
@@ -390,9 +390,9 @@
       border: 1px solid var(--border);
     }
 
-    .mix-easy { background: #3b9c85; }
-    .mix-med  { background: #d4a44d; }
-    .mix-hard { background: #b84a4a; }
+    .mix-easy { background: #249ea0; }
+    .mix-med  { background: #faab36; }
+    .mix-hard { background: #fd5901; }
 
     .mix-legend {
       display: flex;
@@ -600,6 +600,7 @@
         <a href="sample-dossier.html">Sample Dossier</a>
         <a href="mlb-market-midas.html">MLB Case Study</a>
         <a href="index.html#diagnostics">Release Diagnostics</a>
+        <a href="blog/">Blog</a>
         <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
         <a href="index.html#contact">Contact</a>
       </nav>
@@ -884,14 +885,14 @@
                 <p class="viz-caption">Pre-Fit Bipartite Overlap Audit (<code>midas_eval.design</code>)</p>
                 <svg class="sim-svg" viewBox="0 0 420 142" aria-label="Bipartite model-scaffold overlap graph">
                   <!-- Edges -->
-                  <line x1="125" y1="36" x2="295" y2="36" stroke="#0f5c6e" stroke-width="3" />
-                  <line id="s2-edge-b-leg" x1="125" y1="106" x2="295" y2="36" stroke="#a67c33" stroke-width="3" />
-                  <line id="s2-edge-b-up"  x1="125" y1="106" x2="295" y2="106" stroke="#a67c33" stroke-width="3" opacity="0.12" />
-                  <line id="s2-edge-bridge" x1="125" y1="36" x2="295" y2="106" stroke="#166534" stroke-width="3" stroke-dasharray="6 4" opacity="0" />
+                  <line x1="125" y1="36" x2="295" y2="36" stroke="#005f60" stroke-width="3" />
+                  <line id="s2-edge-b-leg" x1="125" y1="106" x2="295" y2="36" stroke="#f78104" stroke-width="3" />
+                  <line id="s2-edge-b-up"  x1="125" y1="106" x2="295" y2="106" stroke="#f78104" stroke-width="3" opacity="0.12" />
+                  <line id="s2-edge-bridge" x1="125" y1="36" x2="295" y2="106" stroke="#5e35b1" stroke-width="3" stroke-dasharray="6 4" opacity="0" />
                   <!-- Nodes Left (Models) -->
-                  <rect x="14" y="18" width="112" height="36" rx="7" fill="#ffffff" stroke="#0f5c6e" stroke-width="2" />
+                  <rect x="14" y="18" width="112" height="36" rx="7" fill="#ffffff" stroke="#005f60" stroke-width="2" />
                   <text x="70" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#161b22">Incumbent A</text>
-                  <rect x="14" y="88" width="112" height="36" rx="7" fill="#ffffff" stroke="#a67c33" stroke-width="2" />
+                  <rect x="14" y="88" width="112" height="36" rx="7" fill="#ffffff" stroke="#f78104" stroke-width="2" />
                   <text x="70" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#161b22">Candidate B</text>
                   <!-- Nodes Right (Scaffolds) -->
                   <rect x="294" y="18" width="114" height="36" rx="7" fill="#f2f0ea" stroke="#6b7280" stroke-width="1.5" />
@@ -1057,22 +1058,22 @@
                   <text x="10" y="36" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280">Old</text>
                   <!-- Active axis -->
                   <line x1="36" y1="80" x2="390" y2="80" stroke="#cbd5e1" stroke-width="2" />
-                  <text x="10" y="84" font-family="JetBrains Mono, monospace" font-size="10" fill="#0f5c6e" font-weight="600">Now</text>
+                  <text x="10" y="84" font-family="JetBrains Mono, monospace" font-size="10" fill="#005f60" font-weight="600">Now</text>
                   <!-- Tick labels -->
                   <text x="36"  y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6b7280">50%</text>
                   <text x="213" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6b7280">75%</text>
                   <text x="390" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6b7280">100%</text>
                   <!-- Fixed Old markers (A=78%, B=72%) -->
-                  <circle cx="234" cy="32" r="6" fill="#0f5c6e" />
-                  <text x="234" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0f5c6e">A (78%)</text>
-                  <circle cx="192" cy="32" r="6" fill="#a67c33" />
-                  <text x="192" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#a67c33">B (72%)</text>
+                  <circle cx="234" cy="32" r="6" fill="#005f60" />
+                  <text x="234" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#005f60">A (78%)</text>
+                  <circle cx="192" cy="32" r="6" fill="#f78104" />
+                  <text x="192" y="19" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#c96200">B (72%)</text>
                   <!-- Connecting shift arrows -->
-                  <line id="s3-link-a" x1="234" y1="38" x2="234" y2="74" stroke="#0f5c6e" stroke-width="1.5" stroke-dasharray="3 3" />
-                  <line id="s3-link-b" x1="192" y1="38" x2="192" y2="74" stroke="#a67c33" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line id="s3-link-a" x1="234" y1="38" x2="234" y2="74" stroke="#005f60" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <line id="s3-link-b" x1="192" y1="38" x2="192" y2="74" stroke="#f78104" stroke-width="1.5" stroke-dasharray="3 3" />
                   <!-- Active Now markers -->
-                  <circle id="s3-dot-a" cx="234" cy="80" r="7" fill="#0f5c6e" />
-                  <circle id="s3-dot-b" cx="192" cy="80" r="7" fill="#a67c33" />
+                  <circle id="s3-dot-a" cx="234" cy="80" r="7" fill="#005f60" />
+                  <circle id="s3-dot-b" cx="192" cy="80" r="7" fill="#f78104" />
                 </svg>
               </div>
             </div>

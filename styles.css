@@ -1,25 +1,35 @@
 /* Colin N. Kupitz — Research & Measurement Site
  * Clean editorial static stylesheet — zero JS, zero frameworks, zero trackers.
+ * Brand palette: Orange-Teal Core (#005F60 / #008083 / #249EA0 + #FD5901 / #F78104 / #FAAB36)
+ * with 3-hue Lavender tertiary (#5E35B1 / #7E57C2 / #B39DDB).
  */
 
 :root {
   --bg: #faf9f6;
   --surface: #ffffff;
-  --surface-muted: #f2f0ea;
+  --surface-muted: #f2f1ec;
   --ink: #161b22;
-  --ink-secondary: #4a5565;
-  --ink-muted: #6b7280;
-  --border: #e3dfd6;
-  --accent: #0f5c6e;
-  --accent-dark: #0a4250;
-  --accent-soft: #e9f3f5;
-  --gold: #a67c33;
-  --pass-bg: #e7f5ee;
-  --pass-ink: #166534;
-  --warn-bg: #fef4e6;
-  --warn-ink: #9a5508;
-  --block-bg: #fdecec;
-  --block-ink: #991b1b;
+  --ink-secondary: #424f5a;
+  --ink-muted: #64717a;
+  --border: #e1ded6;
+  --accent: #005f60;
+  --accent-mid: #008083;
+  --accent-aqua: #249ea0;
+  --accent-dark: #004546;
+  --accent-soft: #e7f4f4;
+  --orange: #fd5901;
+  --gold: #c96200;
+  --gold-bright: #f78104;
+  --saffron: #faab36;
+  --lavender: #5e35b1;
+  --lavender-mid: #7e57c2;
+  --lavender-soft: #f1ecf9;
+  --pass-bg: #e7f5f2;
+  --pass-ink: #005f60;
+  --warn-bg: #fff4e5;
+  --warn-ink: #9c4a00;
+  --block-bg: #fdeee8;
+  --block-ink: #b53400;
   --radius: 10px;
   --maxw: 1040px;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -80,8 +90,9 @@ code {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(250, 249, 246, 0.92);
+  background: rgba(250, 249, 246, 0.94);
   backdrop-filter: blur(8px);
+  border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -144,6 +155,16 @@ code {
   letter-spacing: -0.02em;
   margin: 0 0 18px;
   font-weight: 600;
+}
+
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 2px;
+  margin-top: 12px;
 }
 
 .hero-lead {
@@ -548,11 +569,12 @@ tr:last-child td {
 }
 
 .note-box {
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
+  background: var(--lavender-soft);
+  border: 1px solid #ddd3f2;
+  border-left: 3px solid var(--lavender-mid);
   border-radius: 8px;
-  padding: 14px 18px;
-  font-size: 0.88rem;
+  padding: 15px 19px;
+  font-size: 0.9rem;
   color: var(--ink-secondary);
   margin-top: 18px;
 }

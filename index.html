@@ -29,6 +29,7 @@
         <a href="mlb-market-midas.html">MLB Case Study</a>
         <a href="mira-bouncer/">Mira Bouncer</a>
         <a href="#diagnostics">Release Diagnostics</a>
+        <a href="blog/">Blog</a>
         <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -84,12 +85,12 @@
               <img src="assets/figures/fig0_sparse_eval_headline.png" alt="Repeated multi-sparsity evaluation benchmark on METR HCAST and RE-Bench comparing unpooled logistic fits, model-only pooling, and full hierarchical MIDAS across 10% to 70% observed tasks and 5-fold unseen task families.">
             </a>
             <figcaption>
-              <strong>Headline Benchmark (12 masked splits × 3 seeds on METR HCAST + RE-Bench, 5 frontier models):</strong>
-              Reusing learned task and family difficulty reduces held-out binary log-loss by <strong>40.3%–47.6%</strong>
-              relative to an unpooled logistic baseline across 10%–70% task coverage (<code>0.600 → 0.305</code> at 10%;
-              <code>0.425 → 0.246</code> at 70%). On <strong>5-fold unseen task-family CV</strong>, the advantage vanishes
-              (<code>0.470</code> vs. <code>0.464</code> on HCAST), showing that reusable task/family structure—not density
-              alone—is the decisive boundary.
+              <strong>Headline Benchmark (METR HCAST + RE-Bench, 5 frontier models across 12 masked splits):</strong>
+              Reusing learned task and family difficulty cuts held-out log-loss by <strong>40%–48%</strong> over an
+              unpooled logistic baseline from 10% to 70% task coverage (<code>0.600 → 0.305</code> at 10%;
+              <code>0.425 → 0.246</code> at 70%). On <strong>unseen task families</strong> (5-fold HCAST CV), that
+              edge disappears (<code>0.470</code> vs. <code>0.464</code>)—establishing plainly that reusable task
+              structure, not sparsity alone, is what drives the gain.
             </figcaption>
           </figure>
           <div class="feature-body">
@@ -109,13 +110,12 @@
         <div class="grid-2">
           <article class="card">
             <div>
-              <div class="card-meta">METR time-horizon-1-1 · 23,233 trials · max R-hat = 1.0030</div>
+              <div class="card-meta">METR time-horizon-1-1 · 23,233 trials · 0 divergences</div>
               <h3>Right-Censored Compute &amp; Confound Auditing</h3>
               <p>
-                Pre-fit bipartite auditing flags 0% <code>react</code>/<code>triframe</code> scaffold overlap
-                before sampling. Exact survival likelihoods (<code>pm.logccdf</code>) separate 997 explicit
-                <code>usageLimits</code> caps (30.8% of RE-Bench; 48.9% combined with elapsed-time ceilings)
-                from infrastructure crashes and expose a 3×–5.5× task-adjusted token-burn regime split.
+                Pre-fit graph checks flag zero direct <code>react</code>/<code>triframe</code> scaffold overlap before
+                sampling begins. Exact survival likelihoods (<code>pm.logccdf</code>) separate nearly a thousand hard
+                usage-limit timeouts from infrastructure crashes, revealing a 3×–5.5× task-adjusted token-burn gap.
               </p>
             </div>
             <a class="card-thumb" href="assets/figures/fig1_metr_frontier_midas.png">
@@ -125,13 +125,12 @@
 
           <article class="card">
             <div>
-              <div class="card-meta">SWE-bench Verified · 10,500–14,500 trials · 500 GitHub issues</div>
+              <div class="card-meta">SWE-bench Verified · 10,500 trials · 500 GitHub issues</div>
               <h3>Cross-Scaffold Standardization &amp; Hygiene</h3>
               <p>
-                Under additive 500-issue IRT standardization across connected scaffolds, estimates a
-                <code>+6.08 pp</code> contrast (<code>OpenHands</code> vs. <code>mini-v1</code>), reports
-                pairwise ordering probabilities (<code>P(GPT-5.2 &gt; Sonnet 4.5) = 0.888</code>), and caught
-                a live corrupted <code>0/500</code> upstream submission file.
+                Standardizing across connected agent scaffolds isolates a <code>+6.1 pp</code> scaffold gap
+                (<code>OpenHands</code> vs. <code>mini-v1</code>), reports direct pairwise ordering probabilities
+                instead of brittle rank tables, and caught a live corrupted <code>0/500</code> upstream submission file.
               </p>
             </div>
             <a class="card-thumb" href="assets/figures/fig6_swebench_cross_scaffold_midas.png">
@@ -141,13 +140,12 @@
 
           <article class="card">
             <div>
-              <div class="card-meta">Arena 55k + MT-Bench · 18,838 battles · max R-hat ≤ 1.005</div>
+              <div class="card-meta">Arena 55k + MT-Bench · 18,838 battles · 0 divergences</div>
               <h3>Temperature-Adjusted Judge-Bias Modeling</h3>
               <p>
-                Adds judge-specific inverse temperature (<code>kappa_GPT4 = 1.34×</code> human) to paired
-                human vs. LLM-as-a-Judge comparisons—preventing sharper judge discrimination from leaking into
-                spurious slot-position intercepts and isolating <code>+144</code> Elo self-preference and
-                observational length associations.
+                Adding judge-specific sharpness (<code>GPT-4 = 1.34×</code> human discrimination) prevents cleaner
+                judges from leaking spurious slot-order bias, isolating <code>+144</code> Elo self-preference and
+                observational length associations in paired human vs. LLM evaluations.
               </p>
             </div>
             <a class="card-thumb" href="assets/figures/fig8_judge_bias_bt_midas.png">
@@ -157,14 +155,12 @@
 
           <article class="card">
             <div>
-              <div class="card-meta">PyMC 6 + PyTensor 3.3 + nutpie · 8.77 ms warmed single-call 67k kernel</div>
+              <div class="card-meta">PyMC 6 + nutpie · 8.8 ms warmed 67k-trial kernel</div>
               <h3>Fused Numba <code>WienerFPT</code> Kernel</h3>
               <p>
-                Low-allocation fused Numba Navarro–Fuss PyTensor <code>Op</code> with exact analytical gradients
-                (<code>3.55e-15</code> log-likelihood agreement, <code>~1e-9</code> interior finite-difference
-                gradient error, <code>UQmat</code> cell compression) compiling directly into <code>nutpie</code>
-                with no JAX or C++ toolchain—validated on a synthetic human–AI parameter-recovery benchmark
-                (7/8 90% CI; not an empirical human–AI teaming study).
+                A fused Numba Navarro–Fuss PyTensor <code>Op</code> with exact analytical gradients and unique-cell
+                compression that compiles directly into Rust <code>nutpie</code> with no JAX or C++ toolchain—validated
+                on a synthetic human–AI decision recovery benchmark (7/8 parameters inside 90% CIs).
               </p>
             </div>
             <a class="card-thumb" href="assets/figures/fig4_track_b_wdm_recovery.png">
@@ -179,13 +175,11 @@
               <img src="assets/figures/fig10_mlb_midas_predictive_and_alpha.png" alt="Domain-transfer MLB-MIDAS out-of-sample log-loss ladder and incremental alpha posterior across 8,801 MLB games (2022-2025).">
             </a>
             <figcaption>
-              <strong>Domain Transfer &amp; Phased Complexity Expansion (Post 3 · 12,148 MLB Games, 200 Chronological PyMC/nutpie Fits, 0 Divergences):</strong>
-              Stepping iteratively from classic Bradley–Terry (<code>V0: 0.68031</code>) through F5+Bullpen score generation
-              (<code>V1: 0.67878</code>) to weather, Starting-9 lineups, platoon splits, causal <code>K-BB-HR</code> FIP,
-              and 3-day bullpen fatigue (<code>V2c: 0.67673</code>, <code>z = -3.31</code> vs. <code>V1</code>; <code>82.7%</code>
-              of closing-market skill) proves every physical layer works—yet still triggers an evidence-backed
-              <em>“don’t deploy capital”</em> stopping rule against closing lines (<code>β_MIDAS = +0.012 ± 0.140</code>)
-              before committing capital or Statcast infrastructure.
+              <strong>Domain Transfer (12,148 MLB Games, 200 Chronological Fits, 0 Divergences):</strong>
+              Stepping from classic Bradley–Terry through starter/bullpen score generation, weather, lineups, and
+              pitcher fatigue recovers <strong>82.7%</strong> of closing-market skill—yet still triggers a disciplined
+              <em>“don’t deploy capital”</em> stopping rule against closing lines
+              (<code>β_MIDAS = +0.012 ± 0.140</code>) before committing money or Statcast infrastructure.
             </figcaption>
           </figure>
           <div class="feature-body">
@@ -204,20 +198,17 @@
         </article>
 
         <div class="note-box" style="margin-top: 20px;">
-          <strong>DAIRA-20 Robustness Audit &amp; AI-Assisted Methodological Review (Mira Bouncer 0.1.1):</strong>
-          Ongoing cross-domain robustness work on <code>midas-eval</code> is governed by
-          <a href="daira20-amendment-1.1.html">DAIRA-20 Amendment v1.1</a>
-          (<a href="optimistic-builder-adversarial-bouncer.html">Workflow Note: Optimistic Builder &amp; Adversarial Bouncer</a> ·
-          <a href="https://github.com/kupitzc/midas-eval/blob/main/docs/DAIRA20_AMENDMENT_V1_1.md">GitHub Markdown</a> ·
-          <a href="https://github.com/kupitzc/midas-eval/blob/main/docs/DAIRA20_ACCESS_AND_DEVIATIONS.md">Access &amp; Deviations Log</a>;
-          currently 4 exploratory pilot domains <code>Q1, U2, U4, U10</code>, 4 drafted contracts awaiting sign-off, and 12 explicitly blocked domains).
-          Following the separate-context AI-assisted review of original checkpoint <code>d3508d0</code> (not an installed-plugin run and not human peer review),
-          the reusable review-instruction workflow was packaged subsequently as <a href="mira-bouncer/">Mira Bouncer 0.1.1</a>—an instruction-only review aid
-          whose six plain-text Markdown skills (<code>~41.8 KB</code>, zero server/MCP or vendor tool lock-in) are portable to any LLM,
-          and whose involvement does not constitute peer-review acceptance, certification, or proof that hypotheses or models are valid.
-          Public webpage and portable package (<a href="mira-bouncer/mira-bouncer-0.1.1.zip"><code>mira-bouncer-0.1.1.zip</code></a>) are live now;
-          a clean 0.1.1 draft uploaded to the OpenAI directory has not been submitted or directory-published due to the portal’s current skills-only intake restriction.
-          Recorded development checks consist of six manually assessed synthetic instruction rehearsals passing, nine unrun cases, and untested installed-host invocation.
+          <strong>DAIRA-20 Robustness Audit (Closed) &amp; Mira Bouncer 0.1.2:</strong>
+          To test where hierarchical MIDAS helps—and where it does not—we ran a preregistered 20-domain stress test
+          (10 confirmatory domains executed: 4 near-ties, 2 transparent losses to <code>HistGBDT</code>, and 4 locked
+          convergence failures; the original majority-gain hypothesis was <strong>not demonstrated</strong>;
+          <a href="https://github.com/kupitzc/midas-eval/blob/main/docs/POST_04_DAIRA20_ROBUSTNESS_AUDIT.md">Full Report</a> ·
+          <a href="daira20-amendment-1.1.html">Amendment v1.1</a> ·
+          <a href="optimistic-builder-adversarial-bouncer.html">Workflow Note</a>).
+          The adversarial review instructions developed during that audit are packaged as
+          <a href="mira-bouncer/">Mira Bouncer 0.1.2</a> (<a href="mira-bouncer/mira-bouncer-0.1.2.zip">portable ZIP</a>)—a
+          free, instruction-only Markdown review aid with zero telemetry or server lock-in (not human peer review or
+          formal certification).
         </div>
       </div>
     </section>
@@ -361,7 +352,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 Colin N. Kupitz, Ph.D. · Reno, NV</span>
-      <span>Static HTML · Zero tracking cookies · Open-source core under Apache-2.0 · <a href="blog/">Blog: Auditing Modern Society</a></span>
+      <span>Static HTML · Zero tracking cookies · Open-source core under Apache-2.0</span>
     </div>
   </footer>
 
