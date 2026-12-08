@@ -118,9 +118,10 @@
               <li>
                 <strong>Refused to award a fake win on Eurovision (<code>U3</code>):</strong>
                 All 15/15 folds of Run-1 finished with <code>0</code> divergences, yet <code>max_rhat</code> hit
-                <code>1.03–1.17</code> (<code>ess_bulk 22–181</code>) from a centered <code>ZeroSumNormal</code>
-                ridge across four disconnected yearly contests. Our strict gate returned
-                <code>CONVERGENCE_FAILED</code> → <code>UNAVAILABLE / UNAVAILABLE</code> instead of claiming a badge.
+                <code>1.03–1.17</code> (<code>ess_bulk 22–181</code>) on <code>sigma_theta</code>/<code>kappa_judge</code>
+                under global non-centered <code>ZeroSumNormal</code> across four disconnected yearly contests (root cause
+                not established). Our strict gate returned <code>CONVERGENCE_FAILED</code> →
+                <code>UNAVAILABLE / UNAVAILABLE</code> instead of claiming a badge.
               </li>
             </ul>
           </div>
@@ -157,15 +158,15 @@
             <img src="assets/figures/fig14_daira20_cannon2_confirmatory.png" alt="DAIRA-20 Cannon 2 Run-1 four-panel predictive NLL scorecard across Q2 VerbAgg, Q3 Lichess, Q6 Cipriani NMA, and U3 Eurovision.">
           </a>
           <figcaption>
-            <strong>Cannon 2 Run-1 Preserved Verbatim (<code>c370ce1</code>):</strong>
+            <strong>Cannon 2 Run-1 Preserved Verbatim (based on <code>c370ce1</code> + documented in-session executor/adapter changes):</strong>
             All three Tier I domains passed <code>VALID_CONVERGED</code> and achieved <code>NEAR-TIE</code> against
             matched-information bespoke baselines—<code>Q2</code> VerbAgg (<code>0.5589</code> vs 1PL Rasch
             <code>0.5637</code>), <code>Q3</code> Lichess (<code>0.6997</code> vs frozen BT <code>0.6912</code>;
             richer-info pre-game Glicko ref <code>0.6271</code>), and <code>Q6</code> Cipriani NMA
-            (<code>0.6654</code> vs arm-based ridge NMA <code>0.6663</code>, pre-<code>theta</code>-gate caveat noted).
-            On Tier II <code>U3</code> Eurovision, the convergence gate caught the 4-year disconnected-graph ridge and
-            honestly marked bands <code>UNAVAILABLE</code>. All <code>v1.1.2</code> repairs (<code>46/46 pytest</code>)
-            are verified synthetically without overwriting Run-1.
+            (<code>0.6654</code> vs arm-based ridge NMA <code>0.6663</code>; confirmed by bounded <code>v1.1.2</code>
+            post-audit rerun at <code>0.6652</code> vs <code>0.6658</code> under 22 canonical drugs and full
+            <code>theta</code> gate). On Tier II <code>U3</code> Eurovision, the convergence gate caught the mixing
+            failure and honestly marked bands <code>UNAVAILABLE</code>.
           </figcaption>
         </figure>
 
