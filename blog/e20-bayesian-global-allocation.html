@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Adaptive Civic Budgeting — Colin Kupitz</title>
-<meta name="description" content="Scoped annual civic budget envelope with single-charge fiscal accounting, symmetric 10×10% Day-0 reference shares paired with an explicitly hand-set illustrative scenario (anchored accurately to WHO/UIS baselines), two-stage empirical productivity updating + democratic welfare weights, and anti-capture reserve governance.">
+<meta name="description" content="Full ~5,700-word working paper (23 references): scoped annual civic budget envelope + single-charge ledger, symmetric 10×10% Day-0 reference shares vs. illustrative hand-set scenario (WHO/UIS/IEA baselines), two-stage productivity updating + democratic welfare weights, and Liebman–Mahoney-informed reserve governance.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Adaptive Civic Budgeting — Colin Kupitz">
-<meta property="og:description" content="Scoped annual civic budget envelope with single-charge fiscal accounting, symmetric 10×10% Day-0 reference shares paired with an explicitly hand-set illustrative scenario (anchored accurately to WHO/UIS baselines), two-stage empirical productivity updating + democratic welfare weights, and anti-capture reserve governance.">
+<meta property="og:description" content="Full ~5,700-word working paper (23 references): scoped annual civic budget envelope + single-charge ledger, symmetric 10×10% Day-0 reference shares vs. illustrative hand-set scenario (WHO/UIS/IEA baselines), two-stage productivity updating + democratic welfare weights, and Liebman–Mahoney-informed reserve governance.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-bayesian-global-allocation.png">
@@ -19,7 +19,7 @@
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Adaptive Civic Budgeting — Colin Kupitz">
-<meta name="twitter:description" content="Scoped annual civic budget envelope with single-charge fiscal accounting, symmetric 10×10% Day-0 reference shares paired with an explicitly hand-set illustrative scenario (anchored accurately to WHO/UIS baselines), two-stage empirical productivity updating + democratic welfare weights, and anti-capture reserve governance.">
+<meta name="twitter:description" content="Full ~5,700-word working paper (23 references): scoped annual civic budget envelope + single-charge ledger, symmetric 10×10% Day-0 reference shares vs. illustrative hand-set scenario (WHO/UIS/IEA baselines), two-stage productivity updating + democratic welfare weights, and Liebman–Mahoney-informed reserve governance.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-bayesian-global-allocation.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -620,23 +620,43 @@
     <h3 class="e20-heading">On This Page</h3>
     <div class="toc">
 <ul>
-<li><a href="#bounded-concept-brief-macro-alloc">Bounded Concept Brief · MACRO-ALLOC</a><ul>
-<li><a href="#a-bayesian-framework-for-adaptive-civic-budgeting-scoped-fiscal-envelopes-symmetric-day-0-reference-shares-absorptive-capacity-ramps-and-horizon-stratified-review">A Bayesian Framework for Adaptive Civic Budgeting: Scoped Fiscal Envelopes, Symmetric Day-0 Reference Shares, Absorptive-Capacity Ramps, and Horizon-Stratified Review</a></li>
-<li><a href="#1-single-central-problem-scoped-fiscal-envelope">1. Single Central Problem &amp; Scoped Fiscal Envelope</a><ul>
-<li><a href="#scoped-annual-civic-budget-envelope-not-a-production-partition">Scoped Annual Civic Budget Envelope (Not a Production Partition)</a></li>
+<li><a href="#a-bayesian-framework-for-adaptive-civic-budgeting-scoped-fiscal-envelopes-symmetric-day-0-reference-allocations-absorptive-capacity-sequencing-and-horizon-stratified-review">A Bayesian Framework for Adaptive Civic Budgeting: Scoped Fiscal Envelopes, Symmetric Day-0 Reference Allocations, Absorptive-Capacity Sequencing, and Horizon-Stratified Review</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</a></li>
+<li><a href="#2-accounting-perimeter-and-the-single-charge-fiscal-ledger">2. Accounting Perimeter and the Single-Charge Fiscal Ledger</a><ul>
+<li><a href="#21-the-scoped-annual-civic-budget-envelope">2.1 The Scoped Annual Civic Budget Envelope</a></li>
+<li><a href="#22-stock-flow-transfer-and-satellite-account-hygiene">2.2 Stock, Flow, Transfer, and Satellite-Account Hygiene</a></li>
+<li><a href="#23-single-charge-fiscal-ledger-with-non-additive-thematic-tags">2.3 Single-Charge Fiscal Ledger With Non-Additive Thematic Tags</a></li>
 </ul>
 </li>
-<li><a href="#2-day-0-symmetric-reference-shares-illustrative-hand-set-scenario">2. Day-0 Symmetric Reference Shares → Illustrative Hand-Set Scenario</a><ul>
-<li><a href="#illustrative-hand-set-allocation-scenario-posterior-computation-and-transition-feasibility-not-evaluated">Illustrative Hand-Set Allocation Scenario (Posterior Computation and Transition Feasibility Not Evaluated)</a></li>
+<li><a href="#3-day-0-symmetric-reference-shares-and-two-stage-bayesian-decision-architecture">3. Day-0 Symmetric Reference Shares and Two-Stage Bayesian Decision Architecture</a><ul>
+<li><a href="#31-day-0-symmetric-reference-allocation-and-statistical-precision">3.1 Day-0 Symmetric Reference Allocation and Statistical Precision</a></li>
+<li><a href="#32-separating-empirical-productivity-updating-from-normative-allocation-choice">3.2 Separating Empirical Productivity Updating From Normative Allocation Choice</a></li>
 </ul>
 </li>
-<li><a href="#3-proposed-two-stage-bayesian-decision-governance-architecture">3. Proposed Two-Stage Bayesian Decision &amp; Governance Architecture</a><ul>
-<li><a href="#31-separating-empirical-productivity-updating-from-normative-allocation-choice">3.1 Separating Empirical Productivity Updating From Normative Allocation Choice</a></li>
-<li><a href="#32-governance-safeguards-proposed-design-rules-not-guarantees">3.2 Governance Safeguards (Proposed Design Rules, Not Guarantees)</a></li>
+<li><a href="#4-illustrative-hand-set-allocation-scenario-and-verified-empirical-baselines">4. Illustrative Hand-Set Allocation Scenario and Verified Empirical Baselines</a><ul>
+<li><a href="#41-baseline-boundary-lessons">4.1 Baseline Boundary Lessons</a></li>
+<li><a href="#42-supply-side-capacity-sequencing">4.2 Supply-Side Capacity Sequencing</a></li>
 </ul>
 </li>
-<li><a href="#4-honest-boundaries-sequencing">4. Honest Boundaries &amp; Sequencing</a></li>
-<li><a href="#5-initial-citation-inventory-proposal-stage-inventory-verify-full-entailment-before-elevating">5. Initial Citation Inventory (Proposal-Stage Inventory — Verify Full Entailment Before Elevating)</a></li>
+<li><a href="#5-proposed-governance-safeguards">5. Proposed Governance Safeguards</a><ul>
+<li><a href="#51-budget-review-horizons-vs-continuous-monitoring-and-early-exit">5.1 Budget-Review Horizons vs. Continuous Monitoring and Early Exit</a></li>
+<li><a href="#52-jointly-feasible-protected-floors-and-anti-gaming-limits">5.2 Jointly Feasible Protected Floors and Anti-Gaming Limits</a></li>
+<li><a href="#53-polycentric-pilots-and-voluntary-international-compacts">5.3 Polycentric Pilots and Voluntary International Compacts</a></li>
+<li><a href="#54-reserve-governance-informed-by-expiring-budget-evidence">5.4 Reserve Governance Informed by Expiring-Budget Evidence</a></li>
+</ul>
+</li>
+<li><a href="#6-objections-and-replies">6. Objections and Replies</a><ul>
+<li><a href="#objection-1-technocratic-displacement-of-democratic-legislatures">Objection 1: Technocratic Displacement of Democratic Legislatures</a></li>
+<li><a href="#objection-2-causal-unidentifiability-of-long-horizon-cross-bucket-spillovers">Objection 2: Causal Unidentifiability of Long-Horizon Cross-Bucket Spillovers</a></li>
+<li><a href="#objection-3-political-gaming-of-intermediate-rd-milestones-and-contingency-triggers">Objection 3: Political Gaming of Intermediate R&amp;D Milestones and Contingency Triggers</a></li>
+<li><a href="#objection-4-sovereign-free-riding-in-global-public-goods">Objection 4: Sovereign Free-Riding in Global Public Goods</a></li>
+<li><a href="#objection-5-transition-cost-paralysis-and-status-quo-lock-in">Objection 5: Transition-Cost Paralysis and Status-Quo Lock-In</a></li>
+</ul>
+</li>
+<li><a href="#7-conclusion-and-bounded-research-agenda">7. Conclusion and Bounded Research Agenda</a></li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
 </ul>
 </li>
 </ul>
@@ -648,10 +668,10 @@
         <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
-<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression &amp; Material Loss Disclosure</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="active">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
-<li><a href="e20-sane-taxation.html" class="">ECON-TAX: What Sane Taxation Actually Looks Like</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
 <li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
@@ -667,68 +687,108 @@
   </nav>
   <main>
     <div class="e20-banner">
-  <strong>Enlightenment 2.0 &middot; MACRO-ALLOC &middot; Bounded Concept Brief v1.2 · Pre-Draft Proposal</strong><br>
-  <strong>Declared Type:</strong> Normative &amp; decision-theoretic macro-budgeting framework proposal (~2,135 words, ~9 min).<br>
+  <strong>Enlightenment 2.0 &middot; MACRO-ALLOC &middot; Working Draft v0.9 · Open Pre-Audit</strong><br>
+  <strong>Declared Type:</strong> Normative &amp; decision-theoretic macro-budgeting framework proposal (~5,764 words, ~25 min).<br>
   <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="10-seriously-though-guys-dont-look-up.html">Blog Companion: Part 10 — Don&#x27;t Look Up</a>
 </div>
-    <h1 id="bounded-concept-brief-macro-alloc">Bounded Concept Brief · <code>MACRO-ALLOC</code></h1>
-<h2 id="a-bayesian-framework-for-adaptive-civic-budgeting-scoped-fiscal-envelopes-symmetric-day-0-reference-shares-absorptive-capacity-ramps-and-horizon-stratified-review"><em>A Bayesian Framework for Adaptive Civic Budgeting: Scoped Fiscal Envelopes, Symmetric Day-0 Reference Shares, Absorptive-Capacity Ramps, and Horizon-Stratified Review</em></h2>
-<p><strong>Topic ID:</strong> <code>MACRO-ALLOC</code> <em>(Integrative Allocation Companion Under <code>ECON</code> / <code>CLIMATE</code> / <code>SOCIETY</code>)</em><br />
-<strong>Declared Article Type:</strong> Normative &amp; decision-theoretic macro-budgeting framework proposal (Register 1 — formalizes a sequential Bayesian productivity-updating and adaptive civic-budgeting architecture; explicitly <strong>NOT</strong> a claimed empirical equilibrium, computed posterior, macroeconomic forecast, or top-down central plan; macroeconomist / public-finance collaborator recommended before journal submission)<br />
-<strong>Status:</strong> Bounded Concept Brief (<code>v1.2</code>; Held in Rank 7 proposal backlog under single-manuscript and &#36;0-cash gates)  </p>
+    <h1 id="a-bayesian-framework-for-adaptive-civic-budgeting-scoped-fiscal-envelopes-symmetric-day-0-reference-allocations-absorptive-capacity-sequencing-and-horizon-stratified-review">A Bayesian Framework for Adaptive Civic Budgeting: Scoped Fiscal Envelopes, Symmetric Day-0 Reference Allocations, Absorptive-Capacity Sequencing, and Horizon-Stratified Review</h1>
+<p><strong>Author:</strong> Colin N. Kupitz (Independent Researcher)<br />
+<strong>Status:</strong> Working Draft v0.9 (December 9, 2026 — Expanded from R03-Audited Concept Brief v1.2; Explicitly Declared Normative &amp; Decision-Theoretic Budgeting Proposal, Not an Empirical Equilibrium, Computed Posterior, or Feasible Transition Proof; Pending Author Vetting, Macroeconomist Collaboration, and Adversarial Audit)<br />
+<strong>Declared Contribution Type:</strong> Normative and decision-theoretic public-finance framework proposal (Register 1)<br />
+<strong>Keywords:</strong> adaptive civic budgeting, Bayesian decision theory, government finance statistics, absorptive capacity, experimentalist governance, expiring budget authority</p>
 <hr />
-<h2 id="1-single-central-problem-scoped-fiscal-envelope">1. Single Central Problem &amp; Scoped Fiscal Envelope</h2>
+<h2 id="abstract">Abstract</h2>
+<p>Public budgets rarely reflect coherent multi-objective stewardship; instead, they tend to emerge from historical incrementalism, lobbying capture, and short-horizon electoral incentives. Reform proposals frequently commit the opposite error that Manski (2013) calls "incredible certitude," prescribing fixed ideological budget shares without a consistent national-accounts perimeter, physical supply constraints, or a formal feedback rule for revising errors. This article proposes a normative and decision-theoretic framework for adaptive civic budgeting—explicitly not an empirical equilibrium model, computed Bayesian posterior, or transition-feasibility proof. It integrates four linked design elements. First, it defines a scoped annual civic budget envelope ($B_t = b_t Y_t$) governed by a single-charge fiscal ledger with non-additive thematic tags, keeping public outlays strictly distinct from total economic production, capital stocks, private transfers, and non-market satellite accounts. Second, it pairs a symmetric Day-0 reference allocation with a two-stage Bayesian decision architecture separating empirical posterior updating over lagged, cross-coupled domain productivity parameters from transparent legislative choice over welfare weights, floors, and adjustment costs. Third, it anchors an illustrative hand-set ten-bucket scenario against verified global expenditure baselines and supply-side capacity sequencing. Fourth, it specifies four institutional safeguards—horizon-stratified review paired with continuous harm monitoring, jointly feasible floors, polycentric evaluation pilots, and capped rollover reserve governance—framed strictly as testable proposals.</p>
+<hr />
+<h2 id="1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</h2>
+<p>Sovereign and subnational budgets mediate most collective societal commitments, yet the processes setting their spending shares seldom resemble structured multi-objective stewardship. As Wildavsky (1964) documented in his classic study of budgetary politics, the best predictor of this year's appropriation is last year's appropriation: legislatures and agencies rely on incremental base-plus-margin bargaining to manage complexity and political conflict. Lindblom (1959) similarly observed that public administration operates by "muddling through" via successive limited comparisons rather than synoptic re-evaluation. Incrementalism contains administrative friction, but it entrenches lobbying capture, preserves obsolete baselines, and systematically underweights slow-maturing collective investments whose returns arrive beyond electoral horizons.</p>
+<p>Conversely, ambitious budget-reform manifestos routinely commit what Manski (2013) diagnoses as <em>incredible certitude</em>: announcing fixed target shares of gross domestic product (GDP) for climate, health, science, or social transfers as though macro-fiscal trade-offs were precisely known. Such proposals regularly break national-accounts rules—treating government spending as an exclusive slice of total output, double-counting cross-cutting projects, or mistaking non-market shadow valuations for spendable cash—while offering no disciplined rule for physical ramp bottlenecks or empirical course correction.</p>
+<p>This article develops a middle path between unexamined budgetary inertia and static utopian budgeting. Accurate positioning requires acknowledging what closest adjacent literatures already establish rather than caricaturing them:</p>
 <ul>
-<li><strong>Primary Audience:</strong> Political economists, macro-public-finance scholars, decision theorists, and science-policy researchers.</li>
-<li><strong>Central Problem:</strong> Societies largely allocate public budgets by historical inertia, lobbying capture, and short-horizon electoral cycles rather than explicit multi-objective stewardship. Conversely, reform manifestos routinely commit <strong>Charles Manski's (2013) "incredible certitude" error</strong>—asserting fixed ideological budget shares without specifying a consistent accounting perimeter, physical ramp limits, or a formal feedback rule for correcting bad guesses.</li>
+<li><strong>Empirical welfare valuation and normative weighting:</strong> Hendren and Sprung-Keyser (2020) organize over a hundred historical U.S. policy changes via the Marginal Value of Public Funds (MVPF), scaling recipient benefits against net government fiscal costs after behavioral and revenue feedback. In parallel, Saez and Stantcheva (2016) formalize generalized social marginal welfare weights so distributional value judgments enter policy analysis explicitly rather than hiding inside a utilitarian functional. Both programs discipline marginal policy comparison; neither specifies a full-envelope, multi-period adaptive budgeting loop under deep uncertainty.</li>
+<li><strong>Bayesian decision theory and portfolio anchoring:</strong> Statistical decision theory (Berger, 1985) cleanly separates posterior inference about uncertain parameters from expected-utility choice under an explicit loss function. In finance, Black and Litterman (1992) anchor portfolio construction to an equilibrium prior over <em>expected returns</em> before incorporating analyst views, dampening extreme weights driven by estimation noise. Translating that insight to civic finance requires respecting multidimensional non-monetary outcomes and simplex geometry.</li>
+<li><strong>Government finance statistics:</strong> International standards—IMF's <em>Government Finance Statistics Manual 2014</em> (IMF, 2014, ch. 3), Eurostat's ESA 2010 implementation guidance (Eurostat, 2023), and the <em>System of National Accounts 2008</em> (United Nations et al., 2009)—already define rigorous boundaries separating stocks, flows, transfers, and non-market accounts. Policy frameworks fail when they ignore these rules at the budgeting interface.</li>
+<li><strong>Innovation capacity and governance institutions:</strong> Jones and Summers (2020) estimate large economy-wide social returns to innovation, while Romer (2000) shows why inelastic scientist supply turns sudden demand-side R&amp;D surges into wage inflation. Institutionally, Sabel and Zeitlin (2008) analyze experimentalist governance through decentralized learning and iterative review, Ostrom (2010) examines polycentric collective action, and Liebman and Mahoney (2017) document wasteful year-end spending surges under expiring federal budget authority.</li>
 </ul>
-<h3 id="scoped-annual-civic-budget-envelope-not-a-production-partition">Scoped Annual Civic Budget Envelope (Not a Production Partition)</h3>
-<p>A government budget-to-GDP ratio <strong>does not partition total economic production</strong> into mutually exclusive public and private sectors: a &#36;1 public cash transfer spent on privately grown food is not &#36;2 of output, and a private clinic can deliver services financed by a public entitlement (IMF <em>GFSM</em>, ch. 3; Eurostat GFS). To stay consistent with national-accounts rules and <code>ECON-MONEY</code>, define an explicit <strong>annual civic budget envelope</strong>:
-$$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_{k,t} \;=\; 1, \quad w_{k,t} \ge 0.$$</p>
-<ul>
-<li><strong>Scenario Perimeter:</strong> Here $b_t = 0.40$ is purely an <strong>illustrative scenario assumption</strong> scaling the annual civic budget $B_t$ relative to jurisdiction GDP $Y_t$—<strong>never implying that the remaining $0.60\,Y_t$ equals private-sector output</strong>. Any operational implementation must declare jurisdiction, fiscal year, price basis (nominal vs. real), accounting basis (cash vs. accrual), and perimeter (whether $B_t$ covers total general government expenditure or a selected program envelope, explicitly mapping or excluding education, public pensions, national defense, and debt-service interest).</li>
-<li><strong>Single-Charge Fiscal Ledger With Non-Additive Thematic Tags:</strong> Mixing annual recurrent spending and annual capital outlays inside one fiscal budget is not inherently a stock/flow error, whereas adding capital stocks, shadow unpaid household production, cash transfers, and final GDP output as equivalent quantities <em>is</em>. Every dollar of fiscal outlay is charged <strong>once</strong> to one primary bucket, while cross-cutting benefits carry non-additive thematic tags (strictly excluding implicit climate welfare damages from spendable fiscal cash):</li>
-</ul>
+<p><strong>Declared Scope:</strong> This manuscript is a <strong>normative and decision-theoretic macro-budgeting proposal</strong>—not an empirical equilibrium, computed Bayesian posterior, macroeconomic forecast, or transition-feasibility proof. Its contribution is an integrative formal and institutional blueprint uniting clean fiscal-perimeter accounting, a two-stage Bayesian choice rule, verified baseline boundary checks, and testable governance safeguards, explicitly scoped for subsequent macroeconomist collaboration, jurisdiction crosswalks, and adversarial audit.</p>
+<hr />
+<h2 id="2-accounting-perimeter-and-the-single-charge-fiscal-ledger">2. Accounting Perimeter and the Single-Charge Fiscal Ledger</h2>
+<p>Coherent macro-budgeting starts by defining exactly what monetary flow is allocated. A widespread accounting error treats a government budget-to-GDP ratio as a partition of total economic production into mutually exclusive public and private sectors—as though a government budget equal to 40% of GDP left 60% as private-sector output. National-accounts rules flatly exclude that interpretation (IMF, 2014, ch. 3; Eurostat, 2023; United Nations et al., 2009).</p>
+<p>Two examples suffice. A &#36;1 public cash transfer spent by a household on privately grown food is an income reallocation, not &#36;2 of combined output; the food enters GDP once as private consumption. Conversely, a private hospital or pharmaceutical firm can deliver clinical care financed by a public entitlement, combining public funding with private production. Subtracting a budget-to-GDP ratio from unity to infer private output conflates institutional financing with value-added production.</p>
+<h3 id="21-the-scoped-annual-civic-budget-envelope">2.1 The Scoped Annual Civic Budget Envelope</h3>
+<p>To maintain accounting consistency, define an explicit <strong>annual civic budget envelope</strong> $B_t$ for period $t$ scaled to jurisdiction GDP $Y_t$:</p>
+<p>$$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_{k,t} \;=\; 1, \qquad w_{k,t} \ge 0.$$</p>
+<p>Here $b_t &gt; 0$ is the legislatively selected civic budget-to-GDP ratio, $A_{k,t}$ is the annual appropriation to primary bucket $k \in \{1, \dots, 10\}$, and $\mathbf{w}_t = (w_{1,t}, \dots, w_{10,t})^\top$ lies on the nine-dimensional unit simplex $\Delta^9$ (non-negative shares summing identically to one).</p>
+<p>In Section 4, setting $b_t = 0.40$ is purely an <strong>illustrative scenario assumption</strong> translating shares into GDP-equivalent magnitudes; it never implies that private-sector output equals $0.60\,Y_t$. Any operational implementation must declare five perimeter parameters upfront: (1) <strong>jurisdiction and consolidation level</strong> (consolidated general government eliminating intergovernmental transfers per IMF, 2014, ch. 3, vs. a single central or subnational treasury); (2) <strong>fiscal period</strong>; (3) <strong>price basis</strong> (nominal vs. real constant prices with an explicit deflator); (4) <strong>accounting basis</strong> (cash disbursements vs. accrual obligations, or a dual reconciled schedule); and (5) <strong>institutional perimeter</strong>—explicitly stating whether $B_t$ covers total general government expenditure or a designated civic program envelope, and explicitly mapping or excluding public education, statutory public pensions, national defense, and sovereign debt-service interest.</p>
+<h3 id="22-stock-flow-transfer-and-satellite-account-hygiene">2.2 Stock, Flow, Transfer, and Satellite-Account Hygiene</h3>
+<p>Mixing annual recurrent spending (e.g., clinician salaries) and annual gross capital outlays (e.g., laboratory construction) inside one annual fiscal budget is <em>not</em> inherently a stock-versus-flow error: both are annual expenditure flows during period $t$, provided balance-sheet asset positions and depreciation are tracked separately (IMF, 2014, ch. 3). What <em>is</em> a stock/flow or boundary error is summing incommensurable quantities as equivalent fiscal cash—specifically, conflating balance-sheet capital stocks, cash transfers, final GDP output, unpaid household care valuations that sit outside the 2008 SNA GDP production boundary (United Nations et al., 2009), and implicit welfare valuations of avoided climate damages. Avoided external damages belong in Stage 2 social evaluation, never inside spendable cash appropriations $B_t$.</p>
+<h3 id="23-single-charge-fiscal-ledger-with-non-additive-thematic-tags">2.3 Single-Charge Fiscal Ledger With Non-Additive Thematic Tags</h3>
+<p>Public programs frequently advance multiple goals simultaneously: grid modernization serves both reliability and decarbonization, while academic hospitals combine clinical delivery with research. Counting overlapping projects under multiple buckets destroys the simplex identity $\sum_{k=1}^{10} w_{k,t} = 1$.</p>
+<p>Accordingly, the framework requires a <strong>Single-Charge Fiscal Ledger paired with Non-Additive Thematic Tags</strong>. Every monetary unit inside $B_t$ is charged <strong>once</strong> to one primary operational bucket, while cross-cutting benefits and external private mobilization appear in separate non-additive tag columns. Table 1 records the required single-charge conventions across all five primary overlap boundaries.</p>
+<p><strong>Table 1. Single-Charge Fiscal Ledger Conventions and Non-Additive Thematic Tagging Rules</strong></p>
 <table>
 <thead>
 <tr>
 <th>Potential Overlap</th>
 <th>Required Single-Charge Accounting Convention</th>
+<th>Separate Non-Additive Column (Excluded From $B_t$)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Climate (1) / Societal Plumbing (9)</strong></td>
-<td>Charge each grid, transit, or infrastructure project once; tag climate benefits separately. Reconcile project costs with financing structure; separate direct grants from loan/guarantee exposures and private co-finance.</td>
+<td><strong>Climate &amp; Biosphere (1) / Societal Plumbing (9)</strong></td>
+<td>Charge each grid, transit, or infrastructure project once to its primary operational mandate. Reconcile project costs with financing structure; separate direct fiscal grants from loan/guarantee exposures and private co-finance (IMF, 2014; Eurostat, 2023).</td>
+<td>Climate co-benefit tags; private utility/corporate capex; regulatory capital redirection; implicit shadow valuations of avoided climate damages.</td>
 </tr>
 <tr>
-<td><strong>Medical Delivery (3) / Care (4) / Medical R&amp;D (2)</strong></td>
-<td>Separate clinical delivery, non-clinical social care, research grants, and facility capital outlays.</td>
+<td><strong>Medical Delivery (3) / Human Care (4) / Medical R&amp;D (2)</strong></td>
+<td>Separate clinical delivery (3), non-clinical social care (4), biomedical research grants (2), and facility capital outlays cleanly by functional code.</td>
+<td>Out-of-pocket household health payments; private insurance; satellite valuations of unpaid household caregiving (United Nations et al., 2009).</td>
 </tr>
 <tr>
 <td><strong>Social Floor (7) / Private Provision</strong></td>
-<td>Separate cash transfers, public procurement, and final market production; cash transfers are reallocations, not additional GDP output.</td>
+<td>Separate cash transfers, vouchers, and direct public procurement inside Bucket 7 from final market production; cash transfers are reallocations, not additional GDP output.</td>
+<td>Economy-wide private food, housing, and retail output purchased by transfer recipients.</td>
 </tr>
 <tr>
 <td><strong>Gov Operations (6) / Market Guardrails (8)</strong></td>
-<td>Allocate regulatory and administrative agency budgets once, including shared overhead.</td>
+<td>Allocate regulatory, antitrust, supervisory, and core administrative agency budgets once, explicitly apportioning shared central overhead.</td>
+<td>Private regulatory compliance outlays; estimated avoided monopoly or crisis welfare losses.</td>
 </tr>
 <tr>
-<td><strong>Open Reserve (10)</strong></td>
-<td>Separate unspent budget authority / cash balances from executed expenditure; debt-principal repayment is a financing transaction, not current spending.</td>
+<td><strong>Open Reserve (10) / Financing Transactions</strong></td>
+<td>Separate unspent budget authority and cash balances from executed expenditure; classify debt-principal repayment strictly as a financing transaction, not current civic spending (IMF, 2014, ch. 3).</td>
+<td>Contingent off-budget guarantees prior to call; sovereign balance-sheet revaluation flows.</td>
 </tr>
 </tbody>
 </table>
+<p>In particular, Bucket 1 accounts solely for <em>explicit civic fiscal outlays</em> inside $B_t$; economy-wide climate mobilization (adding private investment and regulatory redirection) must always occupy a separate non-additive reporting column.</p>
 <hr />
-<h2 id="2-day-0-symmetric-reference-shares-illustrative-hand-set-scenario">2. Day-0 Symmetric Reference Shares → Illustrative Hand-Set Scenario</h2>
-<p>Rather than defending <code>10 × 10%</code> as an optimal final budget, Colin's ten equal buckets serve as an explicit <strong>Day-0 symmetric reference allocation</strong> ($w_k^{(0)} = 0.10$ for $k=1,\dots,10$):
-- <em>Technical Precision on Priors:</em> Every symmetric $\text{Dirichlet}(a,\dots,a)$ distribution has mean $0.10$, regardless of concentration $a$ (component standard deviations are $0.2121$, $0.09045$, and $0.009482$ for $a = 0.1, 1, 100$); the uniform / maximal-differential-entropy density on the unconstrained simplex corresponds specifically to $a = 1$ (relative to Lebesgue volume measure), and fixed equal reference shares are not identical to a random Dirichlet draw.
-- <em>Black–Litterman-Inspired Analogy (Not Coordinatewise Share Averaging):</em> <strong>Black &amp; Litterman (1992)</strong> combine prior beliefs about <em>expected returns</em> before portfolio optimization—not coordinatewise averages of budget shares (for instance, blending $(0.5, 0.5)$ with $(0.9, 0.1)$ using weights $(0.9, 0.1)$ yields $(0.86, 0.46)$, summing to $1.32$). Gaussian likelihoods can coexist with simplex-supported priors; unconstrained linear blending of budget shares is what breaks. Any future empirical implementation should update effectiveness parameters first and solve a constrained simplex decision problem (optionally using log-ratio / Aitchison coordinates).
-- <em>Bucket 10 as Open Contingency Reserve:</em> Bucket 10 functions as an <strong>open contingency reserve</strong> preserving fiscal slack for unmodeled shocks and emerging needs (not a formal Dirichlet Process in Ferguson's [1973] sense unless an explicit base measure and sampling model are specified).</p>
-<h3 id="illustrative-hand-set-allocation-scenario-posterior-computation-and-transition-feasibility-not-evaluated">Illustrative Hand-Set Allocation Scenario <em>(Posterior Computation and Transition Feasibility Not Evaluated)</em></h3>
-<blockquote>
-<p><strong>Status &amp; Baseline Warning:</strong> The illustrative civic shares below ($w_k^{\text{scen}}$, assuming scenario envelope $b = 0.40$ of GDP) are a <strong>hand-set starting scenario</strong>, <strong>NOT</strong> a computed Bayesian posterior and <strong>NOT</strong> a verified feasible Year-1 global transition. Any future ramp-feasibility study must start from <strong>actual implemented jurisdiction budgets</strong> (not uniform prior means) and compare like-for-like numerators, years, and financing boundaries.</p>
-</blockquote>
+<h2 id="3-day-0-symmetric-reference-shares-and-two-stage-bayesian-decision-architecture">3. Day-0 Symmetric Reference Shares and Two-Stage Bayesian Decision Architecture</h2>
+<p>With the accounting perimeter fixed, the core methodological problem is how to anchor budget shares transparently without allowing historical inertia to act as a moral justification or noisy short-run observations to induce erratic reallocations.</p>
+<h3 id="31-day-0-symmetric-reference-allocation-and-statistical-precision">3.1 Day-0 Symmetric Reference Allocation and Statistical Precision</h3>
+<p>Rather than defending ten equal 10% buckets ($w_k^{(0)} = 0.10$, $k = 1, \dots, 10$) as an optimal final budget, the framework treats $\mathbf{w}^{(0)}$ as an explicit <strong>Day-0 symmetric reference allocation</strong> (a neutral baseline requiring any departure toward unequal shares to rest on explicit empirical estimates, capacity bounds, or declared democratic weights). Three mathematical precisions keep this formulation exact:</p>
+<ol>
+<li><strong>Dirichlet symmetry versus concentration:</strong> Every symmetric $\text{Dirichlet}(a, \dots, a)$ distribution on the ten-bucket simplex $\Delta^9$ has identical component mean $0.10$ regardless of concentration $a &gt; 0$, while marginal dispersion varies sharply via $\text{Var}(w_k) = 0.09 / (10a + 1)$. Specifically, component standard deviations are $0.2121$ for $a = 0.1$ (sparse, corner-concentrated mass), $0.09045$ for $a = 1$, and $0.009482$ for $a = 100$ (tightly clustered near equal shares). The uniform—maximum differential entropy relative to Lebesgue volume measure—density on the unconstrained simplex corresponds specifically to $a = 1$. Moreover, a deterministic equal reference vector $\mathbf{w}^{(0)}$ is conceptually distinct from a random Dirichlet draw.</li>
+<li><strong>Black–Litterman-inspired analogy (not coordinatewise share averaging):</strong> Black and Litterman (1992) combine an equilibrium prior on <em>expected asset returns</em> with explicit views before solving a portfolio optimization problem; they do <em>not</em> compute coordinatewise weighted averages of portfolio shares. Heterogeneous-precision coordinatewise share blending directly violates the simplex constraint. Consider two buckets with prior shares $\mathbf{w}^{(0)} = (0.5, 0.5)$, empirical target shares $\hat{\mathbf{w}} = (0.9, 0.1)$, and bucket-specific precision weights $\boldsymbol{\tau} = (0.9, 0.1)$ applied via $w_k^{\text{blend}} = (1 - \tau_k) w_k^{(0)} + \tau_k \hat{w}_k$:
+   $$w_1^{\text{blend}} = 0.1(0.5) + 0.9(0.9) = 0.86, \qquad w_2^{\text{blend}} = 0.9(0.5) + 0.1(0.1) = 0.46,$$
+   summing to $1.32 \neq 1$. Notice the exact mechanism of failure: Gaussian observation likelihoods can coexist cleanly with simplex-supported priors inside a generative model; what breaks is unconstrained linear blending of budget shares with heterogeneous precision weights (while enforcing a single scalar weight erases bucket-specific uncertainty, and post-hoc renormalization distorts relative precision across buckets). Any coherent implementation must update <em>domain effectiveness parameters</em> first and then solve a constrained simplex decision problem—optionally parameterized in unconstrained log-ratio (Aitchison) coordinates (Aitchison, 1986).</li>
+<li><strong>Bucket 10 as an open contingency reserve:</strong> Bucket 10 functions institutionally as an <strong>open contingency reserve</strong> holding fiscal slack for unmodeled shocks and emerging civic needs. It is <em>not</em> a formal Dirichlet Process in Ferguson's (1973) sense unless an explicit base measure $G_0$, concentration parameter, and sampling model governing new category creation are formally specified.</li>
+</ol>
+<h3 id="32-separating-empirical-productivity-updating-from-normative-allocation-choice">3.2 Separating Empirical Productivity Updating From Normative Allocation Choice</h3>
+<p>Empirical data can inform how effectively spending changes physical, health, scientific, or distributional outcomes, but data cannot settle moral trade-offs across domains. Critically, historical spending ratios $\mathbf{w}_{t-1}$ must never silently act as a moral likelihood validating an entrenched status quo. Following the separation of inference and utility maximization in Bayesian decision theory (Berger, 1985) and explicit welfare weighting in public economics (Saez &amp; Stantcheva, 2016), the proposed architecture divides each budget cycle into two transparent stages:</p>
+<p><strong>Stage 1 — Empirical Productivity and Capacity Posterior.</strong> Analysts maintain a sequential joint posterior $p(\boldsymbol{\theta}, \mathbf{K}_t \mid \mathcal{D}_t)$ over domain marginal-effectiveness parameters $\boldsymbol{\theta}$ and absorptive-capacity parameters $\mathbf{K}_t$ given cumulative empirical data $\mathcal{D}_t$. Multidimensional, domain-specific observables $\mathbf{y}_t$ (retained in physical and social units rather than prematurely collapsed to scalar currency) follow:</p>
+<p>$$\mathbf{y}_t \;=\; \mathbf{f}\!\big(B_t \mathbf{w}_t, \, \mathbf{L}_t; \, \boldsymbol{\theta}, \, \mathbf{K}_t\big) + \boldsymbol{\varepsilon}_t.$$</p>
+<p>Two structural commitments distinguish this observation model from static single-period approximations. First, outcomes depend on <strong>lagged real inputs $\mathbf{L}_t$</strong> (past infrastructure, trained workforce pipelines, and accumulated research stock), recognizing that period-$t$ cash cannot instantaneously buy output where prior real capacity does not exist. Second, $\mathbf{f}(\cdot)$ explicitly permits <strong>cross-bucket spillovers</strong> ($\partial y_j / \partial (B_t w_k) \neq 0$ for $j \neq k$), such as clean-air and water-plumbing investments lowering clinical healthcare demand or foundational research raising downstream medical and energy productivity.</p>
+<p><strong>Stage 2 — Proposed Constrained Democratic Choice Rule.</strong> Given the Stage 1 posterior $p(\boldsymbol{\theta}, \mathbf{K}_t \mid \mathcal{D}_t)$, the polity selects shares $\mathbf{w}_t$ via:</p>
+<p>$$\mathbf{w}_t \;\in\; \arg\max_{\mathbf{w} \in \mathcal{F}_t}\; \mathbb{E}_{\boldsymbol{\theta}, \mathbf{K} \mid \mathcal{D}_t}\!\Big[U_{\boldsymbol{\lambda}_t}\!\big(\mathbf{y}(B_t\mathbf{w}, \mathbf{L}_t; \boldsymbol{\theta}, \mathbf{K})\big)\Big] \;-\; \rho_t\, C(\mathbf{w}, \mathbf{w}_{t-1}).$$</p>
+<p>Here $U_{\boldsymbol{\lambda}_t}(\cdot)$ is a legislatively declared social evaluation functional parameterized by democratic welfare weights $\boldsymbol{\lambda}_t$ (encoding distributional priorities, outcome scaling, and intertemporal discounting); $\mathcal{F}_t \subseteq \Delta^9$ is the <strong>jointly feasible set</strong> simultaneously enforcing the simplex budget sum, absorptive-capacity ceilings from $\mathbf{K}_t$, period-to-period ramp limits, and protected floors $\underline{w}_k$; and $\rho_t C(\mathbf{w}, \mathbf{w}_{t-1})$ is a non-negative adjustment-cost penalty capturing real administrative and labor-reallocation friction relative to prior implemented shares $\mathbf{w}_{t-1}$.</p>
+<p>In essence, all normative commitments—outcome scaling, social discounting, welfare weights $\boldsymbol{\lambda}_t$, rights-based floors, and transition penalties $\rho_t$—remain transparent democratic inputs rather than covert assumptions hidden inside a prior. Historical spending $\mathbf{w}_{t-1}$ enters strictly through real adjustment costs and lagged physical capital $\mathbf{L}_t$, never as a statistical prior sanctifying the status quo. In keeping with strict formal discipline, this Stage 1–Stage 2 formulation is a <strong>normative decision architecture</strong>, not a proved equilibrium theorem.</p>
+<hr />
+<h2 id="4-illustrative-hand-set-allocation-scenario-and-verified-empirical-baselines">4. Illustrative Hand-Set Allocation Scenario and Verified Empirical Baselines</h2>
+<p>To anchor the accounting perimeter and decision structure in concrete orders of magnitude without inviting incredible certitude (Manski, 2013), Table 2 sets out an <strong>illustrative hand-set allocation scenario</strong> across ten primary civic buckets under the illustrative envelope $b_t = 0.40$ of GDP.</p>
+<p>Two strict caveats govern Table 2. First, these shares ($w_k^{\text{scen}}$) are <strong>hand-set illustrative numbers—not a computed Bayesian posterior</strong> from Stage 1–Stage 2 estimation. Second, <strong>transition feasibility has not been evaluated</strong>, and Table 2 is not a verified Year-1 transition plan. Any empirical ramp-feasibility check must begin from <strong>actual implemented jurisdiction budgets</strong> (never uniform Day-0 reference shares) and verify like-for-like numerators, years, institutional coverage, and financing boundaries.</p>
+<p><strong>Table 2. Illustrative hand-set allocation scenario; posterior computation and transition feasibility not evaluated.</strong></p>
 <table>
 <thead>
 <tr>
@@ -737,7 +797,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <th style="text-align: right;">Day-0 Ref. $w_k^{(0)}$</th>
 <th style="text-align: right;">Illustrative Scenario Share $w_k^{\text{scen}}$</th>
 <th style="text-align: right;">Envelope Equivalent ($0.40\,w_k^{\text{scen}}$ % GDP)</th>
-<th>Verified Anchor / Explicit Baseline Caveat</th>
+<th>Verified Empirical Anchor or Explicit Baseline Caveat</th>
 </tr>
 </thead>
 <tbody>
@@ -747,7 +807,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>12%</strong></td>
 <td style="text-align: right;">4.8%</td>
-<td>Economy-wide clean-energy investment (e.g., IEA, 2025) includes grids, efficiency, and electrification (overlapping Plumbing) and private capex; it is <strong>not</strong> a public-budget baseline.</td>
+<td>Economy-wide clean-energy investment (IEA, 2025: ~US&#36;2.2 trillion projected in 2025 of US&#36;3.3 trillion total energy investment) spans generation, storage, grids, efficiency, and electrification, overlapping Bucket 9 and including private capex; it is <strong>not</strong> a public-budget baseline.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -755,7 +815,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>5%</strong></td>
 <td style="text-align: right;">2.0%</td>
-<td>Unverified global public sub-share placeholder pending jurisdiction-specific source note. Romer (2000) motivates scientist-supply bottlenecks without calibrating specific ramp ceilings.</td>
+<td><strong>Unverified global public sub-share placeholder</strong> pending jurisdiction crosswalk. Romer (2000) motivates scientist-supply bottlenecks without calibrating specific shares or ramp ceilings.</td>
 </tr>
 <tr>
 <td>3</td>
@@ -763,7 +823,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>22%</strong></td>
 <td style="text-align: right;">8.8%</td>
-<td><strong>WHO (2024, Fig. 1.2, 2022 data):</strong> total global health spending is ~<strong>9.9% of GDP</strong>, of which <strong>62.1% is domestically publicly financed (~6.15% of GDP)</strong>—not 10% public spend. Thus 8.8% public GDP represents a substantial public-financing expansion, not merely preserving current totals post-savings.</td>
+<td><strong>WHO (2024, Fig. 1.2, 2022 data):</strong> total global health spending was ~<strong>9.9% of GDP</strong> (US&#36;9.8 trillion), of which <strong>62.1% was domestically publicly financed (~6.15% of GDP)</strong>—not 10% public spend. Thus 8.8% public GDP implies a major public-financing expansion rather than maintaining current totals post-savings.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -771,7 +831,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>10%</strong></td>
 <td style="text-align: right;">4.0%</td>
-<td>Satellite valuations of unpaid household care lie <em>outside</em> the ordinary GDP boundary and are neither existing fiscal outlays nor transferable budgets.</td>
+<td><strong>Unverified public-outlay placeholder.</strong> Satellite valuations of unpaid household care lie <em>outside</em> the 2008 SNA GDP boundary (United Nations et al., 2009) and are neither existing fiscal outlays nor transferable budgets.</td>
 </tr>
 <tr>
 <td>5</td>
@@ -779,7 +839,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>5%</strong></td>
 <td style="text-align: right;">2.0%</td>
-<td><strong>UNESCO UIS (Feb 2025 release):</strong> total global GERD (all sectors &amp; funders combined) was <strong>1.95% of GDP in 2022</strong> (financing source must be separated from performing sector, excluding public grants already inside business-performed R&amp;D). National frontier intensities do not establish global absorptive capacity.</td>
+<td><strong>UNESCO UIS (Feb. 2025 release):</strong> total global GERD (all sectors and funders combined) was <strong>1.95% of world GDP in 2022</strong>. Baselines must separate financing source from performing sector and exclude public grants already counted inside business-performed R&amp;D. Frontier national intensities do not establish global absorptive capacity.</td>
 </tr>
 <tr>
 <td>6</td>
@@ -787,7 +847,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>10%</strong></td>
 <td style="text-align: right;">4.0%</td>
-<td>Unverified global baseline placeholder pending explicit jurisdiction mapping (including/excluding defense, education, pensions, and debt interest).</td>
+<td><strong>Unverified global baseline placeholder</strong> pending explicit jurisdiction perimeter mapping (including or excluding defense, education, pensions, and debt-service interest).</td>
 </tr>
 <tr>
 <td>7</td>
@@ -795,7 +855,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>18%</strong></td>
 <td style="text-align: right;">7.2%</td>
-<td>Unverified global baseline placeholder; covers net fiscal transfers &amp; public-floor backstops (distinct from economy-wide private food/housing output).</td>
+<td><strong>Unverified global baseline placeholder</strong>; covers net public transfers and backstops (strictly distinct from economy-wide private food and housing production).</td>
 </tr>
 <tr>
 <td>8</td>
@@ -803,7 +863,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>3%</strong></td>
 <td style="text-align: right;">1.2%</td>
-<td>Unverified global baseline placeholder for antitrust, financial oversight, and competition plumbing (allocated once with shared agency overhead).</td>
+<td><strong>Unverified global baseline placeholder</strong> for antitrust, financial oversight, and competition infrastructure (allocated once with shared agency overhead).</td>
 </tr>
 <tr>
 <td>9</td>
@@ -811,7 +871,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>12%</strong></td>
 <td style="text-align: right;">4.8%</td>
-<td>Unverified global public-only baseline placeholder (distinct from economy-wide private + utility capex).</td>
+<td><strong>Unverified global public-only baseline placeholder</strong> (strictly distinct from economy-wide private and utility capex).</td>
 </tr>
 <tr>
 <td>10</td>
@@ -819,7 +879,7 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;">10%</td>
 <td style="text-align: right;"><strong>3%</strong></td>
 <td style="text-align: right;">1.2%</td>
-<td>Explicit unallocated fiscal reserve; unspent authority separated from executed expenditure.</td>
+<td>Explicit unallocated fiscal reserve; unspent budget authority separated from executed expenditure.</td>
 </tr>
 <tr>
 <td></td>
@@ -827,55 +887,92 @@ $$B_t \;=\; b_t Y_t, \qquad A_{k,t} \;=\; B_t w_{k,t}, \qquad \sum_{k=1}^{10} w_
 <td style="text-align: right;"><strong>100%</strong></td>
 <td style="text-align: right;"><strong>100%</strong></td>
 <td style="text-align: right;"><strong>40.0%</strong></td>
-<td><em>(Scenario budget assumption $b = 0.40$ of GDP; does <strong>not</strong> imply private output equals $60\%$ of GDP.)</em></td>
+<td><em>Illustrative scenario assumption $b = 0.40$ of GDP; does <strong>not</strong> imply private economic output equals 60% of GDP.</em></td>
 </tr>
 </tbody>
 </table>
+<h3 id="41-baseline-boundary-lessons">4.1 Baseline Boundary Lessons</h3>
+<p>Comparing the scenario rows against verified global statistics immediately exposes why casual budget arithmetic breaks down.</p>
+<p>In <strong>health care (Bucket 3)</strong>, casual commentary often treats global health spending near 10% of GDP as if an 8.8% public GDP allocation merely retained current outlays after efficiency gains. WHO (2024, Fig. 1.2) tracking 2022 expenditure shows total global health spending at approximately 9.9% of global GDP (US&#36;9.8 trillion), of which 62.1% was domestically publicly financed—roughly <strong>6.15% of GDP</strong>, with private insurance and out-of-pocket household spending covering the remainder. Allocating 8.8% of GDP publicly therefore implies a major expansion of public health financing rather than a status-quo-preserving cost reduction.</p>
+<p>In <strong>research and development (Buckets 2 and 5)</strong>, the UNESCO Institute for Statistics February 2025 SDG 9.5 data release places total global gross domestic expenditure on R&amp;D (GERD, spanning all funding and performing sectors) at <strong>1.95% of world GDP in 2022</strong>, masking stark regional variation (2.59% in Europe and Northern America and 2.43% in Eastern and South-Eastern Asia; UNESCO UIS, 2025). Operational accounting must distinguish <em>financing source</em> from <em>performing sector</em> so government grants executed inside private firms are never double-counted. Furthermore, dedicating 4.0% of GDP combined across Buckets 2 and 5 in public funding alone would exceed twice current global public-plus-private R&amp;D intensity; national frontier ratios do not imply global absorptive capacity.</p>
+<p>In <strong>climate and care (Buckets 1 and 4)</strong>, IEA (2025) projects US&#36;2.2 trillion in clean-energy investment in 2025 (within US&#36;3.3 trillion total energy investment), combining private corporate capex, grids, storage, efficiency, and electrification across Bucket 1 and Bucket 9—disqualifying it as a public-only baseline. Likewise, satellite accounts valuing unpaid household care lie outside the 2008 SNA GDP boundary (United Nations et al., 2009) and cannot be treated as transferable treasury funds. The remaining unpinned rows (Buckets 2, 6, 7, 8, and 9) are explicitly flagged as placeholders pending jurisdiction-level accounting crosswalks.</p>
+<h3 id="42-supply-side-capacity-sequencing">4.2 Supply-Side Capacity Sequencing</h3>
+<p>These baseline gaps directly shape feasible transition paths. Jones and Summers (2020) estimate that even after conservative adjustments for imitation, business stealing, capital requirements, diffusion lags, and health effects, economy-wide social returns to innovation represent large multiples of initial costs. Yet high long-run returns do not guarantee short-run absorptive capacity. Romer (2000) showed that because university training pipelines respond sluggishly, rapid demand-side R&amp;D subsidies primarily bid up wages for existing scientists and engineers rather than proportionally expanding real research output. An analogous bottleneck appears in clean-energy transitions, where lagging electricity grids and raw-material constraints risk curtailing power-generation expansion (IEA, 2025).</p>
+<p>Crucially, neither Jones and Summers (2020) nor Romer (2000) calibrates the shares in Table 2. Together, however, they motivate a concrete sequencing rule inside $\mathcal{F}_t$: <strong>supply-side capacity building must precede sustained downstream expansion.</strong> Early cycles must direct marginal appropriations toward capacity-expanding inputs—fellowships, open laboratory infrastructure, clinical-trial capacity, permitting throughput, and grid equipment—raising $\mathbf{K}_t$ and lagged real stocks $\mathbf{L}_t$ before downstream grant or deployment shares scale up from actual implemented budgets.</p>
 <hr />
-<h2 id="3-proposed-two-stage-bayesian-decision-governance-architecture">3. Proposed Two-Stage Bayesian Decision &amp; Governance Architecture</h2>
-<h3 id="31-separating-empirical-productivity-updating-from-normative-allocation-choice">3.1 Separating Empirical Productivity Updating From Normative Allocation Choice</h3>
-<p>Empirical data cannot settle moral trade-offs, and historical spending ratios must never silently act as a moral likelihood validating the status quo. Separate inference from choice explicitly:</p>
-<ol>
-<li><strong>Stage 1 — Empirical Productivity &amp; Capacity Posterior $p(\boldsymbol{\theta}, \mathbf{K}_t \mid \mathcal{D}_t)$:</strong> Update uncertain marginal-effectiveness and capacity parameters $(\boldsymbol{\theta}, \mathbf{K}_t)$ from multidimensional, domain-specific observables $\mathbf{y}_t = \mathbf{f}(B_t\mathbf{w}_t, \mathbf{L}_t; \boldsymbol{\theta}, \mathbf{K}_t) + \boldsymbol{\varepsilon}_t$, explicitly allowing <strong>lagged real inputs $\mathbf{L}_t$</strong> (past infrastructure, training pipelines, and accumulated research) and <strong>cross-bucket spillovers</strong> rather than assuming static single-period separability.</li>
-<li><strong>Stage 2 — Proposed Constrained Allocation Rule:</strong> Given declared democratic welfare weights $\boldsymbol{\lambda}_t$, feasible constraint set $\mathcal{F}_t$ (jointly incorporating budget total, absorptive capacities, transition ramps, and protected floors), and adjustment-cost penalty $\rho_t C(\mathbf{w}, \mathbf{w}_{t-1})$:
-   $$\mathbf{w}_t \;\in\; \arg\max_{\mathbf{w} \in \mathcal{F}_t}\; \mathbb{E}_{\boldsymbol{\theta}, \mathbf{K} \mid \mathcal{D}_t}\!\Big[U_{\boldsymbol{\lambda}_t}\!\big(\mathbf{y}(B_t\mathbf{w}, \boldsymbol{\theta}, \mathbf{K})\big)\Big] \;-\; \rho_t\, C(\mathbf{w}, \mathbf{w}_{t-1}).$$
-   Outcome scaling, social discounting, welfare weights $\boldsymbol{\lambda}_t$, rights/floors, and transition penalties remain transparent democratic policy choices—never hidden inside a statistical prior.</li>
-</ol>
-<h3 id="32-governance-safeguards-proposed-design-rules-not-guarantees">3.2 Governance Safeguards (Proposed Design Rules, Not Guarantees)</h3>
-<p>Operationalizing adaptive civic budgeting requires confronting four real institutional failure modes—each framed honestly as a <strong>proposed safeguard</strong> whose real-world effectiveness requires later empirical testing:</p>
+<h2 id="5-proposed-governance-safeguards">5. Proposed Governance Safeguards</h2>
+<p>Mathematical coherence and clean accounts fail if placed inside distorted institutional incentives. Each mechanism below addresses a documented public-finance failure mode and is framed honestly as a <strong>proposed design rule</strong> requiring empirical testing rather than a proven guarantee.</p>
+<h3 id="51-budget-review-horizons-vs-continuous-monitoring-and-early-exit">5.1 Budget-Review Horizons vs. Continuous Monitoring and Early Exit</h3>
+<p>Critics often worry that adaptive budgeting will starve basic science (Bucket 5), biomedical R&amp;D (Bucket 2), or decarbonization (Bucket 1) because their payoffs arrive slowly. That concern conflates <strong>observation frequency</strong> with <strong>optimization horizon</strong>. Short measurement intervals do not automatically starve long-horizon science; <em>myopic optimization</em> and treating delayed payoffs as failure do.</p>
+<p>The framework separates two distinct clocks. First, <strong>horizon-stratified portfolio reviews</strong> protect slow-maturing bucket envelopes on multi-year commitment windows (e.g., 5–10 years), during which Stage 1 updates intermediate technical and capacity beliefs without punishing delayed end-state returns, while fast-feedback operational buckets undergo tighter annual review. Second, <strong>continuous operational monitoring and project-level exit authority</strong> ensure that multi-year protection covers the <em>portfolio</em>, never failing individual projects: independent technical and safety monitors retain continuous authority to terminate harmful, fraudulent, or technically stalled grants early and redeploy funds within the same bucket envelope.</p>
+<h3 id="52-jointly-feasible-protected-floors-and-anti-gaming-limits">5.2 Jointly Feasible Protected Floors and Anti-Gaming Limits</h3>
+<p>Legislatures may place protected minimum floors $w_{k,t} \ge \underline{w}_k$ inside $\mathcal{F}_t$ to guard core public goods and human-dignity backstops against electoral swings. Two constraints apply. First, verifying $\sum_{k=1}^{10} \underline{w}_k \le 1$ is strictly insufficient: protected floors must satisfy <strong>joint feasibility</strong> simultaneously with absorptive-capacity ceilings, downward and upward ramp limits from actual prior spending $\mathbf{w}_{t-1}$, and the single budget total $\sum_k w_{k,t} = 1$. If rigid legacy downward limits lock 85% of the budget while newly enacted floors demand 20%, $\mathcal{F}_t$ is empty despite $\sum \underline{w}_k \le 1$, exposing hidden fiscal inconsistency upfront. Second, a floor does not prove its own optimal level, and intermediate R&amp;D or service pipeline metrics used to track protected portfolios remain exposed to <strong>Goodhart's Law</strong> (Goodhart, 1975)—crystallized by Strathern (1997) as the tendency of a measure to cease being a good measure once it becomes a target. Rotating evaluation metrics, combining quantitative counts with blinded expert review, and decoupling project exit from agency-wide funding penalization mitigate—without abolishing—proxy gaming.</p>
+<h3 id="53-polycentric-pilots-and-voluntary-international-compacts">5.3 Polycentric Pilots and Voluntary International Compacts</h3>
+<p>No unified world treasury exists; operationalization occurs within sovereign national and subnational budgets. Following Sabel and Zeitlin (2008) on experimentalist governance and Ostrom (2010) on polycentric systems, policy heterogeneity across jurisdictions creates valuable <strong>evaluation opportunities—not automatic causal identification</strong>. Because polities self-select into reforms and interact via cross-border migration, trade, and knowledge spillovers, drawing causal lessons for Stage 1 still requires explicit comparison structures, selection modeling, spillover assumptions, and partial-identification bounds (Manski, 2013). For cross-border public goods such as climate mitigation and open science, sovereign envelopes must be coupled via voluntary international R&amp;D and climate compacts—reinforced where feasible by club-style reciprocal incentives (Nordhaus, 2015)—to <strong>mitigate</strong> (never claim to "prevent") international free-riding.</p>
+<h3 id="54-reserve-governance-informed-by-expiring-budget-evidence">5.4 Reserve Governance Informed by Expiring-Budget Evidence</h3>
+<p>Governance of Bucket 10 (Open Contingency Reserve) requires avoiding a widespread institutional myth: automatically sweeping unspent year-end reserve authority into citizen dividends or debt reduction does <em>not</em> eliminate agency incentives to exhaust expiring funds. Analyzing U.S. federal procurement, Liebman and Mahoney (2017) document that under expiring annual budget authority, final-week spending surges to <strong>4.9 times</strong> the rest-of-year weekly average. Across roughly US&#36;130 billion in federal IT contracts, year-end projects are <strong>2.2 to 5.6 times</strong> more likely to fall into lower quality brackets than earlier-year projects—whereas an agency holding statutory rollover authority exhibited neither the spending spike nor the quality decline.</p>
+<p>Informed directly by Liebman and Mahoney (2017), the framework proposes three rules for Bucket 10: (1) <strong>capped multi-year rollover and replenishment</strong> (reducing next year's top-up once the balance cap is met) paired with <strong>independent release authority</strong> insulated from line-agency spending discretion; (2) <strong>separate disbursement tracks</strong> distinguishing rapid, trigger-governed emergency liquidity from slower, peer-reviewed blind-spot petitions for newly emerging civic needs; and (3) a <strong>3–5 year review and reauthorization clock</strong> that protects active multi-year legal obligations through completion, permits validated recurring needs to graduate into existing buckets (Buckets 1–9), and requires explicit legislative rebudgeting to establish any permanent new bucket.</p>
+<hr />
+<h2 id="6-objections-and-replies">6. Objections and Replies</h2>
+<p>Five specialist objections challenge this proposal directly. Each reply specifies candidly whether the framework resolves the issue, accommodates it via boundary conditions, or scopes it as an external limit.</p>
+<h3 id="objection-1-technocratic-displacement-of-democratic-legislatures">Objection 1: Technocratic Displacement of Democratic Legislatures</h3>
+<p><em>Objection:</em> Budgets embody irreducible value conflict in pluralistic democracies (Wildavsky, 1964; Lindblom, 1959). Framing appropriations as Bayesian expected-utility maximization threatens to hand sovereign legislative choices to unelected analysts who can steer results through model specification.</p>
+<p><em>Reply (Accommodated structurally; political capture scoped):</em> The Stage 1–Stage 2 split explicitly blocks single-stage technocracy. Elected legislatures set the envelope ratio $b_t$, institutional perimeter, protected floors $\underline{w}_k$, welfare weights $\boldsymbol{\lambda}_t$ and discount rates (Saez &amp; Stantcheva, 2016), and adjustment penalties $\rho_t$. Statistical analysis supplies a transparent uncertainty-and-feasibility ledger (Manski, 2013), never an executive override. Still, formal accounting cannot eliminate bad-faith lobbying capture on its own; it raises transparency around hidden trade-offs.</p>
+<h3 id="objection-2-causal-unidentifiability-of-long-horizon-cross-bucket-spillovers">Objection 2: Causal Unidentifiability of Long-Horizon Cross-Bucket Spillovers</h3>
+<p><em>Objection:</em> Macro-scale estimation of $\mathbf{y}_t = \mathbf{f}(B_t\mathbf{w}_t, \mathbf{L}_t; \boldsymbol{\theta}, \mathbf{K}_t) + \boldsymbol{\varepsilon}_t$ faces severe confounding, general-equilibrium feedback, and multi-decade lags in basic science and climate, making cross-bucket elasticities impossible to point-identify cleanly.</p>
+<p><em>Reply (Scoped via partial identification and bounded updating):</em> This limit is permanent and acknowledged upfront. Stage 1 does not assume universal point identification; wide posterior or partial-identification intervals (Manski, 2013) explicitly register ignorance, discouraging overconfident swings while allowing targeted micro-level MVPF evidence (Hendren &amp; Sprung-Keyser, 2020) and pre-registered regional pilots to tighten estimates incrementally where causal traction exists.</p>
+<h3 id="objection-3-political-gaming-of-intermediate-rd-milestones-and-contingency-triggers">Objection 3: Political Gaming of Intermediate R&amp;D Milestones and Contingency Triggers</h3>
+<p><em>Objection:</em> Tying multi-year portfolio reviews to intermediate indicators and Bucket 10 to emergency or blind-spot petitions invites relentless Goodhart gaming (Goodhart, 1975; Strathern, 1997)—inflated publication counts, cosmetic climate tagging, and manufactured emergencies.</p>
+<p><em>Reply (Accommodated via procedural friction; gaming pressure ongoing):</em> Four safeguards add concrete friction: the Single-Charge Fiscal Ledger prevents double-counted thematic tags; decoupling project exit from portfolio protection lowers incentives to hide grant failures; independent release boards and bifurcated emergency-versus-blind-spot tracks police Bucket 10; and capped rollover removes expiring-budget rush incentives (Liebman &amp; Mahoney, 2017). Even so, Goodhart adaptation never ends permanently and demands metric rotation and independent audits.</p>
+<h3 id="objection-4-sovereign-free-riding-in-global-public-goods">Objection 4: Sovereign Free-Riding in Global Public Goods</h3>
+<p><em>Objection:</em> Absent a world treasury, each sovereign government optimizing domestic $U_{\boldsymbol{\lambda}_t}$ faces strong incentives to free-ride on foreign outlays in climate mitigation and open curiosity science (Nordhaus, 2015).</p>
+<p><em>Reply (Explicitly scoped to national envelopes plus external compacts):</em> Domestic budgeting rules cannot solve international collective action alone. The framework rejects any world-treasury assumption and scopes allocation strictly to sovereign polities. Domestic co-benefits (local air quality, energy security, clinical capacity) provide partial domestic motivation, while external international compacts and club-like reciprocal incentives (Nordhaus, 2015; Ostrom, 2010) enter $\mathcal{F}_t$ and $\boldsymbol{\lambda}_t$ to mitigate—though never abolish—sovereign free-riding.</p>
+<h3 id="objection-5-transition-cost-paralysis-and-status-quo-lock-in">Objection 5: Transition-Cost Paralysis and Status-Quo Lock-In</h3>
+<p><em>Objection:</em> Comprehensive zero-based budgeting historically collapsed under administrative exhaustion (Wildavsky, 1964; Lindblom, 1959), yet heavy adjustment penalties $\rho_t C(\mathbf{w}, \mathbf{w}_{t-1})$, ramp ceilings, and floors risk freezing spending at historical inertia.</p>
+<p><em>Reply (Accommodated via horizon stratification and capacity-first calibration):</em> The Day-0 symmetric reference $\mathbf{w}^{(0)}$ is an analytical transparency baseline, not an instruction to zero-base the budget annually, and horizon stratification staggers major reviews across cycles. Meanwhile, $\rho_t$ and ramp bounds are tied to audited physical bottlenecks—such as Romer's (2000) researcher-supply lags—rather than political vetoes, directing early marginal outlays into capacity stocks $\mathbf{L}_t$ so the feasible transition cone widens across multi-year horizons. Whether legislatures preserve honest calibration of $\rho_t$ remains an empirical governance question.</p>
+<hr />
+<h2 id="7-conclusion-and-bounded-research-agenda">7. Conclusion and Bounded Research Agenda</h2>
+<p>Adaptive civic budgeting cannot remove uncertainty, physical bottlenecks, or democratic disagreement, but it can stop hiding them behind historical inertia or incredible-certitude targets. Strictly within its declared scope as a normative and decision-theoretic proposal, this article links four components: a national-accounts-compliant annual civic budget envelope ($B_t = b_t Y_t$) governed by a single-charge fiscal ledger with non-additive thematic tags; a two-stage Bayesian choice rule pairing a symmetric Day-0 reference allocation with explicit separation of lagged, spillover-aware productivity inference from democratic welfare weights $\boldsymbol{\lambda}_t$; an illustrative hand-set ten-bucket scenario anchored honestly against verified WHO (2024), UNESCO UIS (2025), and IEA (2025) baselines alongside capacity-first sequencing; and four testable governance safeguards informed by experimentalist governance (Sabel &amp; Zeitlin, 2008) and expiring-budget procurement evidence (Liebman &amp; Mahoney, 2017).</p>
+<p>Advancing from conceptual proposal to empirical evaluation requires four bounded next steps: (1) constructing jurisdiction-specific single-charge crosswalks under IMF <em>GFSM 2014</em> and Eurostat ESA 2010 rules—explicitly mapping education, pensions, defense, and debt interest to replace placeholder baselines in Table 2; (2) building a reproducible synthetic-data benchmark of the Stage 1–Stage 2 loop in log-ratio (Aitchison) coordinates with lagged inputs $\mathbf{L}_t$, partial identification, and joint-feasibility solvers; (3) calibrating domain-specific physical and labor ramp ceilings starting from actual implemented budgets; and (4) running pre-registered subnational or agency-level pilots of capped multi-year rollover and bifurcated contingency release governance.</p>
+<hr />
+<h2 id="declarations">Declarations</h2>
 <ul>
-<li><strong>Review Horizons vs. Continuous Monitoring:</strong> Distinguish <strong>budget-review horizons</strong> from continuous oversight. Short observation intervals do not automatically starve long-horizon science; <em>myopic optimization</em> or treating delayed payoffs as failure does. Pair multi-year portfolio protection on R&amp;D and climate with continuous harm monitoring and project-level exit authority so bad individual grants can still close early without defunding the portfolio.</li>
-<li><strong>Jointly Feasible Protected Floors:</strong> Protected minimum exploration/stability floors $\underline{w}_k$ must be <strong>jointly feasible</strong> with absorptive capacities, ramp limits, and the single budget envelope ($\sum_k \underline{w}_k \le 1$ alone is insufficient!). A protected floor does not prove its own optimal level, and intermediate R&amp;D pipeline metrics remain vulnerable to Goodhart gaming.</li>
-<li><strong>Polycentric Pilots &amp; International Compacts:</strong> Regional or national policy variation (following <strong>Sabel &amp; Zeitlin, 2008</strong> on decentralized experimentation and iterative revision) creates <em>evaluation opportunities</em>, <strong>not automatic causal identification</strong>—causal claims still require explicit assignment/comparison, selection, and spillover assumptions. Likewise, international R&amp;D and climate compacts aim to <strong>mitigate</strong> (not "prevent") free-riding across sovereign polities.</li>
-<li><strong>Reserve Governance Without Use-It-or-Lose-It Myths:</strong> Automatically returning unspent year-end reserve authority to dividends or debt reduction does <strong>not</strong> eliminate spending agencies' incentive to exhaust expiring budgets—empirical federal procurement evidence documents large year-end spending surges under expiring authority (<strong>Liebman &amp; Mahoney, 2017 / NBER w19481</strong>). Instead, propose: (i) <strong>capped multi-year rollover and replenishment</strong> or <strong>independent release authority</strong>; (ii) separate tracks for rapid emergency disbursements versus slower peer-reviewed blind-spot petitions; and (iii) a <strong>3–5 year review and reauthorization clock</strong> that preserves active multi-year obligations, allows recurring needs to graduate into existing buckets, and requires explicit legislative rebudgeting to create any new bucket.</li>
+<li><strong>Competing Interests:</strong> The author declares no competing financial or non-financial interests.</li>
+<li><strong>Funding:</strong> No external funding supported this working draft.</li>
+<li><strong>Ethical Approval:</strong> Not applicable; this study is a conceptual and decision-theoretic proposal involving no human or animal subjects.</li>
+<li><strong>Data Availability:</strong> No original empirical dataset was generated. Cited baseline figures trace to publicly available institutional reports listed in the References (WHO, 2024; UNESCO UIS, 2025; IEA, 2025; Liebman &amp; Mahoney, 2017).</li>
+<li><strong>Generative AI Use Disclosure:</strong> Generative AI assisted with structural expansion from the author's audited concept brief, Register 1 drafting and editing, verification of Dirichlet dispersion and simplex counterexample arithmetic, and bibliographic metadata checks against primary public sources. All conceptual framing, normative boundaries, and textual claims remain the author's responsibility, pending full author vetting, specialist macroeconomist collaboration, and adversarial audit. Provenance standards are documented at https://kupitzc.github.io/genai-disclosure.html.</li>
 </ul>
 <hr />
-<h2 id="4-honest-boundaries-sequencing">4. Honest Boundaries &amp; Sequencing</h2>
-<ul>
-<li><strong>Supply-Side Capacity Sequencing:</strong> <strong>Jones &amp; Summers (2020)</strong> estimate large social returns to innovation, and <strong>Romer (2000)</strong> demonstrates why inelastic scientist and laboratory supply constrains sudden R&amp;D demand surges—neither calibrates the illustrative shares above. Practical expansion requires <strong>sequencing capacity-building investment</strong> (training fellowships, open lab infrastructure, clinical-trial capacity) <em>before</em> sustained downstream R&amp;D expansion.</li>
-<li><strong>No Global World Treasury:</strong> Operationalization occurs inside sovereign national/subnational fiscal envelopes coupled via voluntary international R&amp;D and climate compacts, rather than assuming a unified world budget authority.</li>
-<li><strong>Exact Accounting Bridge to <code>CLIMATE</code>:</strong> Bucket 1 tracks <em>explicit civic fiscal outlays</em> inside $B_t$; economy-wide climate mobilization (adding private investment and regulatory capital redirection) must always be reported in a separate non-additive ledger column.</li>
-</ul>
-<hr />
-<h2 id="5-initial-citation-inventory-proposal-stage-inventory-verify-full-entailment-before-elevating">5. Initial Citation Inventory <em>(Proposal-Stage Inventory — Verify Full Entailment Before Elevating)</em></h2>
-<ul>
-<li><strong>Black, F., &amp; Litterman, R. (1992).</strong> Global portfolio optimization. <em>Financial Analysts Journal</em>, 48(5), 28–43.</li>
-<li><strong>Ferguson, T. S. (1973).</strong> A Bayesian analysis of some nonparametric problems. <em>The Annals of Statistics</em>, 1(2), 209–230.</li>
-<li><strong>International Energy Agency (IEA). (2025).</strong> <em>World Energy Investment 2025</em> (overview of economy-wide clean-energy investment including grids, efficiency, and electrification).</li>
-<li><strong>International Monetary Fund (IMF). (2014).</strong> <em>Government Finance Statistics Manual 2014</em> (GFSM 2014), Chapter 3 (Flows, Stocks, and Accounting Rules); alongside Eurostat GFS definitions.</li>
-<li><strong>Jones, B. F., &amp; Summers, L. H. (2020).</strong> A calculation of the social returns to innovation. <em>NBER Working Paper No. 27863</em>.</li>
-<li><strong>Liebman, J. B., &amp; Mahoney, N. (2017).</strong> Do expiring budgets lead to wasteful year-end spending? Evidence from federal procurement. <em>American Economic Review</em>, 107(11), 3510–3549. <em>(Earlier version: NBER Working Paper No. 19481.)</em></li>
-<li><strong>Manski, C. F. (2013).</strong> <em>Public Policy in an Uncertain World: Analysis and Decisions</em>. Harvard University Press.</li>
-<li><strong>Romer, P. M. (2000).</strong> Should the government subsidize supply or demand in the market for scientists and engineers? <em>NBER Working Paper No. 7723</em> (<em>Innovation Policy and the Economy</em>, Vol. 1).</li>
-<li><strong>Sabel, C. F., &amp; Zeitlin, J. (2008).</strong> Learning from difference: The new architecture of experimentalist governance in the EU. <em>European Law Journal</em>, 14(3), 271–327.</li>
-<li><strong>UNESCO Institute for Statistics (UIS). (2025, February).</strong> <em>SDG 9.5 Research and Development Data Release</em> (reporting 2022 global GERD at 1.95% of GDP).</li>
-<li><strong>World Health Organization (WHO). (2024).</strong> <em>Global Spending on Health: Emerging from the Pandemic</em> (Figure 1.2: 2022 global health spending ~9.9% of GDP, 62.1% domestically publicly financed).</li>
-</ul>
+<h2 id="references">References</h2>
+<p>Aitchison, J. (1986). <em>The statistical analysis of compositional data</em>. Chapman and Hall.</p>
+<p>Berger, J. O. (1985). <em>Statistical decision theory and Bayesian analysis</em> (2nd ed.). Springer-Verlag. https://doi.org/10.1007/978-1-4757-4286-2</p>
+<p>Black, F., &amp; Litterman, R. (1992). Global portfolio optimization. <em>Financial Analysts Journal</em>, 48(5), 28–43. https://doi.org/10.2469/faj.v48.n5.28</p>
+<p>Eurostat. (2023). <em>Manual on government deficit and debt: Implementation of ESA 2010 (2022 edition)</em>. Publications Office of the European Union. https://doi.org/10.2785/244294</p>
+<p>Ferguson, T. S. (1973). A Bayesian analysis of some nonparametric problems. <em>The Annals of Statistics</em>, 1(2), 209–230. https://doi.org/10.1214/aos/1176342360</p>
+<p>Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. In <em>Papers in monetary economics</em> (Vol. I). Reserve Bank of Australia.</p>
+<p>Hendren, N., &amp; Sprung-Keyser, B. (2020). A unified welfare analysis of government policies. <em>The Quarterly Journal of Economics</em>, 135(3), 1209–1318. https://doi.org/10.1093/qje/qjaa006</p>
+<p>International Energy Agency (IEA). (2025). <em>World energy investment 2025</em>. International Energy Agency. https://www.iea.org/reports/world-energy-investment-2025</p>
+<p>International Monetary Fund (IMF). (2014). <em>Government finance statistics manual 2014</em> (GFSM 2014). International Monetary Fund.</p>
+<p>Jones, B. F., &amp; Summers, L. H. (2020). <em>A calculation of the social returns to innovation</em> (NBER Working Paper No. 27863). National Bureau of Economic Research. https://doi.org/10.3386/w27863</p>
+<p>Liebman, J. B., &amp; Mahoney, N. (2017). Do expiring budgets lead to wasteful year-end spending? Evidence from federal procurement. <em>American Economic Review</em>, 107(11), 3510–3549. https://doi.org/10.1257/aer.20131296 (Earlier version: NBER Working Paper No. 19481.)</p>
+<p>Lindblom, C. E. (1959). The science of "muddling through." <em>Public Administration Review</em>, 19(2), 79–88. https://doi.org/10.2307/973677</p>
+<p>Manski, C. F. (2013). <em>Public policy in an uncertain world: Analysis and decisions</em>. Harvard University Press.</p>
+<p>Nordhaus, W. (2015). Climate clubs: Overcoming free-riding in international climate policy. <em>American Economic Review</em>, 105(4), 1339–1370. https://doi.org/10.1257/aer.15000001</p>
+<p>Ostrom, E. (2010). Polycentric systems for coping with collective action and global environmental change. <em>Global Environmental Change</em>, 20(4), 550–557. https://doi.org/10.1016/j.gloenvcha.2010.07.004</p>
+<p>Romer, P. M. (2000). <em>Should the government subsidize supply or demand in the market for scientists and engineers?</em> (NBER Working Paper No. 7723; published in A. B. Jaffe, J. Lerner, &amp; S. Stern, Eds., <em>Innovation policy and the economy</em>, Vol. 1, pp. 221–252, MIT Press, 2001). National Bureau of Economic Research. https://doi.org/10.3386/w7723</p>
+<p>Sabel, C. F., &amp; Zeitlin, J. (2008). Learning from difference: The new architecture of experimentalist governance in the EU. <em>European Law Journal</em>, 14(3), 271–327. https://doi.org/10.1111/j.1468-0386.2008.00415.x</p>
+<p>Saez, E., &amp; Stantcheva, S. (2016). Generalized social marginal welfare weights for optimal tax theory. <em>American Economic Review</em>, 106(1), 24–45. https://doi.org/10.1257/aer.20141362</p>
+<p>Strathern, M. (1997). "Improving ratings": Audit in the British university system. <em>European Review</em>, 5(3), 305–321. https://doi.org/10.1002/(SICI)1234-981X(199707)5:3&lt;305::AID-EURO184&gt;3.0.CO;2-4</p>
+<p>UNESCO Institute for Statistics (UIS). (2025, February). <em>R&amp;D (SDG 9.5) data release – February 2025: Highlights</em>. UNESCO Institute for Statistics. https://www.unesco.org/en/articles/february-2025-uis-data-release-explore-latest-progress-sdg-95</p>
+<p>United Nations, European Commission, International Monetary Fund, Organisation for Economic Co-operation and Development, &amp; World Bank. (2009). <em>System of national accounts 2008</em> (2008 SNA). United Nations.</p>
+<p>Wildavsky, A. (1964). <em>The politics of the budgetary process</em>. Little, Brown and Company.</p>
+<p>World Health Organization (WHO). (2024). <em>Global spending on health: Emerging from the pandemic</em>. World Health Organization.</p>
     <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="e20-methods-compression.html">&larr; METHODS: Process-Preserving Compression &amp; Material Loss Disclosure</a>
+      <a href="e20-methods-compression.html">&larr; METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a>
       <a href="e20-log-scaled-executive-pay.html">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings &rarr;</a>
     </div>
   </main>
