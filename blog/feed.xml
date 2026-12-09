@@ -170,7 +170,7 @@
     <link href="https://kupitzc.github.io/blog/e20-methods-compression.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:53:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,400-word working paper (22 references): auditing Consequential Equivalence Masking via an exact analytical + 50k-trial symmetric Wiener DDM pair (identical 80.00% accuracy &amp; 550.0 ms mean RT hiding a 3× RT-SD and 21.0% vs. 6.5% deadline divergence) and the Material Loss Disclosure Card.</summary>
+    <summary type="text">Full ~7,700-word working paper (22 references): auditing Consequential Equivalence Masking via an exact continuous-time killed-diffusion Wiener DDM pair (identical 80.00% accuracy &amp; 550.0 ms mean RT hiding a 3× RT-SD and 20.2% vs. 5.9% deadline divergence, with explicit discrete-grid MC bias separation) and the Material Loss Disclosure Card.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Adaptive Civic Budgeting</title>
@@ -178,7 +178,7 @@
     <link href="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:52:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,700-word working paper (23 references): scoped annual civic budget envelope + single-charge ledger, symmetric 10×10% Day-0 reference shares vs. illustrative hand-set scenario (WHO/UIS/IEA baselines), two-stage productivity updating + democratic welfare weights, and Liebman–Mahoney-informed reserve governance.</summary>
+    <summary type="text">Full ~6,000-word working paper (23 references): scoped annual civic budget envelope + single-charge ledger, symmetric 10×10% Day-0 reference shares vs. illustrative hand-set scenario (WHO/UIS/IEA baselines), two-stage productivity updating + democratic welfare weights, and Liebman–Mahoney-informed reserve governance.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (ECON-LOGCAP): Logarithmic Executive Compensation Ceilings</title>
@@ -186,7 +186,7 @@
     <link href="https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:51:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,700-word working paper (20 references): illustrative concave logarithmic soft ceiling supplementing post-TCJA IRC §162(m), exact median-pivot counterexample vs. Lipschitz-bounded lower-half mean anchors, Weil fissuring perimeters, and Gabaix &amp; Landier competitive-matching scope.</summary>
+    <summary type="text">Full ~6,900-word working paper (21 references): illustrative floor-clamped logarithmic soft ceiling supplementing IRC §162(m) (including §162(m)(7)), finite median sensitivity vs. coordinate-bounded lower-half mean anchors (with explicit indexed-band surcharge gaming sensitivity), Weil fissuring perimeters, and Gabaix &amp; Landier scope.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (ECON-TAX): Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</title>
@@ -194,7 +194,7 @@
     <link href="https://kupitzc.github.io/blog/e20-sane-taxation.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:50:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,900-word working paper (30 references): five-pillar tax sequence targeting labor–capital parity, loan-principal vs. accrued-gain separation (Moore v. United States 2024), shrinking carbon-base limits, Jan 2026 OECD Pillar Two / treaty clashes, and restoring Direct File.</summary>
+    <summary type="text">Full ~6,600-word working paper (31 references): five-pillar tax sequence targeting labor–capital parity, loan-principal vs. accrued-gain separation (Moore v. United States, 602 U.S. 572), shrinking carbon-base limits, 2026 OECD Pillar Two Side-by-Side / revised GIR rules, and restoring Direct File.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (ECON-MONEY): Money as Coordination Instrument, Never Objective Function</title>
@@ -202,7 +202,7 @@
     <link href="https://kupitzc.github.io/blog/e20-money-second-seat.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:49:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,500-word working paper (26 references): Three Functional Zones (institutional rights/rules, not GDP slices) preserving Hayekian decentralized price coordination under regulated competition while guarding against Goodhart proxy inversion, with BEA GDP accounting and Brennan &amp; Jaworski engagement.</summary>
+    <summary type="text">Full ~5,700-word working paper (26 references): Three Functional Zones (institutional rights/rules, not GDP slices) preserving regulated decentralized price coordination while guarding against Goodhart proxy inversion, with BEA GDP accounting and Brennan &amp; Jaworski engagement.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (DISCOURSE-ANGER): Apt Anger, Surgical Profanity, and Epistemic Signal</title>
@@ -210,7 +210,7 @@
     <link href="https://kupitzc.github.io/blog/e20-apt-anger-profanity.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:48:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,100-word working paper (16 references): separating moral/epistemic aptness, factual warrant, and network propagation (Frankfurt, Srinivasan, Cherry, Fricker, Potts, Roache, Brady, Crockett, Zollman) via functional register separation and the Register × Audience × Target audit.</summary>
+    <summary type="text">Full ~5,400-word working paper (17 references): separating moral/epistemic aptness, factual warrant, motives, and network propagation (Frankfurt, Srinivasan, Cherry, Fricker, Potts, Roache, Jay &amp; Jay, Brady, Crockett, Zollman) via functional register separation and the Register × Audience × Target audit.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (DISCOURSE-TREADMILL): Off the Euphemism Treadmill Without Throwing People Under It</title>
@@ -218,7 +218,7 @@
     <link href="https://kupitzc.github.io/blog/e20-euphemism-treadmill.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:47:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,500-word working paper (20 references): multi-pathway semantic pejoration, situational expletives vs. context-sensitive mention vs. group-derogating slurs (Hom, Camp, Anderson &amp; Lepore, Jeshion, Nunberg), Rosa&#x27;s Law §4 statutory restraint, and Whitcomb et al. intellectual humility.</summary>
+    <summary type="text">Full ~5,800-word working paper (20 references): multi-pathway semantic pejoration, situational expletives vs. context-sensitive mention vs. group-derogating slurs across divergent semantic/prohibitionist accounts (Hom, Camp, Anderson &amp; Lepore, Jeshion, Nunberg), Rosa&#x27;s Law §4 restraint, and Whitcomb et al. humility.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (POLITICS-TRIBALISM): Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design</title>
@@ -226,7 +226,7 @@
     <link href="https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:46:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,700-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</summary>
+    <summary type="text">Full ~5,900-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</summary>
   </entry>
   <entry>
     <title>The Everything Heuristic (Long Take)</title>
