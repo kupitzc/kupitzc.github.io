@@ -36,6 +36,9 @@
     --long-mid: #7e57c2;
     --long-bg: #f4f0fa;
     --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -551,6 +554,48 @@
     border-radius: 6px;
     font-size: 0.96rem;
   }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -562,7 +607,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="downloads.html">Books (EPUB/PDF)</a><a href="citations-and-corrections.html" class="nav-active">Citations &amp; Corrections</a><a href="feed.xml">Feed</a><a href="mailto:kupitzc@gmail.com">Contact</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html" class="nav-active">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="single-col">
@@ -585,8 +630,8 @@
     <p style="margin:0;"><strong>Plain-English Caveat:</strong> <em>Honestly Auditing Modern Society</em> is an independent, unfunded personal essay series—not peer-reviewed academic publication, institutional policy endorsement, or financial, legal, or medical advice. Primary citations are checked carefully, but a one-person independent audit is never infallible. When a reader spots a flawed number, a superseded study, a broken link, or a stronger counter-argument, correcting it makes the work better.</p>
   </div>
 
-  <h2>3. AI-Assisted Workflow Disclosure</h2>
-  <p>In the spirit of full transparency: Colin Kupitz used AI language models as research, drafting, copy-editing, formatting, and citation cross-checking assistants while assembling these essays and Long Takes. Every editorial judgment, framing decision, and published claim—along with full responsibility for any remaining error—belongs solely to Colin.</p>
+  <h2 id="genai-disclosure">3. Gen AI Use &amp; Disclosure</h2>
+  <p>In the spirit of radical transparency: Colin Kupitz maintains a dedicated, <strong>100% hand-typed, verbatim <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure statement</a></strong> covering all prose, code, essays, and working papers across this site—detailing the exact co-cognitive LLM workflow, bespoke <code>AGENTS.md</code> skill-repos (<code>Functionalism</code> + <code>Mira Bouncer</code>), citation verification caveats, and personal vetting rules. Colin assumes <strong>100% personal responsibility and accountability</strong> for anything and everything produced and claimed that links to that statement.</p>
 
   <h2>4. How to Report an Error or Send a Critique</h2>
   <p>Substantive pushback, sharper primary sources, and factual corrections are genuinely welcome:</p>
@@ -607,6 +652,12 @@
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td>2026-12-09</td>
+        <td>Site-wide &amp; Enlightenment 2.0</td>
+        <td>New Section &amp; Disclosure</td>
+        <td>Published Colin&#x27;s verbatim, hand-typed <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> statement, added the separate <a href="enlightenment-2-0.html">Enlightenment 2.0</a> academic working-papers &amp; concept-briefs section (10 articles), and published the Open Letter to the 0.01%.</td>
+      </tr>
       <tr>
         <td>2026-12-08</td>
         <td>Series-wide</td>
@@ -635,8 +686,8 @@
 </div>
 <footer class="blog-footer">
   <div class="blog-footer-inner">
-    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

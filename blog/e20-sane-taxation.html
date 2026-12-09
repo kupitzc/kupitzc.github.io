@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (ECON-TAX): What Sane Taxation Actually Looks Like — Colin Kupitz</title>
+<meta name="description" content="Five-pillar progressive tax blueprint: labor–capital rate parity, closing &#x27;Buy, Borrow, Die&#x27; &amp; stepped-up basis, log-cap surcharges, split-rate land-value &amp; Pigouvian rent capture, and destination-based corporate sales apportionment + Pillar Two + Direct File.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (ECON-TAX): What Sane Taxation Actually Looks Like — Colin Kupitz">
+<meta property="og:description" content="Five-pillar progressive tax blueprint: labor–capital rate parity, closing &#x27;Buy, Borrow, Die&#x27; &amp; stepped-up basis, log-cap surcharges, split-rate land-value &amp; Pigouvian rent capture, and destination-based corporate sales apportionment + Pillar Two + Direct File.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-sane-taxation.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-sane-taxation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (ECON-TAX): What Sane Taxation Actually Looks Like — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (ECON-TAX): What Sane Taxation Actually Looks Like — Colin Kupitz">
+<meta name="twitter:description" content="Five-pillar progressive tax blueprint: labor–capital rate parity, closing &#x27;Buy, Borrow, Die&#x27; &amp; stepped-up basis, log-cap surcharges, split-rate land-value &amp; Pigouvian rent capture, and destination-based corporate sales apportionment + Pillar Two + Direct File.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-sane-taxation.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-sane-taxation.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+    .topic-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html" class="nav-active">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Article navigation">
+    <h3 class="e20-heading">On This Page</h3>
+    <div class="toc">
+<ul>
+<li><a href="#bounded-concept-brief-econ-tax">Bounded Concept Brief · ECON-TAX</a><ul>
+<li><a href="#what-sane-taxation-actually-looks-like-broad-base-parity-rent-capture-and-anti-avoidance-implementation">What Sane Taxation Actually Looks Like: Broad-Base Parity, Rent Capture, and Anti-Avoidance Implementation</a></li>
+<li><a href="#1-single-central-problem-functionalist-premise">1. Single Central Problem &amp; Functionalist Premise</a></li>
+<li><a href="#2-five-concrete-pillars-of-sane-progressive-taxation-implementation-blueprint">2. Five Concrete Pillars of Sane Progressive Taxation (Implementation Blueprint)</a></li>
+<li><a href="#3-practical-sequencing-how-to-actually-implement-this-politically-legally">3. Practical Sequencing: How to Actually Implement This Politically &amp; Legally</a></li>
+<li><a href="#4-honest-boundaries-open-technical-questions">4. Honest Boundaries &amp; Open Technical Questions</a></li>
+<li><a href="#5-initial-citation-inventory-verify-full-claim-entailment-before-elevating">5. Initial Citation Inventory (Verify Full Claim Entailment Before Elevating)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression &amp; Material Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Global Production Optimization</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="active">ECON-TAX: What Sane Taxation Actually Looks Like</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+      </ul>
+    </div>
+    <div class="series-nav-box">
+      <h3>Honestly Auditing Series</h3>
+      <ul>
+        <li><a href="index.html"><strong>All Personal Essays &rarr;</strong></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <div class="e20-banner">
+  <strong>Enlightenment 2.0 &middot; ECON-TAX &middot; Bounded Concept Brief · Pre-Draft Proposal</strong><br>
+  <strong>Declared Type:</strong> Normative fiscal-architecture &amp; institutional-implementation proposal (~1,158 words, ~5 min).<br>
+  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="open-letter-to-the-001-percent.html">Blog Companion: Open Letter to the 0.01%</a>
+</div>
+    <h1 id="bounded-concept-brief-econ-tax">Bounded Concept Brief · <code>ECON-TAX</code></h1>
+<h2 id="what-sane-taxation-actually-looks-like-broad-base-parity-rent-capture-and-anti-avoidance-implementation"><em>What Sane Taxation Actually Looks Like: Broad-Base Parity, Rent Capture, and Anti-Avoidance Implementation</em></h2>
+<p><strong>Topic ID:</strong> <code>ECON-TAX</code> <em>(Fiscal Implementation Companion Under <code>ECON</code>)</em><br />
+<strong>Declared Article Type:</strong> Normative fiscal-architecture &amp; institutional-implementation proposal (Register 1 — explicitly scopes elasticity, revenue, and incidence estimates as conditional on formal public-finance modeling; public-finance economist co-author recommended before journal submission)<br />
+<strong>Status:</strong> Bounded Concept Brief (Pre-Draft)  </p>
+<hr />
+<h2 id="1-single-central-problem-functionalist-premise">1. Single Central Problem &amp; Functionalist Premise</h2>
+<ul>
+<li><strong>Primary Audience:</strong> Public-finance economists, tax-law scholars, and political economists.</li>
+<li><strong>Central Problem:</strong> Modern tax codes—especially in the United States—simultaneously inflict <strong>high administrative friction on ordinary wage earners</strong> while allowing <strong>ultra-high-net-worth capital holders to face lower effective tax rates than salaried professionals</strong> through structural carve-outs (preferential capital-gains rates, stepped-up basis at death, carried interest, securities-backed personal borrowing, and offshore profit shifting). Meanwhile, populist tax debates often fixate on headline statutory top rates that raise little revenue if the underlying base stays riddled with loopholes.</li>
+</ul>
+<p><strong>Functionalist Design Rule:</strong> A sane tax system optimizes <strong>four concrete objectives</strong>:
+1. <strong>Horizontal &amp; Vertical Parity:</strong> Tax a dollar of passive capital gain or rent at least as heavily as a dollar earned by physical or cognitive labor;
+2. <strong>Efficiency Toward Real Production (Baumol Separation):</strong> Tax inelastic economic rents, monopoly tolls, and negative externalities <em>heavily</em> while keeping friction low on genuine productive work and early-stage innovation;
+3. <strong>Anti-Avoidance Robustness:</strong> Anchor tax collection to immovable bases (domestic consumer sales, physical land, realized/collateralized borrowing events) so accounting tricks cannot zero out liability;
+4. <strong>Low Administrative Burden for Ordinary Citizens:</strong> Auto-file W-2/1099 returns and concentrate enforcement audit bandwidth squarely on complex pass-throughs, trusts, and ultra-high-wealth returns.</p>
+<hr />
+<h2 id="2-five-concrete-pillars-of-sane-progressive-taxation-implementation-blueprint">2. Five Concrete Pillars of Sane Progressive Taxation (Implementation Blueprint)</h2>
+<table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Concrete Policy Mechanism</th>
+<th>Failure Mode It Closes</th>
+<th>Closest Economic / Legal Anchor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Labor–Capital Tax Parity</strong></td>
+<td>Tax realized capital gains and dividends on the <strong>same progressive rate schedule as labor income</strong> (indexing purely for inflation above a middle-class retirement exemption); eliminate the <strong>carried-interest</strong> loophole.</td>
+<td>Stops hedge-fund/PE managers and passive asset holders from paying ~20% while nurses, engineers, and doctors pay 32–37%+ marginal rates.</td>
+<td><strong>Diamond &amp; Saez (2011, <em>JEP</em> 25(4):165–190)</strong> — optimal progressivity and capital-income taxation under revenue/equity goals.</td>
+</tr>
+<tr>
+<td><strong>2. Closing "Buy, Borrow, Die"</strong></td>
+<td>(a) Repeal <strong>stepped-up basis at death</strong> (treat death/gift transfers above a generous family-business/farm exemption as constructive realization, with multi-year installment schedules for illiquid assets); (b) Treat <strong>securities-backed personal loans</strong> above a high cumulative threshold (e.g., &gt;&#36;5M–&#36;10M) as deemed taxable realization events.</td>
+<td>Closes the primary mechanism allowing billionaires to fund lavish consumption tax-free forever on appreciated collateral without ever triggering realization.</td>
+<td><strong>Saez &amp; Zucman (2019)</strong>; contemporary U.S. tax-law proposals on constructive realization and borrowing-as-realization.</td>
+</tr>
+<tr>
+<td><strong>3. Graduated Top Marginal Brackets + Log-Scaled Pay Surcharges</strong></td>
+<td>Pair broad-base top marginal brackets calibrated to empirical taxable-income elasticities (Diamond &amp; Saez, 2011) with the <strong>Log-Scaled Executive Compensation Surcharge (<code>ECON-LOGCAP</code>)</strong> rather than porous base-salary caps.</td>
+<td>Prevents single-channel avoidance while keeping strong absolute incentives for genuine large-scale productive leadership.</td>
+<td><strong>Diamond &amp; Saez (2011)</strong>; <strong>Rose &amp; Wolfram (2002)</strong>; <strong>Portland (2016) / SF Prop L (2020)</strong>.</td>
+</tr>
+<tr>
+<td><strong>4. Rent &amp; Externality Capture</strong></td>
+<td>Shift municipal/state revenue gradually toward <strong>split-rate land-value taxation</strong> (taxing unimproved land speculation higher than physical buildings/housing construction) + <strong>Pigouvian carbon/pollution fees</strong> (explicitly tracking corrective revenue separately from avoided welfare damages).</td>
+<td>Penalizes unproductive land hoarding and fossil externalities while rewarding housing supply expansion and clean buildout.</td>
+<td>Classic Georgist / public-finance land-tax incidence; <strong>IMF (2023/2025)</strong> corrective-tax modeling (kept strictly separate from external damage valuations).</td>
+</tr>
+<tr>
+<td><strong>5. Anti-Haven Enforcement &amp; Destination Apportionment</strong></td>
+<td>Adopt <strong>destination-based sales formulary apportionment</strong> for multinational corporate profits (taxing share of global profit matching share of domestic sales) + enforce <strong>OECD Pillar Two global minimum corporate tax floors</strong> (15%+ with top-up collection on undertaxed offshore affiliates) + statutory multi-year IRS high-wealth audit funding + free pre-filled direct filing for wage households.</td>
+<td>Defeats shell-company profit shifting (firms can move headquarters to Ireland or Cayman, <em>not</em> 330 million domestic customers) and flips administrative burden off working households.</td>
+<td><strong>Saez &amp; Zucman (2019)</strong>; OECD/G20 Inclusive Framework Pillar Two; <strong>Herd &amp; Moynihan (2018)</strong> <em>Administrative Burden</em>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-practical-sequencing-how-to-actually-implement-this-politically-legally">3. Practical Sequencing: How to Actually Implement This Politically &amp; Legally</h2>
+<p>Rather than assuming a single utopian omnibus bill passes overnight, sequence reforms by <strong>administrative feasibility and coalition breadth</strong>:</p>
+<ol>
+<li><strong>Phase 1 — Immediate Administrative &amp; Statutory Low-Hanging Fruit (Zero Constitutional Friction):</strong></li>
+<li>Permanent IRS high-wealth partnership/trust audit funding + free Direct File for simple W-2 households;</li>
+<li>Repeal carried interest and close IRC §162(m) equity/stock-option loopholes (all-in compensation accounting);</li>
+<li>Expand state/municipal split-rate land-value pilots and consolidated-contractor CEO-ratio surcharges (building on Portland/San Francisco).</li>
+<li><strong>Phase 2 — Federal Base-Broadening Parity:</strong></li>
+<li>Equalize capital-gains and ordinary-income brackets above a clear high-income threshold (&#36;400k–&#36;1M+) while protecting ordinary 401(k)/IRA retirement accounts;</li>
+<li>Repeal stepped-up basis at death with illiquid-asset installment payment provisions (protecting family farms and operating businesses from forced fire-sales);</li>
+<li>Enact deemed-realization rules on ultra-high securities-backed personal loans.</li>
+<li><strong>Phase 3 — Multinational &amp; Macro-Floor Coupling:</strong></li>
+<li>Implement destination-based corporate profit apportionment + coordinated global minimum top-up enforcement;</li>
+<li>Pair revenues transparently in a <strong>common sources-and-uses ledger</strong> (avoiding double-counting!) funding the cost-compression floor in <code>ECON</code> (healthcare, housing-supply expansion, basic stability infrastructure).</li>
+</ol>
+<hr />
+<h2 id="4-honest-boundaries-open-technical-questions">4. Honest Boundaries &amp; Open Technical Questions</h2>
+<ul>
+<li><strong>Valuation &amp; Liquidity Friction:</strong> Taxing illiquid private equity or founder shares at death/transfer requires explicit valuation safe harbors and multi-year installment schedules; ignoring liquidity creates real forced-sale distortions.</li>
+<li><strong>Behavioral Elasticity Uncertainty:</strong> Revenue projections depend critically on the elasticity of taxable income (ETI) once loopholes close (as Diamond &amp; Saez, 2011 emphasize, ETI is <em>not</em> an immutable law of nature—it shrinks drastically when avoidance channels are shut down!). Actual revenue tables require dynamic scoring with a public-finance collaborator rather than back-of-the-envelope arithmetic.</li>
+<li><strong>No Unchecked Constitutional Claim:</strong> Unlike annual federal direct wealth taxes (which face live U.S. constitutional apportionment litigation under Article I, §9), <strong>realization parity, repeal of step-up basis, loan-collateralization rules, corporate pay-ratio surcharges, and destination corporate apportionment</strong> sit squarely inside well-established federal income and excise tax authority!</li>
+</ul>
+<hr />
+<h2 id="5-initial-citation-inventory-verify-full-claim-entailment-before-elevating">5. Initial Citation Inventory <em>(Verify Full Claim Entailment Before Elevating)</em></h2>
+<ul>
+<li><strong>Diamond, P., &amp; Saez, E. (2011).</strong> The case for a progressive tax: From basic research to policy recommendations. <em>Journal of Economic Perspectives</em>, 25(4), 165–190.</li>
+<li><strong>Saez, E., &amp; Zucman, G. (2019).</strong> <em>The Triumph of Injustice: How the Rich Dodge Taxes and How to Make Them Pay</em>. W. W. Norton.</li>
+<li><strong>Rose, N. L., &amp; Wolfram, C. (2002).</strong> Regulating executive pay: Using the tax code to influence chief executive officer compensation. <em>Journal of Labor Economics</em>, 20(S2), S138–S175.</li>
+<li><strong>Weil, D. (2014).</strong> <em>The Fissured Workplace</em>. Harvard University Press.</li>
+<li><strong>Herd, P., &amp; Moynihan, D. P. (2018).</strong> <em>Administrative Burden</em>. Russell Sage Foundation.</li>
+<li><strong>Hanauer, N. (2014, July/August).</strong> The pitchforks are coming… for us plutocrats. <em>Politico Magazine</em> (online June 2014).</li>
+<li><strong>Scheidel, W. (2017).</strong> <em>The Great Leveler</em>. Princeton University Press.</li>
+</ul>
+    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
+  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+</aside>
+    <div class="post-pager">
+      <a href="e20-log-scaled-executive-pay.html">&larr; ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a>
+      <a href="e20-money-second-seat.html">ECON-MONEY: Money as Coordination Instrument, Never Objective Function &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

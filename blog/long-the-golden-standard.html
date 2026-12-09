@@ -37,6 +37,9 @@
     --long-mid: #7e57c2;
     --long-bg: #f4f0fa;
     --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -552,6 +555,48 @@
     border-radius: 6px;
     font-size: 0.96rem;
   }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -563,7 +608,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="downloads.html">Books (EPUB/PDF)</a><a href="citations-and-corrections.html">Citations &amp; Corrections</a><a href="feed.xml">Feed</a><a href="mailto:kupitzc@gmail.com">Contact</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="layout">
@@ -611,6 +656,22 @@
 <li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression &amp; Material Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Global Production Optimization</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: What Sane Taxation Actually Looks Like</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+      </ul>
     </div>
   </nav>
   <main>
@@ -743,6 +804,9 @@
 <h3 id="the-north-star">The North Star</h3>
 <p><em>Maximize durable, reality-connected, reciprocal perspective-agency space across all morally relevant agents and across time.</em></p>
 <p>In everyday language, give beings more lasting room to live, to encounter the world as it is, and to take part in what happens to them and to one another. Consider whose room is being purchased with whose loss, how long the change lasts and how anybody could find out it was a mistake. <em>Maximize</em> here expresses a direction of ambition. These values can conflict and some claims of care survive even a complete loss of the ability to choose. If you have reached the point where a formula purports to tell a woman what it is worth to lose her home, fold the card up and go listen to her.</p>
+    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
+  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+</aside>
     <div class="post-pager">
       <a href="02-the-golden-standard-of-living.html">&larr; Back to Part 2: The Golden Standard of Living</a>
       <a href="index.html#long-takes">All Long Takes &amp; Series Index &uarr;</a>
@@ -751,8 +815,8 @@
 </div>
 <footer class="blog-footer">
   <div class="blog-footer-inner">
-    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>

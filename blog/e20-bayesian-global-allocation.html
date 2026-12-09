@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Global Production Optimization — Colin Kupitz</title>
+<meta name="description" content="Two-layer economic denominator (~60% competitive private markets + ~40% 10-bucket civic stewardship simplex), symmetric 10×10% Day-0 Dirichlet prior pulled to an illustrative Year-1 feasible posterior via empirical baselines and Romer absorptive-capacity ramps, 3 horizon update clocks, and sunset-guarded open-world reserves.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Global Production Optimization — Colin Kupitz">
+<meta property="og:description" content="Two-layer economic denominator (~60% competitive private markets + ~40% 10-bucket civic stewardship simplex), symmetric 10×10% Day-0 Dirichlet prior pulled to an illustrative Year-1 feasible posterior via empirical baselines and Romer absorptive-capacity ramps, 3 horizon update clocks, and sunset-guarded open-world reserves.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-bayesian-global-allocation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Global Production Optimization — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Global Production Optimization — Colin Kupitz">
+<meta name="twitter:description" content="Two-layer economic denominator (~60% competitive private markets + ~40% 10-bucket civic stewardship simplex), symmetric 10×10% Day-0 Dirichlet prior pulled to an illustrative Year-1 feasible posterior via empirical baselines and Romer absorptive-capacity ramps, 3 horizon update clocks, and sunset-guarded open-world reserves.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-bayesian-global-allocation.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+    .topic-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html" class="nav-active">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Article navigation">
+    <h3 class="e20-heading">On This Page</h3>
+    <div class="toc">
+<ul>
+<li><a href="#bounded-concept-brief-macro-alloc">Bounded Concept Brief · MACRO-ALLOC</a><ul>
+<li><a href="#a-bayesian-framework-for-global-production-optimization-two-layer-denominators-symmetric-day-0-priors-absorptive-capacity-ramps-and-horizon-stratified-updating">A Bayesian Framework for Global Production Optimization: Two-Layer Denominators, Symmetric Day-0 Priors, Absorptive-Capacity Ramps, and Horizon-Stratified Updating</a></li>
+<li><a href="#1-single-central-problem-two-layer-architecture">1. Single Central Problem &amp; Two-Layer Architecture</a><ul>
+<li><a href="#resolving-the-denominator-seam">Resolving the Denominator Seam</a></li>
+</ul>
+</li>
+<li><a href="#2-day-0-symmetric-prior-year-1-feasible-posterior-bayesian-updating-in-action">2. Day-0 Symmetric Prior → Year-1 Feasible Posterior (Bayesian Updating in Action)</a><ul>
+<li><a href="#illustrative-stylized-transition-table-assuming-40-civic-portfolio-60-zone-2-market-economy">Illustrative Stylized Transition Table (Assuming ~40% Civic Portfolio / ~60% Zone-2 Market Economy)</a></li>
+</ul>
+</li>
+<li><a href="#3-core-formal-mechanics-closing-two-classic-bayesian-traps">3. Core Formal Mechanics: Closing Two Classic Bayesian Traps</a><ul>
+<li><a href="#31-separating-empirical-productivity-posteriors-from-democratic-welfare-weights">3.1 Separating Empirical Productivity Posteriors From Democratic Welfare Weights</a></li>
+<li><a href="#32-horizon-stratified-updating-protected-exploration-floors-closing-credit-assignment-starvation">3.2 Horizon-Stratified Updating &amp; Protected Exploration Floors (Closing Credit-Assignment Starvation)</a></li>
+<li><a href="#33-anti-capture-architecture-for-bucket-10-misc-unknown-unknowns">3.3 Anti-Capture Architecture for Bucket 10 ("Misc / Unknown Unknowns")</a></li>
+</ul>
+</li>
+<li><a href="#4-honest-boundaries-open-questions">4. Honest Boundaries &amp; Open Questions</a></li>
+<li><a href="#5-initial-citation-inventory-verify-full-claim-entailment-before-elevating">5. Initial Citation Inventory (Verify Full Claim Entailment Before Elevating)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression &amp; Material Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="active">MACRO-ALLOC: A Bayesian Framework for Global Production Optimization</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: What Sane Taxation Actually Looks Like</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+      </ul>
+    </div>
+    <div class="series-nav-box">
+      <h3>Honestly Auditing Series</h3>
+      <ul>
+        <li><a href="index.html"><strong>All Personal Essays &rarr;</strong></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <div class="e20-banner">
+  <strong>Enlightenment 2.0 &middot; MACRO-ALLOC &middot; Bounded Concept Brief v1.1 · Pre-Draft Proposal</strong><br>
+  <strong>Declared Type:</strong> Normative &amp; decision-theoretic macro-allocation framework proposal (~1,099 words, ~5 min).<br>
+  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="10-seriously-though-guys-dont-look-up.html">Blog Companion: Part 10 — Don&#x27;t Look Up</a>
+</div>
+    <h1 id="bounded-concept-brief-macro-alloc">Bounded Concept Brief · <code>MACRO-ALLOC</code></h1>
+<h2 id="a-bayesian-framework-for-global-production-optimization-two-layer-denominators-symmetric-day-0-priors-absorptive-capacity-ramps-and-horizon-stratified-updating"><em>A Bayesian Framework for Global Production Optimization: Two-Layer Denominators, Symmetric Day-0 Priors, Absorptive-Capacity Ramps, and Horizon-Stratified Updating</em></h2>
+<p><strong>Topic ID:</strong> <code>MACRO-ALLOC</code> <em>(Integrative Allocation Companion Under <code>ECON</code> / <code>CLIMATE</code> / <code>SOCIETY</code>)</em><br />
+<strong>Declared Article Type:</strong> Normative &amp; decision-theoretic macro-allocation framework proposal (Register 1 — formalizes a two-layer sequential Bayesian portfolio &amp; adaptive-budgeting architecture over civic stewardship capacity; explicitly <strong>NOT</strong> a claimed empirical equilibrium, macroeconomic forecast, or top-down central plan; macroeconomist / public-finance collaborator recommended before journal submission)<br />
+<strong>Status:</strong> Bounded Concept Brief (<code>v1.1</code> — Refined With Two-Layer Denominator, Day-0 → Year-1 Illustrative Posterior Calibration, Horizon-Stratified Updating, and Normative/Empirical Separation; Held in proposal backlog under Mira's single-manuscript and &#36;0-cash gates)  </p>
+<hr />
+<h2 id="1-single-central-problem-two-layer-architecture">1. Single Central Problem &amp; Two-Layer Architecture</h2>
+<ul>
+<li><strong>Primary Audience:</strong> Political economists, macro-public-finance scholars, decision theorists, and science-policy researchers.</li>
+<li><strong>Central Problem:</strong> Societies largely allocate macro productive capacity by historical inertia, lobbying capture, and short-horizon quarterly returns rather than explicit multi-objective stewardship. Conversely, reform manifestos routinely commit <strong>Charles Manski's (2013) "incredible certitude" error</strong>—asserting fixed ideological budget shares without specifying a coherent denominator, physical absorptive-capacity limits, or a formal feedback mechanism for correcting bad guesses.</li>
+</ul>
+<h3 id="resolving-the-denominator-seam">Resolving the Denominator Seam</h3>
+<p>To align seamlessly with <code>ECON-MONEY</code> (where money and competitive markets coordinate ordinary goods in Zone 2) and eliminate double-counting, total economic output is partitioned cleanly into <strong>two coupled layers</strong>:
+$$\mathbf{Y}_{\text{total}} \;=\; \underbrace{\mathbf{Y}_{\text{market}}}_{\substack{\text{Zone 2 Competitive Private Engine} \\ (\text{illustrative } \sim 60\% \text{ of GDP})}} \;+\; \underbrace{\mathbf{Y}_{\text{civic}}\!\big(\mathbf{w}_t\big)}_{\substack{\text{Civic \&amp; Strategic Stewardship Portfolio} \\ (\text{illustrative } \sim 40\% \text{ of GDP},\; \mathbf{w}_t \in \Delta^{9})}}.$$</p>
+<ul>
+<li><strong>Layer 1 (Total Global Productive Output):</strong> Ordinary consumer goods, private manufacturing, hospitality, food retail, commercial housing construction, and discretionary services run freely via Hayekian price signals in Zone 2 (regulated by <code>ECON-TAX</code> / <code>ECON-LOGCAP</code> boundaries, <strong>not</strong> state production quotas).</li>
+<li><strong>Layer 2 (The 10-Bucket Civic &amp; Strategic Stewardship Simplex $\mathbf{w}_t \in \Delta^9$):</strong> Governs public budgets, public-good buildout, social-floor backstops, scientific R&amp;D portfolios, market-competition guardrails, and contingency reserves. Under this denominator, Bucket 8 (<em>Active maintenance &amp; guardrails for for-profit businesses</em>) represents antitrust, market plumbing, and small-business standards—never pretending the state <em>is</em> the entire private sector—and Bucket 7 (<em>Social floor</em>) represents net floor backstops rather than state farming.</li>
+</ul>
+<hr />
+<h2 id="2-day-0-symmetric-prior-year-1-feasible-posterior-bayesian-updating-in-action">2. Day-0 Symmetric Prior → Year-1 Feasible Posterior (Bayesian Updating in Action)</h2>
+<p>Instead of claiming <code>10 × 10%</code> as an optimal final budget, Colin's 10 equal buckets serve as an explicit <strong>maximum-entropy Day-0 symmetric Dirichlet prior</strong>:
+$$\mathbf{w}_0 \sim \text{Dirichlet}(\boldsymbol{\alpha}_0), \qquad \mathbb{E}\!\big[w_k^{(0)}\big] = 0.10 \quad (k = 1, \dots, 10),$$
+where <strong>Bucket 10 (<code>Misc / Unknown Unknowns</code>)</strong> operates structurally as a <strong>Dirichlet Process open-world reserve</strong> ($\alpha_{\text{new}}$), explicitly keeping probability mass open for categories not yet named.</p>
+<p>To avoid unstable Markowitz corner solutions and overnight supply shocks, the <strong>Year-1 feasible allocation</strong> blends the Day-0 prior with <strong>empirical national-accounts baselines</strong> via <strong>Black–Litterman-style precision anchoring</strong> (Black &amp; Litterman, 1992), subject to <strong>Romer (2000) absorptive-capacity ceilings $K_{k,t}$</strong> and <strong>annual ramp-rate bounds $|\Delta w_{k,t}| \le \delta_k$</strong>:</p>
+<h3 id="illustrative-stylized-transition-table-assuming-40-civic-portfolio-60-zone-2-market-economy">Illustrative Stylized Transition Table <em>(Assuming ~40% Civic Portfolio / ~60% Zone-2 Market Economy)</em></h3>
+<blockquote>
+<p><strong>Note:</strong> The Year-1 column below is a <strong>stylized methodological demonstration</strong> showing how empirical baselines and physical absorptive ceilings immediately pull a uniform 10% prior into a physically coherent starting trajectory—<strong>NOT</strong> a derived econometric optimum or welfare proof.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Civic Stewardship Bucket</th>
+<th style="text-align: right;">Day-0 Prior $w_k^{(0)}$</th>
+<th>Real-World Global Baseline (% GDP)</th>
+<th style="text-align: right;">Illustrative Year-1 Civic Share $w_k^{(1)}$</th>
+<th style="text-align: right;">Implied % of Total GDP ($0.40\,w_k^{(1)}$)</th>
+<th>Update Horizon Tier &amp; Key Physical Pull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Climate &amp; Biosphere</strong></td>
+<td style="text-align: right;">10%</td>
+<td>~1.5–2% clean capex (~0.6% explicit fossil support)</td>
+<td style="text-align: right;"><strong>12%</strong></td>
+<td style="text-align: right;">4.8%</td>
+<td><strong>Medium (5–25 yr):</strong> Public catalytic buildout + grid/permitting ramp (paired separately with private Zone-2 capex).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Gerontology &amp; Medical R&amp;D</strong></td>
+<td style="text-align: right;">10%</td>
+<td>&lt;0.4% global GDP</td>
+<td style="text-align: right;"><strong>5%</strong></td>
+<td style="text-align: right;">2.0%</td>
+<td><strong>Slow / Heavy-Tailed (10–25 yr):</strong> Already a 5×+ jump; Romer ceiling caps Year-1 spend while funding PhD/lab pipelines to ramp higher in Years 5–15.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Medical Care &amp; Delivery</strong></td>
+<td style="text-align: right;">10%</td>
+<td><strong>~10.0% world GDP</strong> (WHO/WB 2022–23; ~17% US)</td>
+<td style="text-align: right;"><strong>22%</strong></td>
+<td style="text-align: right;">8.8%</td>
+<td><strong>Fast (1–3 yr):</strong> Anchored near OECD steady-state clinical reality after compressing administrative bloat.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Human-to-Human Care</strong></td>
+<td style="text-align: right;">10%</td>
+<td>Largely unpriced household labor (~10–15% shadow)</td>
+<td style="text-align: right;"><strong>10%</strong></td>
+<td style="text-align: right;">4.0%</td>
+<td><strong>Fast–Medium (1–5 yr):</strong> Childcare, eldercare, disability support; intrinsically labor-intensive (Baumol constraint).</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Generic Curiosity Science</strong></td>
+<td style="text-align: right;">10%</td>
+<td>~1.9–2.7% <em>all</em> global R&amp;D combined (&lt;0.5% basic)</td>
+<td style="text-align: right;"><strong>5%</strong></td>
+<td style="text-align: right;">2.0%</td>
+<td><strong>Slow / Heavy-Tailed (15–30 yr):</strong> Combined Buckets 2+5 = 4.0% public GDP (+ private R&amp;D ≈ 5.5–6%, near Israel/Korea frontier) before training pipelines expand $K_{5,t}$.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Gov &amp; Logistical Methods</strong></td>
+<td style="text-align: right;">10%</td>
+<td>General gov admin ~3–6% (total public ~35–40%)</td>
+<td style="text-align: right;"><strong>10%</strong></td>
+<td style="text-align: right;">4.0%</td>
+<td><strong>Medium (2–7 yr):</strong> Courts, IRS high-wealth audit capacity, verification infrastructure, baseline civic operations.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Social Floor Backstops</strong></td>
+<td style="text-align: right;">10%</td>
+<td>Net safety-net transfers ~5–12% (food+housing ~30% total)</td>
+<td style="text-align: right;"><strong>18%</strong></td>
+<td style="text-align: right;">7.2%</td>
+<td><strong>Fast–Medium (1–5 yr):</strong> Housing-supply backstops, nutrition stability, universal basic-service floors alongside Zone-2 private production.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>For-Profit Market Guardrails</strong></td>
+<td style="text-align: right;">10%</td>
+<td>Antitrust/oversight &lt;0.2% (private sector ~60% GDP)</td>
+<td style="text-align: right;"><strong>3%</strong></td>
+<td style="text-align: right;">1.2%</td>
+<td><strong>Medium (2–5 yr):</strong> Huge upgrade over starved regulators—antitrust, market-plumbing audits, clean small-business competition—without absorbing Zone-2 output.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Societal Plumbing</strong></td>
+<td style="text-align: right;">10%</td>
+<td>Infrastructure capex ~3–5% global GDP</td>
+<td style="text-align: right;"><strong>12%</strong></td>
+<td style="text-align: right;">4.8%</td>
+<td><strong>Medium–Slow (5–20 yr):</strong> Power grids, water, transit, open public digital rails (depreciation &amp; permitting bound).</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Misc / Open-World Reserve</strong></td>
+<td style="text-align: right;">10%</td>
+<td>Near-zero explicit open-world contingency</td>
+<td style="text-align: right;"><strong>3%</strong></td>
+<td style="text-align: right;">1.2%</td>
+<td><strong>Event-Triggered:</strong> Meaningful unknown-unknowns reserve guarded against pork-barrel capture by sunset clauses &amp; automatic reversion.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Civic Portfolio</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td>—</td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;"><strong>40.0%</strong></td>
+<td><em>(Remaining ~60.0% of GDP operates freely inside Zone-2 competitive private markets.)</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-core-formal-mechanics-closing-two-classic-bayesian-traps">3. Core Formal Mechanics: Closing Two Classic Bayesian Traps</h2>
+<h3 id="31-separating-empirical-productivity-posteriors-from-democratic-welfare-weights">3.1 Separating Empirical Productivity Posteriors From Democratic Welfare Weights</h3>
+<p>Data <strong>cannot</strong> settle moral trade-offs—and smuggling ethical preferences inside a likelihood destroys transparency. Therefore, split the decision rule explicitly into <strong>two distinct objects</strong>:
+1. <strong>Empirical Productivity &amp; Elasticity Posterior $p(\boldsymbol{\theta}, \mathbf{K}_t \mid \mathcal{D}_t)$:</strong> Updated sequentially from multi-dimensional, domain-specific observables $\mathbf{y}_{k,t} = f_k(w_{k,t}; \theta_k, K_{k,t}) + \varepsilon_{k,t}$ (healthspan QALYs, avoided gigatons, housing-cost burden, replication/breakthrough yields—never collapsing everything into scalar GDP, honoring <code>METHODS</code> and <code>ECON-MONEY</code>), with concave $f_k$ capturing diminishing returns near $K_{k,t}$.
+2. <strong>Explicit Democratic Welfare Weights $\boldsymbol{\lambda}_t$:</strong> Society's transparent, revisable normative trade-off across domains (e.g., how much present consumption to trade against 2080 climate tail risk or healthy longevity). Bayesian inference tells citizens <em>what marginal real-world outcome an extra 1% buys</em>; democratic deliberation sets $\boldsymbol{\lambda}_t$.</p>
+<h3 id="32-horizon-stratified-updating-protected-exploration-floors-closing-credit-assignment-starvation">3.2 Horizon-Stratified Updating &amp; Protected Exploration Floors (Closing Credit-Assignment Starvation)</h3>
+<ul>
+<li><strong>The Failure Mode:</strong> Fast operational buckets (Buckets 3, 4, 7) produce legible 1–3 year signals (wait times, rent ratios, nutrition). Slow, heavy-tailed discovery buckets (Buckets 2, 5, and long-lead climate tech in Bucket 1) produce <strong>10–30 year delayed, skewed payoffs</strong> (mRNA, lasers, aging biology, foundational mathematics). Updating all ten weights on a uniform short clock causes naive Bayesian optimization to <strong>systematically starve basic science</strong> during years 1–5.</li>
+<li><strong>Architectural Fix:</strong></li>
+<li><strong>Three Horizon Clocks:</strong> Fast operational updating (1–3 yr) for delivery efficiency; Medium structural updating (3–10 yr) for permitting/grid/infrastructure milestones; Slow portfolio updating (10–30 yr, using intermediate scientific-capacity &amp; pipeline indicators) for R&D;</li>
+<li><strong>Protected Minimum Exploration Floors $\underline{w}_k &gt; 0$:</strong> Hard constitutional/statutory floors preventing short-term noise or electoral cycles from zeroing out curiosity-driven science (Bucket 5), biomedical R&amp;D (Bucket 2), or climate stabilization (Bucket 1);</li>
+<li><strong>Polycentric Regional Pilots:</strong> Leverage <strong>Sabel &amp; Zeitlin (2008)</strong> experimentalist governance—running regional/national policy variations rather than monolithic global shifts—to generate genuine causal identification of $\theta_k$ instead of confounded national time series.</li>
+</ul>
+<h3 id="33-anti-capture-architecture-for-bucket-10-misc-unknown-unknowns">3.3 Anti-Capture Architecture for Bucket 10 ("Misc / Unknown Unknowns")</h3>
+<p>An unguarded 3%–10% "miscellaneous" budget becomes an instant legislative slush fund. Operationalize Bucket 10 with three strict rules:
+- <strong>Explicit Trigger Criteria:</strong> Disbursements require either verifiable systemic shock (pandemic, grid/biosphere surprise) or peer-reviewed blind-spot petitions demonstrating a high-value need missing from Buckets 1–9;
+- <strong>Mandatory 3–5 Year Sunset Clauses:</strong> Any recurring need funded from Bucket 10 must either graduate into a named permanent bucket (updating the simplex dimension $K \to K+1$, just like a Dirichlet Process spawning a new cluster!) or expire;
+- <strong>Automatic Reversion:</strong> Unspent contingency funds automatically revert at fiscal year-end to transparent citizen dividends or public debt reduction—removing "use-it-or-lose-it" waste incentives.</p>
+<hr />
+<h2 id="4-honest-boundaries-open-questions">4. Honest Boundaries &amp; Open Questions</h2>
+<ul>
+<li><strong>Sovereign Coordination Is Polycentric, Not a World Treasury:</strong> No global central government controls world GDP. Any operational implementation works at the <strong>national/federal budget level</strong> paired with <strong>international R&amp;D and climate compacts</strong> (preventing free-riding on global public goods like Buckets 1, 2, and 5).</li>
+<li><strong>Romer Supply-Side Sequencing:</strong> Raising Buckets 2 + 5 from ~2% to 4%–10% of GDP requires front-loading STEM fellowships, open laboratory infrastructure, immigration/global collaboration pipelines, and automated experimentation so real scientific output scales ahead of dollar outlays (Romer, 2000; Jones &amp; Summers, 2020).</li>
+<li><strong>Exact Accounting Bridge to <code>CLIMATE</code>:</strong> Bucket 1 tracks <em>explicit public/civic climate outlays</em>; total economy-wide climate mobilization (combining public catalytic spend with private Zone-2 grid/manufacturing capex) must be reported in a separate column so public budget shares and total-economy investment shares are never conflated.</li>
+</ul>
+<hr />
+<h2 id="5-initial-citation-inventory-verify-full-claim-entailment-before-elevating">5. Initial Citation Inventory <em>(Verify Full Claim Entailment Before Elevating)</em></h2>
+<ul>
+<li><strong>Black, F., &amp; Litterman, R. (1992).</strong> Global portfolio optimization. <em>Financial Analysts Journal</em>, 48(5), 28–43.</li>
+<li><strong>Manski, C. F. (2013).</strong> <em>Public Policy in an Uncertain World: Analysis and Decisions</em>. Harvard University Press.</li>
+<li><strong>Romer, P. M. (2000).</strong> Should the government subsidize supply or demand in the market for scientists and engineers? <em>NBER Working Paper No. 7723</em> (<em>Innovation Policy and the Economy</em>, Vol. 1).</li>
+<li><strong>Jones, B. F., &amp; Summers, L. H. (2020).</strong> A calculation of the social returns to innovation. <em>NBER Working Paper No. 27863</em>.</li>
+<li><strong>World Bank / WHO (2024/2025).</strong> Global Health Expenditure Database (Current health expenditure % of world GDP: 9.97% in 2022, 10.02% in 2023).</li>
+<li><strong>UNESCO Institute for Statistics / World Bank.</strong> Gross domestic expenditure on R&amp;D (GERD % of global GDP: ~1.9%–2.7% depending on series).</li>
+<li><strong>Sabel, C. F., &amp; Zeitlin, J. (2008).</strong> Learning from difference: The new architecture of experimentalist governance in the EU. <em>European Law Journal</em>, 14(3), 271–327.</li>
+</ul>
+    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
+  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+</aside>
+    <div class="post-pager">
+      <a href="e20-methods-compression.html">&larr; METHODS: Process-Preserving Compression &amp; Material Loss Disclosure</a>
+      <a href="e20-log-scaled-executive-pay.html">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -5,7 +5,7 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-09T16:35:00Z</updated>
+  <updated>2026-12-09T19:30:00Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
@@ -147,6 +147,86 @@
     <updated>2026-12-08T13:43:00Z</updated>
     <category term="Blog Series"/>
     <summary type="text">Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (CAPS): Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</title>
+    <id>https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:55:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~9,100-word academic working paper (35 references): boundary-gated Complexity–Agency–Perspective–Stakes moral patienthood, Substrate-Stakes Decomposition, Dual-Layer Operational Respect for LLMs (The Pain Axis v3), and feasibility-indexed comparative neurobiology.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</title>
+    <id>https://kupitzc.github.io/blog/e20-responsible-co-cognition.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-responsible-co-cognition.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:54:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,200-word academic working paper (25 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, cognitive forcing &amp; metacognitive friction, and a 5-outcome Longitudinal Oversight and Agency Evaluation Criterion.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (METHODS): Process-Preserving Compression &amp; Material Loss Disclosure</title>
+    <id>https://kupitzc.github.io/blog/e20-methods-compression.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-methods-compression.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:53:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Focused scientific-methods extraction brief isolating one concrete reporting failure (summary equivalence hiding divergent generative mechanisms), one material-loss reporting operation, and explicit detection limits.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Global Production Optimization</title>
+    <id>https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:52:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Two-layer economic denominator (~60% competitive private markets + ~40% 10-bucket civic stewardship simplex), symmetric 10×10% Day-0 Dirichlet prior pulled to an illustrative Year-1 feasible posterior via empirical baselines and Romer absorptive-capacity ramps, 3 horizon update clocks, and sunset-guarded open-world reserves.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ECON-LOGCAP): Logarithmic Executive Compensation Ceilings</title>
+    <id>https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:51:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Concave logarithmic soft executive compensation ceiling tied to consolidated median worker wages and scale—contrasting Gabaix &amp; Landier power-law pay against flat caps while closing IRC §162(m) option dodges and contractor fissuring via soft progressive tax surcharges.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ECON-TAX): What Sane Taxation Actually Looks Like</title>
+    <id>https://kupitzc.github.io/blog/e20-sane-taxation.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-sane-taxation.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:50:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Five-pillar progressive tax blueprint: labor–capital rate parity, closing &#x27;Buy, Borrow, Die&#x27; &amp; stepped-up basis, log-cap surcharges, split-rate land-value &amp; Pigouvian rent capture, and destination-based corporate sales apportionment + Pillar Two + Direct File.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ECON-MONEY): Money as Coordination Instrument, Never Objective Function</title>
+    <id>https://kupitzc.github.io/blog/e20-money-second-seat.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-money-second-seat.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:49:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Three-Zone Embedded Economy rejecting both anti-money abolitionism and market absolutism: preserves Hayekian distributed price-signal compression in the middle market engine while blocking Goodhart Inversion via lexically prior human/civic floors.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (DISCOURSE-ANGER): Apt Anger, Surgical Profanity, and Epistemic Signal</title>
+    <id>https://kupitzc.github.io/blog/e20-apt-anger-profanity.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-apt-anger-profanity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:48:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">When breaking politeness norms serves truth propagation: separating apt moral anger and surgical expressive profanity from viral outrage traps, tone-policing, and testimonial injustice.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (DISCOURSE-TREADMILL): Off the Euphemism Treadmill Without Throwing People Under It</title>
+    <id>https://kupitzc.github.io/blog/e20-euphemism-treadmill.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-euphemism-treadmill.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:47:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Separating performative lexical policing from substantive group-dignity floors: why situational expletives and analytical mention survive while live group-derogating slurs drive pejoration, anchored in fallible humility.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (POLITICS-TRIBALISM): Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design</title>
+    <id>https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:46:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Diagnosing partisan identity sorting while preserving genuine substantive policy disagreements—and explaining why pluralist institutional fairness, not sentiment-only &#x27;one tribe&#x27; uniformity, scales cooperation.</summary>
   </entry>
   <entry>
     <title>The Everything Heuristic (Long Take)</title>

@@ -36,6 +36,9 @@
     --long-mid: #7e57c2;
     --long-bg: #f4f0fa;
     --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -551,6 +554,48 @@
     border-radius: 6px;
     font-size: 0.96rem;
   }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -562,7 +607,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html" class="nav-active">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="downloads.html">Books (EPUB/PDF)</a><a href="citations-and-corrections.html">Citations &amp; Corrections</a><a href="feed.xml">Feed</a><a href="mailto:kupitzc@gmail.com">Contact</a><a href="../index.html">Research &amp; CV</a></div>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html" class="nav-active">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
   </div>
 </header>
 <div class="single-col">
@@ -575,8 +620,9 @@
     <div><strong>New here?</strong> Jump straight to your topic, grab DRM-free offline books, or subscribe via Atom—zero ads, zero tracking.</div>
     <div class="start-banner-actions">
       <a class="btn-inline primary" href="start-here.html">Start Here (By Topic) &rarr;</a>
+      <a class="btn-inline" href="enlightenment-2-0.html">Enlightenment 2.0 (Academic)</a>
       <a class="btn-inline" href="downloads.html">Books (EPUB / PDF)</a>
-      <a class="btn-inline" href="citations-and-corrections.html">Citations &amp; Corrections</a>
+      <a class="btn-inline" href="../genai-disclosure.html">Gen AI Disclosure</a>
       <a class="btn-inline" href="feed.xml">Atom Feed</a>
     </div>
   </div>
@@ -680,11 +726,57 @@
   <h2>The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier</h2>
   <p>The deep forensic companion to Part 14: explicit epistemic gates, the $9.7B Jan 28 DTCC waivers (Robinhood + Instinet), Cede &amp; Co., ETF operational shorting (JFE 2026), Archegos total return swaps, honest calibration on r/Superstonk misses &amp; 2024–2026 dilution, and the 1933 Pecora/Glass–Steagall blueprint.</p>
 </a></div>
+  <div id="enlightenment-2-0" class="act-label e20-section">Enlightenment 2.0 &middot; Separate Academic Working Papers &amp; Concept Briefs</div>
+<p class="section-intro">Formal, claim-calibrated academic working papers and pre-draft research concept briefs translating the series into peer-reviewable philosophy of mind, cognitive science, political economy, and methodology (~24,830 words across 10 articles &middot; <a href="enlightenment-2-0.html" style="color:var(--e20-accent);font-weight:600;">Open Dedicated Enlightenment 2.0 Hub &rarr;</a>).</p>
+<div class="card-grid"><a class="post-card e20-card" href="e20-caps-moral-patienthood.html">
+  <div class="meta"><span>CAPS &middot; ~9,110 words (~40 min)</span><span class="lt-pill">Working Paper · Preprint Draft v1.1</span></div>
+  <h2>Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</h2>
+  <p>Full ~9,100-word academic working paper (35 references): boundary-gated Complexity–Agency–Perspective–Stakes moral patienthood, Substrate-Stakes Decomposition, Dual-Layer Operational Respect for LLMs (The Pain Axis v3), and feasibility-indexed comparative neurobiology.</p>
+</a><a class="post-card e20-card" href="e20-responsible-co-cognition.html">
+  <div class="meta"><span>COCOG &middot; ~6,186 words (~27 min)</span><span class="lt-pill">Working Paper · Preprint Draft v1.1</span></div>
+  <h2>Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</h2>
+  <p>Full ~6,200-word academic working paper (25 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, cognitive forcing &amp; metacognitive friction, and a 5-outcome Longitudinal Oversight and Agency Evaluation Criterion.</p>
+</a><a class="post-card e20-card" href="e20-methods-compression.html">
+  <div class="meta"><span>METHODS &middot; ~1,067 words (~5 min)</span><span class="lt-pill">Methodological Extraction Brief · Pre-Draft</span></div>
+  <h2>Process-Preserving Compression &amp; Material Loss Disclosure</h2>
+  <p>Focused scientific-methods extraction brief isolating one concrete reporting failure (summary equivalence hiding divergent generative mechanisms), one material-loss reporting operation, and explicit detection limits.</p>
+</a><a class="post-card e20-card" href="e20-bayesian-global-allocation.html">
+  <div class="meta"><span>MACRO-ALLOC &middot; ~1,099 words (~5 min)</span><span class="lt-pill">Bounded Concept Brief v1.1 · Pre-Draft Proposal</span></div>
+  <h2>A Bayesian Framework for Global Production Optimization</h2>
+  <p>Two-layer economic denominator (~60% competitive private markets + ~40% 10-bucket civic stewardship simplex), symmetric 10×10% Day-0 Dirichlet prior pulled to an illustrative Year-1 feasible posterior via empirical baselines and Romer absorptive-capacity ramps, 3 horizon update clocks, and sunset-guarded open-world reserves.</p>
+</a><a class="post-card e20-card" href="e20-log-scaled-executive-pay.html">
+  <div class="meta"><span>ECON-LOGCAP &middot; ~1,142 words (~5 min)</span><span class="lt-pill">Bounded Concept Brief · Pre-Draft Proposal</span></div>
+  <h2>Logarithmic Executive Compensation Ceilings</h2>
+  <p>Concave logarithmic soft executive compensation ceiling tied to consolidated median worker wages and scale—contrasting Gabaix &amp; Landier power-law pay against flat caps while closing IRC §162(m) option dodges and contractor fissuring via soft progressive tax surcharges.</p>
+</a><a class="post-card e20-card" href="e20-sane-taxation.html">
+  <div class="meta"><span>ECON-TAX &middot; ~1,158 words (~5 min)</span><span class="lt-pill">Bounded Concept Brief · Pre-Draft Proposal</span></div>
+  <h2>What Sane Taxation Actually Looks Like</h2>
+  <p>Five-pillar progressive tax blueprint: labor–capital rate parity, closing &#x27;Buy, Borrow, Die&#x27; &amp; stepped-up basis, log-cap surcharges, split-rate land-value &amp; Pigouvian rent capture, and destination-based corporate sales apportionment + Pillar Two + Direct File.</p>
+</a><a class="post-card e20-card" href="e20-money-second-seat.html">
+  <div class="meta"><span>ECON-MONEY &middot; ~1,172 words (~5 min)</span><span class="lt-pill">Bounded Concept Brief · Pre-Draft Proposal</span></div>
+  <h2>Money as Coordination Instrument, Never Objective Function</h2>
+  <p>Three-Zone Embedded Economy rejecting both anti-money abolitionism and market absolutism: preserves Hayekian distributed price-signal compression in the middle market engine while blocking Goodhart Inversion via lexically prior human/civic floors.</p>
+</a><a class="post-card e20-card" href="e20-apt-anger-profanity.html">
+  <div class="meta"><span>DISCOURSE-ANGER &middot; ~1,318 words (~6 min)</span><span class="lt-pill">Bounded Concept Brief · Pre-Draft Proposal</span></div>
+  <h2>Apt Anger, Surgical Profanity, and Epistemic Signal</h2>
+  <p>When breaking politeness norms serves truth propagation: separating apt moral anger and surgical expressive profanity from viral outrage traps, tone-policing, and testimonial injustice.</p>
+</a><a class="post-card e20-card" href="e20-euphemism-treadmill.html">
+  <div class="meta"><span>DISCOURSE-TREADMILL &middot; ~1,444 words (~6 min)</span><span class="lt-pill">Bounded Concept Brief · Pre-Draft Proposal</span></div>
+  <h2>Off the Euphemism Treadmill Without Throwing People Under It</h2>
+  <p>Separating performative lexical policing from substantive group-dignity floors: why situational expletives and analytical mention survive while live group-derogating slurs drive pejoration, anchored in fallible humility.</p>
+</a><a class="post-card e20-card" href="e20-tribalism-funny-hat.html">
+  <div class="meta"><span>POLITICS-TRIBALISM &middot; ~1,134 words (~5 min)</span><span class="lt-pill">Bounded Concept Brief · Pre-Draft Proposal</span></div>
+  <h2>Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design</h2>
+  <p>Diagnosing partisan identity sorting while preserving genuine substantive policy disagreements—and explaining why pluralist institutional fairness, not sentiment-only &#x27;one tribe&#x27; uniformity, scales cooperation.</p>
+</a></div>
+  <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
+  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+</aside>
 </div>
 <footer class="blog-footer">
   <div class="blog-footer-inner">
-    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &middot; Zero ads, zero tracking cookies</span>
-    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
   </div>
 </footer>
 </body>
