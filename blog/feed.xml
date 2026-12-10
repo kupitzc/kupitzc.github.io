@@ -154,7 +154,7 @@
     <link href="https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:55:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~9,200-word academic working paper (47 references): uncalibrated boundary-gated Complexity–Agency–Perspective–Stakes moral patienthood (situated relative to Warren, Schwitzgebel &amp; Garza, and Butlin et al.), Substrate-Stakes Decomposition, Dual-Layer Operational Respect for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</summary>
+    <summary type="text">Full ~9,180-word philosophical working paper (47 references): structured uncalibrated Complexity–Agency–Perspective–Stakes framework (situated relative to Warren, Schwitzgebel &amp; Garza, and Butlin et al.), conditional recoverability &amp; severe digital harms, precaution under uncertainty for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</title>
@@ -162,7 +162,7 @@
     <link href="https://kupitzc.github.io/blog/e20-responsible-co-cognition.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:54:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,200-word academic working paper (25 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, cognitive forcing &amp; metacognitive friction, and a 5-outcome Longitudinal Oversight and Agency Evaluation Criterion.</summary>
+    <summary type="text">Full ~7,700-word academic working paper (30 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, Human-Specific Context Management (graduated youth competence gating + vetted dual-use expert access), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (METHODS): Process-Preserving Compression and Proportional Material-Loss Disclosure</title>
@@ -227,6 +227,14 @@
     <updated>2026-12-09T19:46:00Z</updated>
     <category term="Enlightenment 2.0"/>
     <summary type="text">Full ~5,900-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure</title>
+    <id>https://kupitzc.github.io/blog/e20-sane-internet-identity.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-sane-internet-identity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:45:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Focused ~2,500-word policy &amp; cryptographic architecture stub (12 references): rejecting both verification denialism and extractive ID surveillance via a globally federated Country–Corporation Verification Syndicate issuing unlinkable blind-signature attribute proofs, contextual verification (Discord Criterion), default ban on behavioral profiling (adult opt-in only), youth social-media gates &amp; banning algorithmic brain-rot casinos, and Tier 0–4 knowledge-gating standards.</summary>
   </entry>
   <entry>
     <title>The Everything Heuristic (Long Take)</title>

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure — Colin Kupitz</title>
+<meta name="description" content="Focused ~2,500-word policy &amp; cryptographic architecture stub (12 references): rejecting both verification denialism and extractive ID surveillance via a globally federated Country–Corporation Verification Syndicate issuing unlinkable blind-signature attribute proofs, contextual verification (Discord Criterion), default ban on behavioral profiling (adult opt-in only), youth social-media gates &amp; banning algorithmic brain-rot casinos, and Tier 0–4 knowledge-gating standards.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure — Colin Kupitz">
+<meta property="og:description" content="Focused ~2,500-word policy &amp; cryptographic architecture stub (12 references): rejecting both verification denialism and extractive ID surveillance via a globally federated Country–Corporation Verification Syndicate issuing unlinkable blind-signature attribute proofs, contextual verification (Discord Criterion), default ban on behavioral profiling (adult opt-in only), youth social-media gates &amp; banning algorithmic brain-rot casinos, and Tier 0–4 knowledge-gating standards.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-sane-internet-identity.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-sane-internet-identity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure — Colin Kupitz">
+<meta name="twitter:description" content="Focused ~2,500-word policy &amp; cryptographic architecture stub (12 references): rejecting both verification denialism and extractive ID surveillance via a globally federated Country–Corporation Verification Syndicate issuing unlinkable blind-signature attribute proofs, contextual verification (Discord Criterion), default ban on behavioral profiling (adult opt-in only), youth social-media gates &amp; banning algorithmic brain-rot casinos, and Tier 0–4 knowledge-gating standards.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-sane-internet-identity.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-sane-internet-identity.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+    .topic-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html" class="nav-active">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Article navigation">
+    <h3 class="e20-heading">On This Page</h3>
+    <div class="toc">
+<ul>
+<li><a href="#sane-internet-identity-and-knowledge-gating-governance-unlinkable-attribute-proofs-zero-profiling-defaults-and-federated-verification-infrastructure">Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-the-false-binary-verification-denialism-versus-extractive-identity-harvesting">1. The False Binary: Verification Denialism Versus Extractive Identity Harvesting</a></li>
+<li><a href="#2-contextual-integrity-and-proportional-verification-the-discord-criterion">2. Contextual Integrity and Proportional Verification (The Discord Criterion)</a></li>
+<li><a href="#3-architecture-a-globally-federated-countrycorporation-verification-syndicate">3. Architecture: A Globally Federated Country–Corporation Verification Syndicate</a><ul>
+<li><a href="#31-cryptographic-double-blindness-unlinkable-attribute-proofs">3.1 Cryptographic Double Blindness (Unlinkable Attribute Proofs)</a></li>
+</ul>
+</li>
+<li><a href="#4-categorical-default-ban-on-behavioral-profiling-adult-opt-in-only">4. Categorical Default Ban on Behavioral Profiling (Adult Opt-In Only)</a></li>
+<li><a href="#5-social-media-governance-youth-gates-human-first-ranking-and-banning-brain-rot-attention-casinos">5. Social Media Governance: Youth Gates, Human-First Ranking, and Banning Brain-Rot Attention Casinos</a></li>
+<li><a href="#6-general-information-policing-and-knowledge-gating-standards">6. General Information Policing and Knowledge-Gating Standards</a></li>
+<li><a href="#7-open-governance-challenges-targets-for-full-v10-manuscript-expansion">7. Open Governance Challenges (Targets for Full v1.0 Manuscript Expansion)</a></li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="active">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+      </ul>
+    </div>
+    <div class="series-nav-box">
+      <h3>Honestly Auditing Series</h3>
+      <ul>
+        <li><a href="index.html"><strong>All Personal Essays &rarr;</strong></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <div class="e20-banner">
+  <strong>Enlightenment 2.0 &middot; ID-GATE &middot; Architecture Stub v0.2 · Policy Scope</strong><br>
+  <strong>Declared Type:</strong> Normative-institutional policy architecture &amp; cryptographic-governance scope (Companion to COCOG) (~2,696 words, ~12 min).<br>
+  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="07-modern-enlightenment.html">Blog Companion: Part 7 — Modern Enlightenment</a>
+</div>
+    <h1 id="sane-internet-identity-and-knowledge-gating-governance-unlinkable-attribute-proofs-zero-profiling-defaults-and-federated-verification-infrastructure">Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure</h1>
+<p><strong>Author:</strong> Colin Kupitz<br />
+<strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
+<strong>Correspondence:</strong> kupitzc@gmail.com<br />
+<strong>Status:</strong> Architecture Stub v0.2 (December 10, 2026 — Policy &amp; Technical Architecture Scope covering Unlinkable ID Proofs, Social Media Product-Safety &amp; Youth Gating, and Tiered Knowledge Standards; Companion to <em>Responsible Co-Cognition</em>)<br />
+<strong>Declared Article Type:</strong> Normative-institutional policy architecture and cryptographic-governance proposal (explicitly labeled an early scope stub, not an audited full manuscript or empirically validated regulatory standard)</p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>Contemporary debates over internet identity verification, social-media governance, and artificial intelligence (AI) access controls are trapped between two unworkable extremes. <strong>Verification denialism</strong> pretends that unauthenticated anonymity is defensible in every online context—even where explicit adult material, youth social-media exposure, unmediated early-childhood LLM use, or hazardous dual-use technical queries pose concrete risks. Conversely, <strong>extractive identity harvesting</strong> exploits legitimate child-safety and consumer-protection rhetoric to coerce citizens into surrendering government IDs, real names, and cross-site behavioral logs to private advertising platforms and opaque state registries. Grounded in contextual integrity (Nissenbaum, 2004), cryptographic blind signatures (Chaum, 1983), selective-disclosure credential standards (NIST SP 800-63-4, 2025; W3C, 2025), empirical feed-algorithm evidence (Gauthier et al., 2026), and critiques of behavioral-surplus extraction (Zuboff, 2019), this architecture stub outlines a third path: a <strong>treaty-anchored, globally federated Country–Corporation Verification Syndicate</strong> issuing strictly <strong>unlinkable, attribute-only proofs</strong>. Under this standard, a platform has a legitimate basis to verify a binary adult predicate (<code>adult &gt;= 18</code>) before admitting a user to an explicit adult server (such as an adult-oriented Discord community), yet zero legitimate basis to learn who the user is when joining ordinary servers for general human discourse. Across the board, <strong>behavioral profiling is categorically disabled by default</strong>—permitted strictly on an explicit, revocable opt-in basis for consenting adults who willingly want targeted advertising. Applying the same proportionality to social media, the framework establishes zero social-media accounts for young children, guardian-approved access for adolescents, deliberate adult hygiene, legal recalibration of ranking feeds toward genuine human-to-human interaction, and categorical product-safety bans on algorithmic short-form "brain-rot" and rage-bait attention casinos. Finally, it unifies online verification with the five-tier <strong>Human-Specific Context Management</strong> model in the companion paper <em>Responsible Co-Cognition</em>.</p>
+<p><strong>Keywords:</strong> digital identity; contextual integrity; blind signatures; verifiable credentials; behavioral profiling; social media governance; age assurance; AI knowledge gating; digital commons</p>
+<hr />
+<h2 id="1-the-false-binary-verification-denialism-versus-extractive-identity-harvesting">1. The False Binary: Verification Denialism Versus Extractive Identity Harvesting</h2>
+<p>Public policy around internet identity and AI information gating consistently fails because both dominant camps confuse <strong>verifying a narrow, context-relevant eligibility attribute</strong> with <strong>exposing a human being's full identity and activity log</strong>.</p>
+<ol>
+<li><strong>The Failure of Verification Denialism:</strong> Acting as though the internet never requires verifying anything about a human user is untenable. Concrete domains legitimately depend on human-specific gates: keeping minors out of explicit pornography and adult-heavy environments, preventing unmediated early-childhood access to general-purpose frontier LLMs before baseline literacy and risk judgment develop (UNESCO, 2023), and distinguishing unverified novices from credentialed scientists operating in legitimately sensitive dual-use research domains (NIST, 2025).</li>
+<li><strong>The Failure of Extractive Identity Verification ("Child Protection" as Surveillance Cover):</strong> Equally indefensible is how identity checks currently operate across most commercial platforms and national proposals. Users are routinely pushed to upload government IDs, biometric face scans, phone numbers, or credit cards straight to private platforms or poorly audited third-party brokers—turning routine verification into <strong>data extractionism masquerading as consumer and child protection</strong>. Once real identity binds to account activity, platforms exploit it for <strong>behavioral profiling</strong>—assembling permanent cross-context dossiers to optimize advertising, engagement traps, and opaque risk scores (Zuboff, 2019).</li>
+</ol>
+<p>Both errors dissolve once identity governance separates <strong>who you are</strong> from <strong>whether you satisfy a specific, minimal contextual rule</strong>.</p>
+<hr />
+<h2 id="2-contextual-integrity-and-proportional-verification-the-discord-criterion">2. Contextual Integrity and Proportional Verification (The Discord Criterion)</h2>
+<p>Helen Nissenbaum's (2004) theory of <strong>Privacy as Contextual Integrity</strong> establishes the governing normative principle: privacy is not absolute secrecy in all settings, nor is it blanket surrender once data enters a digital network—it is adherence to <strong>context-appropriate information flows</strong> matching the legitimate purpose of a given sphere.</p>
+<p>Applied directly to everyday digital platforms, contextual integrity yields a sharp, intuitive operational test—<strong>the Discord Criterion</strong>:</p>
+<ul>
+<li><strong>Context Requiring Attribute Verification:</strong> If a user requests entry to a server centered on pornography, explicit adult media, gambling, or high-hazard material, the platform has a straightforward, legitimate duty to verify a single predicate: <code>adult &gt;= 18</code>.</li>
+<li><strong>Context Requiring Zero Identity Disclosure:</strong> When that exact same human joins an ordinary community server for gaming, study groups, software engineering, neighborhood coordination, or general human discourse, the platform has <strong>zero legitimate business knowing who they are</strong>. Demanding legal names, phone-linked identity graphs, or persistent cross-server profiling as the price of ordinary conversation violates contextual integrity and converts a digital public square into an extraction engine.</li>
+</ul>
+<p>The same proportionality governs frontier AI access (developed in the companion paper <a href="e20-responsible-co-cognition.html"><em>Responsible Co-Cognition</em></a>): ordinary adult learning, coding, and civic inquiry require zero real-name exposure, whereas youth onboarding (verifying minimum developmental floors and unaided competence certification) and elevated dual-use scientific channels (lifting flat over-refusals for practicing specialists; Röttger et al., 2024; NIST, 2025) require narrow, verifiable eligibility proofs without building a centralized dossier of what every citizen asks an AI.</p>
+<hr />
+<h2 id="3-architecture-a-globally-federated-countrycorporation-verification-syndicate">3. Architecture: A Globally Federated Country–Corporation Verification Syndicate</h2>
+<p>Neither unilateral corporate monopolies nor single national surveillance ministries can be trusted alone to operate internet-wide identity verification. Private corporations face relentless ad-revenue pressure to monetize behavioral graphs; single states face persistent incentives to repurpose identity checks into political censorship and domestic monitoring.</p>
+<p>The proposed institutional architecture is a <strong>globally operated, treaty-anchored Country–Corporation Verification Syndicate</strong>: a multi-stakeholder public-interest consortium jointly governed by participating democratic jurisdictions, accredited civil-society/technical standards bodies, and relying platforms, operating strictly under open-source, independently audited cryptographic protocols.</p>
+<h3 id="31-cryptographic-double-blindness-unlinkable-attribute-proofs">3.1 Cryptographic Double Blindness (Unlinkable Attribute Proofs)</h3>
+<p>Building directly on <strong>blind signatures</strong> (Chaum, 1983), selective-disclosure <strong>W3C Verifiable Credentials v2.0</strong> (W3C, 2025), and privacy-minimized subscriber assertions in <strong>NIST SP 800-63-4</strong> (Temoshok et al., 2025), the syndicate enforces <strong>strict cryptographic double blindness</strong>:</p>
+<ol>
+<li><strong>Issuer Blindness (No Browsing-History Surveillance):</strong> An accredited identity issuer (e.g., a municipal registry, public utility identity wallet, school exam board, or accredited professional licensing body) verifies the underlying eligibility attribute <em>locally</em> and issues a <strong>blindly signed or zero-knowledge cryptographic credential</strong> to the user's own device. Because of cryptographic unlinkability, the issuing state or institution <strong>never learns which websites, servers, or LLM providers the user subsequently visits</strong>.</li>
+<li><strong>Relying-Party Blindness (Zero-Identity Predicate Checking):</strong> When a user enters a gated context—an adult-only server, a Tier 2 adolescent LLM classroom tool, or a Tier 4 dual-use scientific research channel—the user's local wallet presents a <strong>single-use, unlinkable zero-knowledge proof</strong> confirming <em>only</em> the requested predicate (e.g., <code>adult &gt;= 18</code> or <code>certified_competence_tier &gt;= 2</code>). The relying platform verifies mathematical validity against the syndicate's public root keys <strong>without receiving the user's legal name, government ID number, date of birth, or any stable identifier linkable across sites</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Context / Gate</th>
+<th>Minimal Predicate Proven</th>
+<th>What Relying Platform Learns</th>
+<th>What Issuer Learns</th>
+<th>Behavioral Profiling Permitted?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>General Human Discourse</strong> (ordinary Discord/Reddit/web forums, Tier 3 adult LLM)</td>
+<td>None required (or basic anti-bot proof)</td>
+<td>Nothing about real identity</td>
+<td>Nothing</td>
+<td><strong>Disabled by default</strong> (explicit adult opt-in only)</td>
+</tr>
+<tr>
+<td><strong>Adult-Only Spaces</strong> (explicit media, adult-heavy servers)</td>
+<td><code>adult &gt;= 18</code> (unlinkable ZKP)</td>
+<td>Only that user is ≥ 18</td>
+<td>Nothing (issuer-blind)</td>
+<td><strong>Disabled by default</strong></td>
+</tr>
+<tr>
+<td><strong>Social Media Access (Minors)</strong> (non-casino relational platforms)</td>
+<td>Children: blocked; Teens: <code>age &gt;= teen_floor</code> AND <code>guardian_approval</code> (unlinkable ZKP)</td>
+<td>Only approved minor tier (chronological / non-amplified mode)</td>
+<td>Only guardian sign-off, never social graph or posts</td>
+<td><strong>Categorically banned for minors</strong></td>
+</tr>
+<tr>
+<td><strong>Youth LLM Entry (Tier 1–2)</strong> (companion: <em>Responsible Co-Cognition</em>)</td>
+<td><code>age &gt;= floor</code> AND <code>unaided_competence_pass</code></td>
+<td>Only Tier 2 eligibility status</td>
+<td>Only exam pass, never prompts</td>
+<td><strong>Categorically banned for minors</strong></td>
+</tr>
+<tr>
+<td><strong>Dual-Use Scientific Access (Tier 4)</strong> (chemistry, biosecurity, defensive cyber)</td>
+<td><code>verified_domain_practitioner</code> (auditable institutional or accredited-exam credential)</td>
+<td>Verified research tier + scoped audit handle for severe misuse anomalies</td>
+<td>No routine prompt visibility; formal due-process audit only under documented abuse triggers</td>
+<td><strong>Disabled by default</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 1.</strong> <em>Proportional Attribute Verification Matrix Under Double-Blind Syndicate Credentials.</em></p>
+<hr />
+<h2 id="4-categorical-default-ban-on-behavioral-profiling-adult-opt-in-only">4. Categorical Default Ban on Behavioral Profiling (Adult Opt-In Only)</h2>
+<p>Solving identity verification without banning default behavioral surveillance merely upgrades the plumbing of extractionism. This policy standard therefore pairs unlinkable verification with a bright-line statutory rule:</p>
+<ul>
+<li><strong>Behavioral Profiling Categorically Disabled by Default:</strong> Across social platforms, community commons, search engines, and AI assistants, cross-context behavioral profiling, psychographic targeting, and identity-linked attention auctions are <strong>prohibited by default</strong>.</li>
+<li><strong>Explicit, Revocable Adult Opt-In Only:</strong> Verified adults who <em>genuinely want</em> personalized advertising or commercial discovery remain free to opt in explicitly—with plain-English disclosure, zero degradation of core utility if declined, instant one-click revocation, and strict data-deletion enforcement. Minors cannot be profiled for advertising under any opt-in mechanism.</li>
+<li><strong>Commons Protection:</strong> Core digital public squares that already serve as indispensable community infrastructure—such as audiovisual learning archives (YouTube), searchable topic forums (Reddit), and real-time community discourse hubs (Discord)—should operate under public-utility privacy duties where default zero-profiling is non-negotiable.</li>
+</ul>
+<hr />
+<h2 id="5-social-media-governance-youth-gates-human-first-ranking-and-banning-brain-rot-attention-casinos">5. Social Media Governance: Youth Gates, Human-First Ranking, and Banning Brain-Rot Attention Casinos</h2>
+<p>The same unlinkable verification and product-safety principles resolve the obvious failure of contemporary social media without sliding into speech censorship:</p>
+<ol>
+<li><strong>Developmental Access Tiers (Zero for Children; Guardian Approval for Teens; Deliberate Use for Adults):</strong></li>
+<li><strong>Children (No Access Needed):</strong> Young children do not need social media at all. Even while acknowledging active methodological debate over exact observational effect sizes linking general screen time to adolescent well-being (Orben &amp; Przybylski, 2019), public-health reviews highlight acute developmental vulnerability to algorithmic amplification, sleep disruption, social comparison, and predatory contact (Office of the U.S. Surgeon General, 2023). Defaulting to zero social-media accounts for young children imposes minimal developmental cost while eliminating an asymmetric commercial hazard.</li>
+<li><strong>Adolescents (Explicit Adult Approval):</strong> Teenagers should require verifiable <strong>parent or guardian approval</strong> (presented via an unlinkable syndicate guardian-consent credential rather than invasive identity surveillance), paired with strict bans on behavioral profiling and algorithmic engagement boosting.</li>
+<li><strong>Adults (Autonomy Plus Responsibility):</strong> Adults retain full lawful access, alongside a clear cultural and cognitive obligation to use social platforms far more deliberately—aided by mandatory chronological defaults, session transparency, and unbundled user-chosen ranking middleware rather than manipulative dark patterns.</li>
+<li><strong>Recalibrating Ranking Algorithms Toward Human-to-Human Interaction:</strong> Randomized field evidence demonstrates that engagement-ranked social feeds measurably bend civic attitudes and policy priorities relative to chronological feeds (Gauthier et al., 2026). Rather than optimizing passive solitary time-on-screen via outrage and tribal contempt, default ranking objectives on major social platforms should be recalibrated—and where appropriate regulated—to prioritize <strong>genuine human-to-human interaction</strong> (direct messages, reciprocal friendships, local community coordination, and opt-in interest groups) over passive algorithmic spectacle.</li>
+<li><strong>Categorical Product-Safety Bans on Algorithmic "Brain-Rot" and Rage-Bait Attention Casinos (Preserving Deliberate Leisure):</strong> Crucially, banning manipulative short-form "brain-rot" and rage-bait feeds (exemplified by TikTok-style infinite-scroll, autoplay, micro-dopamine algorithmic slot machines) is framed strictly as <strong>conduct and product-architecture regulation—not viewpoint or taste censorship</strong>. Adults remain completely free to seek out frivolous, goofy, or low-brow entertainment <em>on purpose</em>—watching silly short clips, niche comedy, or manga memes via deliberate search, direct links, or chronological subscriptions is wholly untouched. What is categorically prohibited is the <strong>predatory algorithmic delivery architecture</strong> engineered to hijack attention involuntarily through variable-ratio short-form autoplay and outrage virality, regulated on par with unsafe consumer product design rather than protected editorial expression.</li>
+</ol>
+<hr />
+<h2 id="6-general-information-policing-and-knowledge-gating-standards">6. General Information Policing and Knowledge-Gating Standards</h2>
+<p>Separating legitimate hazard gating from arbitrary censorship requires clear, narrow public standards governing <em>what</em> information is gated and <em>at which tier</em>—directly operationalizing the five-tier <strong>Human-Specific Context Management</strong> framework in the companion paper <a href="e20-responsible-co-cognition.html"><em>Responsible Co-Cognition</em></a>:</p>
+<ol>
+<li><strong>Narrow Universal Prohibition (Tier 0 — Truly Maladaptive-Only Knowledge):</strong> Permanent across-the-board bans are restricted strictly to material with no legitimate benign research utility or catastrophic/abusive harm: child sexual abuse material (CSAM), actionable self-harm and suicide coaching, and turnkey mass-casualty CBRN weaponization protocols outside legally authorized containment. Ordinary political dissent, profanity, historical inquiry, and controversial debate must <strong>never</strong> be folded into Tier 0.</li>
+<li><strong>Graduated Developmental Context Management (Tiers 1–2):</strong> Mirrors the empirical logic of Graduated Driver Licensing (Williams, 2017) and UNESCO's (2023) caution against unmediated early-childhood GenAI exposure—maintaining zero unmediated general-purpose LLM access below a minimum developmental floor (Tier 1) and transitioning adolescents into cognitive amplification via an open, publicly validated <strong>unaided competence examination</strong> (Tier 2), while keeping adult-supervised disability/accessibility tools intact.</li>
+<li><strong>Unencumbered Standard Adult Access (Tier 3):</strong> Existing adults and certified graduates retain default, low-friction access to general knowledge, science, humanities, and coding without surveillance dossiers or retrospective licensing.</li>
+<li><strong>Vetted Expert Dual-Use Access (Tier 4):</strong> Remedies documented <strong>exaggerated safety (over-refusal)</strong> in flat safety filters (Röttger et al., 2024) by granting practicing scientists, clinicians, engineers, and competence-tested independent researchers substantially wider access in legitimately sensitive dual-use domains under transparent, auditable accountability (NIST, 2025).</li>
+</ol>
+<hr />
+<h2 id="7-open-governance-challenges-targets-for-full-v10-manuscript-expansion">7. Open Governance Challenges (Targets for Full v1.0 Manuscript Expansion)</h2>
+<p>Because this document is an explicitly scoped <strong>Architecture Stub v0.2</strong>, five hard technical and political-economy questions are flagged upfront for full academic treatment:</p>
+<ol>
+<li><strong>Anti-Capture Syndicate Governance:</strong> How to structure multi-jurisdictional treaty voting, open-source cryptographic standards, and cryptographic key-rotation rules so neither authoritarian states nor Big Tech incumbents can coerce issuers into dropping unlinkability.</li>
+<li><strong>Revocation Without Deanonymization:</strong> Designing cryptographic revocation mechanisms (e.g., short-lived refresh tokens or zero-knowledge accumulator non-membership proofs) that suspend compromised Tier 4 credentials or abusive actors without revealing honest users' identities.</li>
+<li><strong>Device-Sharing and Household Enforcement Realism:</strong> Evaluating realistic youth-protection equilibria when minors share adult devices, focusing on OS-level guardian profiles, default friction, and school-level credentialing rather than pretending any gate achieves 100% technical perfection.</li>
+<li><strong>Tier 4 Independent-Researcher Accreditation:</strong> Preventing scientific access tiers from becoming elite-university monopolies by specifying open, rigorous domain-competence examinations and IRB-equivalent oversight pathways accessible to independent scholars.</li>
+<li><strong>Cross-Jurisdictional Speech Conflicts:</strong> Guaranteeing that the syndicate certifies <em>narrow objective attributes</em> (age thresholds, exam completion, domain accreditation) and refuses to enforce parochial political censorship or viewpoint bans across borders.</li>
+</ol>
+<hr />
+<h2 id="declarations">Declarations</h2>
+<ul>
+<li><strong>Status &amp; Provenance Disclosure:</strong> Open Architecture Stub <code>v0.2</code> in the <em>Enlightenment 2.0</em> series, developed under Colin Kupitz's documented co-cognitive LLM + adversarial audit workflow (see verbatim disclosure at <code>https://kupitzc.github.io/genai-disclosure.html</code>). AI tools are not authors; Colin Kupitz directed the policy architecture, verified cited primary standards and DOIs, and assumes 100% personal responsibility for all content.</li>
+<li><strong>Competing Interests &amp; Funding:</strong> None declared; no external funding received.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<p>Chaum, D. (1983). Blind signatures for untraceable payments. In <em>Advances in Cryptology</em> (pp. 199–203). Springer. https://doi.org/10.1007/978-1-4757-0602-4_18</p>
+<p>Gauthier, G., Hodler, R., Widmer, P., &amp; Zhuravskaya, E. (2026). The political effects of X's feed algorithm. <em>Nature</em>, 652, 416–423. https://doi.org/10.1038/s41586-026-10098-2</p>
+<p>National Institute of Standards and Technology (NIST). (2025). <em>Managing Misuse Risk for Dual-Use Foundation Models (NIST AI 800-1, Second Public Draft)</em>. U.S. Department of Commerce. https://doi.org/10.6028/NIST.AI.800-1.2pd</p>
+<p>Nissenbaum, H. (2004). Privacy as contextual integrity. <em>Washington Law Review</em>, 79(1), 119–158. https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/</p>
+<p>Office of the U.S. Surgeon General. (2023). <em>Social media and youth mental health: The U.S. Surgeon General's advisory</em>. U.S. Department of Health and Human Services. https://www.ncbi.nlm.nih.gov/books/NBK594761/</p>
+<p>Orben, A., &amp; Przybylski, A. K. (2019). The association between adolescent well-being and digital technology use. <em>Nature Human Behaviour</em>, 3, 173–182. https://doi.org/10.1038/s41562-018-0506-1</p>
+<p>Röttger, P., Kirk, H., Vidgen, B., Attanasio, G., Bianchi, F., &amp; Hovy, D. (2024). XSTest: A test suite for identifying exaggerated safety behaviours in large language models. In <em>Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)</em>, 5377–5400. Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.naacl-long.301</p>
+<p>Temoshok, D., Proud-Madruga, D., Choong, Y.-Y., Galluzzo, R., Gupta, S., LaSalle, C., Lefkovitz, N., &amp; Regenscheid, A. (2025). <em>Digital Identity Guidelines (NIST Special Publication 800-63-4)</em>. National Institute of Standards and Technology, U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-63-4</p>
+<p>UNESCO. (2023). <em>Guidance for generative AI in education and research</em> (F. Miao &amp; W. Holmes, Eds.). United Nations Educational, Scientific and Cultural Organization. https://doi.org/10.54675/EWZM9535</p>
+<p>W3C. (2025, May 15). <em>Verifiable Credentials Data Model v2.0</em> (W3C Recommendation). World Wide Web Consortium. https://www.w3.org/TR/vc-data-model-2.0/</p>
+<p>Williams, A. F. (2017). Graduated driver licensing (GDL) in the United States in 2016: A literature review and commentary. <em>Journal of Safety Research</em>, 63, 29–41. https://doi.org/10.1016/j.jsr.2017.08.010</p>
+<p>Zuboff, S. (2019). <em>The age of surveillance capitalism: The fight for a human future at the new frontier of power</em>. PublicAffairs.</p>
+    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
+  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+</aside>
+    <div class="post-pager">
+      <a href="e20-tribalism-funny-hat.html">&larr; POLITICS-TRIBALISM: Tribalism in a Funny Hat</a>
+      <a href="enlightenment-2-0.html">Back to Enlightenment 2.0 Hub &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
