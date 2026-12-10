@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans (The Long Take) — Honestly Auditing Modern Society</title>
+<meta name="description" content="Full seven-chapter civic-architecture dossier (v0.9 pre-audit draft · 44 reference notes): Golden Democracy (democracy floor + expertise scaling), subsidiarity without a world crown, post-partisan democratic design, accountability-plus-repair justice (Bhuller et al. 2020; Strang et al. 2013), gun-policy evidence (CDC WONDER; RAND 2024), social-media feed sanity (Gauthier et al. 2026), digital commons, housing/third places, and future stewardship.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans (The Long Take) — Honestly Auditing Modern Society">
+<meta property="og:description" content="Full seven-chapter civic-architecture dossier (v0.9 pre-audit draft · 44 reference notes): Golden Democracy (democracy floor + expertise scaling), subsidiarity without a world crown, post-partisan democratic design, accountability-plus-repair justice (Bhuller et al. 2020; Strang et al. 2013), gun-policy evidence (CDC WONDER; RAND 2024), social-media feed sanity (Gauthier et al. 2026), digital commons, housing/third places, and future stewardship.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/long-society-2-0.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/long-society-2-0.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans (The Long Take) — Honestly Auditing Modern Society">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans (The Long Take) — Honestly Auditing Modern Society">
+<meta name="twitter:description" content="Full seven-chapter civic-architecture dossier (v0.9 pre-audit draft · 44 reference notes): Golden Democracy (democracy floor + expertise scaling), subsidiarity without a world crown, post-partisan democratic design, accountability-plus-repair justice (Bhuller et al. 2020; Strang et al. 2013), gun-policy evidence (CDC WONDER; RAND 2024), social-media feed sanity (Gauthier et al. 2026), digital commons, housing/third places, and future stewardship.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-society-2-0.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/long-society-2-0.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <h3 class="long-heading">Chapters &amp; Sections</h3>
+    <div class="toc">
+<ul>
+<li><a href="#chapter-1-beyond-the-economic-floor-why-broken-systems-keep-overcharging-ordinary-lives">Chapter 1 · Beyond the Economic Floor: Why Broken Systems Keep Overcharging Ordinary Lives</a></li>
+<li><a href="#chapter-2-government-without-the-crown-golden-democracy-subsidiarity-sortition-and-planetary-scope">Chapter 2 · Government Without the Crown: Golden Democracy, Subsidiarity, Sortition, and Planetary Scope</a><ul>
+<li><a href="#21-law-1-match-jurisdiction-to-consequence-from-sidewalks-to-earth-scale">2.1 Law 1: Match Jurisdiction to Consequence (From Sidewalks to Earth Scale)</a></li>
+<li><a href="#22-golden-democracy-democracy-as-floor-expertise-as-scaling">2.2 Golden Democracy: Democracy as Floor, Expertise as Scaling</a></li>
+<li><a href="#23-breaking-partisan-rot-without-selling-magic-bullets">2.3 Breaking Partisan Rot Without Selling Magic Bullets</a></li>
+<li><a href="#24-law-3-an-emergency-is-a-loan-of-power-never-a-crown">2.4 Law 3: An Emergency Is a Loan of Power, Never a Crown</a></li>
+</ul>
+</li>
+<li><a href="#chapter-3-rights-you-can-actually-use-on-tuesday-killing-administrative-burden">Chapter 3 · Rights You Can Actually Use on Tuesday: Killing Administrative Burden</a><ul>
+<li><a href="#31-policymaking-by-stealth-three-taxes-on-ordinary-sanity">3.1 Policymaking by Stealth: Three Taxes on Ordinary Sanity</a></li>
+<li><a href="#32-flipping-the-default-the-institution-absorbs-the-friction">3.2 Flipping the Default: The Institution Absorbs the Friction</a></li>
+<li><a href="#33-no-black-box-algorithmic-denials">3.3 No Black-Box Algorithmic Denials</a></li>
+</ul>
+</li>
+<li><a href="#chapter-4-justice-20-sober-firepower-management-repair-without-revenge-theater">Chapter 4 · Justice 2.0 &amp; Sober Firepower Management: Repair Without Revenge Theater</a><ul>
+<li><a href="#41-courts-that-dont-run-on-retainers">4.1 Courts That Don&rsquo;t Run on Retainers</a></li>
+<li><a href="#42-repair-over-revenge-theater-with-empirical-honesty">4.2 Repair Over Revenge Theater — With Empirical Honesty</a></li>
+<li><a href="#43-actual-gun-management-as-a-society">4.3 Actual Gun Management as a Society</a></li>
+</ul>
+</li>
+<li><a href="#chapter-5-information-commons-20-a-library-with-an-exit-not-a-casino-host">Chapter 5 · Information Commons 2.0: A Library With an Exit, Not a Casino Host</a><ul>
+<li><a href="#51-attention-is-life-not-surplus-ore">5.1 Attention Is Life, Not Surplus Ore</a></li>
+<li><a href="#52-what-field-experiments-actually-prove-and-dont">5.2 What Field Experiments Actually Prove — and Don&rsquo;t</a></li>
+<li><a href="#53-neutral-feature-rights-constitutional-honesty-and-stupid-manga-memes">5.3 Neutral Feature Rights, Constitutional Honesty, and Stupid Manga Memes</a></li>
+<li><a href="#54-youth-safeguards-default-privacy-and-minimal-verification">5.4 Youth Safeguards, Default Privacy, and Minimal Verification</a></li>
+<li><a href="#55-protected-digital-commons-civic-vouchers-and-open-science">5.5 Protected Digital Commons, Civic Vouchers, and Open Science</a></li>
+</ul>
+</li>
+<li><a href="#chapter-6-cities-polycentric-commons-and-education-20-rooms-worth-growing-up-inside">Chapter 6 · Cities, Polycentric Commons, and Education 2.0: Rooms Worth Growing Up Inside</a><ul>
+<li><a href="#61-human-scale-neighborhoods-and-the-12-to-82-mobility-test">6.1 Human-Scale Neighborhoods and the 12-to-82 Mobility Test</a></li>
+<li><a href="#62-polycentric-commons-elinor-ostroms-playbook">6.2 Polycentric Commons: Elinor Ostrom&rsquo;s Playbook</a></li>
+<li><a href="#63-education-for-agency-not-factory-compliance">6.3 Education for Agency, Not Factory Compliance</a></li>
+</ul>
+</li>
+<li><a href="#chapter-7-seats-for-people-who-havent-been-born-yet-and-honest-limits-of-the-blueprint">Chapter 7 · Seats for People Who Haven&rsquo;t Been Born Yet — and Honest Limits of the Blueprint</a><ul>
+<li><a href="#71-waless-prototype-and-what-audit-wales-taught-us">7.1 Wales&rsquo;s Prototype — and What Audit Wales Taught Us</a></li>
+<li><a href="#72-the-society-20-architecture-at-a-glance">7.2 The Society 2.0 Architecture at a Glance</a></li>
+<li><a href="#73-grown-up-institutional-craftsmanship">7.3 Grown-Up Institutional Craftsmanship</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (14)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="long-active">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip tier2">
+  <div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>~6,834 words (~30 min) &middot; 44 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="06-society-2-0.html">&larr; T1 Quick Take</a><span class="tier-chip t2 here" aria-current="page">T2 &middot; Here</span><a class="tier-chip t3" href="e20-tribalism-funny-hat.html">T3 Paper &rarr;</a></div>
+</div>
+    <h1>Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</h1>
+    <h2 class="article-subtitle">Golden Democracy, Jurisdictional Subsidiarity Without a Crown, Accountability With Repair, Social-Media Feed Sanity, and Future-Generations Stewardship</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer t2">
+      <summary>In This Long Take (Chapters &amp; Sections)</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#chapter-1-beyond-the-economic-floor-why-broken-systems-keep-overcharging-ordinary-lives">Chapter 1 · Beyond the Economic Floor: Why Broken Systems Keep Overcharging Ordinary Lives</a></li>
+<li><a href="#chapter-2-government-without-the-crown-golden-democracy-subsidiarity-sortition-and-planetary-scope">Chapter 2 · Government Without the Crown: Golden Democracy, Subsidiarity, Sortition, and Planetary Scope</a><ul>
+<li><a href="#21-law-1-match-jurisdiction-to-consequence-from-sidewalks-to-earth-scale">2.1 Law 1: Match Jurisdiction to Consequence (From Sidewalks to Earth Scale)</a></li>
+<li><a href="#22-golden-democracy-democracy-as-floor-expertise-as-scaling">2.2 Golden Democracy: Democracy as Floor, Expertise as Scaling</a></li>
+<li><a href="#23-breaking-partisan-rot-without-selling-magic-bullets">2.3 Breaking Partisan Rot Without Selling Magic Bullets</a></li>
+<li><a href="#24-law-3-an-emergency-is-a-loan-of-power-never-a-crown">2.4 Law 3: An Emergency Is a Loan of Power, Never a Crown</a></li>
+</ul>
+</li>
+<li><a href="#chapter-3-rights-you-can-actually-use-on-tuesday-killing-administrative-burden">Chapter 3 · Rights You Can Actually Use on Tuesday: Killing Administrative Burden</a><ul>
+<li><a href="#31-policymaking-by-stealth-three-taxes-on-ordinary-sanity">3.1 Policymaking by Stealth: Three Taxes on Ordinary Sanity</a></li>
+<li><a href="#32-flipping-the-default-the-institution-absorbs-the-friction">3.2 Flipping the Default: The Institution Absorbs the Friction</a></li>
+<li><a href="#33-no-black-box-algorithmic-denials">3.3 No Black-Box Algorithmic Denials</a></li>
+</ul>
+</li>
+<li><a href="#chapter-4-justice-20-sober-firepower-management-repair-without-revenge-theater">Chapter 4 · Justice 2.0 &amp; Sober Firepower Management: Repair Without Revenge Theater</a><ul>
+<li><a href="#41-courts-that-dont-run-on-retainers">4.1 Courts That Don&rsquo;t Run on Retainers</a></li>
+<li><a href="#42-repair-over-revenge-theater-with-empirical-honesty">4.2 Repair Over Revenge Theater — With Empirical Honesty</a></li>
+<li><a href="#43-actual-gun-management-as-a-society">4.3 Actual Gun Management as a Society</a></li>
+</ul>
+</li>
+<li><a href="#chapter-5-information-commons-20-a-library-with-an-exit-not-a-casino-host">Chapter 5 · Information Commons 2.0: A Library With an Exit, Not a Casino Host</a><ul>
+<li><a href="#51-attention-is-life-not-surplus-ore">5.1 Attention Is Life, Not Surplus Ore</a></li>
+<li><a href="#52-what-field-experiments-actually-prove-and-dont">5.2 What Field Experiments Actually Prove — and Don&rsquo;t</a></li>
+<li><a href="#53-neutral-feature-rights-constitutional-honesty-and-stupid-manga-memes">5.3 Neutral Feature Rights, Constitutional Honesty, and Stupid Manga Memes</a></li>
+<li><a href="#54-youth-safeguards-default-privacy-and-minimal-verification">5.4 Youth Safeguards, Default Privacy, and Minimal Verification</a></li>
+<li><a href="#55-protected-digital-commons-civic-vouchers-and-open-science">5.5 Protected Digital Commons, Civic Vouchers, and Open Science</a></li>
+</ul>
+</li>
+<li><a href="#chapter-6-cities-polycentric-commons-and-education-20-rooms-worth-growing-up-inside">Chapter 6 · Cities, Polycentric Commons, and Education 2.0: Rooms Worth Growing Up Inside</a><ul>
+<li><a href="#61-human-scale-neighborhoods-and-the-12-to-82-mobility-test">6.1 Human-Scale Neighborhoods and the 12-to-82 Mobility Test</a></li>
+<li><a href="#62-polycentric-commons-elinor-ostroms-playbook">6.2 Polycentric Commons: Elinor Ostrom&rsquo;s Playbook</a></li>
+<li><a href="#63-education-for-agency-not-factory-compliance">6.3 Education for Agency, Not Factory Compliance</a></li>
+</ul>
+</li>
+<li><a href="#chapter-7-seats-for-people-who-havent-been-born-yet-and-honest-limits-of-the-blueprint">Chapter 7 · Seats for People Who Haven&rsquo;t Been Born Yet — and Honest Limits of the Blueprint</a><ul>
+<li><a href="#71-waless-prototype-and-what-audit-wales-taught-us">7.1 Wales&rsquo;s Prototype — and What Audit Wales Taught Us</a></li>
+<li><a href="#72-the-society-20-architecture-at-a-glance">7.2 The Society 2.0 Architecture at a Glance</a></li>
+<li><a href="#73-grown-up-institutional-craftsmanship">7.3 Grown-Up Institutional Craftsmanship</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (14) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="long-active">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+  <details class="hdr-drawer meta-drawer t2">
+    <summary>What This Is &amp; Offline Downloads (EPUB / PDF)</summary>
+    <div class="drawer-body">
+      <p><strong>What this is:</strong> A seven-chapter Tier 2 pre-audit dossier (<code>v0.9</code> · 44 reference notes) expanding <a href="06-society-2-0.html"><em>Society 2.0</em></a> and bridging straight to the Tier 3 working papers <a href="e20-tribalism-funny-hat.html"><em>Tribalism in a Funny Hat</em></a> and <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity &amp; Context-Gating Governance</em></a>.</p>
+      <div class="dl-actions">
+        <a class="btn-inline" href="06-society-2-0.html">&larr; Tier 1 (Society 2.0)</a>
+      <a class="lt-btn" href="e20-tribalism-funny-hat.html">Verify in Tier 3: Tribalism in a Funny Hat (POLITICS-TRIBALISM) &rarr;</a>
+    <a class="lt-btn" href="downloads/society-2-0-dossier.epub">Download EPUB (177 KB)</a>
+    <a class="lt-btn" href="downloads/society-2-0-dossier.pdf">Download 6&times;9 PDF (631 KB &middot; 46 pp.)</a>
+        <a class="btn-inline" href="downloads.html">All Offline Editions</a>
+      </div>
+    </div>
+  </details>
+</div>
+    <blockquote>
+<p><strong>Scope Note (v0.9 · Pre-Audit Working Draft):</strong> This Long Take pairs empirical synthesis with normative institutional blueprints across governance, bureaucracy, justice, firepower, digital commons, cities, education, and long-term stewardship—separating documented findings from explicitly unvalidated policy proposals. Mixed evidence, context limits, and active constitutional debates are labeled directly inline.</p>
+</blockquote>
+<hr />
+<h1 id="chapter-1-beyond-the-economic-floor-why-broken-systems-keep-overcharging-ordinary-lives">Chapter 1 · Beyond the Economic Floor: Why Broken Systems Keep Overcharging Ordinary Lives</h1>
+<p>Start with a blunt diagnosis: <strong>a huge share of modern institutional life is bullshit.</strong></p>
+<p>Fence that claim right away so nobody confuses candor with nihilism. Calling modern society&rsquo;s institutional deal bullshit does <strong>not</strong> mean nothing works or civilization should be torched. Antibiotics, libraries, water grids, music, ramen, honest mechanics, exhausted nurses, stubborn teachers, and parents stretching thin paychecks are all real every Tuesday.</p>
+<p>That is half the ache. <strong>Look closely at almost any functional corner of daily life and you watch decent, tired people patching broken machinery with their own bodies</strong>—nurses absorbing short-staffed shifts, teachers buying supplies out of pocket, parents burning sleep across three agencies that won&rsquo;t share records. When ordinary survival requires quiet heroism, the machinery is outsourcing collapse onto whoever can least afford it. Calling bullshit is reality contact: <strong>the system&rsquo;s stated justification no longer matches the actual bill charged to the average agent</strong>—in money, sleep, attention, dignity, privacy, bandwidth, and trust.</p>
+<p>In <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a> (<a href="long-lets-cut-the-crap.html">Long Take</a>), we mapped the economic fix: compress the true required cost of existence, bolt down a <strong>socialist floor</strong>, and reward effort, craft, and risk above it under an honest <strong>capitalist ceiling</strong>.</p>
+<p>Now step past the trap that swallows half of all reformers: assuming fixing the economy makes civilization run itself. It won&rsquo;t. You can have a spotless basic income and healthcare budget and still get trapped in a Kafkaesque DMV portal, a two-party clown car where every election feels like picking which knee gets hit with a pipe, civil courts gated by $500/hour retainers, algorithmic outrage casinos hijacking your brain at 1:30 a.m., suburbs built strictly for F-250s, and legislatures mortgaging the next fifty years for a ribbon-cutting photo before November.</p>
+<p>Fatalism answers that rot with <em>&ldquo;life isn&rsquo;t fair; humans are tribal; stop expecting utopia.&rdquo;</em> In <em>A Theory of Justice</em> (1971), <strong>John Rawls</strong> drew the bright line: natural endowments and birth luck are simply natural facts, neither just nor unjust—<em>&ldquo;what is just and unjust is the way that institutions deal with these facts.&rdquo;</em><sup id="fnref:rawls-1971"><a class="footnote-ref" href="#fn:rawls-1971">1</a></sup> Nobody calls gravity unfair and stops bolting guardrails onto bridges. And as <strong>Amartya Sen</strong> argued in <em>The Idea of Justice</em> (2009), we never need unanimous utopia before removing <strong>manifest, remediable injustices</strong> right now.<sup id="fnref:sen-2009"><a class="footnote-ref" href="#fn:sen-2009">2</a></sup></p>
+<p><strong>Society 2.0</strong> lays out my non-economic blueprints around the <a href="01-the-everything-heuristic.html"><strong>Everything Heuristic</strong></a> yardstick: <em>Does this expand human agency, truth contact, and the ability to say no to arbitrary power?</em> None of it assumes saints. Most pieces exist in the wild—just assembled coherently, paired with real failure modes, and separated cleanly between documented baselines and unvalidated proposals.</p>
+<hr />
+<h1 id="chapter-2-government-without-the-crown-golden-democracy-subsidiarity-sortition-and-planetary-scope">Chapter 2 · Government Without the Crown: Golden Democracy, Subsidiarity, Sortition, and Planetary Scope</h1>
+<p>Government is neither a sacred crown nor a cartoon villain. <strong>Government is consensus scaling under constraint.</strong></p>
+<p>One person in a kitchen chooses locally. Ten million people sharing a watershed, grid, atmosphere, currency, and court docket have colliding choices that require legitimate collective routing—turning conflict into inspectable process instead of domination or violence. At scale, <em>consensus</em> never means unanimity; it means <strong>disagreement has legitimate channels</strong>: speaking, contesting evidence, proposing alternatives, appealing abuses, firing bad leaders peacefully, and keeping core rights intact when outvoted. Every person gets dignity; not every factual claim gets equal weight.</p>
+<h2 id="21-law-1-match-jurisdiction-to-consequence-from-sidewalks-to-earth-scale">2.1 Law 1: Match Jurisdiction to Consequence (From Sidewalks to Earth Scale)</h2>
+<p>Start with a flooded river valley. Downstream families have three feet of water in their basements and want a say over the upstream town that just paved its last wet meadow for a strip mall. The upstream town replies, <em>&ldquo;Buzz off—we elected our own council to zone our own land.&rdquo;</em> Both sides have a point; municipal borders didn&rsquo;t keep the river inside them.</p>
+<p><strong>John Dewey</strong> nailed this in <em>The Public and Its Problems</em> (1927): a real &ldquo;public&rdquo; forms whenever one group&rsquo;s actions spill serious indirect consequences onto outsiders who weren&rsquo;t in the room.<sup id="fnref:dewey"><a class="footnote-ref" href="#fn:dewey">3</a></sup> That gives us <strong>Law 1 — Subsidiarity With Teeth</strong>:</p>
+<ul>
+<li><strong>Push authority down to the smallest local scale able to handle the consequences.</strong> Neighbors know which crosswalk kills people and which clinic closes too early.</li>
+<li><strong>Move authority up <em>only</em> where consequences cross borders.</strong> Watersheds, carbon, pandemics, monopolies, tax arbitrage, nuclear risk, and civil-rights floors require regional, national, or planetary coordination so rich enclaves cannot dump pollution and housing costs downstream.</li>
+<li><strong>Assign one named office with a real budget wherever jurisdictions overlap</strong>, ending bureaucratic pinball when a citizen&rsquo;s roof leaks.</li>
+</ul>
+<p>Follow that scope-routing rule cleanly to the top: <strong>humanity eventually needs a legitimate planetary coordination layer.</strong> Gate that phrase immediately. It does <strong>not</strong> mean one world empire, dictator, culture, ideology, or surveillance state micromanaging sidewalks. Centralized planetary tyranny would be catastrophic precisely because its blast radius is Earth—zero exit, zero refuge. <strong>No crown for Earth. Especially Earth.</strong></p>
+<p>Yet nations interact, and planetary externalities carry no passports. Carbon, pathogens, ocean collapse, nuclear deterrence failures, tax havens, and frontier AI or biotech risks operate at Earth scale. Capital already runs a planetary layer. Without a rights-constrained, democratically accountable planetary coordination layer handling global externalities and anti-atrocity floors—while cities, regions, and nations govern local and cultural life—we don&rsquo;t escape global governance; we just surrender it to capital, luck, and great-power brinkmanship. And luck is not a government. (As for space constitutions: <strong>clean the room before declaring Mars federalism.</strong>)</p>
+<h2 id="22-golden-democracy-democracy-as-floor-expertise-as-scaling">2.2 Golden Democracy: Democracy as Floor, Expertise as Scaling</h2>
+<p>Once authority sits at the right scale, two mirror-image traps wait: <strong>populist anti-expertise collapse</strong> and <strong>unaccountable technocratic capture</strong>. The antidote is <strong>Golden Democracy</strong>: <strong>democracy is the floor; expertise is the scaling method; rights protect agents from both.</strong></p>
+<ul>
+<li><strong>Democracy authorizes power and sets values.</strong> Everyone affected deserves input—votes, open data, contestation, peaceful removal—not because every voter mastered metallurgy and epidemiology, but because every voter lives inside the consequences.</li>
+<li><strong>Expertise scales technical execution under public oversight.</strong> <strong>The public should not vote on whether a suspension bridge&rsquo;s cables are structurally sound. The public <em>should</em> decide which bridges matter, who benefits, who pays, and who gets fired when maintenance money vanishes.</strong></li>
+<li><strong>Expertise is never sovereignty.</strong> Experts carry biases, guilds lag reality, corporate cash captures panels, and politicians launder political choices behind <em>&ldquo;the experts said so.&rdquo;</em> Expert bodies require open data, published dissents, conflict-of-interest walls, plain-English explanations, and democratic accountability.</li>
+</ul>
+<h2 id="23-breaking-partisan-rot-without-selling-magic-bullets">2.3 Breaking Partisan Rot Without Selling Magic Bullets</h2>
+<p>The hardest empirical drag on Golden Democracy is partisan sectarianism—politics mutating into team warfare. In our Tier 3 paper <a href="e20-tribalism-funny-hat.html"><em>Tribalism in a Funny Hat</em></a>, we audit the political-psychology corpus directly.</p>
+<p>U.S. <strong>affective polarization</strong>—ordinary partisans disliking, distrusting, and avoiding rivals across workplaces and families—has climbed steeply (Iyengar et al., 2019), amplified by <strong>social sorting</strong> as religious, geographic, racial, and cultural identities align onto a single two-party mega-identity (Mason, 2018).<sup id="fnref:iyengar-2019"><a class="footnote-ref" href="#fn:iyengar-2019">4</a></sup><sup id="fnref:mason-2018"><a class="footnote-ref" href="#fn:mason-2018">5</a></sup> Yet three empirical guardrails—aligned strictly with Tier 3—rule out naive fixes:</p>
+<ol>
+<li><strong>Substantive value disagreement is real.</strong> Experiments independently randomizing party cues and policy stances show policy conflict and partisan identity interact <strong>reciprocally</strong> (Orr &amp; Huber, 2020; Dias &amp; Lelkes, 2022).<sup id="fnref:orr-huber-2020"><a class="footnote-ref" href="#fn:orr-huber-2020">6</a></sup><sup id="fnref:dias-lelkes-2022"><a class="footnote-ref" href="#fn:dias-lelkes-2022">7</a></sup> Under <strong>John Rawls&rsquo;s</strong> (1993) <strong>fact of reasonable pluralism</strong>, free citizens will always contest fiscal trade-offs, risk tolerance, and local autonomy.<sup id="fnref:rawls-1993"><a class="footnote-ref" href="#fn:rawls-1993">8</a></sup> Reform targets <strong>identity-protective loyalty</strong> (rationalizing co-partisan abuse), not principled disagreement.</li>
+<li><strong>Reject homogenized &ldquo;one-tribe&rdquo; unity.</strong> <strong>John Dovidio, Samuel Gaertner, and Tamar Saguy</strong> (2009) showed that majorities favor homogenized one-group harmony (leaving disparities untouched), whereas minorities favor <strong>dual identity</strong>—preserving subgroup voice inside shared civic rules.<sup id="fnref:dovidio-2009"><a class="footnote-ref" href="#fn:dovidio-2009">9</a></sup> Mass democracy scales via dual-identity constitutional attachment backed by minority-rights floors, impartial courts, and structured <strong>exit and voice channels</strong> (Albert Hirschman, 1970).<sup id="fnref:hirschman-1970"><a class="footnote-ref" href="#fn:hirschman-1970">10</a></sup></li>
+<li><strong>Warmer feelings don&rsquo;t automatically protect democratic norms, and no single rule is a magic wand.</strong> Across 12 OECD democracies over four decades, <strong>Levi Boxell, Matthew Gentzkow, and Jesse Shapiro</strong> (2024) found six countries rose and six <em>fell</em> (including Germany), breaking monocausal explanations.<sup id="fnref:boxell-2024"><a class="footnote-ref" href="#fn:boxell-2024">11</a></sup> <strong>Noam Gidron, James Adams, and Will Horne</strong> (2020) linked proportional representation (PR) to lower mainstream hostility alongside easier entry for radical parties, while <strong>Andres Reiljan</strong> (2020) documented bloc polarization across Europe.<sup id="fnref:gidron-2020"><a class="footnote-ref" href="#fn:gidron-2020">12</a></sup><sup id="fnref:reiljan-2020"><a class="footnote-ref" href="#fn:reiljan-2020">13</a></sup> Crucially, <strong>David Broockman, Joshua Kalla, and Sean Westwood</strong> (2023—author correction preserving the overall conclusion) and <strong>Jan Voelkel et al.</strong> (2024, testing 25 treatments across 32,059 participants) showed reducing partisan dislike is empirically distinct from strengthening democratic norms (in Voelkel et al., 23 treatments cut animosity, only 6 cut undemocratic attitudes, and 4 backfired).<sup id="fnref:broockman-2023"><a class="footnote-ref" href="#fn:broockman-2023">14</a></sup><sup id="fnref:voelkel-2024"><a class="footnote-ref" href="#fn:voelkel-2024">15</a></sup> Standalone open primaries likewise showed little systematic effect on U.S. legislator extremism (Eric McGhee et al., 2014).<sup id="fnref:mcghee-2014"><a class="footnote-ref" href="#fn:mcghee-2014">16</a></sup></li>
+</ol>
+<p>That modesty anchors <strong>Law 2 — Pair Accountable Legislatures With PR/RCV and Permanent Citizens&rsquo; Assemblies (Sortition)</strong>:
+* <strong>Keep fireable legislatures and programmatic parties</strong> while shifting from binary zero-sum traps toward PR or ranked-choice voting where local rules fit, evaluated across Tier 3&rsquo;s four criteria (animosity, norm accountability, minority voice, gaming risk).
+* <strong>Add permanent, randomly selected Citizens&rsquo; Assemblies.</strong> In <em>Innovative Citizen Participation and New Democratic Institutions</em> (2020), the <strong>OECD</strong> documented hundreds of deliberative assemblies—most famously <strong>Ireland&rsquo;s Citizens&rsquo; Assembly</strong> (2016–2018), where randomly drafted, demographically balanced citizens (<strong>paid for time, travel, and childcare</strong> so working people weren&rsquo;t excluded) cross-examined experts away from party whips and cameras, crafting constitutional proposals (marriage equality, abortion reform) that led to national referenda.<sup id="fnref:oecd-2020"><a class="footnote-ref" href="#fn:oecd-2020">17</a></sup> In the U.S., the <em>America in One Room</em> field experiment (<strong>Fishkin, Siu, Diamond, and Bradburn</strong>, 2021) reported substantial reductions in policy extremity and affective hostility versus controls.<sup id="fnref:fishkin-2021"><a class="footnote-ref" href="#fn:fishkin-2021">18</a></sup></p>
+<p>Give assemblies agenda-setting teeth: force recorded legislative votes on proposals and written explanations for rejections so lobbyists can&rsquo;t pre-buy a room before Tuesday&rsquo;s draft. Keep the limits plain: assemblies cost money, face recruitment bias and post-event decay, and reinforce—never replace—courts, rights floors, and elections.</p>
+<h2 id="24-law-3-an-emergency-is-a-loan-of-power-never-a-crown">2.4 Law 3: An Emergency Is a Loan of Power, Never a Crown</h2>
+<p>When a dam cracks at 2:00 a.m., you cannot convene an assembly first. Install the brakes <em>before</em> anyone panics: (1) <strong>automatic short sunset</strong> on every emergency power; (2) <strong>independent renewal</strong> (never renewed unilaterally by the executive holding it); (3) <strong>protected public criticism and judicial review</strong> throughout; and (4) <strong>mandatory post-mortem audit plus compensation</strong> for citizens or small businesses absorbing mandatory public-safety hits. An executive who renews their own &ldquo;temporary emergency&rdquo; indefinitely isn&rsquo;t running a republic; they found a cheat code for monarchy.</p>
+<hr />
+<h1 id="chapter-3-rights-you-can-actually-use-on-tuesday-killing-administrative-burden">Chapter 3 · Rights You Can Actually Use on Tuesday: Killing Administrative Burden</h1>
+<p>A right in calligraphy on parchment fills two square inches. What matters is <strong>how much space it occupies on a tired Tuesday afternoon</strong>—not getting lost in a fluorescent waiting room at 3:40 p.m. because an agency portal timed out or a letter went to an old apartment.</p>
+<h2 id="31-policymaking-by-stealth-three-taxes-on-ordinary-sanity">3.1 Policymaking by Stealth: Three Taxes on Ordinary Sanity</h2>
+<p>In <em>Administrative Burden: Policymaking by Other Means</em> (2018), <strong>Pamela Herd and Donald Moynihan</strong> showed what anyone who has appealed an insurance denial already knows: <strong>bureaucratic friction is rarely accidental incompetence; it is policymaking by stealth.</strong><sup id="fnref:herd-moynihan"><a class="footnote-ref" href="#fn:herd-moynihan">19</a></sup> Officials who can&rsquo;t openly slash popular lifelines quietly bolt on recertification traps, notarized forms, and broken phone trees until eligible residents quit from exhaustion.</p>
+<p>Herd and Moynihan identify three regressive bandwidth taxes:<sup id="fnref2:herd-moynihan"><a class="footnote-ref" href="#fn:herd-moynihan">19</a></sup>
+1. <strong>Learning costs:</strong> Hunting through 90 pages of legalese to discover a right or deadline exists.
+2. <strong>Compliance costs:</strong> Chasing forms across disconnected offices, burning unpaid shifts on hold, or paying middlemen to decode portals.
+3. <strong>Psychological costs:</strong> The humiliation, suspicion, and dread baked into proving repeatedly you deserve not to lose a lifeline.</p>
+<h2 id="32-flipping-the-default-the-institution-absorbs-the-friction">3.2 Flipping the Default: The Institution Absorbs the Friction</h2>
+<p>Society 2.0 flips the state&rsquo;s master default: <strong>the institution absorbs the friction, not the human being.</strong></p>
+<ul>
+<li><strong>Pre-populated taxes and automatic enrollment:</strong> The IRS already holds your W-2s and 1099s; making millions pay Intuit $120 a year to guess a number the government already knows is pure unproductive extraction. Default to free, pre-populated tax filing and auto-enrollment into baseline supports whenever verified records already establish eligibility.</li>
+<li><strong>Agency burden of proof before cutoff:</strong> Never sever healthcare, housing, or baseline aid silently over a missing upload. Agencies must cross-check databases, use multi-channel outreach, and document substantive ineligibility before cutting anyone off.</li>
+<li><strong>Eighth-grade plain-English notices with binding deadlines:</strong> Page one states <em>what happened, why, which exact facts applied, and how to contest in two clicks or one call.</em> Missed agency appeal deadlines tilt continuity toward the citizen.</li>
+<li><strong>Continuity first, accounting later:</strong> When two offices fight over which budget covers a clinic slot or check, advance continuity first and settle agency ledgers behind closed doors.</li>
+</ul>
+<h2 id="33-no-black-box-algorithmic-denials">3.3 No Black-Box Algorithmic Denials</h2>
+<p>Automation gives administrative burden a sleek mask: <em>&ldquo;Sorry, the algorithm flagged you.&rdquo;</em></p>
+<p>In a landmark 2019 <strong><em>Science</em></strong> study, <strong>Ziad Obermeyer, Brian Powers, Christine Vogeli, and Sendhil Mullainathan</strong> audited a widely used commercial healthcare risk algorithm serving millions of U.S. patients.<sup id="fnref:obermeyer-2019"><a class="footnote-ref" href="#fn:obermeyer-2019">20</a></sup> Although the model excluded race directly, it predicted <strong>healthcare spending</strong> as a proxy for <strong>medical need</strong>; because unequal access meant Black patients generated lower spending at the same illness severity, the model systematically under-scored sicker Black patients for extra care.<sup id="fnref2:obermeyer-2019"><a class="footnote-ref" href="#fn:obermeyer-2019">20</a></sup></p>
+<p>Grounded in <strong>Obermeyer et al. (2019)</strong> and the <strong>NIST AI Risk Management Framework (AI RMF 1.0, 2023)</strong>,<sup id="fnref:nist"><a class="footnote-ref" href="#fn:nist">21</a></sup> Society 2.0 enforces three rules on public agencies and licensed essentials (housing, benefits, healthcare triage, parole): <strong>zero proprietary black-box vetoes</strong>, <strong>plain-English reason codes with fast data-error correction</strong>, and <strong>a live human reviewer with real override authority</strong>—not a scripted clerk rubber-stamping automated rejections.</p>
+<hr />
+<h1 id="chapter-4-justice-20-sober-firepower-management-repair-without-revenge-theater">Chapter 4 · Justice 2.0 &amp; Sober Firepower Management: Repair Without Revenge Theater</h1>
+<p>Two loud, broken arenas—<strong>justice</strong> and <strong>firepower</strong>—suffer from the same pathology: culture-war theater drowning out sober, agency-preserving engineering.</p>
+<h2 id="41-courts-that-dont-run-on-retainers">4.1 Courts That Don&rsquo;t Run on Retainers</h2>
+<p>In civil, housing, debt, and family courts, &ldquo;equal justice under law&rdquo; routinely operates as a pay-to-play auction. In its 2022 <strong><em>Justice Gap</em></strong> report, the <strong>Legal Services Corporation (LSC)</strong> documented that <strong>low-income Americans receive no or insufficient legal help for 92% of their substantial civil legal problems</strong>, with <strong>74%</strong> of low-income households facing at least one civil legal issue in a single year.<sup id="fnref:lsc-2022"><a class="footnote-ref" href="#fn:lsc-2022">22</a></sup></p>
+<p>When one side wires $400–$600/hour to a law firm while the other works full-time and reads local civil rules at 1:30 a.m., the retained side wins through <strong>weaponized delay</strong>—boilerplate motions, serial continuances, and nine-month slow-rolls until the unrepresented party runs out of money, unpaid leave, or sanity. The courtroom turns into a war of attrition won by deeper pockets.</p>
+<p>Society 2.0 redesigns civil and family justice around <strong>speed, symmetry, and evidence</strong>:
+* <strong>Civil Gideon / Asymmetric-Representation Triggers:</strong> In high-stakes eviction, custody, domestic safety, or disability disputes, if one party retains counsel, the state funds competent counsel (or structured neutral navigation) for the other—or routes threshold cases into simplified, <strong>inquisitorial, evidence-first dockets</strong> where judges actively gather core objective records instead of rewarding procedural ambushes.
+* <strong>Early objective disclosure and stall sanctions:</strong> Standardized core-record exchange within days, backed by automatic fee-shifting or sanctions for documented bad-faith stonewalling.
+* <strong>Fast-track triage for roofs and kids:</strong> A &ldquo;remedy&rdquo; arriving nine months late—after an eviction or a missed season with your child—is a post-mortem, not justice.</p>
+<h2 id="42-repair-over-revenge-theater-with-empirical-honesty">4.2 Repair Over Revenge Theater — With Empirical Honesty</h2>
+<p>For criminal harm, hold one core axiom: <strong>justice is repair scaled beyond the individual. Accountability without damnation. Mercy without bullshit.</strong></p>
+<p>Revenge asks how to make offenders suffer. Justice asks: <em>What was damaged? Who was hurt? Who must be protected right now? What can be repaired? What must change so this is less likely to happen again?</em> Both guardrails hold simultaneously: <strong>mercy is never a loophole for repeated physical danger; protection is never a license for gratuitous cruelty.</strong> Reserve cages strictly for genuine ongoing threats to physical safety—never for poverty, unpaid fees, untreated addiction, or psychiatric crisis.</p>
+<p>Keep the empirical record on <strong>Norway</strong> and <strong>restorative justice</strong> strictly honest—zero fairy tales:</p>
+<ol>
+<li><strong>Norway&rsquo;s evidence and cross-national caveats:</strong> Social media repeats a myth that Norway achieved near-zero recidivism. First, <strong>Seena Fazel and Achim Wolf</strong> (2015, <em>PLoS ONE</em>) showed that <strong>official national recidivism rates are invalid for direct cross-country comparison</strong> because countries track differing endpoints (re-arrest vs. reconviction vs. reimprisonment), follow-up windows, and offense mixes.<sup id="fnref:fazel-wolf-2015"><a class="footnote-ref" href="#fn:fazel-wolf-2015">23</a></sup> Norway does <em>not</em> have zero recidivism, and it sits atop universal healthcare and housing floors.</li>
+</ol>
+<p><strong>Yet</strong> isolating causal effects <em>inside</em> Norway yields a striking finding. Using full population records and a <strong>quasi-random judge-assignment design</strong>, <strong>Manudeep Bhuller, Gordon B. Dahl, Katrine V. Løken, and Magne Mogstad</strong> (2020, <em>Journal of Political Economy</em>) found Norway&rsquo;s rehabilitation-focused incarceration <strong>reduced five-year reoffending probability by roughly 29 percentage points</strong>—driven almost entirely by previously <strong>unemployed</strong> defendants who gained job training, education, and reintegration support—whereas for <strong>previously employed</strong> defendants, prison did <em>not</em> lower already-low reoffending and caused <strong>lasting employment and earnings damage.</strong><sup id="fnref:bhuller-2020"><a class="footnote-ref" href="#fn:bhuller-2020">24</a></sup> Lesson: rehabilitation and vocational reintegration measurably work; caging stable, low-risk people destroys lives for zero safety gain.
+2. <strong>Restorative justice conferencing (modest gains, strict consent):</strong> Pooling <strong>10 randomized controlled trials</strong> where both victims and offenders consented prior to assignment, <strong>Heather Strang, Lawrence W. Sherman, Evan Mayo-Wilson, Daniel Woods, and Barak Ariel</strong> (2013, <em>Campbell Systematic Reviews</em>) found face-to-face <strong>Restorative Justice Conferencing (RJC)</strong> produced a <strong>modest, statistically reliable drop in repeat offending frequency</strong> alongside strong UK cost-effectiveness, <strong>higher victim satisfaction, more sincere apologies, less desire for revenge, and lower post-traumatic stress symptoms.</strong><sup id="fnref:strang-2013"><a class="footnote-ref" href="#fn:strang-2013">25</a></sup> Guardrail: RJC demands <strong>genuine voluntary consent and safety</strong>—never coerce survivors of domestic violence or active intimidation into mediation. Judge justice systems by repair, addiction recovery, and safety—never private-prison occupancy KPIs.</p>
+<h2 id="43-actual-gun-management-as-a-society">4.3 Actual Gun Management as a Society</h2>
+<p>Apply the same sober lens to <strong>firearms</strong>: <strong>guns are firepower. Firepower is capacity. Capacity is not permission.</strong></p>
+<p>Guns project lethal force across distance in a split second. That does <strong>not</strong> make gun owners villains; millions have grounded reasons—rural livestock/predator defense, forty-minute sheriff response times, hunting, sport, self-defense. Those real contexts never erase physics: a gun can end agency irreversibly in one second of despair, domestic fury, intoxication, or child curiosity. Society manages every other high-consequence tool (cars, planes, medicine, cranes); both <strong>gun fetishization</strong> and <strong>confiscation fantasy</strong> are emotional discharge, not policy.</p>
+<p>Check the real denominator: in CDC WONDER 2023 mortality data (reported by Pew Research Center and Johns Hopkins Center for Gun Violence Solutions), <strong>46,728 Americans died from firearm injuries—roughly 58% (~27,300) by suicide</strong> and ~38% by homicide.<sup id="fnref:cdc-2023"><a class="footnote-ref" href="#fn:cdc-2023">26</a></sup> Match interventions to the <strong>RAND Corporation&rsquo;s <em>The Science of Gun Policy</em> (4th ed., 2024)</strong> by <strong>Rosanna Smart, Andrew R. Morral, and colleagues</strong>, which grades policies honestly by causal evidence strength:<sup id="fnref:rand-2024"><a class="footnote-ref" href="#fn:rand-2024">27</a></sup></p>
+<ul>
+<li><strong>Child Access Prevention (CAP) &amp; Safe Storage (RAND&rsquo;s top <em>supportive</em> tier):</strong> Supportive evidence that CAP/safe-storage laws cut youth self-inflicted firearm injuries (suicides and accidents) and youth firearm homicides.<sup id="fnref2:rand-2024"><a class="footnote-ref" href="#fn:rand-2024">27</a></sup> Adult freedom ends where preventable child death begins. Pair accountability with subsidized quick-access safes addressing the real quick-access vs. lockup tension.</li>
+<li><strong>Suicide Off-Ramps (<em>moderate</em> evidence for waiting periods and background checks):</strong> Alongside waiting periods and background checks,<sup id="fnref3:rand-2024"><a class="footnote-ref" href="#fn:rand-2024">27</a></sup> build <strong>non-shaming voluntary temporary transfer and trusted-storage networks</strong> (ranges, dealers, trusted friends holding firearms during acute crisis without permanent forfeiture) plus voluntary do-not-sell lists. <strong>Protect the future self from the worst moment of the present self.</strong></li>
+<li><strong>Domestic Violence Removal With Due Process (<em>moderate</em> evidence for DVRO prohibitions):</strong> Prohibiting firearm possession under Domestic Violence Restraining Orders reduces firearm and total intimate partner homicides.<sup id="fnref4:rand-2024"><a class="footnote-ref" href="#fn:rand-2024">27</a></sup> Make retrieval real—paired strictly with rapid judicial hearings, clear evidence standards, false-petition penalties, and restoration paths.</li>
+<li><strong>Boring Licensing + Community Prevention + State Restraint:</strong> Fast, affordable, non-discriminatory licensing covering handling, storage, law, and <strong>de-escalation</strong> makes responsible ownership <strong>boring</strong>—trained, locked, sober, calm. Boring means fewer people die. Pair this with credible-messenger community violence interruption and trauma care—and enforce identical use-of-force ceilings, de-escalation, body-cam transparency, and legal accountability on police and state firepower. <strong>No crown for the state either.</strong></li>
+</ul>
+<hr />
+<h1 id="chapter-5-information-commons-20-a-library-with-an-exit-not-a-casino-host">Chapter 5 · Information Commons 2.0: A Library With an Exit, Not a Casino Host</h1>
+<p>How does a democracy think if its public squares and troubleshooting archives are owned by advertising casinos whose ranking engines discovered that rage, tribal contempt, and synthetic slop hold eyeballs longest? It stops thinking and starts hallucinating.</p>
+<h2 id="51-attention-is-life-not-surplus-ore">5.1 Attention Is Life, Not Surplus Ore</h2>
+<p>Keep one anchor straight: <strong>the internet was not the mistake, and people talking online was not the mistake.</strong> The internet lets a lonely kid find language, a rare-disease patient find peers, a homeowner fix a sink at 9:30 p.m., and citizens organize faster than corrupt institutions can spin. What poisoned civic life was wiring normal human vulnerabilities—loneliness, insecurity, vanity, grief—into industrial engines monetizing <strong>compulsive continuation.</strong> <strong>Attention is life itself</strong>—the finite substrate used to parent, learn, sleep, and repair. <strong>A society cannot endlessly monetize its own nervous system without becoming sick.</strong></p>
+<p>Watch the recurring damage: <strong>context collapse</strong> mashes friends, coworkers, trolls, and advertisers into one invisible crowd; <strong>ambient comparison</strong> whispers you are failing; <strong>spectacle shaming</strong> optimizes for circulation over repair; and <strong>the feed acts as an anti-locality machine</strong>, draining energy from dishes, neighbors, and local politics into ten thousand distant outrage clips.</p>
+<p>Here is the sharpest distinction I know—expanded in <a href="long-the-everything-heuristic.html#ch19">Chapter 19 of <em>The Everything Heuristic</em></a>: <strong>a librarian versus a casino host.</strong> Both remember your tastes and suggest great things. The difference hits at 11:00 p.m. when you want to go home. <strong>A librarian counts it a roaring success when you find the exact book you needed and walk out the door.</strong> A casino host gets fired if you leave with chips left.</p>
+<p>Personally, healthy use climbs a clear agency ladder—<strong>Search</strong> and <strong>Subscription</strong> modes beat <strong>Recommendation</strong>, which beats <strong>Autoplay</strong> (the casino lever erasing your choice pause), which decays into <strong>Doom mode</strong>—paired with friction (kill autoplay, keep phones out of bed) and limiting ads to <strong>receptive signal</strong> (shoe options while shopping for shoes, not exploiting midnight sadness). Yet telling people <em>&ldquo;just delete the apps&rdquo;</em> ignores structural lock-in when work, local events, and communities live inside walled gardens. Repair must redesign the rooms.</p>
+<h2 id="52-what-field-experiments-actually-prove-and-dont">5.2 What Field Experiments Actually Prove — and Don&rsquo;t</h2>
+<p>Before drafting platform rules, read the live experimental scoreboard honestly:</p>
+<ul>
+<li><strong>Gauthier, Hodler, Widmer, and Zhuravskaya (2026, <em>Nature</em>):</strong> In a seven-week 2023 U.S. randomized field experiment on X, switching the algorithmic feed <strong>on</strong> for users starting on the chronological feed boosted engagement and <strong>shifted selected political attitudes in a conservative direction</strong>, whereas switching it <strong>off</strong> for initially algorithmic users produced <strong>no comparable attitudinal reversal</strong>—and <strong>affective polarization and self-reported partisanship did not significantly budge either way</strong> (continuing to follow accounts newly surfaced by the algorithm offers a plausible persistence mechanism).<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">28</a></sup></li>
+<li><strong>Guess et al. (2023, <em>Science</em>) and Nyhan et al. (2023, <em>Nature</em>):</strong> In three-month 2020 U.S. election trials on Facebook and Instagram, shifting users to reverse-chronological feeds (Guess et al.) or lowering like-minded algorithmic exposure (Nyhan et al.) changed exposure and cut engagement (chronological feeds lowered uncivil Facebook posts while raising political and untrustworthy posts)—yet <strong>neither demonstrated a statistically detectable drop in affective or issue polarization</strong> (2023–2026 measurement and supplementary-table errata leave those attitude nulls intact).<sup id="fnref:guess-2023"><a class="footnote-ref" href="#fn:guess-2023">29</a></sup><sup id="fnref:nyhan-2023"><a class="footnote-ref" href="#fn:nyhan-2023">30</a></sup></li>
+</ul>
+<p>Taken together: <strong>Gauthier et al. (2026) kills the lazy excuse that ranking defaults are neutral plumbing</strong>, while <strong>Guess et al., Nyhan et al., and Gauthier et al.&rsquo;s null polarization findings kill panacea claims.</strong> Chronological feeds aren&rsquo;t a standalone polarization cure, and swapping watch-time for raw likes or replies invites Goodhart gaming on abusive replies. Society 2.0 therefore frames <strong>human-controlled, non-extractive ranking</strong> as a <strong>testable design preference and agency right</strong>, not a proven polarization vaccine.</p>
+<h2 id="53-neutral-feature-rights-constitutional-honesty-and-stupid-manga-memes">5.3 Neutral Feature Rights, Constitutional Honesty, and Stupid Manga Memes</h2>
+<p>Disarm brain-rot casinos on two tracks: <strong>separate the hosting rail from the ranking algorithm</strong> so users pick a nonprofiled chronological feed, subscription view, or open user-chosen filter as easily as switching browsers (preserving assistive tools and opt-in educational recommenders, with zero compulsory human-ID licensing); and <strong>target observable slot-machine mechanics</strong>—disabling involuntary autoplay by default, adding stopping cues and session controls to infinite scroll, banning deceptive reversion nudges, and pushing ambitiously to restrict TikTok-style continuous-autoplay casinos.</p>
+<p>State the <strong>constitutional and statutory boundaries</strong> candidly—synchronized with <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity &amp; Context-Gating Governance</em></a>:</p>
+<ul>
+<li><strong>Active U.S. First Amendment scrutiny:</strong> In <strong><em>Moody v. NetChoice, LLC</em>, 603 U.S. 707 (2024)</strong>, the Supreme Court vacated facial challenges for function-specific review while affirming that major platforms&rsquo; expressive feed curation enjoys First Amendment protection.<sup id="fnref:moody-2024"><a class="footnote-ref" href="#fn:moody-2024">31</a></sup> In <strong><em>NetChoice, LLC v. Bonta</em>, No. 25-146 (9th Cir. Sept. 9, 2025)</strong>, the Ninth Circuit likewise split across interface features (like-count displays, private defaults) at the preliminary stage.<sup id="fnref:bonta-2025"><a class="footnote-ref" href="#fn:bonta-2025">32</a></sup> Labeling feed rules <em>&ldquo;product safety,&rdquo; &ldquo;common carrier,&rdquo;</em> or <em>&ldquo;observable defaults&rdquo;</em> does <strong>not</strong> escape First Amendment review—making autoplay-casino restrictions an ambitious policy proposal, not settled law.</li>
+<li><strong>EU Digital Services Act (DSA) as partial comparator:</strong> <strong>Regulation (EU) 2022/2065</strong> bans profiling ads using special-category data (<strong>Art. 26(3)</strong>), mandates recommender transparency (<strong>Art. 27</strong>), requires high minor safety/privacy and bars profiling ads for known minors <em>without</em> obliging extra data collection to infer age (<strong>Art. 28(1)–(3)</strong>), and requires very large platforms/search engines to offer at least one nonprofiled option per recommender (<strong>Art. 38</strong>).<sup id="fnref:dsa-2022"><a class="footnote-ref" href="#fn:dsa-2022">33</a></sup> Extending nonprofiled and non-autoplay defaults to <strong><code>Unknown / No-Credential</code></strong> users and turning adult behavioral profiling off by default are <strong>explicit additional proposals</strong> beyond existing DSA mandates.</li>
+</ul>
+<p>And bolt down the <strong>Deliberate Leisure Carve-Out</strong>: <strong>if you are an adult who wants to look up stupid manga memes, goofy short videos, or niche hobbies <em>on purpose</em>—via search, links, subscriptions, or an explicitly chosen feed—knock yourself out.</strong> Nobody is outlawing dumb fun. The target is the involuntary autoplay trap engineered to ambush your brain stem, not your sense of humor.</p>
+<h2 id="54-youth-safeguards-default-privacy-and-minimal-verification">5.4 Youth Safeguards, Default Privacy, and Minimal Verification</h2>
+<p>Youth internet policy routinely stalls between <strong>verification denialism</strong> and <strong>extractive ID harvesting</strong>. Keep the evidence honest first: <strong>Amy Orben and Andrew K. Przybylski</strong> (2019, <em>Nature Human Behaviour</em>) estimated a small negative observational link between broad youth digital use and well-being (<strong>at most 0.4% of variance</strong> across specifications, neither isolating autoplay casinos nor predicting ban effects),<sup id="fnref:orben-2019"><a class="footnote-ref" href="#fn:orben-2019">34</a></sup> and the <strong>U.S. Surgeon General&rsquo;s (2023) Advisory</strong> flagged serious risks alongside <strong>possible benefits</strong> (supportive communities) and empirical uncertainty.<sup id="fnref:surgeon-general-2023"><a class="footnote-ref" href="#fn:surgeon-general-2023">35</a></sup> Legally, <strong><em>Free Speech Coalition, Inc. v. Paxton</em>, 606 U.S. 461 (2025)</strong> upheld a narrow Texas age-verification law for sites with over one-third legally obscene/harmful-to-minors content under intermediate scrutiny—without blessing blanket ID checks for ordinary speech, while appellate courts remain split on youth social-media statutes.<sup id="fnref:paxton-2025"><a class="footnote-ref" href="#fn:paxton-2025">36</a></sup></p>
+<p>Matching the explicitly unvalidated architecture in <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity &amp; Context-Gating Governance</em></a>:
+1. <strong>Scoped Youth Defaults Preserving Lifelines:</strong> As an explicit policy proposal, keep young children off <strong>commercial algorithmic social-media feeds</strong> and place teens behind staged defaults and scoped, revocable guardian permission for specific commercial features—<strong>strictly carving out family chat, closed school/educational tools, public read-only info, and confidential crisis/health help</strong> (with zero default guardian DM snooping).
+2. <strong>Commercial Cross-Context Profiling Off by Default:</strong> Ban cross-site behavioral dossiers and surveillance ad auctions by default while preserving local user preferences (accessibility, language, subscriptions) and narrow, audited anti-abuse security. Keep ads nonprofiled for minors and unknown-age users; permit reversible adult opt-in without degrading core access, never overriding protected-category bars or merging verification records into ad profiles.
+3. <strong>Contextual Integrity and <code>Unknown / No-Credential</code>:</strong> Following <strong>Helen Nissenbaum&rsquo;s</strong> (2004) <strong>Privacy as Contextual Integrity</strong>,<sup id="fnref:nissenbaum-2004"><a class="footnote-ref" href="#fn:nissenbaum-2004">37</a></sup> <strong><code>Unknown / No-Credential</code></strong> keeps ordinary public reading, search, confidential help, and <strong>ordinary pseudonymous posting open with zero ID checks.</strong> Reserve proportionate gates strictly for legally restricted contexts (such as age-restricted explicit commercial sites) via <strong>attribute-minimized, unlinkable presentations</strong> across competing issuers informed by <strong>IETF RFC 9576 (<em>Privacy Pass</em>)</strong> and <strong>NIST SP 800-63C-4 §5.1</strong> (handling privacy-preserving status checks and authority withdrawal without browsing oracles).<sup id="fnref:davidson-2024"><a class="footnote-ref" href="#fn:davidson-2024">38</a></sup><sup id="fnref:nist-800-63c-4"><a class="footnote-ref" href="#fn:nist-800-63c-4">39</a></sup> State the threat model honestly: unlinkable tokens reduce exposure under explicit assumptions—they do <strong>not</strong> guarantee end-to-end anonymity against IP/TLS correlation, persistent accounts, rare issuers shrinking anonymity sets, collusion, shared devices, or state coercion—and stay strictly separate from regulated customer-identification commerce (such as gambling or banking KYC, segregated from browsing and ads).</p>
+<h2 id="55-protected-digital-commons-civic-vouchers-and-open-science">5.5 Protected Digital Commons, Civic Vouchers, and Open Science</h2>
+<p>Protect the core civic functions people rely on—public educational video archives (<strong>YouTube</strong>), searchable topic forums (<strong>Reddit</strong>), and real-time community coordination (<strong>Discord</strong>)—through open standards, portability, non-extractive defaults, and viable public or cooperative alternatives (<a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>; <a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>). <strong>That does <em>not</em> mean nationalizing private companies, turning private Discord rooms into public records, forcing scraping of closed chats, or stripping community moderation.</strong> Pair protected commons with <strong>$50–$100/year citizen-directed civic journalism vouchers</strong> for accredited non-partisan local newsrooms and co-ops (zero bureaucrats picking winners) and <strong>100% open access</strong> by default for publicly funded science—zero tax-funded papers locked behind $45 Elsevier paywalls, linked cleanly to readable entry ramps (<a href="sane-information-transmission.html"><em>Sane Information Transmission</em></a>).</p>
+<hr />
+<h1 id="chapter-6-cities-polycentric-commons-and-education-20-rooms-worth-growing-up-inside">Chapter 6 · Cities, Polycentric Commons, and Education 2.0: Rooms Worth Growing Up Inside</h1>
+<p>Walk outside and inspect seventy years of car-first zoning. Across major surveyed U.S. cities, <strong>roughly 75% of residential land is restricted exclusively to detached single-family homes</strong> (<strong>Emily Badger and Quoctrung Bui</strong>, 2019, UrbanFootprint data).<sup id="fnref:badger-bui-2019"><a class="footnote-ref" href="#fn:badger-bui-2019">40</a></sup> We outlawed corner cafes, duplexes, and walkable streets, stretched daily errands across six-lane stroads, and erased free <strong>&ldquo;third places&rdquo;</strong>—<strong>Ray Oldenburg&rsquo;s</strong> (1989) term for informal gathering spaces outside home and work where neighbors casually build trust without buying a $9 latte.<sup id="fnref:oldenburg-1989"><a class="footnote-ref" href="#fn:oldenburg-1989">41</a></sup> Then we acted puzzled when loneliness and teen anxiety surged.</p>
+<h2 id="61-human-scale-neighborhoods-and-the-12-to-82-mobility-test">6.1 Human-Scale Neighborhoods and the 12-to-82 Mobility Test</h2>
+<ul>
+<li><strong>Legalize walkable mixed-use neighborhoods by right:</strong> Permit duplexes, fourplexes, backyard cottages, corner shops below apartments, and gentle density so families and grandparents can live nearby.</li>
+<li><strong>Fund real third places:</strong> Public libraries doubling as tool libraries, makerspaces, repair shops, and warm gathering rooms where teens and seniors can sit for free, alongside parks and working public restrooms.</li>
+<li><strong>The 12-to-82 test:</strong> Safe bike lanes, continuous sidewalks, and frequent transit so both a twelve-year-old and an eighty-two-year-old can cross town independently without begging a driver. Cars stay useful where geography or disability requires them; they just lose their monopoly on shared streets.</li>
+</ul>
+<h2 id="62-polycentric-commons-elinor-ostroms-playbook">6.2 Polycentric Commons: Elinor Ostrom&rsquo;s Playbook</h2>
+<p>In 2009, <strong>Elinor Ostrom</strong> became the first woman to win the Nobel Prize in Economics for refuting the lazy binary claiming commons must either be privatized or micromanaged from a capital. In <strong><em>Governing the Commons</em> (1990)</strong>, she showed local communities sustainably managed fisheries, forests, and irrigation systems for centuries whenever <strong>eight concrete rules</strong> held:<sup id="fnref:ostrom"><a class="footnote-ref" href="#fn:ostrom">42</a></sup> (1) clear boundaries, (2) rules matching local conditions, (3) collective-choice participation, (4) accountable monitoring, (5) graduated sanctions, (6) fast low-cost dispute resolution, (7) recognized local rights to organize, and (8) nested enterprises. Ostrom never sold fairy tales—commons fail when boundaries blur or monitoring collapses—and her checklist scales cleanly to <strong>community land trusts</strong>, <strong>neighborhood energy microgrids</strong>, <strong>cooperative childcare</strong>, and <strong>open-source digital commons</strong>.</p>
+<h2 id="63-education-for-agency-not-factory-compliance">6.3 Education for Agency, Not Factory Compliance</h2>
+<p>Nineteenth-century factory schooling—sit in rows, obey the bell, bubble memorized trivia—is civic malpractice when any phone retrieves trivia in 0.4 seconds. Rebuild schooling around <strong>curiosity, critical reading, statistical and probabilistic literacy</strong> (spotting bad charts, bogus averages, and manipulative apps), <strong>hands-on craft and making</strong>, <strong>civic debate, emotional repair, and real unstructured play</strong>—paying teachers like master craftspeople, shrinking class sizes so every kid gets seen, and keeping school AI tools inside separate, non-commercial educational spaces.</p>
+<hr />
+<h1 id="chapter-7-seats-for-people-who-havent-been-born-yet-and-honest-limits-of-the-blueprint">Chapter 7 · Seats for People Who Haven&rsquo;t Been Born Yet — and Honest Limits of the Blueprint</h1>
+<p>The final structural bug in almost every democracy: <strong>future generations cannot vote, cannot fund PACs, and cannot yell at a councilman.</strong> Two- and four-year election cycles quietly incentivize deferring bridge repairs, draining aquifers, starving basic research, and dumping carbon (<a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>)—booking ribbon-cuttings before November while mailing the bill thirty years ahead.</p>
+<h2 id="71-waless-prototype-and-what-audit-wales-taught-us">7.1 Wales&rsquo;s Prototype — and What Audit Wales Taught Us</h2>
+<p><strong>Wales built a live prototype.</strong> Under the <strong><em>Well-being of Future Generations (Wales) Act 2015</em></strong>, public bodies carry statutory duties toward long-term economic, social, environmental, and cultural sustainability, overseen by an independent <strong>Future Generations Commissioner</strong> speaking for unborn residents.<sup id="fnref:wales-2015"><a class="footnote-ref" href="#fn:wales-2015">43</a></sup></p>
+<p>Apply <strong>Label the Loss</strong> honestly: in its May 2020 five-year review, <strong><em>So, What&rsquo;s Different?</em></strong>, <strong>Audit Wales</strong> confirmed the Act raised long-term awareness and sparked real innovation—<em>while documenting four concrete limits</em>:<sup id="fnref:audit-wales-2020"><a class="footnote-ref" href="#fn:audit-wales-2020">44</a></sup> siloed planning, short-term annual budget firefighting crowding out prevention, &ldquo;soft&rdquo; persuasion lacking sanctions (allowing tick-box compliance), and missing ring-fenced prevention funding and metrics.</p>
+<p>Society 2.0 upgrades the prototype where Audit Wales saw it bend: pair every legislature and major infrastructure authority with an independent <strong>Office of Long-Term Stewardship</strong> issuing mandatory 30–50-year public impact audits, backed by <strong>ring-fenced multi-year preventive maintenance/research funds</strong> and <strong>standing to force a cooling-off period and recorded supermajority override vote</strong> (avoiding unelected technocratic vetoes while forcing lawmakers to sign their names openly whenever they torch tomorrow for a short-term stunt).</p>
+<h2 id="72-the-society-20-architecture-at-a-glance">7.2 The Society 2.0 Architecture at a Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Broken Default</th>
+<th>Society 2.0 Mechanism</th>
+<th>Status Boundary</th>
+<th>Key Failure Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Government</strong></td>
+<td>Buck-passing; sectarian teams; open-ended emergencies</td>
+<td>Subsidiarity + named office; planetary externality layer (no crown); Golden Democracy; PR/RCV + paid Citizens&rsquo; Assemblies; sunsetted emergency loans</td>
+<td>Empirical baselines + proposed binding triggers &amp; planetary scope</td>
+<td>Technocratic capture, assembly decay/cost, radical-party entry</td>
+</tr>
+<tr>
+<td><strong>Administration</strong></td>
+<td>Paperwork taxes; black-box denials</td>
+<td>Auto-file taxes, auto-enrollment, plain-English deadlines, continuity-first, live human override</td>
+<td>Empirical baselines + proposed continuity-first statute</td>
+<td>Legacy IT inertia, rubber-stamp reviewers, stale data</td>
+</tr>
+<tr>
+<td><strong>Justice</strong></td>
+<td>Retainer wars; revenge warehousing</td>
+<td>Asymmetric-representation triggers &amp; evidence-first dockets; stall sanctions; voluntary restorative repair; rehab-first custody</td>
+<td>Empirical baselines + proposed counsel-symmetry triggers</td>
+<td>Coerced victim mediation, underfunded public counsel, sloppy recidivism stats</td>
+</tr>
+<tr>
+<td><strong>Firepower</strong></td>
+<td>Gun fetish vs. confiscation fantasy</td>
+<td>Safe storage/CAP incentives, voluntary temporary suicide storage, DVRO retrieval with due process, boring licensing/de-escalation, police accountability</td>
+<td>Empirical baselines (CDC, RAND) + proposed storage &amp; licensing networks</td>
+<td>Biased enforcement, weak due process, exempting state firepower</td>
+</tr>
+<tr>
+<td><strong>Information Commons</strong></td>
+<td>Ad casinos; forced autoplay; false ID binary</td>
+<td>User-chosen nonprofiled feeds; neutral feature rights + <code>stupid manga memes</code> carve-out; scoped youth defaults; default non-profiling; <code>Unknown / No-Credential</code> + unlinkable proofs; protected YouTube/Reddit/Discord functions; civic vouchers &amp; open science</td>
+<td>Empirical &amp; statutory anchors + explicitly unvalidated proposals (unknown-user/non-autoplay defaults, credential federation, vouchers)</td>
+<td>First Amendment tailoring loss, Goodhart gaming, metadata/registry capture, eroding private rooms/moderation</td>
+</tr>
+<tr>
+<td><strong>Cities &amp; Schools</strong></td>
+<td>75% single-family exclusion; lost third places; factory drills</td>
+<td>Mixed-use by right; funded libraries/third places; 12-to-82 mobility; Ostrom commons; agency/craft/stats schools</td>
+<td>Empirical baselines + proposed zoning preemption &amp; school overhaul</td>
+<td>NIMBY capture, weak commons monitoring, underfunded staffing</td>
+</tr>
+<tr>
+<td><strong>Future Stewardship</strong></td>
+<td>Short cycles liquidating tomorrow</td>
+<td>Independent Stewardship Office; 30–50 yr audits; ring-fenced prevention pools; supermajority override standing</td>
+<td>Wales prototype + Audit Wales lessons → proposed override triggers</td>
+<td>Tick-box audit theater or obstruction stalling urgent buildouts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="73-grown-up-institutional-craftsmanship">7.3 Grown-Up Institutional Craftsmanship</h2>
+<p>Step back and inspect <strong>Society 2.0</strong>—zero glowing crystal pyramids, zero fantasies of saintly citizens, just <strong>grown-up, evidence-backed institutional craftsmanship</strong>: local where possible, shared where necessary, no crowns at any scale, democracy on the floor with expertise scaling cleanly, rights without Kafka traps, courts built on facts and repair, sober firepower governance, libraries instead of rage casinos, walkable towns, schools for agency, and someone officially checking whether the bridge holds for our grandkids.</p>
+<p>Alongside accelerating AI money fortresses (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>), two pillars sit right next door: <strong>audiovisual and cognitive public-access utilities</strong> (<a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>) and <strong>how culture gets shared and paid for</strong> (<a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>).</p>
+<hr />
+<h3 id="choose-your-zoom-level">Choose Your Zoom Level</h3>
+<ul>
+<li><strong>Want the 10-minute overview?</strong> → <strong><a href="06-society-2-0.html">Read Tier 1: Society 2.0 (Quick Take)</a></strong></li>
+<li><strong>Want the formal Tier 3 academic audits</strong> behind Chapters 2 and 5? → <strong><a href="e20-tribalism-funny-hat.html">Verify in Tier 3: Tribalism in a Funny Hat</a></strong> and <strong><a href="e20-sane-internet-identity.html">Verify in Tier 3: Sane Internet Identity &amp; Context-Gating Governance</a></strong></li>
+<li><strong>Next institutional pillar:</strong> → <strong><a href="07-modern-enlightenment.html">Read Modern Enlightenment</a></strong></li>
+</ul>
+<hr />
+<h2 id="references-notes">References &amp; Notes</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:rawls-1971">
+<p>John Rawls, <em>A Theory of Justice</em> (Belknap Press, 1971), Ch. II, §17, p. 102 (1999 rev. ed., p. 87).&#160;<a class="footnote-backref" href="#fnref:rawls-1971" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sen-2009">
+<p>Amartya Sen, <em>The Idea of Justice</em> (Belknap Press, 2009).&#160;<a class="footnote-backref" href="#fnref:sen-2009" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:dewey">
+<p>John Dewey, <em>The Public and Its Problems</em> (Henry Holt, 1927), esp. Ch. IV.&#160;<a class="footnote-backref" href="#fnref:dewey" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:iyengar-2019">
+<p>S. Iyengar, Y. Lelkes, M. Levendusky, N. Malhotra, and S. J. Westwood, <em>&ldquo;The Origins and Consequences of Affective Polarization in the United States,&rdquo;</em> <em>Annual Review of Political Science</em> 22 (2019): 129–146, https://doi.org/10.1146/annurev-polisci-051117-073034.&#160;<a class="footnote-backref" href="#fnref:iyengar-2019" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:mason-2018">
+<p>Lilliana Mason, <em>Uncivil Agreement: How Politics Became Our Identity</em> (University of Chicago Press, 2018).&#160;<a class="footnote-backref" href="#fnref:mason-2018" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:orr-huber-2020">
+<p>L. V. Orr and G. A. Huber, <em>&ldquo;The Policy Basis of Measured Partisan Animosity in the United States,&rdquo;</em> <em>American Journal of Political Science</em> 64(3) (2020): 569–586, https://doi.org/10.1111/ajps.12498.&#160;<a class="footnote-backref" href="#fnref:orr-huber-2020" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:dias-lelkes-2022">
+<p>N. Dias and Y. Lelkes, <em>&ldquo;The Nature of Affective Polarization: Disentangling Policy Disagreement from Partisan Identity,&rdquo;</em> <em>American Journal of Political Science</em> 66(3) (2022): 775–790, https://doi.org/10.1111/ajps.12628.&#160;<a class="footnote-backref" href="#fnref:dias-lelkes-2022" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rawls-1993">
+<p>John Rawls, <em>Political Liberalism</em> (Columbia University Press, 1993).&#160;<a class="footnote-backref" href="#fnref:rawls-1993" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:dovidio-2009">
+<p>J. F. Dovidio, S. L. Gaertner, and T. Saguy, <em>&ldquo;Commonality and the Complexity of &lsquo;We&rsquo;: Social Attitudes and Social Change,&rdquo;</em> <em>Personality and Social Psychology Review</em> 13(1) (2009): 3–20, https://doi.org/10.1177/1088868308326751.&#160;<a class="footnote-backref" href="#fnref:dovidio-2009" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:hirschman-1970">
+<p>Albert O. Hirschman, <em>Exit, Voice, and Loyalty</em> (Harvard University Press, 1970).&#160;<a class="footnote-backref" href="#fnref:hirschman-1970" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:boxell-2024">
+<p>L. Boxell, M. Gentzkow, and J. M. Shapiro, <em>&ldquo;Cross-Country Trends in Affective Polarization,&rdquo;</em> <em>Review of Economics and Statistics</em> 106(2) (2024): 557–565, https://doi.org/10.1162/rest_a_01160.&#160;<a class="footnote-backref" href="#fnref:boxell-2024" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gidron-2020">
+<p>N. Gidron, J. Adams, and W. Horne, <em>American Affective Polarization in Comparative Perspective</em> (Cambridge University Press, 2020), https://doi.org/10.1017/9781108914123.&#160;<a class="footnote-backref" href="#fnref:gidron-2020" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:reiljan-2020">
+<p>A. Reiljan, <em>&ldquo;&lsquo;Fear and Loathing Across Party Lines&rsquo; (Also) in Europe,&rdquo;</em> <em>European Journal of Political Research</em> 59(2) (2020): 376–396, https://doi.org/10.1111/1475-6765.12351.&#160;<a class="footnote-backref" href="#fnref:reiljan-2020" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:broockman-2023">
+<p>D. E. Broockman, J. L. Kalla, and S. J. Westwood, <em>&ldquo;Does Affective Polarization Undermine Democratic Norms or Accountability? Maybe Not,&rdquo;</em> <em>American Journal of Political Science</em> 67(3) (2023): 808–828, https://doi.org/10.1111/ajps.12719 (author correction preserves main conclusion).&#160;<a class="footnote-backref" href="#fnref:broockman-2023" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:voelkel-2024">
+<p>J. G. Voelkel et al. (with R. Willer), <em>&ldquo;Megastudy Testing 25 Treatments to Reduce Antidemocratic Attitudes and Partisan Animosity,&rdquo;</em> <em>Science</em> 386(6719) (2024): eadh4764, https://doi.org/10.1126/science.adh4764.&#160;<a class="footnote-backref" href="#fnref:voelkel-2024" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:mcghee-2014">
+<p>E. McGhee, S. Masket, B. Shor, S. Rogers, and N. McCarty, <em>&ldquo;A Primary Cause of Partisanship? Nomination Systems and Legislator Ideology,&rdquo;</em> <em>American Journal of Political Science</em> 58(2) (2014): 337–351, https://doi.org/10.1111/ajps.12070.&#160;<a class="footnote-backref" href="#fnref:mcghee-2014" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:oecd-2020">
+<p>OECD, <em>Innovative Citizen Participation and New Democratic Institutions: Catching the Deliberative Wave</em> (OECD Publishing, 2020).&#160;<a class="footnote-backref" href="#fnref:oecd-2020" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:fishkin-2021">
+<p>J. Fishkin, A. Siu, L. Diamond, and N. Bradburn, <em>&ldquo;Is Deliberation an Antidote to Extreme Partisan Polarization? Reflections on &lsquo;America in One Room,&rsquo;&rdquo;</em> <em>American Political Science Review</em> 115(4) (2021): 1464–1481, https://doi.org/10.1017/S0003055421000642.&#160;<a class="footnote-backref" href="#fnref:fishkin-2021" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:herd-moynihan">
+<p>Pamela Herd and Donald P. Moynihan, <em>Administrative Burden: Policymaking by Other Means</em> (Russell Sage Foundation, 2018).&#160;<a class="footnote-backref" href="#fnref:herd-moynihan" title="Jump back to footnote 19 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:herd-moynihan" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:obermeyer-2019">
+<p>Z. Obermeyer, B. Powers, C. Vogeli, and S. Mullainathan, <em>&ldquo;Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations,&rdquo;</em> <em>Science</em> 366(6464) (2019): 447–453, https://doi.org/10.1126/science.aax2342.&#160;<a class="footnote-backref" href="#fnref:obermeyer-2019" title="Jump back to footnote 20 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:obermeyer-2019" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nist">
+<p>NIST, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, authored by Elham Tabassi (2023).&#160;<a class="footnote-backref" href="#fnref:nist" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lsc-2022">
+<p>Legal Services Corporation (LSC), <em>The Justice Gap: The Unmet Civil Legal Needs of Low-Income Americans</em> (April 2022).&#160;<a class="footnote-backref" href="#fnref:lsc-2022" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:fazel-wolf-2015">
+<p>S. Fazel and A. Wolf, <em>&ldquo;A Systematic Review of Criminal Recidivism Rates Worldwide,&rdquo;</em> <em>PLoS ONE</em> 10(6) (2015): e0130390.&#160;<a class="footnote-backref" href="#fnref:fazel-wolf-2015" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bhuller-2020">
+<p>M. Bhuller, G. B. Dahl, K. V. Løken, and M. Mogstad, <em>&ldquo;Incarceration, Recidivism, and Employment,&rdquo;</em> <em>Journal of Political Economy</em> 128(4) (2020): 1269–1324, https://doi.org/10.1086/705330.&#160;<a class="footnote-backref" href="#fnref:bhuller-2020" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:strang-2013">
+<p>H. Strang, L. W. Sherman, E. Mayo-Wilson, D. Woods, and B. Ariel, <em>&ldquo;Restorative Justice Conferencing (RJC): A Systematic Review,&rdquo;</em> <em>Campbell Systematic Reviews</em> 2013:12, https://doi.org/10.4073/csr.2013.12.&#160;<a class="footnote-backref" href="#fnref:strang-2013" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cdc-2023">
+<p>CDC WONDER 2023 mortality data (reported by Pew Research Center &amp; Johns Hopkins Center for Gun Violence Solutions): 46,728 U.S. firearm deaths (~58% / ~27,300 suicides; ~38% homicides).&#160;<a class="footnote-backref" href="#fnref:cdc-2023" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rand-2024">
+<p>R. Smart, A. R. Morral, J. P. Murphy, R. Jose, A. Charbonneau, and S. Smucker, <em>The Science of Gun Policy</em>, 4th ed. (RAND Corporation, July 2024), https://www.rand.org/pubs/research_reports/RRA243-9.html.&#160;<a class="footnote-backref" href="#fnref:rand-2024" title="Jump back to footnote 27 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:rand-2024" title="Jump back to footnote 27 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:rand-2024" title="Jump back to footnote 27 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:rand-2024" title="Jump back to footnote 27 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gauthier-2026">
+<p>G. Gauthier, R. Hodler, P. Widmer, and E. Zhuravskaya, <em>&ldquo;The Political Effects of X&rsquo;s Feed Algorithm,&rdquo;</em> <em>Nature</em> 652 (2026): 416–423, https://doi.org/10.1038/s41586-026-10098-2.&#160;<a class="footnote-backref" href="#fnref:gauthier-2026" title="Jump back to footnote 28 in the text">&#8617;</a></p>
+</li>
+<li id="fn:guess-2023">
+<p>A. M. Guess et al. (with J. A. Tucker), <em>&ldquo;How Do Social Media Feed Algorithms Affect Attitudes and Behavior in an Election Campaign?&rdquo;</em> <em>Science</em> 381(6656) (2023): 398–404, https://doi.org/10.1126/science.abp9364 (2024/2026 errata leave attitude nulls intact).&#160;<a class="footnote-backref" href="#fnref:guess-2023" title="Jump back to footnote 29 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nyhan-2023">
+<p>B. Nyhan et al. (with J. A. Tucker), <em>&ldquo;Like-Minded Sources on Facebook Are Prevalent but Not Polarizing,&rdquo;</em> <em>Nature</em> 620(7972) (2023): 137–144, https://doi.org/10.1038/s41586-023-06297-w (2023 correction leaves attitude nulls intact).&#160;<a class="footnote-backref" href="#fnref:nyhan-2023" title="Jump back to footnote 30 in the text">&#8617;</a></p>
+</li>
+<li id="fn:moody-2024">
+<p><em>Moody v. NetChoice, LLC</em>, 603 U.S. 707 (2024), https://www.supremecourt.gov/opinions/23pdf/22-277_d18f.pdf.&#160;<a class="footnote-backref" href="#fnref:moody-2024" title="Jump back to footnote 31 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bonta-2025">
+<p><em>NetChoice, LLC v. Bonta</em>, No. 25-146 (9th Cir. Sept. 9, 2025), https://cdn.ca9.uscourts.gov/datastore/opinions/2025/09/09/25-146.pdf.&#160;<a class="footnote-backref" href="#fnref:bonta-2025" title="Jump back to footnote 32 in the text">&#8617;</a></p>
+</li>
+<li id="fn:dsa-2022">
+<p>European Parliament &amp; Council, <em>Regulation (EU) 2022/2065 (Digital Services Act)</em> (Oct. 19, 2022), OJ L 277, 1–102, https://eur-lex.europa.eu/eli/reg/2022/2065 (Arts. 26(3), 27, 28(1)–(3), 38).&#160;<a class="footnote-backref" href="#fnref:dsa-2022" title="Jump back to footnote 33 in the text">&#8617;</a></p>
+</li>
+<li id="fn:orben-2019">
+<p>A. Orben and A. K. Przybylski, <em>&ldquo;The Association Between Adolescent Well-Being and Digital Technology Use,&rdquo;</em> <em>Nature Human Behaviour</em> 3 (2019): 173–182, https://doi.org/10.1038/s41562-018-0506-1.&#160;<a class="footnote-backref" href="#fnref:orben-2019" title="Jump back to footnote 34 in the text">&#8617;</a></p>
+</li>
+<li id="fn:surgeon-general-2023">
+<p>Office of the U.S. Surgeon General, <em>Social Media and Youth Mental Health</em> (HHS, 2023), https://www.ncbi.nlm.nih.gov/books/NBK594761/.&#160;<a class="footnote-backref" href="#fnref:surgeon-general-2023" title="Jump back to footnote 35 in the text">&#8617;</a></p>
+</li>
+<li id="fn:paxton-2025">
+<p><em>Free Speech Coalition, Inc. v. Paxton</em>, 606 U.S. 461 (2025), https://www.supremecourt.gov/opinions/24pdf/23-1122_3e04.pdf.&#160;<a class="footnote-backref" href="#fnref:paxton-2025" title="Jump back to footnote 36 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nissenbaum-2004">
+<p>Helen Nissenbaum, <em>&ldquo;Privacy as Contextual Integrity,&rdquo;</em> <em>Washington Law Review</em> 79(1) (2004): 119–158.&#160;<a class="footnote-backref" href="#fnref:nissenbaum-2004" title="Jump back to footnote 37 in the text">&#8617;</a></p>
+</li>
+<li id="fn:davidson-2024">
+<p>A. Davidson, J. Iyengar, and C. A. Wood, <em>The Privacy Pass Architecture</em> (IETF RFC 9576, June 2024), https://doi.org/10.17487/RFC9576.&#160;<a class="footnote-backref" href="#fnref:davidson-2024" title="Jump back to footnote 38 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nist-800-63c-4">
+<p>D. Temoshok et al., <em>Digital Identity Guidelines: Federation and Assertions (NIST SP 800-63C-4)</em> (NIST, July 2025), esp. §5.1.&#160;<a class="footnote-backref" href="#fnref:nist-800-63c-4" title="Jump back to footnote 39 in the text">&#8617;</a></p>
+</li>
+<li id="fn:badger-bui-2019">
+<p>Emily Badger and Quoctrung Bui, <em>&ldquo;Cities Start to Question an American Ideal,&rdquo;</em> <em>The New York Times</em>, June 18, 2019 (UrbanFootprint zoning analysis).&#160;<a class="footnote-backref" href="#fnref:badger-bui-2019" title="Jump back to footnote 40 in the text">&#8617;</a></p>
+</li>
+<li id="fn:oldenburg-1989">
+<p>Ray Oldenburg, <em>The Great Good Place</em> (Paragon House, 1989).&#160;<a class="footnote-backref" href="#fnref:oldenburg-1989" title="Jump back to footnote 41 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ostrom">
+<p>Elinor Ostrom, <em>Governing the Commons</em> (Cambridge University Press, 1990).&#160;<a class="footnote-backref" href="#fnref:ostrom" title="Jump back to footnote 42 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wales-2015">
+<p>National Assembly for Wales, <em>Well-being of Future Generations (Wales) Act 2015</em> (anaw 2).&#160;<a class="footnote-backref" href="#fnref:wales-2015" title="Jump back to footnote 43 in the text">&#8617;</a></p>
+</li>
+<li id="fn:audit-wales-2020">
+<p>Audit Wales, <em>So, What&rsquo;s Different? — Findings from the Auditor General&rsquo;s Sustainable Development Principle Examinations</em> (May 2020).&#160;<a class="footnote-backref" href="#fnref:audit-wales-2020" title="Jump back to footnote 44 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <details class="hdr-drawer meta-drawer t2" style="margin:1.8rem 0 0;">
+  <summary>Edition Status, Version Tracking &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Tier 2 Long Take · Institutional &amp; Civic Design Dossier (7 Chapters · v0.9 Pre-Audit)</strong> &middot; ~6,834 words (~30 min) &middot; 44 reference notes.</p>
+    <p><em>Tier 2 (The Long Take) · Version 0.9 (Pre-Audit Working Draft · 2026-12-10) · <a href="06-society-2-0.html">Tier 1 Quick Take</a> · <a href="e20-tribalism-funny-hat.html">Tier 3: Tribalism in a Funny Hat</a> · <a href="e20-sane-internet-identity.html">Tier 3: Sane Internet Identity</a></em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="06-society-2-0.html">&larr; Back to Society 2.0</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Living Index &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

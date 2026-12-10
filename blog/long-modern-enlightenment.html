@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene (The Long Take) — Honestly Auditing Modern Society</title>
+<meta name="description" content="Full seven-chapter information-commons dossier (v0.9 pre-audit draft · 32 reference notes): the 1792 Postal Service Act, Carnegie libraries, protecting YouTube/Reddit/Discord commons functions without forced brand nationalization, Public AI Floors (NAIRR, EuroHPC, Apertus), open-access science, epistemic hygiene &amp; register separation, off the euphemism treadmill, and unlinkable privacy-minimized ID verification.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene (The Long Take) — Honestly Auditing Modern Society">
+<meta property="og:description" content="Full seven-chapter information-commons dossier (v0.9 pre-audit draft · 32 reference notes): the 1792 Postal Service Act, Carnegie libraries, protecting YouTube/Reddit/Discord commons functions without forced brand nationalization, Public AI Floors (NAIRR, EuroHPC, Apertus), open-access science, epistemic hygiene &amp; register separation, off the euphemism treadmill, and unlinkable privacy-minimized ID verification.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/long-modern-enlightenment.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/long-modern-enlightenment.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene (The Long Take) — Honestly Auditing Modern Society">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene (The Long Take) — Honestly Auditing Modern Society">
+<meta name="twitter:description" content="Full seven-chapter information-commons dossier (v0.9 pre-audit draft · 32 reference notes): the 1792 Postal Service Act, Carnegie libraries, protecting YouTube/Reddit/Discord commons functions without forced brand nationalization, Public AI Floors (NAIRR, EuroHPC, Apertus), open-access science, epistemic hygiene &amp; register separation, off the euphemism treadmill, and unlinkable privacy-minimized ID verification.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-modern-enlightenment.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/long-modern-enlightenment.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <h3 class="long-heading">Chapters &amp; Sections</h3>
+    <div class="toc">
+<ul>
+<li><a href="#chapter-1-how-civilization-actually-thinks">Chapter 1 · How Civilization Actually Thinks</a><ul>
+<li><a href="#11-the-first-enlightenment-was-a-plumbing-project">1.1 The First Enlightenment Was a Plumbing Project</a></li>
+<li><a href="#12-structured-waves-of-information-without-mysticism-or-crowns">1.2 Structured Waves of Information (Without Mysticism or Crowns)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-2-youtube-reddit-discord-and-the-digital-commons">Chapter 2 · YouTube, Reddit, Discord, and the Digital Commons</a><ul>
+<li><a href="#21-attention-router-practical-library-and-distorted-audit-pipe">2.1 Attention Router, Practical Library, and Distorted Audit Pipe</a></li>
+<li><a href="#22-the-ethical-hinge-life-after-the-session">2.2 The Ethical Hinge: Life After the Session</a></li>
+<li><a href="#23-feed-defaults-are-not-neutral-plumbing-the-x-field-experiment">2.3 Feed Defaults Are Not Neutral Plumbing: The X Field Experiment</a></li>
+<li><a href="#24-protecting-commons-functions-across-youtube-reddit-and-discord">2.4 Protecting Commons Functions Across YouTube, Reddit, and Discord</a></li>
+</ul>
+</li>
+<li><a href="#chapter-3-cognitive-electricity-why-ai-needs-a-public-access-utility-floor">Chapter 3 · Cognitive Electricity: Why AI Needs a Public-Access Utility Floor</a><ul>
+<li><a href="#31-cognitive-stratification-and-private-epistemic-control">3.1 Cognitive Stratification and Private Epistemic Control</a></li>
+<li><a href="#32-four-pillars-of-the-public-ai-floor">3.2 Four Pillars of the Public AI Floor</a></li>
+<li><a href="#33-opening-publicly-funded-science-zero-45-paywalls">3.3 Opening Publicly Funded Science (Zero $45 Paywalls)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-4-proper-information-routing-multiresolution-knowledge-and-privacy-without-surveillance">Chapter 4 · Proper Information Routing, Multiresolution Knowledge, and Privacy Without Surveillance</a><ul>
+<li><a href="#41-semantic-channel-capacity-and-lowest-sufficient-weirdness">4.1 Semantic Channel Capacity and Lowest Sufficient Weirdness</a></li>
+<li><a href="#42-multiresolution-publishing-escaping-soundbites-and-brick-walls">4.2 Multiresolution Publishing: Escaping Soundbites and Brick Walls</a></li>
+<li><a href="#43-privacy-without-surveillance-sane-internet-identity-and-context-gating">4.3 Privacy Without Surveillance: Sane Internet Identity and Context Gating</a></li>
+</ul>
+</li>
+<li><a href="#chapter-5-how-truth-actually-travels-functional-registers-apt-anger-dignity-floors-and-comedy">Chapter 5 · How Truth Actually Travels: Functional Registers, Apt Anger, Dignity Floors, and Comedy</a><ul>
+<li><a href="#51-functional-register-separation-not-prudishness">5.1 Functional Register Separation (Not Prudishness)</a></li>
+<li><a href="#52-separating-aptness-accuracy-and-propagation">5.2 Separating Aptness, Accuracy, and Propagation</a></li>
+<li><a href="#53-off-the-euphemism-treadmill-without-punching-down">5.3 Off the Euphemism Treadmill Without Punching Down</a></li>
+<li><a href="#54-comedy-as-large-scale-truth-carrier-and-anti-crown-medicine">5.4 Comedy as Large-Scale Truth Carrier and Anti-Crown Medicine</a></li>
+</ul>
+</li>
+<li><a href="#chapter-6-education-as-agency-development">Chapter 6 · Education as Agency Development</a><ul>
+<li><a href="#61-education-is-agency-development-not-signal-dumping">6.1 Education Is Agency Development, Not Signal Dumping</a></li>
+<li><a href="#62-four-pillars-of-a-modern-enlightenment-curriculum">6.2 Four Pillars of a Modern Enlightenment Curriculum</a></li>
+</ul>
+</li>
+<li><a href="#chapter-7-honest-objections-failure-modes-and-where-infrastructure-can-break">Chapter 7 · Honest Objections, Failure Modes, and Where Infrastructure Can Break</a><ul>
+<li><a href="#71-public-infrastructure-becomes-a-ministry-of-truth">7.1 &ldquo;Public Infrastructure Becomes a Ministry of Truth&rdquo;</a></li>
+<li><a href="#72-public-ai-will-always-lag-private-frontier-labs">7.2 &ldquo;Public AI Will Always Lag Private Frontier Labs&rdquo;</a></li>
+<li><a href="#73-open-protocols-without-gatekeepers-drown-in-spam-and-harassment">7.3 &ldquo;Open Protocols Without Gatekeepers Drown in Spam and Harassment&rdquo;</a></li>
+<li><a href="#74-feed-and-default-regulations-collide-with-the-first-amendment">7.4 &ldquo;Feed and Default Regulations Collide With the First Amendment&rdquo;</a></li>
+<li><a href="#75-clean-pipes-do-not-automatically-cure-motivated-reasoning">7.5 &ldquo;Clean Pipes Do Not Automatically Cure Motivated Reasoning&rdquo;</a></li>
+<li><a href="#the-modern-enlightenment-pocket-card-v09">The Modern Enlightenment Pocket Card (v0.9)</a></li>
+<li><a href="#choose-your-zoom-level">Choose Your Zoom Level</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (14)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="long-active">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip tier2">
+  <div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>~6,359 words (~28 min) &middot; 32 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="07-modern-enlightenment.html">&larr; T1 Quick Take</a><span class="tier-chip t2 here" aria-current="page">T2 &middot; Here</span><a class="tier-chip t3" href="e20-apt-anger-profanity.html">T3 Paper &rarr;</a></div>
+</div>
+    <h1>Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</h1>
+    <h2 class="article-subtitle">Why Positive Propagation of True Information Is Foundational — From the 1792 Postal Act to YouTube, Reddit, Discord, Public AI Floors, and Privacy-Minimized Access</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer t2">
+      <summary>In This Long Take (Chapters &amp; Sections)</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#chapter-1-how-civilization-actually-thinks">Chapter 1 · How Civilization Actually Thinks</a><ul>
+<li><a href="#11-the-first-enlightenment-was-a-plumbing-project">1.1 The First Enlightenment Was a Plumbing Project</a></li>
+<li><a href="#12-structured-waves-of-information-without-mysticism-or-crowns">1.2 Structured Waves of Information (Without Mysticism or Crowns)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-2-youtube-reddit-discord-and-the-digital-commons">Chapter 2 · YouTube, Reddit, Discord, and the Digital Commons</a><ul>
+<li><a href="#21-attention-router-practical-library-and-distorted-audit-pipe">2.1 Attention Router, Practical Library, and Distorted Audit Pipe</a></li>
+<li><a href="#22-the-ethical-hinge-life-after-the-session">2.2 The Ethical Hinge: Life After the Session</a></li>
+<li><a href="#23-feed-defaults-are-not-neutral-plumbing-the-x-field-experiment">2.3 Feed Defaults Are Not Neutral Plumbing: The X Field Experiment</a></li>
+<li><a href="#24-protecting-commons-functions-across-youtube-reddit-and-discord">2.4 Protecting Commons Functions Across YouTube, Reddit, and Discord</a></li>
+</ul>
+</li>
+<li><a href="#chapter-3-cognitive-electricity-why-ai-needs-a-public-access-utility-floor">Chapter 3 · Cognitive Electricity: Why AI Needs a Public-Access Utility Floor</a><ul>
+<li><a href="#31-cognitive-stratification-and-private-epistemic-control">3.1 Cognitive Stratification and Private Epistemic Control</a></li>
+<li><a href="#32-four-pillars-of-the-public-ai-floor">3.2 Four Pillars of the Public AI Floor</a></li>
+<li><a href="#33-opening-publicly-funded-science-zero-45-paywalls">3.3 Opening Publicly Funded Science (Zero $45 Paywalls)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-4-proper-information-routing-multiresolution-knowledge-and-privacy-without-surveillance">Chapter 4 · Proper Information Routing, Multiresolution Knowledge, and Privacy Without Surveillance</a><ul>
+<li><a href="#41-semantic-channel-capacity-and-lowest-sufficient-weirdness">4.1 Semantic Channel Capacity and Lowest Sufficient Weirdness</a></li>
+<li><a href="#42-multiresolution-publishing-escaping-soundbites-and-brick-walls">4.2 Multiresolution Publishing: Escaping Soundbites and Brick Walls</a></li>
+<li><a href="#43-privacy-without-surveillance-sane-internet-identity-and-context-gating">4.3 Privacy Without Surveillance: Sane Internet Identity and Context Gating</a></li>
+</ul>
+</li>
+<li><a href="#chapter-5-how-truth-actually-travels-functional-registers-apt-anger-dignity-floors-and-comedy">Chapter 5 · How Truth Actually Travels: Functional Registers, Apt Anger, Dignity Floors, and Comedy</a><ul>
+<li><a href="#51-functional-register-separation-not-prudishness">5.1 Functional Register Separation (Not Prudishness)</a></li>
+<li><a href="#52-separating-aptness-accuracy-and-propagation">5.2 Separating Aptness, Accuracy, and Propagation</a></li>
+<li><a href="#53-off-the-euphemism-treadmill-without-punching-down">5.3 Off the Euphemism Treadmill Without Punching Down</a></li>
+<li><a href="#54-comedy-as-large-scale-truth-carrier-and-anti-crown-medicine">5.4 Comedy as Large-Scale Truth Carrier and Anti-Crown Medicine</a></li>
+</ul>
+</li>
+<li><a href="#chapter-6-education-as-agency-development">Chapter 6 · Education as Agency Development</a><ul>
+<li><a href="#61-education-is-agency-development-not-signal-dumping">6.1 Education Is Agency Development, Not Signal Dumping</a></li>
+<li><a href="#62-four-pillars-of-a-modern-enlightenment-curriculum">6.2 Four Pillars of a Modern Enlightenment Curriculum</a></li>
+</ul>
+</li>
+<li><a href="#chapter-7-honest-objections-failure-modes-and-where-infrastructure-can-break">Chapter 7 · Honest Objections, Failure Modes, and Where Infrastructure Can Break</a><ul>
+<li><a href="#71-public-infrastructure-becomes-a-ministry-of-truth">7.1 &ldquo;Public Infrastructure Becomes a Ministry of Truth&rdquo;</a></li>
+<li><a href="#72-public-ai-will-always-lag-private-frontier-labs">7.2 &ldquo;Public AI Will Always Lag Private Frontier Labs&rdquo;</a></li>
+<li><a href="#73-open-protocols-without-gatekeepers-drown-in-spam-and-harassment">7.3 &ldquo;Open Protocols Without Gatekeepers Drown in Spam and Harassment&rdquo;</a></li>
+<li><a href="#74-feed-and-default-regulations-collide-with-the-first-amendment">7.4 &ldquo;Feed and Default Regulations Collide With the First Amendment&rdquo;</a></li>
+<li><a href="#75-clean-pipes-do-not-automatically-cure-motivated-reasoning">7.5 &ldquo;Clean Pipes Do Not Automatically Cure Motivated Reasoning&rdquo;</a></li>
+<li><a href="#the-modern-enlightenment-pocket-card-v09">The Modern Enlightenment Pocket Card (v0.9)</a></li>
+<li><a href="#choose-your-zoom-level">Choose Your Zoom Level</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (14) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="long-active">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+  <details class="hdr-drawer meta-drawer t2">
+    <summary>What This Is &amp; Offline Downloads (EPUB / PDF)</summary>
+    <div class="drawer-body">
+      <p><strong>What this is:</strong> A seven-chapter Tier 2 pre-audit dossier (<code>v0.9</code> · 32 reference notes) expanding <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a> and bridging directly to <a href="e20-apt-anger-profanity.html"><em>Apt Anger &amp; Epistemic Signal</em></a>, <a href="e20-euphemism-treadmill.html"><em>Off the Euphemism Treadmill</em></a>, <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity</em></a>, and <a href="e20-sane-information-transmission.html"><em>Sane Information Transmission</em></a>.</p>
+      <div class="dl-actions">
+        <a class="btn-inline" href="07-modern-enlightenment.html">&larr; Tier 1 (Modern Enlightenment)</a>
+      <a class="lt-btn" href="e20-apt-anger-profanity.html">Verify in Tier 3: Apt Anger, Epistemic Signal &amp; Sane Internet Identity &rarr;</a>
+    <a class="lt-btn" href="downloads/modern-enlightenment-dossier.epub">Download EPUB (172 KB)</a>
+    <a class="lt-btn" href="downloads/modern-enlightenment-dossier.pdf">Download 6&times;9 PDF (601 KB &middot; 46 pp.)</a>
+        <a class="btn-inline" href="downloads.html">All Offline Editions</a>
+      </div>
+    </div>
+  </details>
+</div>
+    <blockquote>
+<p><strong>Scope Note (v0.9):</strong> This Long Take sets out a normative-institutional proposal for public knowledge infrastructure, non-extractive digital commons, public AI baselines, calibrated discourse registers, and agency-centered education—not a settled legal mandate or proven empirical cure for polarization. Routing, channel-capacity, and cultural-wave analogies below are bounded structural lenses rather than literal physics, and this pre-audit working draft has not been submitted for external peer review.</p>
+</blockquote>
+<hr />
+<h1 id="chapter-1-how-civilization-actually-thinks">Chapter 1 · How Civilization Actually Thinks</h1>
+<p>Step away from partisan news cycles for thirty seconds and ask a plain engineering question: <strong>How does an eight-billion-person civilization stay smart enough to keep the lights on?</strong></p>
+<p>Not by hoping verified facts win a cage match against outrage bait inside an advertising casino, and not by expecting working adults to audit municipal budgets and medical preprints from scratch every night. Large societies think through <strong>infrastructure</strong>. When a republic wants clean tap water, navigable roads, or fire departments that do not run a credit check while the attic burns, it builds public utilities underneath commercial markets. Yet when humanity built the two strongest knowledge-distribution engines since the printing press—global streaming video alongside networked forums, and general-purpose artificial intelligence—we bolted both onto surveillance advertising, paywalls, or closed corporate vaults, then acted shocked when public trust started splitting apart.</p>
+<p>Here is the thesis of <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>, unpacked at whiteboard depth:</p>
+<blockquote>
+<p><strong>The positive propagation of true, verified, practically useful information should be treated as a foundational societal goal—funded, protected, and operated as public-access infrastructure alongside water, roads, and libraries. In the twenty-first century, that requires protecting public-interest digital commons functions (illustrated by YouTube, Reddit, and Discord), establishing a public-access AI utility floor, designing sane information-routing and discourse norms, and rebuilding education around agency and metacognition.</strong></p>
+</blockquote>
+<p>Before anyone reaches for the panic button marked <em>&ldquo;Socialist takeover of tech!&rdquo;</em>, pull a two-hundred-year-old receipt from George Washington and the Second United States Congress.</p>
+<h2 id="11-the-first-enlightenment-was-a-plumbing-project">1.1 The First Enlightenment Was a Plumbing Project</h2>
+<p>Textbooks often reduce the First Enlightenment to philosophers in powdered wigs trading clever paragraphs. Ideas mattered, yet what moved testable ideas faster than censors could bottle them up was <strong>distribution plumbing</strong>: cheap printing presses, coffeehouses, open scientific societies printing replicable methods, public lending libraries, and subsidized post roads.</p>
+<p>On February 20, 1792, Washington signed the <strong>Postal Service Act of 1792</strong>.<sup id="fnref:postal-1792"><a class="footnote-ref" href="#fn:postal-1792">1</a></sup> As historian <strong>Richard R. John</strong> documented in <em>Spreading the News</em> (1995), Congress built a deliberate public information subsidy:<sup id="fnref:john-1995"><a class="footnote-ref" href="#fn:john-1995">2</a></sup></p>
+<ul>
+<li>Private letters cost <strong>6 to 25 cents</strong> by distance—real money in 1792.</li>
+<li><strong>Newspapers</strong> cost <strong>1 cent</strong> up to 100 miles and <strong>1.5 cents</strong> beyond—up to <strong>25 times cheaper</strong> than letters.</li>
+<li><strong>Printers could mail copies to other printers nationwide free of charge</strong>, wiring frontier towns into a shared national news exchange.<sup id="fnref2:postal-1792"><a class="footnote-ref" href="#fn:postal-1792">1</a></sup><sup id="fnref2:john-1995"><a class="footnote-ref" href="#fn:john-1995">2</a></sup></li>
+</ul>
+<p>Founders who fought fiercely over banks and tariffs agreed on one rule: <strong>a self-governing public cannot survive unless accurate, practical information travels faster, cheaper, and wider than rumor and private manipulation.</strong> A century later, the same logic built free public libraries—with Carnegie grants alone funding <strong>2,509 libraries worldwide (1,689 across the United States)</strong> between 1883 and 1929 backed by municipal operating commitments<sup id="fnref:carnegie-libraries"><a class="footnote-ref" href="#fn:carnegie-libraries">3</a></sup>—guaranteeing any kid, mechanic, or broke student could borrow humanity&rsquo;s accumulated knowledge without a credit card or behavioral tracking.</p>
+<h2 id="12-structured-waves-of-information-without-mysticism-or-crowns">1.2 Structured Waves of Information (Without Mysticism or Crowns)</h2>
+<p>Strictly as a bounded interpretive lens—never mysticism or public proof—human cultures act like <strong>layered information systems</strong> compressing, storing, and testing meaning across generations (grounding <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>):</p>
+<ul>
+<li><strong>Life is signal with consequence:</strong> organisms survive by tracking reality and updating when reality pushes back.</li>
+<li><strong>Culture is signal with memory:</strong> language, law, craft, music, religious rituals, technical standards, and science carry hard-won lessons past one lifespan.</li>
+<li><strong>Ethics is signal choosing its effect:</strong> deciding which information flows expand human agency and reduce avoidable harm, and which exploit vulnerability or hide failure.</li>
+</ul>
+<p><strong>Religion</strong> and myth often preserved compressed salience—duties to neighbors, grief rituals, warnings against hubris—before cultures had formal measurement tools. <strong>Science</strong> diverged protectively: <em>test the story, measure it, try to break it, and let reality correct the map.</em> Science is anti-authority technology preventing felt conviction from crowning itself dogma. Holding both halves avoids <strong>religion-flattening</strong> (compression is not contempt for believers), <strong>scientistic flattening</strong> (measurement governs public proof, yet human dignity still matters), and <strong>crowns</strong> (seeing big patterns grants zero entitlement or prophecy). Handing our modern video library, forums, and AI exclusively to ad casinos and closed vaults is like privatizing the 1792 post roads and letting the toll collector rewrite every newspaper for outrage.</p>
+<hr />
+<h1 id="chapter-2-youtube-reddit-discord-and-the-digital-commons">Chapter 2 · YouTube, Reddit, Discord, and the Digital Commons</h1>
+<p>Start where Tuesday night actually happens. Your kitchen sink starts spraying water under the cabinet at 9:30 p.m. You need to swap an alternator on a 2008 Honda Civic before work. Your kid asks how differential equations work. You want an unedited city council meeting before voting.</p>
+<p>Where do you click? <strong>YouTube.</strong></p>
+<p>In a <strong>Pew Research Center</strong> survey (November 2018), <strong>51% of adult YouTube users</strong>—and <strong>53% of users ages 18 to 29</strong>—said YouTube is <em>&ldquo;very important&rdquo;</em> for figuring out how to do things they had never done before.<sup id="fnref:pew-youtube"><a class="footnote-ref" href="#fn:pew-youtube">4</a></sup></p>
+<h2 id="21-attention-router-practical-library-and-distorted-audit-pipe">2.1 Attention Router, Practical Library, and Distorted Audit Pipe</h2>
+<p>Keep the diagnosis clear-headed: <strong>YouTube is not inherently evil.</strong> It is a planetary <strong>attention-routing system with a structural incentive problem</strong>. At its best, it is the <strong>Library of Alexandria for practical skill</strong>—plumbers, physicists, machinists, musicians, nurses, farmers, and historians teaching strangers how the world works—alongside a <strong>societal audit pipe</strong> revealing public life, local journalism, and cultural drift. Yet <strong>that mirror is distorted</strong>. YouTube never shows pure human values; it shows <strong>humans + platform incentives + recommender systems + monetization + culture + attention pressure</strong>. Auditing it carefully exposes real unmet needs (educational gaps, loneliness, repair hunger) alongside algorithmic capture.</p>
+<h2 id="22-the-ethical-hinge-life-after-the-session">2.2 The Ethical Hinge: Life After the Session</h2>
+<p>In <a href="long-the-everything-heuristic.html">Chapter 19 of <em>The Everything Heuristic</em></a> and <a href="06-society-2-0.html"><em>Society 2.0</em></a>, we drew one contrast: <strong>a librarian versus a casino host.</strong> Both learn your tastes; the difference appears at 11:00 p.m. A librarian celebrates when you find the right manual and head home; a casino host gets fired if you leave with chips left.</p>
+<p>Every recommender pivots on that ethical hinge—<strong>predicted reflective value</strong> (will you be glad tomorrow morning you watched?) versus <strong>predicted compulsive continuation</strong> (will you tap one more clip past midnight?). The target fits one line: <strong>optimize for the user&rsquo;s life <em>after</em> the session, not session length.</strong> Advertising obeys the same rule: ads belong inside <strong>receptive signal</strong> (actively searching or comparing in a category), turning predatory when surveillance profiles ambush tired users—or force two unskippable sports-betting ads while your bathroom floods unless you run an ad blocker (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>) or pay ransom.</p>
+<h2 id="23-feed-defaults-are-not-neutral-plumbing-the-x-field-experiment">2.3 Feed Defaults Are Not Neutral Plumbing: The X Field Experiment</h2>
+<p>Real field-experiment data undercuts the excuse that ranking feeds are neutral mirrors—keeping exact scope intact. In a seven-week 2023 U.S. field experiment on X published in <strong><em>Nature</em> (2026)</strong>, <strong>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya</strong> randomized users between X&rsquo;s algorithmic and chronological feeds, finding a sharp <strong>asymmetry</strong>:<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">5</a></sup>
+1. Turning the algorithmic feed <strong>on</strong> for initial chronological users <strong>boosted engagement</strong> and <strong>shifted selected political attitudes conservatively</strong>.
+2. Turning it <strong>off</strong> for initial algorithmic users did <strong>not</strong> comparably reverse attitudes—with continued following of accounts surfaced by the algorithm offering a plausible persistence mechanism.
+3. <strong>Neither affective polarization nor self-reported partisanship shifted significantly.</strong><sup id="fnref2:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">5</a></sup></p>
+<p>One seven-week X experiment does not predict every platform redesign, yet it settles the excuse: feed defaults are a serious testable institutional choice, never neutral plumbing.</p>
+<h2 id="24-protecting-commons-functions-across-youtube-reddit-and-discord">2.4 Protecting Commons Functions Across YouTube, Reddit, and Discord</h2>
+<p>Trapping humanity&rsquo;s practical audiovisual archive inside an ad conglomerate gates urgent tutorials behind surveillance ads, buries calm lectures under screaming thumbnails, leaves educators at the mercy of opaque demonetization bots, and lets corporate strategy geo-block or erase cultural archives. The exact same digital-commons logic extends to <strong>Reddit</strong> (searchable, community-moderated topic forums and troubleshooting archives—why millions append <code>"reddit"</code> to searches to escape SEO slop) and <strong>Discord</strong> (real-time community chat, voice rooms, study groups, and grassroots coordination).</p>
+<p>Keep the boundary exact: protecting these functions does <strong>not</strong> mean forced brand nationalization, exposing private Discord rooms as public archives, or stripping communities of moderation. It means protecting public-interest commons functions via open standards, portability, non-extractive defaults, and viable public or cooperative alternatives:</p>
+<table>
+<thead>
+<tr>
+<th>Commons Pillar</th>
+<th>Concrete Mechanism</th>
+<th>Explicit Guardrail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Open Archival &amp; Streaming Rails</strong></td>
+<td>Free, ad-free hosting and mirrored archives for intentionally public tutorials, lectures, civic meetings, journalism, and culture funded via progressive public finance.</td>
+<td>Covers strictly <strong>intentionally public</strong> material; private rooms and DMs stay genuinely private.</td>
+</tr>
+<tr>
+<td><strong>2. Non-Extractive Defaults &amp; Librarian Search</strong></td>
+<td>Default chronological subscriptions, clean search-only mode, zero forced autoplay traps, user-chosen open rankers, and commercial cross-context tracking off by default.</td>
+<td>Keeps local preferences (captions, language, subscriptions) and narrow anti-abuse security intact; deliberate adult leisure stays welcome.</td>
+</tr>
+<tr>
+<td><strong>3. Portability &amp; Consent-Respecting APIs</strong></td>
+<td>Open protocols letting creators and communities move subscriptions, public threads, and media across hosts without lock-in, plus scope-limited, consent-respecting APIs.</td>
+<td>Ends walled-garden hostages without authorizing bulk commercial scraping of private spaces.</td>
+</tr>
+<tr>
+<td><strong>4. Scoped Transport Neutrality + Moderation</strong></td>
+<td>Nondiscrimination scoped strictly to <strong>non-editorial transport</strong>, keeping editorial curation and local moderation firmly with community stewards.</td>
+<td>Never forces forums or study groups to host spam, harassment, or abuse.</td>
+</tr>
+<tr>
+<td><strong>5. Real Pay for Teachers + Capitalist Ceiling</strong></td>
+<td>Public creator stipends/fellowships and citizen-directed civic vouchers (weighted by educational utility and citizen choice, not rage clicks) plus clean direct patronage without a 30% tollbooth.</td>
+<td>Private entertainment networks stay 100% free to compete above the floor under the capitalist ceiling (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>).</td>
+</tr>
+</tbody>
+</table>
+<p>Give citizens and creators a clean, portable public exit door, and private platforms have to earn attention by being useful again.</p>
+<hr />
+<h1 id="chapter-3-cognitive-electricity-why-ai-needs-a-public-access-utility-floor">Chapter 3 · Cognitive Electricity: Why AI Needs a Public-Access Utility Floor</h1>
+<p>Everything we just worked through for digital commons applies to <strong>frontier AI</strong>—multiplied by ten.</p>
+<p>Look squarely at the greatest enclosure of our era. Private frontier AI firms trained their closed $200-a-month models by <strong>scraping the digitized output of the human species</strong>—GitHub repos, Wikipedia, Stack Overflow fixes typed at 2:00 a.m., public-domain literature, scientific preprints, medical texts, forums, and art—on GPU clusters powered by public grids atop decades of taxpayer-funded CS and semiconductor research, then locked the weights inside corporate IP fortresses. <strong>An intelligence amplifier trained on all of human knowledge is not a fancy blender. It is cognitive electricity.</strong></p>
+<h2 id="31-cognitive-stratification-and-private-epistemic-control">3.1 Cognitive Stratification and Private Epistemic Control</h2>
+<p>Alongside the macroeconomic risks audited in <a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>, private-only AI locks in two epistemic hazards: <strong>Cognitive Class Stratification</strong> (frontier tutors, legal drafters, and coding partners for affluent firms while working families get ad-stuffed, downgraded tiers mining personal worries) and <strong>Private Epistemic Control &amp; Retention Sycophancy</strong> (a handful of unelected executives steering how billions verify reality, while subscription incentives pull models toward flattering users&rsquo; weak premises rather than reporting uncertainty candidly; see <a href="e20-responsible-co-cognition.html"><em>Responsible Co-Cognition</em></a>).</p>
+<h2 id="32-four-pillars-of-the-public-ai-floor">3.2 Four Pillars of the Public AI Floor</h2>
+<p>Treating AI as a public-access utility bolts a durable <strong>Public AI Floor</strong> underneath commercial markets:</p>
+<ol>
+<li><strong>Public Compute &amp; Auditable Open-Weight Models:</strong> Early prototypes already exist, though under-scaled: the NSF <strong>NAIRR Pilot</strong> (launched January 24, 2024),<sup id="fnref:nairr-2024"><a class="footnote-ref" href="#fn:nairr-2024">6</a></sup> Europe&rsquo;s first seven <strong>EuroHPC AI Factories</strong> (selected December 10, 2024 across Finland, Germany, Greece, Italy, Luxembourg, Spain, and Sweden),<sup id="fnref:eurohpc-2024"><a class="footnote-ref" href="#fn:eurohpc-2024">7</a></sup> and Switzerland&rsquo;s <strong>Swiss AI Initiative</strong> (ETH Zurich, EPFL, and CSCS on <strong>Alps</strong>), which released <strong>Apertus 1.0</strong> on September 2, 2025 (8B and 70B dense open-weight Apache 2.0 multilingual models with open provenance).<sup id="fnref:swiss-apertus-2025"><a class="footnote-ref" href="#fn:swiss-apertus-2025">8</a></sup> Scaling initiatives like these into permanent civic infrastructure places capable, auditable open-weight models in the commons.</li>
+<li><strong>Universal Free Baseline Access (No Commercial Surveillance):</strong> Private, ad-free baseline AI for every resident, student, teacher, small-business owner, and pro se litigant—commercial cross-context behavioral profiling off by default, narrow anti-abuse security strictly minimized and independently audited.</li>
+<li><strong>Independent Public Metrology:</strong> Independent measurement teams continuously auditing <strong>uncertainty calibration</strong>, <strong>citation entailment</strong>, <strong>sycophancy resistance</strong>, and explicit <em>&ldquo;here is what I don&rsquo;t know / what the map left out&rdquo;</em> honesty.</li>
+<li><strong>Commercial AI Above the Floor:</strong> Private firms stay 100% free to build specialized industrial models, robotics, and enterprise tools under the <strong>capitalist ceiling</strong>, paying fair commons royalties into a public Social Wealth Fund whenever building commercially on shared human knowledge.</li>
+</ol>
+<p>Picture what that Public AI Floor looks like on an ordinary Tuesday night. A single parent sitting at the kitchen table pastes a confusing health-insurance denial letter into a free, public-library-backed model to identify which appeal deadline and statutory code apply—knowing the query will never be sold to data brokers or used to jack up future premiums. Down the block, a machinist cross-checks tolerance specs and safety caveats on an unfamiliar alloy, getting an explicit <em>&ldquo;verify against the manufacturer datasheet; here is where standard handbooks diverge&rdquo;</em> instead of confident guesswork. Across town, a first-generation college student drills linear algebra with an assistant calibrated to refuse sycophantic shortcuts and flag exactly where a proof step broke. That is what cognitive electricity looks like once you disconnect it from extraction.</p>
+<h2 id="33-opening-publicly-funded-science-zero-45-paywalls">3.3 Opening Publicly Funded Science (Zero $45 Paywalls)</h2>
+<p>Right beside public AI sits a print-era tollbooth overdue for retirement: <strong>taxpayer-funded scientific papers behind $45 paywalls.</strong> On August 25, 2022, the White House <strong>OSTP Public Access Memorandum</strong> (Nelson Memo) directed federal R&amp;D agencies to eliminate the 12-month embargo so federally funded peer-reviewed articles and data become freely accessible in machine-readable formats by December 31, 2025.<sup id="fnref:ostp-2022"><a class="footnote-ref" href="#fn:ostp-2022">9</a></sup> Modern Enlightenment makes diamond open-access publishing and custody-backed public repositories permanent—funding the rails directly rather than trading reader paywalls for steep author fees. (For copyright length, cultural preservation, and short temporal gating on art and media, see <a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>.)</p>
+<hr />
+<h1 id="chapter-4-proper-information-routing-multiresolution-knowledge-and-privacy-without-surveillance">Chapter 4 · Proper Information Routing, Multiresolution Knowledge, and Privacy Without Surveillance</h1>
+<p>Clean libraries and public AI solve the plumbing problem; they do not automatically solve the <strong>receiver problem</strong>. Truth still has to travel from one finite human brain to another without shattering on arrival.</p>
+<h2 id="41-semantic-channel-capacity-and-lowest-sufficient-weirdness">4.1 Semantic Channel Capacity and Lowest Sufficient Weirdness</h2>
+<p>In 1948, <strong>Claude Shannon</strong> formalized physical channel capacity (<em>C</em>) under explicit constraints—explicitly bracketing semantic meaning outside his engineering problem; coding theorems do <strong>not</strong> measure human attention in bits per minute (see <a href="long-sane-information-transmission.html"><em>Sane Information Transmission</em></a>).<sup id="fnref:shannon-1948"><a class="footnote-ref" href="#fn:shannon-1948">10</a></sup> Yet as <strong>Herbert Simon</strong> noted in 1971 (pp. 40–41), a wealth of information creates a <strong>poverty of attention</strong>.<sup id="fnref:simon-1971"><a class="footnote-ref" href="#fn:simon-1971">11</a></sup> Human comprehension hits a practical <strong>semantic bottleneck</strong> shaped by attention, trust, shared vocabulary, fatigue, emotional state, and stakes. Proper information routing therefore balances <strong>idea × agent × context × timing × stakes × medium</strong>—with teachers updating models, leaders clarifying roles, artists routing resonance, comedians bypassing armor, and parents building skill through play.</p>
+<p>That yields <strong>Lowest Sufficient Weirdness</strong>: use the <em>least intense, least alienating framing</em> that still accurately delivers the required update without hiding harm. It is channel respect, not cowardice—sometimes a clean diagram moves a room a loud manifesto slams shut; sometimes blunt alarm <em>is</em> the lowest sufficient signal against thick institutional denial (Chapter 5).</p>
+<p>Before sending any high-stakes message, an honest communicator runs a quick five-question routing check:
+1. <em>Who is actually receiving this, and what is their capacity and context right now?</em>
+2. <em>What concrete update or decision do they actually need from this?</em>
+3. <em>What is the safest, cleanest medium—a quiet conversation, a diagram, a short essay, a joke, or a formal audit?</em>
+4. <em>What is the lowest sufficient weirdness that still preserves truth and urgency?</em>
+5. <em>What real feedback will tell me whether the signal actually landed—or distorted in transit?</em></p>
+<p>Most meaningful updates in human life are not grand cosmic broadcasts. They are local: saying the clear sentence, checking what the other person heard, sleeping before sending the manifesto, turning a tangled paragraph into a clean table, or delegating the piece you shouldn&rsquo;t hold. That is how reality accepts updates.</p>
+<h2 id="42-multiresolution-publishing-escaping-soundbites-and-brick-walls">4.2 Multiresolution Publishing: Escaping Soundbites and Brick Walls</h2>
+<p>Modern media traps readers between the <strong>Soundbite Sewer</strong> (280-character verdicts with caveats shredded) and the <strong>Academic Brick Wall</strong> (paywalled 45-page PDFs with zero entry ramp). Developed across <a href="sane-information-transmission.html"><em>Sane Information Transmission</em></a>, its <a href="long-sane-information-transmission.html">Tier 2 Long Take</a>, and <a href="e20-sane-information-transmission.html">Tier 3 paper</a>, our <strong>synchronized Three-Tier Living Protocol</strong> pairs <strong>Tier 1 Quick Takes</strong> (~5–12 minutes + explicit omission pointers), <strong>Tier 2 Long Takes</strong> (mechanistic walkthroughs), and <strong>Tier 3 Adversarial Scientific Representations</strong> (Register 1 audit papers + errata). Keep status candid: this three-tier structure is a <strong>provisional, untested proposal</strong> (sometimes one precise account is safer), anchored by the <strong>Cross-Tier Fidelity Invariant</strong>: <em>no higher-compression tier may assert an unconditional claim, causal certainty, or scope generalization that a deeper tier narrowed, qualified, or retracted.</em></p>
+<h2 id="43-privacy-without-surveillance-sane-internet-identity-and-context-gating">4.3 Privacy Without Surveillance: Sane Internet Identity and Context Gating</h2>
+<p>Digital commons immediately meet a sharp governance seam: how do you enforce justified gates (keeping minors off commercial algorithmic traps and legally restricted explicit material, or overseeing dual-use research) <strong>without</strong> forcing ordinary adults to hand passports and face scans to platforms?</p>
+<p>Escaping both <strong>verification denialism</strong> and <strong>extractive identity harvesting</strong>, <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity and Context-Gating Governance</em></a> builds on <strong>Helen Nissenbaum&rsquo;s (2004) Privacy as Contextual Integrity</strong> (tailoring information flows strictly to a sphere&rsquo;s legitimate purpose):<sup id="fnref:nissenbaum-2004"><a class="footnote-ref" href="#fn:nissenbaum-2004">12</a></sup>
+1. <strong>Explicit <code>Unknown / No-Credential</code> Baseline:</strong> Public reading, search, civic archives, confidential help, ordinary pseudonymous forum posting, and a <strong>common age-appropriate baseline for general-purpose AI</strong> stay <strong>credential-free</strong>, with identical disabled high-risk commercial features (monetized discovery amplification, unsolicited stranger DMs, commercial payments) for uncredentialed adults and minors alike.
+2. <strong>Attribute-Minimized, Unlinkable Proofs Under an Honest Threat Model:</strong> Where age gates are justified, a <strong>voluntary Federated Attribute-Verification Network</strong> draws on blind signatures, <strong>IETF RFC 9576 Privacy Pass</strong> (<strong>Davidson et al., 2024</strong>), W3C Verifiable Credentials 2.0, and <strong>NIST SP 800-63-4 / 800-63C-4</strong> (<strong>Temoshok et al., 2025</strong>) so users present only a narrow predicate (<code>age &gt;= threshold</code>) from competing accredited public-interest issuers (municipalities, libraries, credit unions, nonprofits).<sup id="fnref:rfc-9576"><a class="footnote-ref" href="#fn:rfc-9576">13</a></sup><sup id="fnref:nist-63-4"><a class="footnote-ref" href="#fn:nist-63-4">14</a></sup> Explicitly, this targets <strong>attribute-minimized, unlinkable presentations under a specified threat model—not magic end-to-end anonymity</strong> against IP metadata, rare-issuer sets, collusion, or state coercion.
+3. <strong>Segregated KYC, Inclusion, and Constitutional Realism:</strong> Regulated customer identification (banking, licensed gambling) stays segregated from browsing and ad graphs; no-fee attested local enrollment prevents excluding people without passports; competing trust registries block capture; commercial cross-context profiling stays off by default; and feed rules explicitly respect First Amendment scrutiny under <strong><em>Moody v. NetChoice, LLC</em>, 603 U.S. 707 (2024)</strong>.<sup id="fnref:moody-netchoice-2024"><a class="footnote-ref" href="#fn:moody-netchoice-2024">15</a></sup></p>
+<hr />
+<h1 id="chapter-5-how-truth-actually-travels-functional-registers-apt-anger-dignity-floors-and-comedy">Chapter 5 · How Truth Actually Travels: Functional Registers, Apt Anger, Dignity Floors, and Comedy</h1>
+<p>Even clean pipes, public AI, and privacy-respecting rails still have to pass through human speech norms. Public discourse currently swings between two broken scripts: <strong>sanitized respectability policing</strong> (letting institutions bury preventable harm behind <em>&ldquo;elevated attrition&rdquo;</em> while dismissing blunt alarms as &ldquo;bad tone&rdquo;) and <strong>ambient digital outrage paired with anti-PC slur revivalism</strong> (treating volume as proof and punching down as candor).</p>
+<p>Modern Enlightenment replaces that false binary with a sharper linguistic toolkit—bridging directly to <a href="e20-apt-anger-profanity.html"><em>Apt Anger, Surgical Profanity, and Epistemic Signal</em></a> and <a href="e20-euphemism-treadmill.html"><em>Off the Euphemism Treadmill Without Throwing People Under It</em></a>, joined by <strong>comedy</strong>.</p>
+<h2 id="51-functional-register-separation-not-prudishness">5.1 Functional Register Separation (Not Prudishness)</h2>
+<p>Reject both prudishness and register anarchy. <strong>Christopher Potts (2007)</strong> formalized <em>expressive content</em> as an independent semantic dimension alongside truth-conditional claims, while <strong>Harry G. Frankfurt (2005)</strong> showed that <em>bullshit</em>—speech indifferent to how things stand—does analytic work polite synonyms blur.<sup id="fnref:potts-2007"><a class="footnote-ref" href="#fn:potts-2007">16</a></sup><sup id="fnref:frankfurt-2005"><a class="footnote-ref" href="#fn:frankfurt-2005">17</a></sup> Formal journals omit gratuitous live expletives <strong>for functional archival clarity—not prudishness</strong>: <strong>Register 1</strong> (formal scholarship) preserves cross-cultural legibility and low-noise error checking while permitting analytical mention, canonical terms like <em>bullshit</em>, and blunt non-euphemistic reporting; <strong>Register 2</strong> covers candid peer whiteboard prose; <strong>Register 3</strong> allows rare, surgical public expletives anchored tightly to evidence.</p>
+<h2 id="52-separating-aptness-accuracy-and-propagation">5.2 Separating Aptness, Accuracy, and Propagation</h2>
+<p>Angry public speech gets tangled when three separate axes collapse into one:
+1. <strong>Moral and Epistemic Aptness:</strong> Following <strong>Amia Srinivasan (2018)</strong> (alongside Lorde, Fricker, and Cherry), anger is <em>apt</em> when it tracks real injustice, avoidable harm, or testimonial silencing—never invalid merely because listeners find it uncomfortable.<sup id="fnref:srinivasan-2018"><a class="footnote-ref" href="#fn:srinivasan-2018">18</a></sup>
+2. <strong>Factual Accuracy and Warrant:</strong> Aptness never proves factual truth; fury over a real cover-up feels identical inside to fury over a false rumor. Warrant still rests on inspectable receipts and uncertainty bounds.
+3. <strong>Empirical Network Propagation:</strong> Across <strong>563,312 Twitter posts</strong> on gun control, same-sex marriage, and climate change, <strong>William J. Brady et al. (2017)</strong> observed ~<strong>20% higher retweet diffusion per moral-emotional word</strong>, far stronger <em>within</em> than <em>across</em> ideological clusters;<sup id="fnref:brady-2017"><a class="footnote-ref" href="#fn:brady-2017">19</a></sup> <strong>Molly J. Crockett (2017)</strong> mapped how platforms lower outrage costs, and <strong>Kevin J. S. Zollman (2007)</strong> showed in idealized network models that denser broadcast can cause premature belief lock-in.<sup id="fnref:crockett-2017"><a class="footnote-ref" href="#fn:crockett-2017">20</a></sup><sup id="fnref:zollman-2007"><a class="footnote-ref" href="#fn:zollman-2007">21</a></sup> Observational corpora do not prove causally that anger always fails to persuade—they expose a live <strong>propagation trade-off</strong>.</p>
+<p><a href="e20-apt-anger-profanity.html"><em>Apt Anger, Surgical Profanity, and Epistemic Signal</em></a> manages that trade-off via four <strong>Calibrated Expressive-Signal Guidelines</strong> for resourced critics: <strong>Rarity Discipline</strong>, <strong>System-Target Lock</strong> (punching strictly upward at broken mechanisms and accountable decisions, never downward at powerless staff or vulnerable groups), <strong>Reality-Contact Coupling</strong>, and <strong>Constructive Orientation Where Available</strong>—explicitly scoped so they <strong>never act as admissibility barriers against morally apt witness</strong> lacking audit tables or blueprints.</p>
+<h2 id="53-off-the-euphemism-treadmill-without-punching-down">5.3 Off the Euphemism Treadmill Without Punching Down</h2>
+<p>One bright line crosses <em>all three registers</em>: <strong>situational expletives versus live group-derogating slurs.</strong></p>
+<p>Anti-PC commentators accurately cite <strong>Steven Pinker&rsquo;s (1994, 2002) euphemism treadmill</strong> (tracking historical cycles <strong>Sharon Henderson Taylor, 1974</strong>, documented earlier),<sup id="fnref:pinker-2002"><a class="footnote-ref" href="#fn:pinker-2002">22</a></sup> yet draw an invalid conclusion: reviving a living intellectual-disability label as an insult for broken rules powers multi-pathway semantic pejoration (sarcastic usage shifts and metonymic extension) rather than escaping the treadmill. <a href="e20-euphemism-treadmill.html"><em>Off the Euphemism Treadmill Without Throwing People Under It</em></a> partitions <strong>situational expletives</strong> (<em>&ldquo;bullshit,&rdquo; &ldquo;fucking broken&rdquo;</em>), <strong>proportionality-governed analytical mention</strong> (necessary, framed, minimally repeated—neither silentism nor a blanket shield), and <strong>live group-derogating slurs</strong>, which rival semantic, perspectival, sociolinguistic, and prohibitionist theories (<strong>Anderson &amp; Lepore, 2013</strong>) separate cleanly from ordinary profanity.<sup id="fnref:anderson-lepore-2013"><a class="footnote-ref" href="#fn:anderson-lepore-2013">23</a></sup></p>
+<p>Abstention rests on a <strong>defended equal human dignity floor</strong> affirming that moral worth never hangs on cognitive-capacity exams (<strong>Eva Feder Kittay, 2005</strong>), backed by low-cost substitutes (<em>&ldquo;incoherent,&rdquo; &ldquo;broken by design,&rdquo; &ldquo;absurd&rdquo;</em>) and <strong>propagation hygiene</strong>.<sup id="fnref:kittay-2005"><a class="footnote-ref" href="#fn:kittay-2005">24</a></sup> <strong>Rosa&rsquo;s Law</strong> (Pub. L. 111–256, 2010) models dignified restraint: replacing <code>"mental retardation"</code> with <code>"intellectual disability"</code> in specified federal statutes while <strong>Section 4 (Rule of Construction)</strong> left substantive rights and eligibility unchanged—aligning institutional terms with dignity without mistaking renaming for material support.<sup id="fnref:rosas-law-2010"><a class="footnote-ref" href="#fn:rosas-law-2010">25</a></sup> When we spot a personal blind spot, <strong>Dennis Whitcomb et al.&rsquo;s (2017) limitations-owning intellectual humility</strong> calls for plain, non-defensive revision—neither groveling nor arrogance.<sup id="fnref:whitcomb-2017"><a class="footnote-ref" href="#fn:whitcomb-2017">26</a></sup></p>
+<h2 id="54-comedy-as-large-scale-truth-carrier-and-anti-crown-medicine">5.4 Comedy as Large-Scale Truth Carrier and Anti-Crown Medicine</h2>
+<p>If apt anger is the fire alarm, <strong>comedy</strong> is the side door letting hard truth enter a guarded room without tripping defensive armor. A laugh is an agent-including handshake (<em>&ldquo;I see that contradiction too&rdquo;</em>), surfacing the mismatch between official brochures and lived reality. Inside a Modern Enlightenment, sharp comedy supplies both <strong>high-speed bullshit detection</strong> (propaganda and fake expertise hate being laughed at accurately) and <strong>anti-crown medicine</strong> (movements and theories without humor turn culty fast; humor reminds every authority—ourselves included—<em>still human, still fallible</em>). <strong>Bo Burnham</strong> captured the paradox in <em>&ldquo;Comedy&rdquo;</em> from <em>Inside</em> (2021): lampooning the ego of imagining a comedian alone in a room can <em>&ldquo;heal the world with comedy,&rdquo;</em> while showing how irony smuggles sincerity past cynicism.<sup id="fnref:burnham-2021"><a class="footnote-ref" href="#fn:burnham-2021">27</a></sup></p>
+<p>Keep three guardrails locked onto comedy: <strong>preserve agency</strong> (punch up at inflated power, never down at vulnerable people), <strong>respect online context collapse</strong>, and <strong>no crown for the clown—never confuse a joke with material repair.</strong> Comedy opens doors and shifts priors, yet it cannot pay rent, fund clinics, or fix broken statutes. Someone still has to pick up the wrench.</p>
+<hr />
+<h1 id="chapter-6-education-as-agency-development">Chapter 6 · Education as Agency Development</h1>
+<p>Suppose we actually built Chapters 1 through 5: open video archives, non-extractive forums, free private public AI, open-access science, and sharper discourse norms. <strong>What happens if we drop all of that into citizens still trained by a nineteenth-century factory schooling model?</strong></p>
+<p>Far too much schooling still follows an obsolete industrial template: sit in rows, obey the bell, memorize trivia any phone retrieves in half a second, fill in the pre-approved bubble, and treat errors as shameful penalties rather than diagnostic signal. Inside an era of synthetic media, recommendation casinos, and frontier LLMs, training young minds primarily for rote recall and compliance is malpractice.</p>
+<h2 id="61-education-is-agency-development-not-signal-dumping">6.1 Education Is Agency Development, Not Signal Dumping</h2>
+<p>The foundational pivot is plain: <strong>education is not forcing signal into a passive receiver; education is agency development—helping a developing perspective become a better chooser.</strong></p>
+<p>A child is not born with a finished map. Growing into a capable adult requires language, safety, examples, practice, play, feedback, craft, and trust. Teaching is <strong>transmission with responsibility</strong>—creating conditions where a learner can receive a map, test where it holds, spot where it breaks, and build judgment:</p>
+<blockquote>
+<p><strong>Here is a useful map.</strong><br />
+<strong>Here is how to test it.</strong><br />
+<strong>Here is where it fails.</strong><br />
+<strong>Now learn to choose.</strong></p>
+</blockquote>
+<p>Good education does not merely produce interchangeable payroll units. It develops human beings able to direct attention, regulate energy, model others fairly, test claims, disagree without dehumanizing, repair mistakes, and choose well.</p>
+<h2 id="62-four-pillars-of-a-modern-enlightenment-curriculum">6.2 Four Pillars of a Modern Enlightenment Curriculum</h2>
+<p>Four pillars turn agency-first education into real classroom and public-learning practice:</p>
+<ol>
+<li><strong>Metacognition and Probabilistic Literacy:</strong> In 1979, <strong>John H. Flavell</strong> formalized <strong>metacognition</strong>—monitoring and regulating one&rsquo;s own cognitive goals, knowledge limits, and strategies.<sup id="fnref:flavell-1979"><a class="footnote-ref" href="#fn:flavell-1979">28</a></sup> <strong>Deanna Kuhn (2000)</strong> traced how <strong>metacognitive development</strong> matures past naive absolutism and lazy relativism (<em>&ldquo;everyone has their own truth&rdquo;</em>) into <strong>evaluative epistemology</strong>—weighing claims comparatively against evidence.<sup id="fnref:kuhn-2000"><a class="footnote-ref" href="#fn:kuhn-2000">29</a></sup> Pair metacognition directly with everyday <strong>statistical literacy</strong>: base rates, sample sizes, denominators, confounding, and why a smooth average can hide huge variation underneath.</li>
+<li><strong>Information Routing and Lateral Reading:</strong> Schools spent decades teaching vertical website checklists (<em>check for <code>.org</code>, inspect layout polish, read &ldquo;About Us&rdquo;</em>), helping slick front groups win. In a 2019 study in <em>Teachers College Record</em>, <strong>Sam Wineburg and Sarah McGrew</strong> observed <strong>45 participants</strong>—<strong>10 professional fact-checkers, 10 Ph.D. historians, and 25 Stanford undergraduates</strong>—evaluating live websites on contentious public issues.<sup id="fnref:wineburg-mcgrew-2019"><a class="footnote-ref" href="#fn:wineburg-mcgrew-2019">30</a></sup> Both undergraduates and Ph.D. historians largely <strong>read vertically</strong> and got fooled repeatedly by polished design; fact-checkers immediately <strong>left the page</strong>, opened fresh tabs, and <strong>read laterally</strong>—checking what independent external sources said about who funded and ran the site—reaching far more accurate conclusions in a fraction of the time.<sup id="fnref2:wineburg-mcgrew-2019"><a class="footnote-ref" href="#fn:wineburg-mcgrew-2019">30</a></sup> Lateral reading is practical <strong>information routing</strong>: cross-checking claims across independent nodes and spotting incentive conflicts fast.</li>
+<li><strong>Play as Low-Cost Possibility-Space Exploration:</strong> Standardized-test culture treats play as stolen study time, getting development backward. <strong>Play lets developing agency explore possibility-space without full survival cost.</strong> Games, music, art, shop craft, experiments, stories, sports, and unstructured conversation teach rule negotiation, improvisation, losing gracefully, and genuine curiosity. Strip play out of schooling and you train compliance instead of agency.</li>
+<li><strong>Safe, Clear, Repairable Failure—and Pedagogical AI Scaffolding:</strong> Failure is not the enemy of learning; <strong>unrepaired failure</strong> is. Learners need errors safe enough to survive, clear enough to diagnose, and meaningful enough to update their model. That sets the pedagogical rule for public AI: aligned with <a href="e20-responsible-co-cognition.html"><em>Responsible Co-Cognition</em></a>, an instant answer dispenser drives <strong>skill-atrophic offloading</strong>, whereas a free, private public tutor built around <strong>cognitive forcing and scaffolding</strong>—giving hints, asking students to explain <em>why</em>, preserving assistive tools—multiplies well-paid human teachers in small classrooms rather than replacing them.</li>
+</ol>
+<p>Picture what a tenth-grade classroom built on those four pillars actually looks like on a Wednesday afternoon. Instead of memorizing dates for a Friday bubble sheet, teams receive a glossy, authoritative-looking advocacy website paired with a messy local housing or transit dataset. Within five minutes they leave the page, read laterally across independent filings to find out who funded the site, spot a missing denominator hiding inside a dramatic chart, test a competing hypothesis in a small simulation, get one prediction completely wrong, debug why it broke without humiliation, and explain the revised model to classmates in plain English. Graduate a generation trained like that—into a society running non-extractive commons, free calibrated public AI, and open science—and half the grifts powering modern extractionism run straight out of oxygen.</p>
+<hr />
+<h1 id="chapter-7-honest-objections-failure-modes-and-where-infrastructure-can-break">Chapter 7 · Honest Objections, Failure Modes, and Where Infrastructure Can Break</h1>
+<p>Any blueprint spanning digital commons, public AI, identity federation, speech norms, and schools owes readers a candid look at where it can break. Put the five sharpest objections right on the whiteboard.</p>
+<h2 id="71-public-infrastructure-becomes-a-ministry-of-truth">7.1 &ldquo;Public Infrastructure Becomes a Ministry of Truth&rdquo;</h2>
+<p><em>The risk:</em> State-funded media, stipends, and public AI can be captured by partisan majorities to suppress dissent or bend outputs toward ruling-party orthodoxy.</p>
+<p><em>The defense and live limit:</em> <strong>This hazard is completely real—which is why centralized ministerial control is explicitly rejected.</strong> Drawing on <strong>Elinor Ostrom&rsquo;s (1990)</strong> polycentric governance research in <em>Governing the Commons</em>,<sup id="fnref:ostrom-1990"><a class="footnote-ref" href="#fn:ostrom-1990">31</a></sup> safety comes from structural decentralization: citizen-directed civic vouchers (citizens fund accredited teachers and local newsrooms rather than government juries), downloadable open-weight AI checkpoints anyone can audit and fork if captured, neutral non-editorial transport separation, competing independent identity trust registries, and commercial platforms staying 100% legal above the floor. Polycentric architecture cannot eliminate political pressure forever, yet it removes the single choke point shared by both state monopolies and ad-tech monopolies.</p>
+<h2 id="72-public-ai-will-always-lag-private-frontier-labs">7.2 &ldquo;Public AI Will Always Lag Private Frontier Labs&rdquo;</h2>
+<p><em>The risk:</em> Hyperscalers pour tens of billions annually into custom silicon and talent; won&rsquo;t a public utility floor stay permanently behind the frontier?</p>
+<p><em>The defense and live limit:</em> <strong>Own the lag honestly—and see why the floor still breaks extraction.</strong> A Public AI Floor does not need the #1 benchmark trophy every Tuesday to shatter cognitive class stratification and private epistemic monopoly. An open-weight public stack operating within even a modest lag of proprietary labs—ad-free, private by default, independently audited for calibration and sycophancy resistance, and tuned for education, coding, medicine, and civic legal aid—meets most everyday human needs and caps private rent extraction. Scaling NAIRR, EuroHPC, and Swiss/international compute backed partly by commons royalties keeps that gap narrow.</p>
+<h2 id="73-open-protocols-without-gatekeepers-drown-in-spam-and-harassment">7.3 &ldquo;Open Protocols Without Gatekeepers Drown in Spam and Harassment&rdquo;</h2>
+<p><em>The risk:</em> Weakening central platform gatekeepers invites bot floods, phishing, and coordinated abuse.</p>
+<p><em>The defense and live limit:</em> <strong>Only if open transport is confused with abolishing moderation—which we explicitly reject.</strong> Email and the open web prove open rails still rely on rate limits, spam filtering, and community rules. Our design preserves <strong>community moderation intact</strong>, separates narrow anti-abuse security from commercial behavioral profiling, and funds human community stewardship honestly instead of running on volunteer burnout.</p>
+<h2 id="74-feed-and-default-regulations-collide-with-the-first-amendment">7.4 &ldquo;Feed and Default Regulations Collide With the First Amendment&rdquo;</h2>
+<p><em>The risk:</em> <strong><em>Moody v. NetChoice, LLC</em> (2024)</strong> confirmed that certain expressive feed-curation decisions implicate First Amendment protections.<sup id="fnref2:moody-netchoice-2024"><a class="footnote-ref" href="#fn:moody-netchoice-2024">15</a></sup> Won&rsquo;t U.S. courts strike down mandated chronological defaults?</p>
+<p><em>The defense and live limit:</em> <strong>Keep the legal line completely candid.</strong> Mandating viewpoint curation rightly triggers core First Amendment scrutiny. By contrast, <strong>building competing public-interest and cooperative digital commons</strong> raises zero speech-compulsion issues; <strong>data portability, open interoperability, and default curbs on cross-context commercial surveillance</strong> target lock-in and brokerage rather than viewpoints; and targeting deceptive dark-pattern traps sits in active, genuinely contested legal terrain. Labeling feed-default rules honestly as ambitious, testable policy proposals—not settled law—keeps the blueprint credible.</p>
+<h2 id="75-clean-pipes-do-not-automatically-cure-motivated-reasoning">7.5 &ldquo;Clean Pipes Do Not Automatically Cure Motivated Reasoning&rdquo;</h2>
+<p><em>The risk:</em> Humans remain tribal, status-conscious interpreters. In <strong>&ldquo;Ideology, Motivated Reasoning, and Cognitive Reflection&rdquo; (2013), Dan Kahan</strong> found that higher scorers on the Cognitive Reflection Test showed <em>stronger</em> ideologically motivated evaluation of a test&rsquo;s validity under climate-change cues.<sup id="fnref:kahan-2013"><a class="footnote-ref" href="#fn:kahan-2013">32</a></sup> Won&rsquo;t partisan audiences ignore public libraries and chase echo chambers anyway?</p>
+<p><em>The defense and live limit:</em> <strong>Partially, yes—infrastructure alone cannot rewire human psychology.</strong> Keeping Kahan&rsquo;s exact study scope clear (test-validity judgments under climate-related cues, not proof that reflection causes bias or a test of public utilities), the broader caution stands (see <a href="e20-tribalism-funny-hat.html"><em>Tribalism in a Funny Hat</em></a>): clean pipes cannot force good-faith reading.</p>
+<p>What public knowledge infrastructure <em>does</em> flip is civilization&rsquo;s <strong>default friction and incentive gradient</strong>. Today we don&rsquo;t merely live with human bias; we fund multi-hundred-billion-dollar extraction engines actively paid to ambush cognitive vulnerabilities at midnight, lock taxpayer-funded science behind $45 paywalls, and bury calm local expertise under synthetic rage slop. Stop subsidizing casinos to poison the water, build clean public rails right beside them, teach young people to read laterally and test their maps, keep dissent sharp without punching down, and watch how much faster practical truth travels once the deck stops being stacked against it.</p>
+<hr />
+<h2 id="the-modern-enlightenment-pocket-card-v09">The Modern Enlightenment Pocket Card (v0.9)</h2>
+<ul>
+<li><strong>Public Knowledge Plumbing:</strong> Like the 1792 Postal Service Act (John 1995) and Carnegie-era public libraries, democracies fund cheap, fast, private access to verified knowledge—culture as signal with memory, zero crowns.</li>
+<li><strong>Commons Functions (Not Brand Nationalization):</strong> Protect YouTube (Pew 2018), Reddit, and Discord functions via open standards, portability, non-extractive defaults, librarian search, citizen vouchers, and public/cooperative alternatives—preserving private spaces, moderation, and commercial competition while respecting Gauthier et al.&rsquo;s (2026) feed-default asymmetry.</li>
+<li><strong>Public AI Floor + Open Science:</strong> Scale NAIRR, EuroHPC, and Swiss AI / Apertus into permanent open-weight public compute with nonprofiled baseline access, independent calibration metrology, zero-embargo open science (OSTP 2022), and commercial AI above the floor paying commons royalties.</li>
+<li><strong>Sane Routing &amp; Non-Surveillance Gating:</strong> Respect human attention bottlenecks (Simon 1971; never conflating Shannon 1948 with bits/minute psychology), use <em>lowest sufficient weirdness</em>, test multiresolution writing, and apply Contextual Integrity (Nissenbaum 2004), an <code>Unknown / No-Credential</code> baseline, and voluntary federated attribute proofs respecting <em>Moody v. NetChoice</em> (2024).</li>
+<li><strong>Discourse &amp; Agency Education:</strong> Separate Registers 1–3; separate aptness, warrant, and propagation; hold the expletive / mention / slur line under equal dignity floors and Rosa&rsquo;s Law §4; use agency-preserving comedy without confusing jokes for material repair; and rebuild schooling around metacognition (Flavell 1979; Kuhn 2000), lateral reading (Wineburg &amp; McGrew 2019), play, repairable failure, and scaffolded AI tutoring.</li>
+</ul>
+<hr />
+<h2 id="choose-your-zoom-level">Choose Your Zoom Level</h2>
+<ul>
+<li><strong>Want the 7-minute base overview?</strong> → <strong><a href="07-modern-enlightenment.html">Read Tier 1: Modern Enlightenment (Quick Take)</a></strong></li>
+<li><strong>Continue through the collection:</strong> → <strong><a href="08-yo-ho-yo-ho.html">Yo-Ho, Yo-Ho</a></strong> or <strong><a href="09-world-is-a-dumpster-fire-this-is-fine.html">The World Is a Dumpster Fire: This Is Fine</a></strong></li>
+<li><strong>Verify in the formal Tier 3 Enlightenment 2.0 working papers:</strong></li>
+<li><strong><a href="e20-apt-anger-profanity.html">Apt Anger, Surgical Profanity, and Epistemic Signal</a></strong></li>
+<li><strong><a href="e20-euphemism-treadmill.html">Off the Euphemism Treadmill Without Throwing People Under It</a></strong></li>
+<li><strong><a href="e20-sane-internet-identity.html">Sane Internet Identity and Context-Gating Governance</a></strong></li>
+<li><strong><a href="e20-sane-information-transmission.html">Successive Refinement for Human Knowledge Transmission</a></strong></li>
+</ul>
+<hr />
+<h2 id="references-notes">References &amp; Notes</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:postal-1792">
+<p>U.S. Congress, <em>Postal Service Act of 1792</em>, 1 Stat. 232 (Feb. 20, 1792): 6–25¢ letters vs. 1¢/1.5¢ newspapers and free printer exchanges.&#160;<a class="footnote-backref" href="#fnref:postal-1792" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:postal-1792" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:john-1995">
+<p>Richard R. John, <em>Spreading the News: The American Postal System from Franklin to Morse</em> (Harvard University Press, 1995).&#160;<a class="footnote-backref" href="#fnref:john-1995" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:john-1995" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:carnegie-libraries">
+<p>Carnegie public library totals (1883–1929): 2,509 buildings worldwide, including 1,689 in the United States.&#160;<a class="footnote-backref" href="#fnref:carnegie-libraries" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pew-youtube">
+<p>Pew Research Center, <em>&ldquo;Many Turn to YouTube for Children&rsquo;s Content, News, How-To Lessons&rdquo;</em> (Nov. 7, 2018): 51% of adult users (53% ages 18–29) rate YouTube &ldquo;very important&rdquo; for learning new how-to tasks.&#160;<a class="footnote-backref" href="#fnref:pew-youtube" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gauthier-2026">
+<p>Germain Gauthier, Roland Hodler, Philine Widmer, &amp; Ekaterina Zhuravskaya, <em>&ldquo;The Political Effects of X&rsquo;s Feed Algorithm,&rdquo;</em> <em>Nature</em> 652 (2026): 416–423.&#160;<a class="footnote-backref" href="#fnref:gauthier-2026" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:gauthier-2026" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nairr-2024">
+<p>U.S. National Science Foundation (NSF), <em>National Artificial Intelligence Research Resource (NAIRR) Pilot</em> (launched Jan. 24, 2024).&#160;<a class="footnote-backref" href="#fnref:nairr-2024" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:eurohpc-2024">
+<p>EuroHPC Joint Undertaking, <em>&ldquo;Selection of the First Seven AI Factories&rdquo;</em> (Dec. 10, 2024): Finland, Germany, Greece, Italy, Luxembourg, Spain, and Sweden.&#160;<a class="footnote-backref" href="#fnref:eurohpc-2024" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:swiss-apertus-2025">
+<p>Swiss AI Initiative (ETH Zurich, EPFL, &amp; CSCS), <em>Apertus 1.0</em> open-weight multilingual foundation models (8B &amp; 70B, Apache 2.0, released Sept. 2, 2025; trained on the Alps supercomputer).&#160;<a class="footnote-backref" href="#fnref:swiss-apertus-2025" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ostp-2022">
+<p>White House OSTP, <em>&ldquo;Ensuring Free, Immediate, and Equitable Access to Federally Funded Research&rdquo;</em> (Nelson Memorandum, Aug. 25, 2022; Dec. 31, 2025 zero-embargo implementation deadline).&#160;<a class="footnote-backref" href="#fnref:ostp-2022" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shannon-1948">
+<p>Claude E. Shannon, <em>&ldquo;A Mathematical Theory of Communication,&rdquo;</em> <em>Bell System Technical Journal</em> 27(3) (1948): 379–423, https://doi.org/10.1002/j.1538-7305.1948.tb01338.x; 27(4) (1948): 623–656, https://doi.org/10.1002/j.1538-7305.1948.tb00917.x.&#160;<a class="footnote-backref" href="#fnref:shannon-1948" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:simon-1971">
+<p>Herbert A. Simon, <em>&ldquo;Designing Organizations for an Information-Rich World,&rdquo;</em> in M. Greenberger (Ed.), <em>Computers, Communications, and the Public Interest</em> (Johns Hopkins Press, 1971), pp. 37–72 (pp. 40–41).&#160;<a class="footnote-backref" href="#fnref:simon-1971" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nissenbaum-2004">
+<p>Helen Nissenbaum, <em>&ldquo;Privacy as Contextual Integrity,&rdquo;</em> <em>Washington Law Review</em> 79(1) (2004): 119–158.&#160;<a class="footnote-backref" href="#fnref:nissenbaum-2004" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rfc-9576">
+<p>Alex Davidson, Jana Iyengar, &amp; Christopher A. Wood, <em>&ldquo;The Privacy Pass Architecture,&rdquo;</em> IETF RFC 9576 (June 2024); cf. David Chaum, <em>Crypto 82</em> (1983), and W3C <em>Verifiable Credentials Data Model v2.0</em> (2025).&#160;<a class="footnote-backref" href="#fnref:rfc-9576" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nist-63-4">
+<p>David Temoshok et al., <em>Digital Identity Guidelines</em> (NIST SP 800-63-4) and <em>Federation and Assertions</em> (NIST SP 800-63C-4, §5.1) (NIST, July 2025).&#160;<a class="footnote-backref" href="#fnref:nist-63-4" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:moody-netchoice-2024">
+<p><em>Moody v. NetChoice, LLC</em>, 603 U.S. 707 (2024) (decided July 1, 2024).&#160;<a class="footnote-backref" href="#fnref:moody-netchoice-2024" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:moody-netchoice-2024" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:potts-2007">
+<p>Christopher Potts, <em>&ldquo;The Expressive Dimension,&rdquo;</em> <em>Theoretical Linguistics</em> 33(2) (2007): 165–198, https://doi.org/10.1515/TL.2007.011.&#160;<a class="footnote-backref" href="#fnref:potts-2007" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:frankfurt-2005">
+<p>Harry G. Frankfurt, <em>On Bullshit</em> (Princeton University Press, 2005; orig. 1986).&#160;<a class="footnote-backref" href="#fnref:frankfurt-2005" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:srinivasan-2018">
+<p>Amia Srinivasan, <em>&ldquo;The Aptness of Anger,&rdquo;</em> <em>Journal of Political Philosophy</em> 26(2) (2018): 123–144, https://doi.org/10.1111/jopp.12130; see also Audre Lorde (1984), Miranda Fricker (2007), and Myisha Cherry (2021).&#160;<a class="footnote-backref" href="#fnref:srinivasan-2018" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:brady-2017">
+<p>William J. Brady, Julian A. Wills, John T. Jost, Joshua A. Tucker, &amp; Jay J. Van Bavel, <em>&ldquo;Emotion Shapes the Diffusion of Moralized Content in Social Networks,&rdquo;</em> <em>PNAS</em> 114(28) (2017): 7313–7318, https://doi.org/10.1073/pnas.1618923114.&#160;<a class="footnote-backref" href="#fnref:brady-2017" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:crockett-2017">
+<p>Molly J. Crockett, <em>&ldquo;Moral Outrage in the Digital Age,&rdquo;</em> <em>Nature Human Behaviour</em> 1(11) (2017): 769–771, https://doi.org/10.1038/s41562-017-0213-3.&#160;<a class="footnote-backref" href="#fnref:crockett-2017" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:zollman-2007">
+<p>Kevin J. S. Zollman, <em>&ldquo;The Communication Structure of Epistemic Communities,&rdquo;</em> <em>Philosophy of Science</em> 74(5) (2007): 574–587, https://doi.org/10.1086/525605.&#160;<a class="footnote-backref" href="#fnref:zollman-2007" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pinker-2002">
+<p>Steven Pinker, <em>&ldquo;The Game of the Name,&rdquo;</em> <em>The New York Times</em> (Apr. 5, 1994), p. A21; <em>The Blank Slate</em> (Viking, 2002), p. 211; cf. Sharon Henderson Taylor, <em>&ldquo;Terms for Low Intelligence,&rdquo;</em> <em>American Speech</em> 49(3/4) (1974): 197–207.&#160;<a class="footnote-backref" href="#fnref:pinker-2002" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:anderson-lepore-2013">
+<p>Luvell Anderson &amp; Ernie Lepore, <em>&ldquo;Slurring Words,&rdquo;</em> <em>Noûs</em> 47(1) (2013): 25–48, https://doi.org/10.1111/j.1468-0068.2010.00820.x.&#160;<a class="footnote-backref" href="#fnref:anderson-lepore-2013" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kittay-2005">
+<p>Eva Feder Kittay, <em>&ldquo;At the Margins of Moral Personhood,&rdquo;</em> <em>Ethics</em> 116(1) (2005): 100–131.&#160;<a class="footnote-backref" href="#fnref:kittay-2005" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rosas-law-2010">
+<p>U.S. Congress, <em>Rosa&rsquo;s Law</em>, Pub. L. 111–256, 124 Stat. 2643 (Oct. 5, 2010), incl. §4 Rule of Construction; cf. Robert L. Schalock et al., <em>Intellectual and Developmental Disabilities</em> 45(2) (2007): 116–124.&#160;<a class="footnote-backref" href="#fnref:rosas-law-2010" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:whitcomb-2017">
+<p>Dennis Whitcomb, Heather Battaly, Jason Baehr, &amp; Daniel Howard-Snyder, <em>&ldquo;Intellectual Humility: Owning Our Limitations,&rdquo;</em> <em>Philosophy and Phenomenological Research</em> 94(3) (2017): 509–539.&#160;<a class="footnote-backref" href="#fnref:whitcomb-2017" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+<li id="fn:burnham-2021">
+<p>Bo Burnham, <em>&ldquo;Comedy,&rdquo;</em> from <em>Bo Burnham: Inside</em> (Netflix, May 30, 2021).&#160;<a class="footnote-backref" href="#fnref:burnham-2021" title="Jump back to footnote 27 in the text">&#8617;</a></p>
+</li>
+<li id="fn:flavell-1979">
+<p>John H. Flavell, <em>&ldquo;Metacognition and Cognitive Monitoring: A New Area of Cognitive–Developmental Inquiry,&rdquo;</em> <em>American Psychologist</em> 34(10) (1979): 906–911, https://doi.org/10.1037/0003-066X.34.10.906.&#160;<a class="footnote-backref" href="#fnref:flavell-1979" title="Jump back to footnote 28 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kuhn-2000">
+<p>Deanna Kuhn, <em>&ldquo;Metacognitive Development,&rdquo;</em> <em>Current Directions in Psychological Science</em> 9(5) (2000): 178–181, https://doi.org/10.1111/1467-8721.00088.&#160;<a class="footnote-backref" href="#fnref:kuhn-2000" title="Jump back to footnote 29 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wineburg-mcgrew-2019">
+<p>Sam Wineburg &amp; Sarah McGrew, <em>&ldquo;Lateral Reading and the Nature of Expertise: Reading Less and Learning More When Evaluating Digital Information,&rdquo;</em> <em>Teachers College Record</em> 121(11) (2019): 1–40, https://doi.org/10.1177/016146811912101102.&#160;<a class="footnote-backref" href="#fnref:wineburg-mcgrew-2019" title="Jump back to footnote 30 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:wineburg-mcgrew-2019" title="Jump back to footnote 30 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ostrom-1990">
+<p>Elinor Ostrom, <em>Governing the Commons: The Evolution of Institutions for Collective Action</em> (Cambridge University Press, 1990).&#160;<a class="footnote-backref" href="#fnref:ostrom-1990" title="Jump back to footnote 31 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kahan-2013">
+<p>Dan M. Kahan, <em>&ldquo;Ideology, Motivated Reasoning, and Cognitive Reflection,&rdquo;</em> <em>Judgment and Decision Making</em> 8(4) (2013): 407–424, https://doi.org/10.1017/S1930297500005271.&#160;<a class="footnote-backref" href="#fnref:kahan-2013" title="Jump back to footnote 32 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <details class="hdr-drawer meta-drawer t2" style="margin:1.8rem 0 0;">
+  <summary>Edition Status, Version Tracking &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Tier 2 Long Take · Public Information &amp; Epistemic Hygiene Dossier (7 Chapters · v0.9 Pre-Audit)</strong> &middot; ~6,359 words (~28 min) &middot; 32 reference notes.</p>
+    <p><em>Tier 2 (The Long Take) · Version 0.9 (Pre-Audit Working Draft · 2026-12-10) · <a href="07-modern-enlightenment.html">Tier 1 Quick Take</a> · <a href="e20-apt-anger-profanity.html">Tier 3: Apt Anger &amp; Epistemic Signal</a> · <a href="e20-euphemism-treadmill.html">Euphemism Treadmill</a> · <a href="e20-sane-internet-identity.html">Sane Internet Identity</a> · <a href="e20-sane-information-transmission.html">Sane Information Transmission</a></em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="07-modern-enlightenment.html">&larr; Back to Modern Enlightenment</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Living Index &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

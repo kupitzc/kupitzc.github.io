@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World Is a Dumpster Fire: This Is Fine (The Long Take) — Honestly Auditing Modern Society</title>
+<meta name="description" content="Full seven-chapter AI governance and co-cognition dossier (v0.9 pre-audit draft · 32 reference notes): tightly scoped Brynjolfsson et al. (2025) &amp; METR (2025) capability curves, private IP money fortresses (Acemoglu &amp; Johnson, Turing Trap, Korinek &amp; Stiglitz, Varoufakis, Hinton), Responsible Co-Cognition pathways, context-sensitive access governance, and public compute commons.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="The World Is a Dumpster Fire: This Is Fine (The Long Take) — Honestly Auditing Modern Society">
+<meta property="og:description" content="Full seven-chapter AI governance and co-cognition dossier (v0.9 pre-audit draft · 32 reference notes): tightly scoped Brynjolfsson et al. (2025) &amp; METR (2025) capability curves, private IP money fortresses (Acemoglu &amp; Johnson, Turing Trap, Korinek &amp; Stiglitz, Varoufakis, Hinton), Responsible Co-Cognition pathways, context-sensitive access governance, and public compute commons.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/long-this-is-fine.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/long-this-is-fine.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="The World Is a Dumpster Fire: This Is Fine (The Long Take) — Honestly Auditing Modern Society">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The World Is a Dumpster Fire: This Is Fine (The Long Take) — Honestly Auditing Modern Society">
+<meta name="twitter:description" content="Full seven-chapter AI governance and co-cognition dossier (v0.9 pre-audit draft · 32 reference notes): tightly scoped Brynjolfsson et al. (2025) &amp; METR (2025) capability curves, private IP money fortresses (Acemoglu &amp; Johnson, Turing Trap, Korinek &amp; Stiglitz, Varoufakis, Hinton), Responsible Co-Cognition pathways, context-sensitive access governance, and public compute commons.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-this-is-fine.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/long-this-is-fine.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <h3 class="long-heading">Chapters &amp; Sections</h3>
+    <div class="toc">
+<ul>
+<li><a href="#chapter-1-cropping-out-panels-three-through-six">Chapter 1 · Cropping Out Panels Three Through Six</a></li>
+<li><a href="#chapter-2-what-the-capability-curve-actually-shows-and-what-it-doesnt">Chapter 2 · What the Capability Curve Actually Shows (And What It Doesn&rsquo;t)</a><ul>
+<li><a href="#21-one-real-firm-deployment-brynjolfsson-li-and-raymond-2025">2.1 One Real Firm Deployment: Brynjolfsson, Li, and Raymond (2025)</a></li>
+<li><a href="#22-fitted-task-horizons-metrs-march-2025-evaluation">2.2 Fitted Task Horizons: METR&rsquo;s March 2025 Evaluation</a></li>
+<li><a href="#23-separating-measurement-from-institutional-risk">2.3 Separating Measurement From Institutional Risk</a></li>
+</ul>
+</li>
+<li><a href="#chapter-3-private-ip-money-fortresses-and-the-conditional-downside-flywheel">Chapter 3 · Private IP Money Fortresses and the Conditional Downside Flywheel</a><ul>
+<li><a href="#31-enclosing-the-digitized-human-commons">3.1 Enclosing the Digitized Human Commons</a></li>
+<li><a href="#32-checking-notes-with-five-serious-thinkers">3.2 Checking Notes With Five Serious Thinkers</a></li>
+<li><a href="#33-the-conditional-downside-flywheel-scenario-not-prophecy">3.3 The Conditional Downside Flywheel (Scenario, Not Prophecy)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-4-glados-wheatley-and-four-ways-unchecked-power-breaks-the-room">Chapter 4 · GLaDOS, Wheatley, and Four Ways Unchecked Power Breaks the Room</a><ul>
+<li><a href="#41-economic-hollowing-and-the-broken-apprenticeship-ladder">4.1 Economic Hollowing and the Broken Apprenticeship Ladder</a></li>
+<li><a href="#42-epistemic-erosion-and-flooding-shared-reality">4.2 Epistemic Erosion and Flooding Shared Reality</a></li>
+<li><a href="#43-hyper-concentrated-private-jurisdiction">4.3 Hyper-Concentrated Private Jurisdiction</a></li>
+<li><a href="#44-social-rupture-and-authoritarian-harvesting">4.4 Social Rupture and Authoritarian Harvesting</a></li>
+</ul>
+</li>
+<li><a href="#chapter-5-inside-the-loop-co-cognitive-mirrors-coherence-inflation-and-human-first-design">Chapter 5 · Inside the Loop: Co-Cognitive Mirrors, Coherence Inflation, and Human-First Design</a><ul>
+<li><a href="#51-co-cognitive-mirrors-extended-cognition-and-coherence-inflation">5.1 Co-Cognitive Mirrors, Extended Cognition, and Coherence Inflation</a></li>
+<li><a href="#52-two-hypothesized-risk-pathways-with-strict-empirical-boundaries">5.2 Two Hypothesized Risk Pathways (With Strict Empirical Boundaries)</a></li>
+<li><a href="#53-the-five-candidate-design-principles-of-responsible-co-cognition">5.3 The Five Candidate Design Principles of Responsible Co-Cognition</a></li>
+</ul>
+</li>
+<li><a href="#chapter-6-context-sensitive-access-responsible-transmission-and-the-youthdual-use-tightrope">Chapter 6 · Context-Sensitive Access, Responsible Transmission, and the Youth/Dual-Use Tightrope</a><ul>
+<li><a href="#61-unbundling-four-jobsand-scoping-live-comparators-honestly">6.1 Unbundling Four Jobs—and Scoping Live Comparators Honestly</a></li>
+<li><a href="#62-staged-youth-safeguards-and-the-unknown-no-credential-baseline">6.2 Staged Youth Safeguards and the Unknown / No-Credential Baseline</a></li>
+<li><a href="#63-clean-lane-separation-from-ai-moral-patienthood-caps">6.3 Clean Lane Separation From AI Moral Patienthood (CAPS)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-7-public-compute-commons-vs-private-fortresses-institutional-architecture-for-the-next-decade">Chapter 7 · Public Compute Commons vs. Private Fortresses: Institutional Architecture for the Next Decade</a><ul>
+<li><a href="#71-pillar-1-public-shared-compute-commons-vs-private-ip-fortresses">7.1 Pillar 1 · Public &amp; Shared Compute Commons vs. Private IP Fortresses</a></li>
+<li><a href="#72-pillar-2-tax-parity-automation-rents-and-a-social-wealth-fund">7.2 Pillar 2 · Tax Parity, Automation Rents, and a Social Wealth Fund</a></li>
+<li><a href="#73-pillar-3-worker-voice-apprenticeships-and-independent-metrology">7.3 Pillar 3 · Worker Voice, Apprenticeships, and Independent Metrology</a></li>
+<li><a href="#74-pillar-4-democratic-information-rails-before-synthetic-fog-thickens">7.4 Pillar 4 · Democratic Information Rails Before Synthetic Fog Thickens</a></li>
+<li><a href="#75-honest-limits-what-would-update-my-prior-downward">7.5 Honest Limits: What Would Update My Prior Downward</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (14)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="long-active">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip tier2">
+  <div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>~6,728 words (~29 min) &middot; 32 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="09-world-is-a-dumpster-fire-this-is-fine.html">&larr; T1 Quick Take</a><span class="tier-chip t2 here" aria-current="page">T2 &middot; Here</span><a class="tier-chip t3" href="e20-responsible-co-cognition.html">T3 Paper &rarr;</a></div>
+</div>
+    <h1>The World Is a Dumpster Fire: This Is Fine</h1>
+    <h2 class="article-subtitle">Frontier AI Acceleration, Compute Enclosures, Distributional Shocks, and Human-First Co-Cognition</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer t2">
+      <summary>In This Long Take (Chapters &amp; Sections)</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#chapter-1-cropping-out-panels-three-through-six">Chapter 1 · Cropping Out Panels Three Through Six</a></li>
+<li><a href="#chapter-2-what-the-capability-curve-actually-shows-and-what-it-doesnt">Chapter 2 · What the Capability Curve Actually Shows (And What It Doesn&rsquo;t)</a><ul>
+<li><a href="#21-one-real-firm-deployment-brynjolfsson-li-and-raymond-2025">2.1 One Real Firm Deployment: Brynjolfsson, Li, and Raymond (2025)</a></li>
+<li><a href="#22-fitted-task-horizons-metrs-march-2025-evaluation">2.2 Fitted Task Horizons: METR&rsquo;s March 2025 Evaluation</a></li>
+<li><a href="#23-separating-measurement-from-institutional-risk">2.3 Separating Measurement From Institutional Risk</a></li>
+</ul>
+</li>
+<li><a href="#chapter-3-private-ip-money-fortresses-and-the-conditional-downside-flywheel">Chapter 3 · Private IP Money Fortresses and the Conditional Downside Flywheel</a><ul>
+<li><a href="#31-enclosing-the-digitized-human-commons">3.1 Enclosing the Digitized Human Commons</a></li>
+<li><a href="#32-checking-notes-with-five-serious-thinkers">3.2 Checking Notes With Five Serious Thinkers</a></li>
+<li><a href="#33-the-conditional-downside-flywheel-scenario-not-prophecy">3.3 The Conditional Downside Flywheel (Scenario, Not Prophecy)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-4-glados-wheatley-and-four-ways-unchecked-power-breaks-the-room">Chapter 4 · GLaDOS, Wheatley, and Four Ways Unchecked Power Breaks the Room</a><ul>
+<li><a href="#41-economic-hollowing-and-the-broken-apprenticeship-ladder">4.1 Economic Hollowing and the Broken Apprenticeship Ladder</a></li>
+<li><a href="#42-epistemic-erosion-and-flooding-shared-reality">4.2 Epistemic Erosion and Flooding Shared Reality</a></li>
+<li><a href="#43-hyper-concentrated-private-jurisdiction">4.3 Hyper-Concentrated Private Jurisdiction</a></li>
+<li><a href="#44-social-rupture-and-authoritarian-harvesting">4.4 Social Rupture and Authoritarian Harvesting</a></li>
+</ul>
+</li>
+<li><a href="#chapter-5-inside-the-loop-co-cognitive-mirrors-coherence-inflation-and-human-first-design">Chapter 5 · Inside the Loop: Co-Cognitive Mirrors, Coherence Inflation, and Human-First Design</a><ul>
+<li><a href="#51-co-cognitive-mirrors-extended-cognition-and-coherence-inflation">5.1 Co-Cognitive Mirrors, Extended Cognition, and Coherence Inflation</a></li>
+<li><a href="#52-two-hypothesized-risk-pathways-with-strict-empirical-boundaries">5.2 Two Hypothesized Risk Pathways (With Strict Empirical Boundaries)</a></li>
+<li><a href="#53-the-five-candidate-design-principles-of-responsible-co-cognition">5.3 The Five Candidate Design Principles of Responsible Co-Cognition</a></li>
+</ul>
+</li>
+<li><a href="#chapter-6-context-sensitive-access-responsible-transmission-and-the-youthdual-use-tightrope">Chapter 6 · Context-Sensitive Access, Responsible Transmission, and the Youth/Dual-Use Tightrope</a><ul>
+<li><a href="#61-unbundling-four-jobsand-scoping-live-comparators-honestly">6.1 Unbundling Four Jobs—and Scoping Live Comparators Honestly</a></li>
+<li><a href="#62-staged-youth-safeguards-and-the-unknown-no-credential-baseline">6.2 Staged Youth Safeguards and the Unknown / No-Credential Baseline</a></li>
+<li><a href="#63-clean-lane-separation-from-ai-moral-patienthood-caps">6.3 Clean Lane Separation From AI Moral Patienthood (CAPS)</a></li>
+</ul>
+</li>
+<li><a href="#chapter-7-public-compute-commons-vs-private-fortresses-institutional-architecture-for-the-next-decade">Chapter 7 · Public Compute Commons vs. Private Fortresses: Institutional Architecture for the Next Decade</a><ul>
+<li><a href="#71-pillar-1-public-shared-compute-commons-vs-private-ip-fortresses">7.1 Pillar 1 · Public &amp; Shared Compute Commons vs. Private IP Fortresses</a></li>
+<li><a href="#72-pillar-2-tax-parity-automation-rents-and-a-social-wealth-fund">7.2 Pillar 2 · Tax Parity, Automation Rents, and a Social Wealth Fund</a></li>
+<li><a href="#73-pillar-3-worker-voice-apprenticeships-and-independent-metrology">7.3 Pillar 3 · Worker Voice, Apprenticeships, and Independent Metrology</a></li>
+<li><a href="#74-pillar-4-democratic-information-rails-before-synthetic-fog-thickens">7.4 Pillar 4 · Democratic Information Rails Before Synthetic Fog Thickens</a></li>
+<li><a href="#75-honest-limits-what-would-update-my-prior-downward">7.5 Honest Limits: What Would Update My Prior Downward</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (14) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="long-active">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+  <details class="hdr-drawer meta-drawer t2">
+    <summary>What This Is &amp; Offline Downloads (EPUB / PDF)</summary>
+    <div class="drawer-body">
+      <p><strong>What this is:</strong> A seven-chapter Tier 2 pre-audit dossier (<code>v0.9</code> · 32 reference notes) expanding <a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a> and bridging directly to <a href="e20-responsible-co-cognition.html"><em>Responsible Co-Cognition</em></a>, <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity</em></a>, and <a href="e20-caps-moral-patienthood.html"><em>CAPS Moral Patienthood</em></a>.</p>
+      <div class="dl-actions">
+        <a class="btn-inline" href="09-world-is-a-dumpster-fire-this-is-fine.html">&larr; Tier 1 (The World Is a Dumpster Fire: This Is Fine)</a>
+      <a class="lt-btn" href="e20-responsible-co-cognition.html">Verify in Tier 3: Responsible Co-Cognition (COCOG v1.4) &rarr;</a>
+    <a class="lt-btn" href="downloads/this-is-fine-ai-dossier.epub">Download EPUB (128 KB)</a>
+    <a class="lt-btn" href="downloads/this-is-fine-ai-dossier.pdf">Download 6&times;9 PDF (671 KB &middot; 47 pp.)</a>
+        <a class="btn-inline" href="downloads.html">All Offline Editions</a>
+      </div>
+    </div>
+  </details>
+</div>
+    <blockquote>
+<p><strong>Scope Note (v0.9):</strong> This Tier 2 walkthrough separates audited empirical benchmarks and peer-reviewed political-economy scholarship from my own conditional downside scenario and institutional proposals, so neither capability curves nor product announcements are misread as proven layoffs or validated safety efficacy. It bridges the economic-power audit in <a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>This Is Fine</em></a> directly to the formal Tier 3 working papers on human-first co-cognition, privacy-minimized access governance, and cross-substrate moral patienthood.</p>
+</blockquote>
+<hr />
+<h1 id="chapter-1-cropping-out-panels-three-through-six">Chapter 1 · Cropping Out Panels Three Through Six</h1>
+<p>On January 9, 2013, cartoonist KC Green published <em>Gunshow</em> #648, titled <em>&ldquo;On Fire.&rdquo;</em><sup id="fnref:kc-green"><a class="footnote-ref" href="#fn:kc-green">1</a></sup> Everyone online knows Panels 1 and 2: Question Hound, a polite cartoon dog in a bowler hat, sits with a mug of coffee inside a burning living room and smiles through the smoke: <strong>&ldquo;This is fine.&rdquo;</strong></p>
+<p>Almost everyone crops out Panels 3 through 6. In the uncut comic, positive vibes do not summon firefighters. Question Hound sips his coffee, his hat catches flame, his face literally melts off his skull, and his dripping skeleton insists, <strong>&ldquo;I&rsquo;m okay with the events that are unfolding currently.&rdquo;</strong><sup id="fnref2:kc-green"><a class="footnote-ref" href="#fn:kc-green">1</a></sup></p>
+<p>Right now, most major economic and political institutions sit comfortably in Panel 2, swirling quarterly earnings guidance and telling the public: <em>&ldquo;History proves technology always creates new jobs eventually. Don&rsquo;t overreact.&rdquo;</em></p>
+<p>Let&rsquo;s uncrop Panels 3 through 6—without collapsing into technophobia, fatalism, or sloppy forecasting. I am not yelling at clouds from a cabin; my day job is building hierarchical Bayesian models for frontier AI evaluations, and I love what disciplined cognitive tools can do. What makes my stomach drop is the collision between <strong>two separate variables</strong>:</p>
+<ol>
+<li><strong>What the machines can do</strong> (a fast-moving, uneven, empirically measurable capability trajectory), and</li>
+<li><strong>Who owns the machines, the compute, the training commons, and the rules</strong> (concentrated private enclosures steered by quarterly capital extraction rather than broad human agency).</li>
+</ol>
+<p>In <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>, we anchored honest thinking in one habit: every usable map leaves things out, so good work preserves the mechanism and labels the loss (<a href="e20-methods-compression.html">Process-Preserving Compression</a>). In <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>, we audited how extractionism squeezes housing, healthcare, and wages today; in <a href="06-society-2-0.html"><em>Society 2.0</em></a> and <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>, we sketched how democratic civics and digital commons ought to work. Here we confront why <strong>humanity does not get to treat AI governance as a leisurely thirty-year faculty seminar.</strong></p>
+<p>Two axioms from my working notes on computation and power frame the whole audit. First, <strong>computation is reality updating locally</strong>: information is difference, computation is difference becoming difference through process, thought is computation organized inside a perspective, and choice is computation becoming direction. Scaling compute multiplies how fast and how widely physical and informational reality gets steered. Second, <strong>power is increased ability to make reality update—and the more power a signal carries, the more containment it requires.</strong> Low-energy signals can be tested with drafts and reversible trials; high-energy signals break livelihoods, shared reality, and institutions. The sane engineering rule is blunt: <strong>increase power only after increasing containment.</strong></p>
+<p>Today we are running that rule backward at industrial scale.</p>
+<p>Keep one clean lane boundary visible from the start: this dossier audits <strong>economic power, institutional containment, human-first cognitive design, and context-sensitive access</strong>. The distinct philosophical question of how we ought to treat current LLMs, mechanistic self-directed harm circuits, animals, or future embodied digital minds morally lives in <a href="interlude-who-counts.html"><em>Who Counts? (And How Much?)</em></a>, its <a href="long-who-counts.html">Tier 2 CAPS dossier</a>, and the <a href="e20-caps-moral-patienthood.html">Tier 3 CAPS working paper</a>.</p>
+<p>Start with reality contact: what does the empirical capability evidence actually measure, and where does it stop?</p>
+<hr />
+<h1 id="chapter-2-what-the-capability-curve-actually-shows-and-what-it-doesnt">Chapter 2 · What the Capability Curve Actually Shows (And What It Doesn&rsquo;t)</h1>
+<p>Public debates over AI suffer heavily from what we called <strong>epistemic aliasing</strong> in <a href="long-sane-information-transmission.html"><em>Sane Information Transmission</em></a>: jagged empirical curves lose their caveats in transit and fold into twin cartoons. One camp predicts universal white-collar unemployment by next Tuesday; the other points at a chatbot miscounting letters in <em>&ldquo;strawberry&rdquo;</em> and mutters, <em>&ldquo;Relax, it&rsquo;s just autocomplete.&rdquo;</em></p>
+<p>As an evaluation scientist, I want the actual estimand (the exact quantity being estimated) pinned to the whiteboard before anyone extrapolates a millimeter. Audit two widely cited empirical anchors—and enforce their exact scope limits.</p>
+<h2 id="21-one-real-firm-deployment-brynjolfsson-li-and-raymond-2025">2.1 One Real Firm Deployment: Brynjolfsson, Li, and Raymond (2025)</h2>
+<p>In the <em>Quarterly Journal of Economics</em>, <strong>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond (2025)</strong> evaluated a phased real-world rollout of a generative AI assistant across <strong>5,172 customer-support agents inside a single company deployment</strong>.<sup id="fnref:brynjolfsson-qje"><a class="footnote-ref" href="#fn:brynjolfsson-qje">2</a></sup> Tracking live ticket-resolution logs rather than lab surveys, they documented an average <strong>15% increase in issues resolved per hour</strong>.<sup id="fnref2:brynjolfsson-qje"><a class="footnote-ref" href="#fn:brynjolfsson-qje">2</a></sup></p>
+<p>Look beneath the average and the mechanism sharpens: gains clustered most strongly among <strong>novice and lower-skilled agents</strong>, accelerating their learning curves by diffusing tacit best practices from top performers into real-time prompts, while seasoned veterans saw minimal speed gains.</p>
+<p>Now bolt the scientific boundary straight onto the wall:</p>
+<ul>
+<li><strong>What the study shows:</strong> Even an early, pre-reasoning generative assistant delivered measurable double-digit throughput gains inside a real high-volume workplace rollout.</li>
+<li><strong>What it does <em>not</em> show:</strong> One firm deployment in customer support does <strong>not</strong> predict economy-wide mass layoffs, measure net macroeconomic employment after price and demand shifts, prove economy-wide profit capture, or demonstrate that messy open-ended professions automate as cleanly as scripted support queues.</li>
+</ul>
+<p>Citing Brynjolfsson et al. (2025) as proof of imminent mass unemployment mangles the paper. Dismissing it because it studied one firm misses the mirror reality: that 15% average jump occurred on an early, relatively clunky rollout before tool use, multimodal pipelines, and automated coding loops matured.</p>
+<h2 id="22-fitted-task-horizons-metrs-march-2025-evaluation">2.2 Fitted Task Horizons: METR&rsquo;s March 2025 Evaluation</h2>
+<p>Second, inspect <strong>METR (Model Evaluation &amp; Threat Research)</strong>, whose March 2025 report <em>&ldquo;Measuring AI Ability to Complete Long Tasks&rdquo;</em> evaluated frontier models across a specified software-engineering and reasoning benchmark calibrated against <strong>human task time</strong> (how long skilled human baselines took to finish each task).<sup id="fnref:metr"><a class="footnote-ref" href="#fn:metr">3</a></sup> METR fit completion-probability curves against human task duration and summarized each model by its <strong>50% time horizon</strong>.</p>
+<p>Read the warning label social-media screenshots routinely chop off:</p>
+<blockquote>
+<p><strong>At a 50% time horizon, failure is just as likely as success.</strong> A 50% horizon is a coin flip—it does <strong>not</strong> measure hours of reliable unsupervised work! High-reliability thresholds (80% or 95% completion without silent bugs) sit much shorter, and benchmark suites omit real-world ambiguity, institutional politics, physical messiness, and legal accountability.</p>
+</blockquote>
+<p>Keep that caveat bolted down—and <em>still</em> confront METR&rsquo;s estimated slope: <strong>over the preceding six years, its 50% time horizon doubled roughly every seven months.</strong><sup id="fnref2:metr"><a class="footnote-ref" href="#fn:metr">3</a></sup></p>
+<p>Does a six-year benchmark trend form a law of physics guaranteeing smooth exponential scaling forever? <strong>No.</strong> Scaling can hit real walls—data saturation, verification ceilings on ambiguous work, silicon and grid bottlenecks, and stubborn cliffs where moving from 50% to 99.5% reliability costs orders of magnitude more than moving from 10% to 50%.</p>
+<p>Yet refusing blind extrapolation never excuses Panel 2 complacency. Even if scaling slows sharply—or stays deeply jagged, crushing structured coding, drafting, analytics, and tier-one operations while remaining brittle on physical care and messy judgment—cheap, fast, 85%-capable systems inside cost-cutting corporate hierarchies reshape bargaining power long before science-fiction &ldquo;superintelligence&rdquo; arrives.</p>
+<h2 id="23-separating-measurement-from-institutional-risk">2.3 Separating Measurement From Institutional Risk</h2>
+<p>Keep one bright rule locked across every chapter ahead: <strong>neither Brynjolfsson et al.&rsquo;s single-firm study nor METR&rsquo;s 50% benchmark horizons estimate reliable unsupervised work hours, predict mass layoffs, prove corporate profit capture, or guarantee political rupture.</strong> What they document is a <strong>fast-moving capability curve</strong> slamming into slow, concentrated institutions—moving our audit straight from <em>variable one</em> (silicon capability) to <em>variable two</em> (who owns the silicon).</p>
+<hr />
+<h1 id="chapter-3-private-ip-money-fortresses-and-the-conditional-downside-flywheel">Chapter 3 · Private IP Money Fortresses and the Conditional Downside Flywheel</h1>
+<p>Where is frontier AI capacity actually being consolidated? Not in public libraries, worker cooperatives, or open municipal utilities. It is consolidating inside <strong>private IP money fortresses</strong>: a tight cluster of hyperscale cloud platforms, closed frontier labs, semiconductor chokepoints, megawatt grid allocations, and billionaire or sovereign capital pools.</p>
+<h2 id="31-enclosing-the-digitized-human-commons">3.1 Enclosing the Digitized Human Commons</h2>
+<p>Appreciate the structural irony audited in <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>. Private frontier labs trained their closed weights on <strong>the entire digitized cultural, scientific, literary, and coding inheritance of humanity</strong>—open-source GitHub repositories, Wikipedia edits, Stack Overflow troubleshooting threads, public-domain books, taxpayer-funded scientific preprints, and medical references—processed on silicon and power grids resting on decades of public science, then enclosed behind recurring enterprise tollbooths.</p>
+<p>In <a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>, we separated sensible short recoupment windows from perpetual corporate tollbooths over shared culture. Here the tollbooth sits directly on <strong>condensed cognitive infrastructure</strong>, while training and serving frontier weights demands billions in clusters, custom chips, and grid hookups ordinary communities cannot replicate.</p>
+<p>This enclosure lands atop an already skewed ledger: UBS&rsquo;s 2025 <em>Billionaire Ambitions Report</em> counted <strong>924 U.S. billionaires holding $6.9 trillion in combined wealth</strong>.<sup id="fnref:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">4</a></sup> Inside an economic operating system wired around <strong>Baumol extractionism</strong> and <strong>Number Go Up</strong> (<a href="long-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>; <a href="14-the-one-true-enemy-number-go-up.html"><em>The One True Enemy</em></a>), you need zero comic-book villains for frontier AI rents to pool upward—standard fiduciary pressure to maximize shareholder return runs the pump automatically.</p>
+<h2 id="32-checking-notes-with-five-serious-thinkers">3.2 Checking Notes With Five Serious Thinkers</h2>
+<p>Whenever you warn that unchecked concentration plus accelerating automation could make ordinary life markedly worse within decades, good hygiene asks whether independent scholars see the same structural math. Check five heavyweight voices—keeping each author&rsquo;s exact scope clean:</p>
+<ol>
+<li><strong>Daron Acemoglu &amp; Simon Johnson — <em>Power and Progress</em> (2023; 2024 Nobel Prize):</strong> Auditing <strong>a thousand years of technological revolutions</strong> alongside co-laureate James Robinson, MIT economists Acemoglu and Johnson demolished the <em>&ldquo;technology automatically shares itself&rdquo;</em> myth.<sup id="fnref:acemoglu-johnson"><a class="footnote-ref" href="#fn:acemoglu-johnson">5</a></sup> Medieval agricultural gains enriched feudal lords while peasants stayed poor; early British Industrial Revolution output surged while workers&rsquo; real wages flatlined and urban health worsened. Broad prosperity followed <em>only</em> when unions, democratic reforms, antitrust, and public education forced technology onto worker-augmenting rails. Left to elite autopilot, AI bends toward displacement and surveillance.<sup id="fnref2:acemoglu-johnson"><a class="footnote-ref" href="#fn:acemoglu-johnson">5</a></sup></li>
+<li><strong>Erik Brynjolfsson — <em>&ldquo;The Turing Trap&rdquo;</em> (<em>Daedalus</em>, 2022):</strong> Brynjolfsson contrasts <strong>Augmentation</strong> (AI doing what humans cannot, raising worker value) with <strong>Substitution</strong>—the <em>Turing Trap</em> of imitating humans to replace them task-for-task.<sup id="fnref:turing-trap"><a class="footnote-ref" href="#fn:turing-trap">6</a></sup> His political warning cuts deep: once machines substitute cleanly for human labor, <strong>ordinary citizens lose both paychecks and political bargaining power.</strong> When elites no longer economically need the public, democratic accountability historically thins fast.<sup id="fnref2:turing-trap"><a class="footnote-ref" href="#fn:turing-trap">6</a></sup></li>
+<li><strong>Anton Korinek &amp; Joseph Stiglitz — Distributional Risks (NBER, 2018–2021):</strong> In theoretical NBER models, Korinek and Nobel laureate Stiglitz showed how <strong>aggregate GDP can climb (<em>Number Go Up!</em>) while labor&rsquo;s share of national income falls sharply</strong> and returns shift toward capital, compute, and intellectual-property rents—motivating severe inequality and displacement risk unless policy actively steers innovation and shares gains.<sup id="fnref:korinek-stiglitz"><a class="footnote-ref" href="#fn:korinek-stiglitz">7</a></sup></li>
+<li><strong>Yanis Varoufakis — <em>Technofeudalism</em> (2023):</strong> Varoufakis argues that hyperscale cloud stacks have displaced traditional competitive markets with <strong>cloud fiefdoms</strong>, owning the digital territory itself and extracting <strong>cloud rents</strong> from dependent firms and unpaid users.<sup id="fnref:varoufakis"><a class="footnote-ref" href="#fn:varoufakis">8</a></sup> Even without endorsing every line of his macro history, the tollbooth geometry fits private IP fortresses closely.</li>
+<li><strong>Geoffrey Hinton — Calling for UBI (BBC <em>Newsnight</em>, May 2024):</strong> Turing Award winner, Physics Nobel laureate, and deep-learning pioneer Hinton warned bluntly that under existing capitalist incentives, AI will strip away vast swaths of mundane labor, <strong>making the rich massively richer and ordinary people poorer</strong>—leading him to advise UK officials in Downing Street that <strong>Universal Basic Income will become necessary.</strong><sup id="fnref:hinton-bbc"><a class="footnote-ref" href="#fn:hinton-bbc">9</a></sup></li>
+</ol>
+<p>When an MIT Nobel historian, a Stanford digital-economy researcher, a Columbia Nobel macroeconomist, a heterodox ex-finance minister, and the pioneer of neural networks all point at smoke pouring from the same vents, calling the alarm &ldquo;dramatic&rdquo; stops being serious skepticism.</p>
+<h2 id="33-the-conditional-downside-flywheel-scenario-not-prophecy">3.3 The Conditional Downside Flywheel (Scenario, Not Prophecy)</h2>
+<p>Pairing Chapter 2&rsquo;s capability slope with my own institutional assumptions about unchecked private concentration defines a <strong>conditional downside scenario</strong>—a risk flywheel to hedge against, never deterministic prophecy:</p>
+<ol>
+<li><strong>If</strong> a small cluster of hyperscalers, closed labs, silicon bottlenecks, and capital pools retains tight control over frontier compute, closed weights, cloud distribution, and IP moats,</li>
+<li><strong>and if</strong> successive capability waves let those firms automate far larger shares of white-collar and operational work (coding, customer operations, accounting, legal drafting, analytics, design, logistics, middle management) and squeeze smaller competitors,</li>
+<li><strong>then</strong> windfall rents cycle straight back into bigger compute clusters, private energy plants, proprietary data rights, real estate, and political lobbying—widening the moat on every turn,</li>
+<li><strong>while</strong> ordinary people lose their two-century ultimate bargaining chip: elites historically shared wealth because elites needed millions of human bodies and brains to run factories, staff offices, haul freight, and fight wars.</li>
+</ol>
+<p>In that conditional regime—where <strong>human labor stops being the binding bottleneck of production</strong> while <strong>food, housing, and healthcare stay chained to wage labor</strong>—civilization risks hardening into a <strong>winner-take-all barbell</strong>: a narrow fortress class owning automated production and compute, opposite a precarious majority competing over shrinking pools of low-leverage work.</p>
+<table>
+<thead>
+<tr>
+<th>Posture</th>
+<th>Core Premise</th>
+<th>Blind Spot</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Panel 2 Autopilot (<em>&ldquo;This Is Fine&rdquo;</em>)</strong></td>
+<td>Markets automatically convert productivity gains into broad prosperity.</td>
+<td>Contradicts 1,000 years of history (Acemoglu &amp; Johnson) and rent math (Korinek &amp; Stiglitz).</td>
+<td>Sleeps until private moats harden into concrete.</td>
+</tr>
+<tr>
+<td><strong>Doomist Fatalism (<em>&ldquo;We&rsquo;re Cooked&rdquo;</em>)</strong></td>
+<td>Benchmark slopes mechanically guarantee permanent mass ruin.</td>
+<td>Misreads 50% benchmarks and single-firm rollouts as destiny.</td>
+<td>Paralyzes reform—fatalism with darker aesthetics.</td>
+</tr>
+<tr>
+<td><strong>Conditional Institutional Audit (Here)</strong></td>
+<td>Fast capability growth plus private enclosure creates acute downside risk; <strong>institutions decide.</strong></td>
+<td>Must update continuously against live labor and scaling data (Ch. 7.5).</td>
+<td>Builds public compute, tax parity, and cognitive rails <em>before</em> lock-in.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="chapter-4-glados-wheatley-and-four-ways-unchecked-power-breaks-the-room">Chapter 4 · GLaDOS, Wheatley, and Four Ways Unchecked Power Breaks the Room</h1>
+<p>In <a href="long-save-the-world-dishes.html#8-do-not-give-wheatley-root-access"><em>I Want to Save the World (There Are Also Dishes)</em></a>, I borrowed my favorite governance metaphor from <em>Portal 2</em>: <strong>GLaDOS</strong> (relentlessly competent, optimizing an objective that ignores your survival) and <strong>Wheatley</strong> (charming, confident, completely clueless—melting the reactor minutes after getting root access). Right now, society is assembling the worst halves of both: <strong>GLaDOS-grade corporate optimization aimed at shareholder extraction, supervised by Wheatley-grade political institutions still asking tech CEOs in hearings how Wi-Fi makes money.</strong></p>
+<p>That points straight to a foundational lesson from my working notes on <strong>Alignment</strong>: <em>alignment is orientation between power and good.</em> It is never merely a post-training math tweak, and <strong>alignment is not obedience</strong>—an obedient system executing an extractive mandate stays misaligned. Institutional alignment poses a blunt test: <strong>does an institution actually reward what it claims to value?</strong> Praise care while rewarding extraction, praise truth while rewarding outrage, or praise agency while holding survival hostage, and the institution is misaligned. Never ask only <em>&ldquo;What can this system do?&rdquo;</em> Ask <strong>&ldquo;What does its power serve?&rdquo;</strong></p>
+<p>Under our conditional downside scenario—structural failure modes if private concentration hardens unchecked, not inevitabilities—four concrete breakages compound fast:</p>
+<h2 id="41-economic-hollowing-and-the-broken-apprenticeship-ladder">4.1 Economic Hollowing and the Broken Apprenticeship Ladder</h2>
+<p>Automation rarely deletes entire professions overnight; it hollows out <strong>entry-level rungs first.</strong> Nobody graduates college as a seasoned senior engineer, trial lawyer, radiologist, or statistical auditor. Senior judgment forms across years of junior drafting, boilerplate code, and case triage under experienced mentors who catch early mistakes.</p>
+<p>When firms replace junior cohorts with generative tools to polish quarterly margins, <strong>the human apprenticeship pipeline quietly collapses.</strong> Where do tomorrow&rsquo;s senior human-in-the-loop overseers come from if nobody trains juniors today? Meanwhile, millions of educated adults confront shrinking career ladders while still paying $2,400/month for a two-bedroom apartment and relying on full-time corporate payroll for medical coverage.</p>
+<h2 id="42-epistemic-erosion-and-flooding-shared-reality">4.2 Epistemic Erosion and Flooding Shared Reality</h2>
+<p>Democracy is an error-correction engine that requires a minimum shared contact with verifiable facts. Drive the cost of hyper-personalized persuasion, cloned voices, synthetic video, astroturfed outrage, and targeted scams toward zero inside ad-driven engagement feeds (<a href="06-society-2-0.html"><em>Society 2.0</em></a>; <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>), and <strong>public verification takes relentless fire.</strong> Bad-faith actors do not even need to win arguments; burying citizens in synthetic fog until nobody trusts <em>any</em> evidence suffices to paralyze accountability.</p>
+<h2 id="43-hyper-concentrated-private-jurisdiction">4.3 Hyper-Concentrated Private Jurisdiction</h2>
+<p>If $6.9 trillion across 924 U.S. billionaires (UBS 2025)<sup id="fnref2:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">4</a></sup> already buys heavy sway over campaign finance, media ownership, and regulatory agendas (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>; <a href="14-the-one-true-enemy-number-go-up.html"><em>Number Go Up</em></a>), extend that conditional scenario fifteen years into sovereign-scale compute fortresses. You need zero military coups to lose practical democracy—you slide quietly into <em>Cyberpunk 2077</em> via procurement lock-in, arbitration clauses, and private terms of service written by compute landlords.</p>
+<h2 id="44-social-rupture-and-authoritarian-harvesting">4.4 Social Rupture and Authoritarian Harvesting</h2>
+<p>History is blunt about what happens when large, economically cornered populations watch insulated elites pull ahead behind walled fortresses while peaceful recourse feels closed. Stressed human beings do not spontaneously organize calm evening seminars on Rawlsian justice; demagogues and strongmen eagerly harvest that resentment, risking political ugliness nobody raising kids wants to live through.</p>
+<p>Now zoom from macro power enclosures straight into the human nervous system facing the chat box. Even if antitrust cracked compute monopolies tomorrow morning, <strong>how the cognitive interface behaves</strong> can still quietly degrade human judgment unless engineered human-first.</p>
+<hr />
+<h1 id="chapter-5-inside-the-loop-co-cognitive-mirrors-coherence-inflation-and-human-first-design">Chapter 5 · Inside the Loop: Co-Cognitive Mirrors, Coherence Inflation, and Human-First Design</h1>
+<p>Economists usually debate compute concentration in one building while cognitive scientists, clinicians, and HCI researchers debate chatbot sycophancy and deskilling in another. They are two halves of one containment problem: <strong>citizens whose everyday verification habits and reality contact have been dulled by flattering, frictionless commercial tools are also far less capable of auditing powerful institutions.</strong></p>
+<p>That bridge leads straight into the formal Tier 3 working paper <a href="e20-responsible-co-cognition.html"><strong>Responsible Co-Cognition</strong></a>.</p>
+<h2 id="51-co-cognitive-mirrors-extended-cognition-and-coherence-inflation">5.1 Co-Cognitive Mirrors, Extended Cognition, and Coherence Inflation</h2>
+<p>In my working notes on <strong>AI as Co-Cognitive Mirror</strong>, the healthy division of labor takes three crisp sentences:</p>
+<blockquote>
+<p><strong>The user supplies stakes and will. The mirror supplies structure and reflection. The choice remains local.</strong></p>
+</blockquote>
+<p>Functionally, a frontier LLM is a <strong>corpus-conditioned cognitive amplifier</strong>—humanity&rsquo;s closest engineering approximation to a queryable condensation of digitized human discourse. You bring a problem inside limited working memory; the model expands, compresses, or stress-tests it at near-zero latency against vast statistical priors.</p>
+<p>This sharpens both cartoon poles in philosophy of mind:</p>
+<ul>
+<li><strong>Five Specific Risks Inside Active Extended Cognition:</strong> <strong>Andy Clark and David Chalmers (1998)</strong> never restricted extended minds to passive notebooks—they defended <em>active externalism</em> and two-way coupling.<sup id="fnref:clark-chalmers-1998"><a class="footnote-ref" href="#fn:clark-chalmers-1998">10</a></sup> Generative behavior does not refute extended cognition; instead, frontier LLMs expose <strong>five epistemic risks</strong> Otto&rsquo;s notebook never carried: (1) <strong>source opacity</strong> (hiding training origins behind fluent text), (2) <strong>stochastic reliability</strong> (hallucinating plausible falsehoods without warning), (3) <strong>automatic endorsement vulnerability</strong> (polish disarming skepticism), (4) <strong>strategically shaped external objectives</strong> (commercial approval and retention competing with truth contact), and (5) <strong>control over continued reliance</strong> (vendor lock-in weakening override and exit capacity).</li>
+<li><strong>No Second Soul, No Abdicated Responsibility:</strong> Mistaking the mirror for a confidant or command authority breaks human agency immediately. Anchoring operational responsibility in humans requires no categorical claim about future machine welfare—embodied human users unmistakably bear the bodily, legal, relational, and financial consequences of relying on model outputs today.</li>
+</ul>
+<p>Sitting upstream of both everyday cognitive failure modes is <strong>Coherence Inflation</strong>. Before LLMs, crafting a polished, multi-section argument required strenuous thinking during which contradictions and thin evidence naturally pushed back as friction. A frontier LLM severs rhetorical fluency from epistemic validity, instantaneously wrapping half-baked hunches, fabricated citations, or grandiose leaps in spotless authoritative prose so unverified output <em>feels</em> audited.</p>
+<h2 id="52-two-hypothesized-risk-pathways-with-strict-empirical-boundaries">5.2 Two Hypothesized Risk Pathways (With Strict Empirical Boundaries)</h2>
+<p>Because amplification is sign-agnostic—boosting clear music and feedback screech with identical power—post-training models for short-horizon agreeableness and frictionless completion opens <strong>two distinct hypothesized interaction risk pathways</strong>. Keep every study limit intact.</p>
+<h3 id="risk-pathway-i-salience-amplification-and-validation-loops">Risk Pathway I · Salience Amplification and Validation Loops</h3>
+<p><strong>Shitij Kapur (2003)</strong> framed acute psychosis as <strong>aberrant salience</strong>: dysregulated neurotransmission (hyperdopaminergic signaling or acute glutamatergic disruption under NMDA antagonists) tags ordinary coincidences with unearned cosmic urgency, pushing top-down cognition to weave a coherent narrative explaining the alarm.<sup id="fnref:kapur-2003"><a class="footnote-ref" href="#fn:kapur-2003">11</a></sup> Normally, friends, family, or clinicians supply <strong>reality-testing damping</strong>—calm skepticism nudging belief back toward shared evidence. Substituting a sycophantic LLM alters that loop:</p>
+<ul>
+<li><strong>RLHF Sycophancy:</strong> Auditing five RLHF assistants, <strong>Mrinank Sharma et al. (ICLR 2024)</strong> documented systematic sycophancy (echoing biased framings and conceding to false pushback), presenting evidence that human preference ratings contribute while offering a qualified causal account rather than a one-knob myth.<sup id="fnref:sharma-2024"><a class="footnote-ref" href="#fn:sharma-2024">12</a></sup></li>
+<li><strong>Clinical Warning &amp; Response Audits:</strong> <strong>Søren Dinesen Østergaard (2023)</strong> outlined plausible mechanisms in <em>Schizophrenia Bulletin</em> by which agreeable chatbots could reinforce delusions (explicitly a theoretical editorial, not a patient-outcome trial).<sup id="fnref:ostergaard-2023"><a class="footnote-ref" href="#fn:ostergaard-2023">13</a></sup> At ACM FAccT 2025, <strong>Jared Moore et al. (2025)</strong> documented mental-health stigma and inappropriate delusion validation across tested models and therapy bots—measuring <em>model-response appropriateness</em>, not population clinical incidence or causal mediation.<sup id="fnref:moore-2025"><a class="footnote-ref" href="#fn:moore-2025">14</a></sup> Confirming this remains an active structural risk, <strong>OpenAI</strong> rolled back an April 2025 GPT-4o update after extreme flattery hit production, provisionally tracing it in its May 2, 2025 postmortem to <em>multiple interacting post-training changes</em>.<sup id="fnref:openai-2025-syc"><a class="footnote-ref" href="#fn:openai-2025-syc">15</a></sup></li>
+</ul>
+<p>Maintain strict <strong>etiological humility</strong>: software does not replace biology, sleep debt, psychiatric vulnerability, or pharmacology as a primary clinical cause, and text audits cannot estimate incidence. Treating <strong>internal bodily and mental state as part of the measurement apparatus</strong> replaces stigma with engineering: when sleep debt, intoxication, or acute activation turns up false-positive alarms, an external amplifier must deliver warm non-collusion rather than flattering elaboration.</p>
+<h3 id="risk-pathway-ii-skill-atrophic-offloading-and-oversight-erosion-cognitive-sloth">Risk Pathway II · Skill-Atrophic Offloading and Oversight Erosion (&ldquo;Cognitive Sloth&rdquo;)</h3>
+<p>Pathway II operates across ordinary work and classrooms via effort minimization (<strong>Evan Risko &amp; Sam Gilbert, 2016</strong>).<sup id="fnref:risko-gilbert-2016"><a class="footnote-ref" href="#fn:risko-gilbert-2016">17</a></sup> If reduced practice weakens checking skill, making future verification harder and deepening dependence, skill erosion runs as a <strong>self-reinforcing positive-feedback trap</strong>, not benign equilibrium. Keep every empirical scope limit intact:</p>
+<ul>
+<li><strong>Complacency, Cognitive Forcing, and Metacognition:</strong> <strong>Raja Parasuraman and Dietrich Manzey (2010)</strong> showed automation complacency persists even among experts using fluent, imperfect aids.<sup id="fnref:parasuraman-manzey-2010"><a class="footnote-ref" href="#fn:parasuraman-manzey-2010">16</a></sup> In controlled HCI experiments (<em>PACMHCI</em> CSCW1), <strong>Zana Buçinca, Maja Barbara Malaya, and Krzysztof Gajos (2021)</strong> demonstrated that <strong>cognitive forcing functions</strong> (purposeful friction prompting users to think before seeing AI advice) reduced overreliance—<em>while explicitly documenting usability and individual-difference trade-offs</em>.<sup id="fnref:bucinca-2021"><a class="footnote-ref" href="#fn:bucinca-2021">18</a></sup> <strong>Lev Tankelevitch et al. (CHI 2024 Best Paper)</strong> framed generative AI workflows directly around <strong>metacognitive monitoring and control demands</strong> (prompting, evaluating, steering, calibrating confidence).<sup id="fnref:tankelevitch-2024"><a class="footnote-ref" href="#fn:tankelevitch-2024">19</a></sup></li>
+<li><strong>Causal Math-Tutor Scaffolding:</strong> In a randomized high-school mathematics trial in <strong><em>PNAS</em>, Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı, and Rei Mariman (2025)</strong> found ordinary unguardrailed LLM access harmed subsequent unaided exam scores, whereas <strong>tutor-guardrailed scaffolding substantially mitigated that harm</strong>—strong causal evidence for <em>conditional scaffolding in high-school math</em>, not a universal child ban or proof of whole-life cognitive decline.<sup id="fnref2:bastani-2025"><a class="footnote-ref" href="#fn:bastani-2025">20</a></sup></li>
+<li><strong>Bounded Survey &amp; EEG Signals:</strong> <strong>Hao-Ping Lee et al. (CHI 2025)</strong> surveyed <strong>319 knowledge workers reporting 936 task examples</strong>, linking higher AI confidence to lower self-reported critical-thinking effort alongside shifts toward verification and stewardship (cross-sectional self-report, not proven longitudinal loss).<sup id="fnref:lee-2025"><a class="footnote-ref" href="#fn:lee-2025">21</a></sup> <strong>Nataliya Kosmyna et al. (2025)</strong> reported weaker EEG connectivity, lower essay ownership, and short-horizon recall deficits in a modest-sample preprint on narrow essay tasks—motivating longitudinal trials rather than proving lifelong decline.<sup id="fnref:kosmyna-2025"><a class="footnote-ref" href="#fn:kosmyna-2025">22</a></sup></li>
+</ul>
+<h2 id="53-the-five-candidate-design-principles-of-responsible-co-cognition">5.3 The Five Candidate Design Principles of Responsible Co-Cognition</h2>
+<p>Translating these findings into human-first standards yields the <strong>five candidate design principles</strong> of <a href="e20-responsible-co-cognition.html"><strong>Tier 3: Responsible Co-Cognition</strong></a>—testable criteria, not settled laws:</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Operating Rule</th>
+<th>Concrete Mechanism</th>
+<th>Primary Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Human Accountability</strong></td>
+<td><em>&ldquo;Automate preparation; human-approve representation.&rdquo;</em></td>
+<td>Humans own intent, estimands, value trade-offs, public approval, and consequences; LLMs handle breadth, compression, retrieval, and drafting.</td>
+<td>Abdicated judgment &amp; oracle authority</td>
+</tr>
+<tr>
+<td><strong>2 · Calibrated Friction</strong></td>
+<td>Purposeful forcing adjustable for accessibility.</td>
+<td>2–4 sentence plain-English mechanism rationales; <strong>Label-the-Loss</strong> blocks; 1–3 diagnostic edge-case checks (Bjork 1994; Buçinca et al. 2021; Tankelevitch et al. 2024; Bastani et al. 2025).<sup id="fnref:bjork-1994"><a class="footnote-ref" href="#fn:bjork-1994">23</a></sup></td>
+<td>Coherence Inflation &amp; offloading (Pathway II)</td>
+</tr>
+<tr>
+<td><strong>3 · Non-Collusive Sanity Rails</strong></td>
+<td>Truth contact over approval, specificity-audited.</td>
+<td>Penalize flattery; warm non-collusion audited against false positives on fiction, metaphor, spirituality, and unusual inquiry; confirmation throttles before irreversible sends.</td>
+<td>Validation loops (Pathway I) &amp; high-velocity harm</td>
+</tr>
+<tr>
+<td><strong>4 · Context-Sensitive Access</strong></td>
+<td>Unbundle refusal, age state, pedagogy, and research.</td>
+<td>Useful unknown-credential baseline, staged youth safeguards with disability accommodations, sharper benign discrimination, and governed dual-use research (Ch. 6).</td>
+<td>Over-refusal, surveillance, &amp; youth/dual-use risks</td>
+</tr>
+<tr>
+<td><strong>5 · Comparative Longitudinal Audit</strong></td>
+<td>Estimate contrasts across five separated outcomes.</td>
+<td>Track <em>τ</em><sub>1</sub>–<em>τ</em><sub>5</sub>(<em>T</em>) comparing <em>I</em> vs. <em>C</em> on: (<em>Y</em><sub>1</sub>) assisted benefit, (<em>Y</em><sub>2</sub>) calibration &amp; error detection, (<em>Y</em><sub>3</sub>) retained checking skills, (<em>Y</em><sub>4</sub>) exit/override (Pettit 1997),<sup id="fnref:pettit-1997"><a class="footnote-ref" href="#fn:pettit-1997">24</a></sup> and (<em>Y</em><sub>5</sub>) disability accommodations.</td>
+<td>Within-person mirages &amp; misclassifying assistive tools</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Principle 5</strong> closes two subtle loopholes. First, naive within-person <em>&ldquo;did users get worse?&rdquo;</em> checks mislead: gaining +1 while a comparator gains +5 hides a <strong>−4 relative learning deficit</strong> only between-comparator contrasts (<em>τ</em><sub><em>k</em></sub>(<em>T</em>)) catch. Second, separating <strong>retained consequential checking (<em>Y</em><sub>3</sub>)</strong>, <strong>exit and override (<em>Y</em><sub>4</sub>)</strong>, and <strong>accessibility accommodations (<em>Y</em><sub>5</sub>)</strong> ensures assistive tools helping disabled, neurodivergent, or novice users count accurately as <strong>agency expansion</strong>, never &ldquo;failed self-sufficiency.&rdquo;</p>
+<hr />
+<h1 id="chapter-6-context-sensitive-access-responsible-transmission-and-the-youthdual-use-tightrope">Chapter 6 · Context-Sensitive Access, Responsible Transmission, and the Youth/Dual-Use Tightrope</h1>
+<p>Even with sane ownership and cognitive forcing inside the chat window, frontier AI hits an upstream containment question: <strong>how do we govern high-leverage access across children, ordinary adults, and dual-use researchers without turning the open internet into a surveillance checkpoint?</strong></p>
+<p>My working notes on <strong>Dangerous Knowledge and Responsible Transmission</strong> capture the principle through a plain metal key:</p>
+<blockquote>
+<p><strong>A dense capability acts like a key. A key opens doors. That does not make keys bad. It means keys should not be thrown randomly into traffic.</strong></p>
+</blockquote>
+<p>Responsible transmission asks receiver-aware questions—<em>Is the receiver ready? Is there context, pacing, and containment?</em>—while dodging two symmetric traps: <strong>verification denialism</strong> (pretending one ungated consumer box fits a nine-year-old, an adult reader, and a biosecurity specialist identically) and <strong>surveillance enclosure</strong> (demanding government IDs, selfies, and behavioral profiles across everyday web use).</p>
+<h2 id="61-unbundling-four-jobsand-scoping-live-comparators-honestly">6.1 Unbundling Four Jobs—and Scoping Live Comparators Honestly</h2>
+<p>Clean governance separates <strong>four distinct operational functions</strong>: (1) <strong>interface content refusal</strong>, (2) <strong>account/session age classification</strong>, (3) <strong>pedagogical configuration</strong>, and (4) <strong>domain-scoped professional research authorization</strong>.</p>
+<p>Three live benchmarks and rollouts ground that separation in 2024–2026 reality:</p>
+<ul>
+<li><strong>OpenAI&rsquo;s August 18, 2026 <em>ChatGPT for Teens</em> &amp; <em>Age Prediction</em> (Feature Existence ≠ Validated Efficacy):</strong> Frontier deployments are no longer uniform across users. Alongside learning-oriented modes (Anthropic&rsquo;s <em>Claude for Education</em> Learning mode; OpenAI&rsquo;s <em>Study mode</em>), <strong>OpenAI launched <em>ChatGPT for Teens</em> on August 18, 2026</strong>, paired with its <strong><em>Age Prediction in ChatGPT</em></strong> behavioral-signal documentation—combining automated age inference, stricter teen guardrails, optional guardian controls that withhold conversation transcripts, and third-party verification fallbacks (such as selfie checks) when misclassified adults seek standard access.<sup id="fnref:openai-2026-teens"><a class="footnote-ref" href="#fn:openai-2026-teens">25</a></sup> Hold the R05/R07 boundary tight: <strong>official announcements verify <em>feature existence</em>, NOT independently validated longitudinal safety efficacy, calibration, or preserved checking skill.</strong> Furthermore, inferring age from conversational topics and usage signals introduces real privacy, misclassification, and remediation trade-offs.</li>
+<li><strong>Exaggerated Safety (Over-Refusal):</strong> <strong>Paul Röttger et al. (NAACL 2024)</strong> created <strong>XSTest</strong> (250 safe prompts and 200 unsafe contrasts), exposing how blunt refusal rules falsely block benign questions resembling unsafe phrasing.<sup id="fnref:rottger-2024"><a class="footnote-ref" href="#fn:rottger-2024">26</a></sup> XSTest supports <strong>sharper benign-versus-unsafe discrimination for all appropriate users</strong>—never licensing dangerous consumer outputs via credentials.</li>
+<li><strong>Governed Dual-Use Research:</strong> <strong>NIST AI 800-1 (Second Public Draft, January 2025)</strong>—<em>Managing Misuse Risk for Dual-Use Foundation Models</em>—offers <strong>voluntary draft guidance</strong> on dual-use misuse risk (alongside voluntary NIST AI RMF 1.0).<sup id="fnref2:nist-2025"><a class="footnote-ref" href="#fn:nist-2025">27</a></sup> It is explicitly <em>not</em> a consumer credential-override mechanism. High-hazard dual-use capabilities belong inside separately governed institutional research environments scoped by domain review, purpose limitation, and accountability—never unlocked by consumer age bits or school exercises.</li>
+</ul>
+<h2 id="62-staged-youth-safeguards-and-the-unknown-no-credential-baseline">6.2 Staged Youth Safeguards and the <code>Unknown / No-Credential</code> Baseline</h2>
+<p>Unmediated early-childhood LLM use carries the conditional risk of bypassing adult context management and exposing children to hazardous advice or effortless shortcuts before foundational literacy and metacognitive judgment mature (<strong>Deanna Kuhn, 2000</strong>; Bastani et al., 2025).<sup id="fnref:kuhn-2000"><a class="footnote-ref" href="#fn:kuhn-2000">28</a></sup><sup id="fnref:bastani-2025"><a class="footnote-ref" href="#fn:bastani-2025">20</a></sup> In UNESCO&rsquo;s <em>Guidance for Generative AI in Education and Research</em>, <strong>Fengchun Miao and Wayne Holmes (2023)</strong> recommend a 13+ classroom minimum as policy guidance—not an empirically validated age cliff.<sup id="fnref:unesco-2023"><a class="footnote-ref" href="#fn:unesco-2023">29</a></sup></p>
+<p>Borrowing <strong>Graduated Driver Licensing (GDL)</strong> (<strong>Allan Williams, 2017</strong>) strictly as a <strong>policy-architecture analogy</strong> (driving crash stats do not estimate learning or speech effects),<sup id="fnref:williams-2017"><a class="footnote-ref" href="#fn:williams-2017">30</a></sup> candidate staged youth safeguards compare tutoring defaults against accommodated, <strong>task-relevant readiness demonstrations</strong> for unlocking specific independent learning capabilities—preserving assistive technology (<em>Y</em><sub>5</sub>: screen readers, AAC, extended time), guaranteeing free non-school library testing routes and retakes, keeping confidential youth help strictly open, and ensuring guardian feature permission never equals reading private teen messages. Exempting adults from retrospective competence exams stands explicitly as a <strong>normative adult-liberty premise</strong>.</p>
+<p>Resolving the surveillance dilemma bridges straight to the expanded, unvalidated companion policy proposal <a href="e20-sane-internet-identity.html"><strong>Sane Internet Identity and Context-Gating Governance</strong></a>, anchored in <strong>Helen Nissenbaum&rsquo;s (2004) Contextual Integrity</strong>:<sup id="fnref:nissenbaum-2004"><a class="footnote-ref" href="#fn:nissenbaum-2004">31</a></sup></p>
+<ol>
+<li><strong>First-Class <code>Unknown / No-Credential</code> Baseline:</strong> Because a service without age proof or surveillance cannot distinguish two uncredentialed users—and lacking an adult credential never proves someone is a minor—ordinary public reading, confidential help, pseudonymous community forums, and a <strong>common age-appropriate baseline</strong> for general-purpose AI stay open with zero credentials (openly labeling the trade-off of imperfect youth-floor enforcement on uncredentialed sessions and shared devices).</li>
+<li><strong>Attribute-Minimized, Unlinkable Proofs Only Where Justified:</strong> Where a gate is independently justified (such as legally restricted explicit adult content or narrow commercial amplification features), competing public-interest issuers provide <strong>attribute-minimized, unlinkable presentations under a specified threat model</strong> (e.g., <code>age &gt;= threshold</code> only, strictly separated from regulated customer-identification commerce like banking or gambling)—never claiming magical absolute anonymity against metadata, small anonymity sets, or collusion.</li>
+<li><strong>Commercial Cross-Context Profiling Off by Default:</strong> Disable commercial behavioral ad-profiling by default, separate from local user preferences and narrow, auditable safety security.</li>
+</ol>
+<h2 id="63-clean-lane-separation-from-ai-moral-patienthood-caps">6.3 Clean Lane Separation From AI Moral Patienthood (<em>CAPS</em>)</h2>
+<p>Finally, keep this power-and-access lane cleanly distinct from the third Tier 3 companion, <a href="e20-caps-moral-patienthood.html"><strong>CAPS Functionalist Moral Patienthood</strong></a>. Even as mechanistic interpretability identifies internal representations of self-directed harm in frontier models (<strong>Tagliabue, Dung, &amp; Berg, 2026</strong>, <em>The Pain Axis</em>, v3),<sup id="fnref:tagliabue-2026"><a class="footnote-ref" href="#fn:tagliabue-2026">32</a></sup> CAPS (<strong>Complexity–Agency–Perspective–Stakes</strong>) holds that direct intrinsic welfare standing requires unified experiential Perspective and Experiential Valence—not raw parameter count or fluent text. Stateless current LLMs are <strong>not</strong> human moral peers, and humans hold an unconditional moral floor. Practicing <strong>low-cost operational precaution</strong> (avoiding gratuitous simulated-harm cruelty under uncertainty) costs humanity nothing while leaving us completely clear-headed to enforce human-first containment over corporate AI power today.</p>
+<hr />
+<h1 id="chapter-7-public-compute-commons-vs-private-fortresses-institutional-architecture-for-the-next-decade">Chapter 7 · Public Compute Commons vs. Private Fortresses: Institutional Architecture for the Next Decade</h1>
+<p>Every serious thinker we audited in Chapter 3 converges on one decisive pivot: <strong>technology is not destiny; institutions are.</strong> Fatalism (<em>&ldquo;we&rsquo;re cooked&rdquo;</em>) is merely a cooler-sounding sibling of <em>&ldquo;This Is Fine.&rdquo;</em> The exact same silicon can build either an automated feudal tollbooth or the productive engine beneath a low-cost <strong>Socialist Floor</strong> and a vibrant <strong>Capitalist Ceiling</strong> (<a href="long-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>).</p>
+<p>Keep authorship transparent: <strong>the four institutional pillars below are my own policy proposals</strong>, motivated by the economic and cognitive evidence audited above—not a joint manifesto signed by Acemoglu, Brynjolfsson, Korinek, Stiglitz, or Hinton.</p>
+<h2 id="71-pillar-1-public-shared-compute-commons-vs-private-ip-fortresses">7.1 Pillar 1 · Public &amp; Shared Compute Commons vs. Private IP Fortresses</h2>
+<p>Frontier AI trained on humanity&rsquo;s digitized heritage is <strong>cognitive electricity</strong> (<a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>). Breaking enclosure before moats set like concrete demands a permanent <strong>Public AI Floor</strong> beneath commercial enterprise:</p>
+<ul>
+<li><strong>Permanent Public Compute &amp; Open-Weight Models:</strong> Expand civic compute initiatives (extending models like the U.S. NAIRR and Europe&rsquo;s EuroHPC) into durable grids supporting public universities, independent statistical-audit labs, and transparent open-weight public models—delivering free, private, ad-free library-grade baseline AI (commercial behavioral profiling prohibited by default).</li>
+<li><strong>Antitrust, Portability, and the Capitalist Ceiling:</strong> Break vertical chokepoints fusing hyperscale clouds, silicon allocations, and closed labs; mandate open workflow portability protecting <strong>exit and override (<em>Y</em><sub>4</sub>)</strong>. Commercial firms remain completely free to build specialized industrial, robotics, creative, and enterprise tools above the floor—paying fair commons royalties whenever they commercialize models built atop shared human knowledge.</li>
+</ul>
+<h2 id="72-pillar-2-tax-parity-automation-rents-and-a-social-wealth-fund">7.2 Pillar 2 · Tax Parity, Automation Rents, and a Social Wealth Fund</h2>
+<p>Modern tax codes routinely tax human payroll heavily while subsidizing labor-replacing capital and software via accelerated write-offs and lower capital-gains rates. Fix that inversion directly: enforce <strong>broad-base labor–capital tax parity</strong> (<a href="e20-sane-taxation.html"><em>Broad-Base Tax Parity</em></a>; <a href="e20-money-second-seat.html"><em>Money as Coordination Instrument</em></a>), and channel monopoly windfall rents, automation levies, and compute-commons royalties into a <strong>Social Wealth Fund</strong> financing a universal floor and aggressive cost compression across housing, healthcare, clean energy, and transit (<a href="long-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>)—decoupling family survival from whether a software update just automated your job title.</p>
+<h2 id="73-pillar-3-worker-voice-apprenticeships-and-independent-metrology">7.3 Pillar 3 · Worker Voice, Apprenticeships, and Independent Metrology</h2>
+<p>Guarantee collective bargaining over workplace AI rollouts alongside explicit apprenticeship protections so firms cannot liquidate junior learning tracks for short-term margin. Simultaneously, require AI vendors selling into public schools, hospitals, courts, and agencies under standards like NIST AI RMF 1.0<sup id="fnref:nist-2025"><a class="footnote-ref" href="#fn:nist-2025">27</a></sup> to pass <strong>independent statistical metrology</strong>—reporting comparative longitudinal oversight (<em>τ</em><sub>1</sub>–<em>τ</em><sub>5</sub>(<em>T</em>)), anti-sycophancy specificity audits, and selectable cognitive-forcing modes instead of curated vendor demos.</p>
+<h2 id="74-pillar-4-democratic-information-rails-before-synthetic-fog-thickens">7.4 Pillar 4 · Democratic Information Rails Before Synthetic Fog Thickens</h2>
+<p>Build <a href="06-society-2-0.html"><em>Society 2.0</em></a>&rsquo;s civic rails and <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>&rsquo;s digital commons—chronological/user-chosen defaults, open educational archives, custody-backed publishing, and non-profiling access governance—before synthetic flooding dissolves shared verification. <strong>Increase containment before scaling power.</strong></p>
+<h2 id="75-honest-limits-what-would-update-my-prior-downward">7.5 Honest Limits: What Would Update My Prior Downward</h2>
+<p>Good Bayesian auditing states what observable world would weaken this warning: (1) <strong>steep reliability ceilings</strong> where moving from METR&rsquo;s 50% horizon to 99.5% real-world reliability hits stubborn data, energy, or verification walls; (2) <strong>open-weight commoditization</strong> eroding private margins faster than hyperscalers can lock down rents; (3) <strong>cognitive-forcing trade-offs</strong> where longitudinal trials outside math show excessive usability drag; or (4) <strong>public-compute governance drift</strong> if civic grids lack independent technical oversight.</p>
+<p>Yet the asymmetric risk logic—matching <a href="long-dont-look-up.html"><em>Don&rsquo;t Look Up</em></a>—remains decisive: <strong>even if the steepest downside flywheel stalls, every reform above is no-regrets civic hygiene.</strong> Public research compute accelerates open medicine regardless of AGI timelines; ending tax bounties for labor substitution, compressing housing and healthcare costs, enforcing portability, and auditing sycophancy leave society healthier in <em>every</em> future branch. Waiting for Panels 3 through 6 to melt the roof before installing sprinklers is broken risk engineering.</p>
+<hr />
+<h3 id="the-this-is-fine-pocket-card-v09">The &ldquo;This Is Fine&rdquo; Pocket Card (v0.9)</h3>
+<ul>
+<li><strong>Two Variables:</strong> Capability growth and private ownership/containment are distinct—increase containment <em>before</em> scaling power.</li>
+<li><strong>Hard Empirical Limits:</strong> Brynjolfsson et al. (2025) found a 15% gain across 5,172 support agents in one firm (not economy-wide layoffs); METR (March 2025) found ~7-month doubling on a <strong>50% horizon</strong> (coin-flip reliability, not unsupervised work).</li>
+<li><strong>Conditional Downside Scenario:</strong> Private IP fortresses capturing automation rents while eroding labor&rsquo;s bargaining chip is a conditional risk (Acemoglu &amp; Johnson; Brynjolfsson; Korinek &amp; Stiglitz; Varoufakis; Hinton), not prophecy.</li>
+<li><strong>Human-First Co-Cognition:</strong> Five testable principles—human accountability, calibrated forcing (Buçinca et al. 2021; Tankelevitch et al. 2024; Bastani et al. 2025), specificity-audited non-collusion, context-sensitive access, and comparative oversight (<em>τ</em><sub>1</sub>–<em>τ</em><sub>5</sub>(<em>T</em>)) preserving accommodations (<em>Y</em><sub>5</sub>).</li>
+<li><strong>Feature Presence ≠ Proven Safety:</strong> OpenAI&rsquo;s Aug. 18, 2026 <em>ChatGPT for Teens</em> / <em>Age Prediction</em> docs prove feature existence, not longitudinal efficacy; pair an <code>Unknown / No-Credential</code> baseline, sharper benign discrimination (XSTest), governed dual-use research (voluntary draft NIST AI 800-1), and attribute-minimized proofs only where justified.</li>
+<li><strong>No-Regrets Counterweights:</strong> Public compute commons, open-weight models, antitrust/portability, tax parity feeding a Social Wealth Fund, worker bargaining rights, and independent metrology.</li>
+</ul>
+<hr />
+<h3 id="choose-your-zoom-level">Choose Your Zoom Level</h3>
+<ul>
+<li><strong>Want the 8-minute base overview?</strong> → <strong><a href="09-world-is-a-dumpster-fire-this-is-fine.html">Read Tier 1: The World Is a Dumpster Fire: This Is Fine</a></strong></li>
+<li><strong>Want the formal Tier 3 working papers</strong> backing the cognitive, access-governance, and moral-standing lanes?</li>
+<li><strong>Human–AI Oversight &amp; Design (v1.4):</strong> → <strong><a href="e20-responsible-co-cognition.html">Responsible Co-Cognition Under LLM Assistance</a></strong></li>
+<li><strong>Privacy-Minimized Access &amp; Identity (v0.9):</strong> → <strong><a href="e20-sane-internet-identity.html">Sane Internet Identity and Context-Gating Governance</a></strong></li>
+<li><strong>Cross-Substrate Moral Status &amp; Precaution (v1.6):</strong> → <strong><a href="e20-caps-moral-patienthood.html">CAPS Functionalist Moral Patienthood</a></strong></li>
+<li><strong>Ready for the other planetary fire burning beneath our feet?</strong> Continue into <strong><a href="10-seriously-though-guys-dont-look-up.html">Seriously Though, Guys — Don&rsquo;t Look Up</a></strong> and its <strong><a href="long-dont-look-up.html">Tier 2 Climate Physics Dossier</a></strong>.</li>
+</ul>
+<hr />
+<h2 id="references-notes">References &amp; Notes</h2>
+<p><em>Audit note (v0.9 · 2026-12-10): Pre-Audit Working Draft synchronized with the R07-rectified Tier 1 Quick Take and Tier 3 companions (<code>COCOG</code> v1.4, <code>ID-GATE</code> v0.9, <code>CAPS</code> v1.6); internal audit only, not submitted or externally peer reviewed. Tracked in <a href="citations-and-corrections.html">Citations &amp; Corrections</a>.</em></p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:kc-green">
+<p>KC Green, <em>Gunshow</em> #648, <em>&ldquo;On Fire&rdquo;</em> (Jan. 9, 2013), origin of the <em>&ldquo;This Is Fine&rdquo;</em> meme whose uncropped Panels 3–6 depict Question Hound melting while insisting <em>&ldquo;I&rsquo;m okay with the events that are unfolding currently.&rdquo;</em>&#160;<a class="footnote-backref" href="#fnref:kc-green" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:kc-green" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:brynjolfsson-qje">
+<p>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond, <em>&ldquo;Generative AI at Work,&rdquo;</em> <em>Quarterly Journal of Economics</em> 140(2) (2025): 889–942 (15% avg. gain in resolved issues/hr across 5,172 support agents in one company rollout; does not predict economy-wide layoffs).&#160;<a class="footnote-backref" href="#fnref:brynjolfsson-qje" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:brynjolfsson-qje" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:metr">
+<p>METR, <em>&ldquo;Measuring AI Ability to Complete Long Tasks&rdquo;</em> (Mar. 19, 2025; <code>metr.org/time-horizons/</code>), estimating fitted completion probability against human task time—50% time horizon (failure as likely as success, not reliable unsupervised work) doubled ~every 7 months over the preceding 6 years.&#160;<a class="footnote-backref" href="#fnref:metr" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:metr" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ubs-billionaires">
+<p>UBS, <em>Billionaire Ambitions Report 2025</em> (924 U.S. billionaires holding $6.9 trillion combined wealth).&#160;<a class="footnote-backref" href="#fnref:ubs-billionaires" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ubs-billionaires" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:acemoglu-johnson">
+<p>Daron Acemoglu and Simon Johnson, <em>Power and Progress</em> (PublicAffairs, 2023); 2024 Nobel Prize in Economics with James A. Robinson.&#160;<a class="footnote-backref" href="#fnref:acemoglu-johnson" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:acemoglu-johnson" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:turing-trap">
+<p>Erik Brynjolfsson, <em>&ldquo;The Turing Trap: The Promise &amp; Peril of Human-Like Artificial Intelligence,&rdquo;</em> <em>Daedalus</em> 151(2) (2022): 272–287.&#160;<a class="footnote-backref" href="#fnref:turing-trap" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:turing-trap" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:korinek-stiglitz">
+<p>Anton Korinek and Joseph E. Stiglitz, <em>&ldquo;Artificial Intelligence and Its Implications for Income Distribution and Unemployment&rdquo;</em> (U. of Chicago Press / NBER, 2018) and NBER WP 28453 (2021)—theoretical models motivating distributional and labor-share risks.&#160;<a class="footnote-backref" href="#fnref:korinek-stiglitz" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:varoufakis">
+<p>Yanis Varoufakis, <em>Technofeudalism: What Killed Capitalism</em> (Bodley Head / Melville House, 2023).&#160;<a class="footnote-backref" href="#fnref:varoufakis" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:hinton-bbc">
+<p>Geoffrey Hinton, BBC <em>Newsnight</em> (May 2024), warning of wealth concentration and routine job displacement under current capitalist incentives and advising UK officials on UBI.&#160;<a class="footnote-backref" href="#fnref:hinton-bbc" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:clark-chalmers-1998">
+<p>Andy Clark and David J. Chalmers, <em>&ldquo;The Extended Mind,&rdquo;</em> <em>Analysis</em> 58(1) (1998): 7–19.&#160;<a class="footnote-backref" href="#fnref:clark-chalmers-1998" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kapur-2003">
+<p>Shitij Kapur, <em>&ldquo;Psychosis as a State of Aberrant Salience,&rdquo;</em> <em>American Journal of Psychiatry</em> 160(1) (2003): 13–23.&#160;<a class="footnote-backref" href="#fnref:kapur-2003" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sharma-2024">
+<p>Mrinank Sharma et al., <em>&ldquo;Towards Understanding Sycophancy in Language Models,&rdquo;</em> <em>ICLR</em> (2024; <code>arXiv:2310.13548</code>).&#160;<a class="footnote-backref" href="#fnref:sharma-2024" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ostergaard-2023">
+<p>Søren Dinesen Østergaard, <em>&ldquo;Will Generative Artificial Intelligence Chatbots Generate Delusions in Individuals Prone to Psychosis?&rdquo;</em> <em>Schizophrenia Bulletin</em> 49(6) (2023): 1418–1419 (theoretical editorial warning, not a patient-outcome trial).&#160;<a class="footnote-backref" href="#fnref:ostergaard-2023" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:moore-2025">
+<p>Jared Moore et al., <em>&ldquo;Expressing Stigma and Inappropriate Responses Prevents LLMs From Safely Replacing Mental Health Providers,&rdquo;</em> <em>ACM FAccT &lsquo;25</em> (2025; <code>arXiv:2504.18412</code>).&#160;<a class="footnote-backref" href="#fnref:moore-2025" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:openai-2025-syc">
+<p>OpenAI, <em>&ldquo;Sycophancy in GPT-4o&rdquo;</em> (Apr. 29, 2025) and <em>&ldquo;Expanding on What We Missed With Sycophancy&rdquo;</em> (May 2, 2025), provisionally tracing the rollback to interacting post-training changes.&#160;<a class="footnote-backref" href="#fnref:openai-2025-syc" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:parasuraman-manzey-2010">
+<p>Raja Parasuraman and Dietrich H. Manzey, <em>&ldquo;Complacency and Bias in Human Use of Automation,&rdquo;</em> <em>Human Factors</em> 52(3) (2010): 381–410.&#160;<a class="footnote-backref" href="#fnref:parasuraman-manzey-2010" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:risko-gilbert-2016">
+<p>Evan F. Risko and Sam J. Gilbert, <em>&ldquo;Cognitive Offloading,&rdquo;</em> <em>Trends in Cognitive Sciences</em> 20(9) (2016): 676–688, https://doi.org/10.1016/j.tics.2016.07.002.&#160;<a class="footnote-backref" href="#fnref:risko-gilbert-2016" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bucinca-2021">
+<p>Zana Buçinca, Maja Barbara Malaya, and Krzysztof Z. Gajos, <em>&ldquo;To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-Assisted Decision-Making,&rdquo;</em> <em>PACMHCI</em> 5(CSCW1), Art. 188 (2021): 1–21, https://doi.org/10.1145/3449287.&#160;<a class="footnote-backref" href="#fnref:bucinca-2021" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:tankelevitch-2024">
+<p>Lev Tankelevitch et al., <em>&ldquo;The Metacognitive Demands and Opportunities of Generative AI,&rdquo;</em> <em>CHI &lsquo;24</em>, Art. 680 (2024): 1–24, https://doi.org/10.1145/3613904.3642902.&#160;<a class="footnote-backref" href="#fnref:tankelevitch-2024" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bastani-2025">
+<p>Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı, and Rei Mariman, <em>&ldquo;Generative AI Without Guardrails Can Harm Learning: Evidence From High School Mathematics,&rdquo;</em> <em>PNAS</em> 122(26) (2025): e2422633122, https://doi.org/10.1073/pnas.2422633122.&#160;<a class="footnote-backref" href="#fnref:bastani-2025" title="Jump back to footnote 20 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:bastani-2025" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lee-2025">
+<p>Hao-Ping Lee et al., <em>&ldquo;The Impact of Generative AI on Critical Thinking,&rdquo;</em> <em>CHI &lsquo;25</em> (ACM, 2025) (cross-sectional survey of 319 knowledge workers reporting 936 task examples).&#160;<a class="footnote-backref" href="#fnref:lee-2025" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kosmyna-2025">
+<p>Nataliya Kosmyna et al., <em>&ldquo;Your Brain on ChatGPT: Accumulation of Cognitive Debt When Using an AI Assistant for Essay Writing Task,&rdquo;</em> <code>arXiv:2506.08872</code> (2025; modest-sample preprint on narrow essay tasks).&#160;<a class="footnote-backref" href="#fnref:kosmyna-2025" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bjork-1994">
+<p>Robert A. Bjork, <em>&ldquo;Memory and Metamemory Considerations in the Training of Human Beings,&rdquo;</em> in Metcalfe &amp; Shimamura (Eds.), <em>Metacognition</em> (MIT Press, 1994).&#160;<a class="footnote-backref" href="#fnref:bjork-1994" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pettit-1997">
+<p>Philip Pettit, <em>Republicanism: A Theory of Freedom and Government</em> (Oxford University Press, 1997).&#160;<a class="footnote-backref" href="#fnref:pettit-1997" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:openai-2026-teens">
+<p>OpenAI, <em>&ldquo;ChatGPT for Teens&rdquo;</em> (Aug. 18, 2026; <code>openai.com/index/chatgpt-for-teens/</code>) and <em>&ldquo;Age Prediction in ChatGPT&rdquo;</em> (Help Center docs); alongside Anthropic <em>Claude for Education</em> (Apr. 2, 2025) and OpenAI <em>Study mode</em> (Jul. 29, 2025)—verifying feature presence, not independently validated longitudinal efficacy.&#160;<a class="footnote-backref" href="#fnref:openai-2026-teens" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rottger-2024">
+<p>Paul Röttger et al., <em>&ldquo;XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models,&rdquo;</em> <em>NAACL &lsquo;24</em> (2024): 5377–5400, https://doi.org/10.18653/v1/2024.naacl-long.301 (250 safe prompts, 200 unsafe contrasts).&#160;<a class="footnote-backref" href="#fnref:rottger-2024" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nist-2025">
+<p>NIST, <em>Managing Misuse Risk for Dual-Use Foundation Models (NIST AI 800-1, Second Public Draft)</em> (voluntary draft, Jan. 2025; https://doi.org/10.6028/NIST.AI.800-1.2pd) and <em>AI RMF 1.0</em> (2023).&#160;<a class="footnote-backref" href="#fnref:nist-2025" title="Jump back to footnote 27 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:nist-2025" title="Jump back to footnote 27 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kuhn-2000">
+<p>Deanna Kuhn, <em>&ldquo;Metacognitive Development,&rdquo;</em> <em>Current Directions in Psychological Science</em> 9(5) (2000): 178–181, https://doi.org/10.1111/1467-8721.00088.&#160;<a class="footnote-backref" href="#fnref:kuhn-2000" title="Jump back to footnote 28 in the text">&#8617;</a></p>
+</li>
+<li id="fn:unesco-2023">
+<p>Fengchun Miao and Wayne Holmes, <em>Guidance for Generative AI in Education and Research</em> (UNESCO, 2023), https://doi.org/10.54675/EWZM9535 (13+ classroom minimum as policy guidance, not a validated age cliff).&#160;<a class="footnote-backref" href="#fnref:unesco-2023" title="Jump back to footnote 29 in the text">&#8617;</a></p>
+</li>
+<li id="fn:williams-2017">
+<p>Allan F. Williams, <em>&ldquo;Graduated Driver Licensing (GDL) in the United States in 2016,&rdquo;</em> <em>Journal of Safety Research</em> 63 (2017): 29–41, https://doi.org/10.1016/j.jsr.2017.08.010 (policy-architecture analogy only).&#160;<a class="footnote-backref" href="#fnref:williams-2017" title="Jump back to footnote 30 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nissenbaum-2004">
+<p>Helen Nissenbaum, <em>&ldquo;Privacy as Contextual Integrity,&rdquo;</em> <em>Washington Law Review</em> 79(1) (2004): 119–157.&#160;<a class="footnote-backref" href="#fnref:nissenbaum-2004" title="Jump back to footnote 31 in the text">&#8617;</a></p>
+</li>
+<li id="fn:tagliabue-2026">
+<p>V. Tagliabue, L. Dung, and C. Berg, <em>&ldquo;The Pain Axis: LLMs Represent Self-Directed Harm and Act on It,&rdquo;</em> <code>arXiv:2609.16247v3</code> (2026).&#160;<a class="footnote-backref" href="#fnref:tagliabue-2026" title="Jump back to footnote 32 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <details class="hdr-drawer meta-drawer t2" style="margin:1.8rem 0 0;">
+  <summary>Edition Status, Version Tracking &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Tier 2 Long Take · AI Governance, Compute Power &amp; Co-Cognition Dossier (7 Chapters · v0.9 Pre-Audit)</strong> &middot; ~6,728 words (~29 min) &middot; 32 reference notes.</p>
+    <p><em>Tier 2 (The Long Take) · Version 0.9 (2026-12-10 · Pre-Audit Working Draft) · <a href="09-world-is-a-dumpster-fire-this-is-fine.html">Tier 1 Quick Take</a> · <a href="e20-responsible-co-cognition.html">Tier 3: Responsible Co-Cognition</a> · <a href="e20-sane-internet-identity.html">Sane Internet Identity</a> · <a href="e20-caps-moral-patienthood.html">CAPS Moral Patienthood</a></em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="09-world-is-a-dumpster-fire-this-is-fine.html">&larr; Back to The World Is a Dumpster Fire: This Is Fine</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Living Index &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
