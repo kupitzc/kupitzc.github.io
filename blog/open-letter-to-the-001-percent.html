@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society</title>
+<title>An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society</title>
 <meta name="description" content="Congrats, Team Number Go Up—you beat the game. Now what? An anti-violence historical weather report (Hanauer, Scheidel), why money is useful plumbing that belongs in the second seat, and choosing Door B while permission is still on the table.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society">
+<meta property="og:title" content="An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society">
 <meta property="og:description" content="Congrats, Team Number Go Up—you beat the game. Now what? An anti-violence historical weather report (Hanauer, Scheidel), why money is useful plumbing that belongs in the second seat, and choosing Door B while permission is still on the table.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/open-letter-to-the-001-percent.html">
@@ -15,10 +15,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society">
+<meta property="og:image:alt" content="An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society">
+<meta name="twitter:title" content="An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? — Honestly Auditing Modern Society">
 <meta name="twitter:description" content="Congrats, Team Number Go Up—you beat the game. Now what? An anti-violence historical weather report (Hanauer, Scheidel), why money is useful plumbing that belongs in the second seat, and choosing Door B while permission is still on the table.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/open-letter-to-the-001-percent.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/open-letter-to-the-001-percent.html">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -621,7 +762,7 @@
 <li><a href="#a-weather-report-not-a-threat">A Weather Report, Not a Threat</a></li>
 <li><a href="#money-is-useful-plumbingnot-the-boss">Money Is Useful Plumbing—Not the Boss</a></li>
 <li><a href="#two-doors">Two Doors</a><ul>
-<li><a href="#references-notes-open-letter">References &amp; Notes (Open Letter)</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -638,28 +779,30 @@
       </ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="active">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="active">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="long-heading">The Long Takes</h3>
+      <h3 class="long-heading">Tier 2 · Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -668,11 +811,12 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -681,14 +825,20 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
   <main>
     <h1 id="an-open-letter-to-the-001-kicking-and-screaming-or-politely-with-permission">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</h1>
-<p><em>Series: Honestly Auditing Modern Society: My Major Findings — Open Letter</em></p>
+<p><em>An Open Letter in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="e20-sane-taxation.html">Verify in Tier 3: Broad-Base Tax Parity</a></em></p>
 <hr />
+<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
+  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
+  <p>This Quick Take delivers the concise base layer. Jump directly into the peer-reviewable Enlightenment 2.0 scientific paper underneath this topic below.</p>
+  <p><a class="lt-link" href="e20-sane-taxation.html">Tier 3 · Broad-Base Tax Parity &amp; Anti-Avoidance Sequencing (Enlightenment 2.0) &rarr;</a></p>
+</aside>
+
 <p>Let&rsquo;s start by clearing up one quick piece of bookkeeping so nobody gets defensive by accident.</p>
 <p>I am not talking to the doctor making $450,000 a year, or two senior engineers in the suburbs who saved carefully and technically squeaked into the top 1% of income. You didn&rsquo;t rig the global rulebook, you still work for a living, and frankly, half of you are probably on our side anyway.</p>
 <p>And yes—income percentiles and wealth concentration aren&rsquo;t the exact same threshold. I am talking to the <strong>extreme top tier of dynastic capital</strong>—the billionaires, the mega-fortune holders, and the institutional machines running <strong>Team Number Go Up</strong> who convert extreme wealth into political and institutional control.</p>
@@ -706,7 +856,7 @@
 </ol>
 <h2 id="a-weather-report-not-a-threat">A Weather Report, Not a Threat</h2>
 <p>Read that next sentence slowly, because people in power love to misread warnings as threats:</p>
-<p><strong>I do not want violence.</strong> Violence is horrific. It destroys ordinary, vulnerable people first, rarely builds anything humane, and turns good ideas into rubble. The whole point of <a href="13-politely-with-permission.html">this entire series</a> is doing reform <em>politely, with permission</em>.</p>
+<p><strong>I do not want violence.</strong> Violence is horrific. It destroys ordinary, vulnerable people first, rarely builds anything humane, and turns good ideas into rubble. The whole point of <a href="13-politely-with-permission.html"><em>Politely, With Permission</em></a>—and this entire collection—is doing reform <em>politely, with permission</em>.</p>
 <p>This isn&rsquo;t a threat. It&rsquo;s a <strong>weather report</strong>.</p>
 <p>You don&rsquo;t even have to take my word for it—take it from inside your own world. Back in June 2014, venture capitalist Nick Hanauer wrote an open warning in <em>Politico Magazine</em> titled <em>&ldquo;The Pitchforks Are Coming… For Us Plutocrats,&rdquo;</em> arguing to fellow ultra-wealthy peers that hollowing out the middle class historically invites populist or violent backlash when peaceful reform gets blocked.<sup id="fnref:hanauer-2014"><a class="footnote-ref" href="#fn:hanauer-2014">1</a></sup> Three years later, in <em>The Great Leveler</em> (2017), Stanford historian Walter Scheidel argued that major historical reductions in inequality have often accompanied mass war, transformative revolution, state collapse, and catastrophic plague. That is a grim reason to take peaceful reform seriously. It is not a forecast that violence is inevitable or imminent.<sup id="fnref:scheidel-2017"><a class="footnote-ref" href="#fn:scheidel-2017">2</a></sup></p>
 <p>Still, it does not fucking matter how polite, modern, or &ldquo;civilized&rdquo; we want to believe our species is. Humans are biological animals with survival instincts. Once enough ordinary families can no longer afford a roof, a doctor, or groceries while watching a tiny handful of people launch vanity rockets and lobby to cut their own tax rate another two points, <strong>the social contract starts to fray—and stability gets dangerously thin.</strong> You do not need a guaranteed timetable to know that running a pressure cooker with the relief valve welded shut is an insane gamble.</p>
@@ -719,7 +869,7 @@
 <p>We have two doors in front of us:</p>
 <ul>
 <li><strong>Door A — Kicking and Screaming:</strong> Keep pouring money into lobbying against every basic floor, fighting over whether your effective tax rate should match your secretary&rsquo;s, squeezing workers through subcontracting loopholes, and building luxury survival bunkers in New Zealand while hoping the security guards stay loyal if things go sideways.</li>
-<li><strong>Door B — Politely, With Permission:</strong> Acknowledge that you already won the old game, stop breaking the board to push a meaningless high score from $40 billion to $60 billion, and back a sane redesign (<a href="05-lets-cut-the-crap.html">Part 5</a>):</li>
+<li><strong>Door B — Politely, With Permission:</strong> Acknowledge that you already won the old game, stop breaking the board to push a meaningless high score from $40 billion to $60 billion, and back a sane redesign (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>):</li>
 <li><strong>A real socialist floor</strong> so nobody working or living in a rich civilization goes broke getting sick, loses their home to rent speculation, or starves;</li>
 <li><strong>A sane capitalist ceiling</strong>—broad-base progressive taxation that targets labor–capital tax parity and the &ldquo;buy, borrow, die&rdquo; loopholes, paired with <strong>proposed log-scaled executive compensation ceilings</strong> tied to consolidated worker wages so people genuinely leading massive, productive organizations still get extraordinarily rich without turning the economy into a feudal pyramid.</li>
 </ul>
@@ -729,7 +879,7 @@
 <p>Let&rsquo;s fix the rules—politely, with permission.</p>
 <p>— <strong>Colin</strong></p>
 <hr />
-<h3 id="references-notes-open-letter">References &amp; Notes (Open Letter)</h3>
+<h3 id="references-notes">References &amp; Notes</h3>
 <div class="footnote">
 <hr />
 <ol>
@@ -745,8 +895,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="14-the-one-true-enemy-number-go-up.html">&larr; Part 14: The One True Enemy: Number Go Up</a>
-      <a href="epilogue-my-humble-request.html">Epilogue: My Humble Request &rarr;</a>
+      <a href="13-politely-with-permission.html">&larr; Politely, With Permission</a>
+      <a href="epilogue-my-humble-request.html">My Humble Request &rarr;</a>
     </div>
   </main>
 </div>

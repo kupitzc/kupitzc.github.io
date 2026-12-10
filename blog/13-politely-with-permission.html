@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 13: Politely, With Permission — Honestly Auditing Modern Society</title>
+<title>Politely, With Permission — Honestly Auditing Modern Society</title>
 <meta name="description" content="One broke dude doing his best, invitation-only (zero force), asking for help, and why nobody owes me a goddamn thing.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Part 13: Politely, With Permission — Honestly Auditing Modern Society">
+<meta property="og:title" content="Politely, With Permission — Honestly Auditing Modern Society">
 <meta property="og:description" content="One broke dude doing his best, invitation-only (zero force), asking for help, and why nobody owes me a goddamn thing.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/13-politely-with-permission.html">
@@ -15,10 +15,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Part 13: Politely, With Permission — Honestly Auditing Modern Society">
+<meta property="og:image:alt" content="Politely, With Permission — Honestly Auditing Modern Society">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part 13: Politely, With Permission — Honestly Auditing Modern Society">
+<meta name="twitter:title" content="Politely, With Permission — Honestly Auditing Modern Society">
 <meta name="twitter:description" content="One broke dude doing his best, invitation-only (zero force), asking for help, and why nobody owes me a goddamn thing.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/13-politely-with-permission.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/13-politely-with-permission.html">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -616,7 +757,7 @@
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
-<li><a href="#part-13-politely-with-permission">Part 13 · Politely, With Permission</a><ul>
+<li><a href="#politely-with-permission">Politely, With Permission</a><ul>
 <li><a href="#one-broke-dude-invitation-only-zero-entitlement-and-an-open-call-for-better-ideas">One Broke Dude, Invitation-Only, Zero Entitlement, and an Open Call for Better Ideas</a></li>
 <li><a href="#1-invitation-only-zero-force-allowed-with-one-blunt-historical-footnote">1. Invitation-Only — Zero Force Allowed (With One Blunt Historical Footnote)</a></li>
 <li><a href="#2-asking-for-help-is-the-mature-move">2. Asking for Help Is the Mature Move</a></li>
@@ -636,28 +777,30 @@
       </ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="active">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="active">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="long-heading">The Long Takes</h3>
+      <h3 class="long-heading">Tier 2 · Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -666,11 +809,12 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -679,18 +823,18 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
   <main>
-    <h1 id="part-13-politely-with-permission">Part 13 · Politely, With Permission</h1>
+    <h1 id="politely-with-permission">Politely, With Permission</h1>
 <h2 id="one-broke-dude-invitation-only-zero-entitlement-and-an-open-call-for-better-ideas">One Broke Dude, Invitation-Only, Zero Entitlement, and an Open Call for Better Ideas</h2>
-<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 13 of 14</em></p>
+<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take)</em></p>
 <hr />
-<p>Alright. Pull up a chair, turn the volume down a notch, and let&rsquo;s pause right near the finish line of this audit with the single hardest thing for anyone who just spent roughly thirty-six thousand words diagnosing civilization to practice:</p>
+<p>Alright. Pull up a chair, turn the volume down a notch, and let&rsquo;s pause right here in this audit with the single hardest thing for anyone who has spent tens of thousands of words diagnosing civilization to practice:</p>
 <p><strong>Total, stripped-down, zero-bullshit honesty about myself.</strong></p>
-<p>If you&rsquo;ve read Parts 1 through 12, you&rsquo;ve heard me talk with a whole lot of conviction. I laid out an agency-first operating system backed by cognitive science. I argued passionately for why being alive rules. I called out extractionism, billionaires, and Number Go Up with teeth bared. I drew blueprints for Society 2.0, pushed for public YouTube/AI utilities and sane copyright, sounded loud fire alarms on AI money fortresses and climate stabilization, and argued for pouring civilization&rsquo;s engine into anti-aging and medicine through universal healthcare.</p>
+<p>If you&rsquo;ve wandered through the rest of this collection, you&rsquo;ve heard me talk with a whole lot of conviction. I laid out an agency-first operating system backed by cognitive science in <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>. I argued passionately for why being alive rules in <a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>. I called out extractionism, billionaires, and Number Go Up with teeth bared in <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>. I drew blueprints for <a href="06-society-2-0.html"><em>Society 2.0</em></a>, pushed for public YouTube/AI utilities (<a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>) and sane copyright (<a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>), sounded loud fire alarms on AI money fortresses (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>) and climate stabilization (<a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>), and argued for pouring civilization&rsquo;s engine into anti-aging and medicine through universal healthcare (<a href="11-come-together.html"><em>Come Together</em></a>).</p>
 <p>So let me put the actual reality right here on the table in plain daylight, with zero fog machine and zero Wizard-of-Oz curtain:</p>
 <p><strong>Despite all my ideals, my Ph.D., my Bayesian modeling, and my genuinely relentless efforts to think cleanly about how to make the world better—I remain just one broke dude trying to do his best.</strong></p>
 <p>I am not writing this from a think tank, a billionaire&rsquo;s yacht, a Senate committee room, or a tenured chair. I am writing from an ordinary apartment, working early-morning shifts, trying to rebuild my career, trying to be the best dad I can be, keeping an old Honda running, and washing peanut butter off my own spoons just like everybody else.</p>
@@ -701,7 +845,7 @@
 <p>Every time somebody gets genuinely fired up about how broken society is—and how obviously better things <em>could</em> be if everyone just listened to their blueprint—a dark little temptation creeps up behind their ear:</p>
 <p><em>&ldquo;What if we just made people do the smart thing?&rdquo;</em></p>
 <p>Kill that impulse immediately with a shovel.</p>
-<p>Remember Part 1: the whole foundation of this entire series is <strong>expanding real human agency and choice space</strong>. You cannot beat agency into a human being with a club. History is a sprawling graveyard of extraordinarily bright, deeply benevolent-sounding vanguards who decided their moral math was so obviously right that forcing everyone else to comply was practically an act of mercy—and within five years they were running secret police, breadlines, and gulags while explaining to the survivors that the beatings would continue until human flourishing improved.</p>
+<p>Remember <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>: the whole foundation of this entire project is <strong>expanding real human agency and choice space</strong>. You cannot beat agency into a human being with a club. History is a sprawling graveyard of extraordinarily bright, deeply benevolent-sounding vanguards who decided their moral math was so obviously right that forcing everyone else to comply was practically an act of mercy—and within five years they were running secret police, breadlines, and gulags while explaining to the survivors that the beatings would continue until human flourishing improved.</p>
 <p><strong>This only works if it is done properly. And done properly means: politely, with permission—invitation only, zero force allowed.</strong></p>
 <p>People have to be genuinely convinced, genuinely invited, and genuinely free to look at my ideas, tell me I&rsquo;m half-crazy, vote for a better version, or walk away and try their own experiment. If an idea is truly as good as I think it is—if a low-cost socialist floor under a capitalist ceiling, uBlock-style user self-defense, Citizens&rsquo; Assemblies, and librarian feeds actually make Tuesday nights dramatically better for ordinary people—then the job isn&rsquo;t conquering anyone. The job is <strong>building proofs, winning arguments honestly, creating tools people actually <em>want</em> to use, and earning democratic consent.</strong></p>
 <p>Now—here is the one brutally realistic caveat I won&rsquo;t sugarcoat, because pretending history is softer than it is helps nobody:</p>
@@ -723,9 +867,9 @@
 <p>Let&rsquo;s close with one last piece of radical hygiene that keeps the whole spirit of this blog clean:</p>
 <p><strong>Nobody owes me a goddamn thing—despite my very benevolent intentions.</strong></p>
 <p>You don&rsquo;t owe me agreement. You don&rsquo;t owe me applause. You don&rsquo;t owe me a subscription, a share, a job, a pat on the back, or a single minute of your Tuesday evening just because I genuinely want humanity to flourish and spent months trying to map out how we might pull it off.</p>
-<p>Caring deeply about other people is not a receipt you get to hand them for repayment. Remember Part 2: <em>&ldquo;Gold is what you do with what you can see&rdquo;</em>—and when you put your best honest work out on a public table, you leave it there <strong>freely</strong>, with zero guilt-trip attached to whoever walks past.</p>
-<p>Some people will read this entire fourteen-part series, disagree with half of it, laugh at three jokes, take one useful question about inspecting win conditions into their next staff meeting, and toss the rest in the bin. <strong>Awesome.</strong> That&rsquo;s a win.</p>
-<p>Somebody else might read Part 5, finally install Firefox and uBlock Origin on their parents&rsquo; laptop, stop letting an algorithmic casino farm their anxiety, and show up to one boring local housing-board meeting next month. <strong>Awesome.</strong> That&rsquo;s a win.</p>
+<p>Caring deeply about other people is not a receipt you get to hand them for repayment. Remember <a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>: <em>&ldquo;Gold is what you do with what you can see&rdquo;</em>—and when you put your best honest work out on a public table, you leave it there <strong>freely</strong>, with zero guilt-trip attached to whoever walks past.</p>
+<p>Some people will read this entire living collection, disagree with half of it, laugh at three jokes, take one useful question about inspecting win conditions into their next staff meeting, and toss the rest in the bin. <strong>Awesome.</strong> That&rsquo;s a win.</p>
+<p>Somebody else might read <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>, finally install Firefox and uBlock Origin on their parents&rsquo; laptop, stop letting an algorithmic casino farm their anxiety, and show up to one boring local housing-board meeting next month. <strong>Awesome.</strong> That&rsquo;s a win.</p>
 <p>And maybe—just maybe—enough stubborn, clear-eyed, slightly exhausted regular people who are thoroughly sick of watching everything good get enshittified will start comparing notes, building real local leverage, demanding a floor beneath human dignity, and refusing to sit smiling in the burning room while somebody sells us subscription smoke detectors.</p>
 <hr />
 <h2 id="handing-over-the-handle">Handing Over the Handle</h2>
@@ -735,13 +879,13 @@
 <p>Take whatever works. Burn whatever&rsquo;s weak. Bring a better wrench.</p>
 <p><strong>Politely, with permission—your turn.</strong></p>
 <hr />
-<p><em>(&hellip;Wait. Don&rsquo;t shut the door just yet. Because Part 1&rsquo;s cardinal rule is <strong>label the loss</strong>—and there is one massive, venomous, ugly elephant sitting in the back of the rehearsal room that refuses to RSVP to polite invitations. Flip the lights back on for the final closer: <strong>Part 14 · The One True Enemy: Number Go Up</strong>.)</em></p>
+<p><em>(&hellip;Wait. Don&rsquo;t shut the door just yet. Because <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>&rsquo;s cardinal rule is <strong>label the loss</strong>—and there is one massive, venomous, ugly elephant sitting in the back of the rehearsal room that refuses to RSVP to polite invitations. Flip the lights back on and read its dark counterweight: <a href="14-the-one-true-enemy-number-go-up.html"><strong><em>The One True Enemy: Number Go Up</em></strong></a>.)</em></p>
     <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="12-ride-the-lightning.html">&larr; Part 12: Ride the Lightning</a>
-      <a href="14-the-one-true-enemy-number-go-up.html">Part 14: The One True Enemy: Number Go Up &rarr;</a>
+      <a href="12-ride-the-lightning.html">&larr; Ride the Lightning</a>
+      <a href="open-letter-to-the-001-percent.html">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? &rarr;</a>
     </div>
   </main>
 </div>

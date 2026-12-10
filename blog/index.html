@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Honestly Auditing Modern Society: My Major Findings — Colin Kupitz</title>
-<meta name="description" content="A 14-part personal essay series auditing modern society—plus an Act I Interlude, Open Letter to the 0.01%, Epilogue, and seven optional book-length and dossier Long Takes: agency, joy, dishes, moral imperative, functionalist consciousness &amp; moral scaling, extractive capitalism, Society 2.0, public YouTube &amp; AI, copyright math, AI money fortresses, climate mobilization, universal healthcare &amp; anti-aging, Ride the Lightning, Politely With Permission, and The One True Enemy: Number Go Up.">
+<title>Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz</title>
+<meta name="description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and peer-reviewable Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Honestly Auditing Modern Society: My Major Findings — Colin Kupitz">
-<meta property="og:description" content="A 14-part personal essay series auditing modern society—plus an Act I Interlude, Open Letter to the 0.01%, Epilogue, and seven optional book-length and dossier Long Takes: agency, joy, dishes, moral imperative, functionalist consciousness &amp; moral scaling, extractive capitalism, Society 2.0, public YouTube &amp; AI, copyright math, AI money fortresses, climate mobilization, universal healthcare &amp; anti-aging, Ride the Lightning, Politely With Permission, and The One True Enemy: Number Go Up.">
+<meta property="og:title" content="Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz">
+<meta property="og:description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and peer-reviewable Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kupitzc.github.io/blog/">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Honestly Auditing Modern Society: My Major Findings — Colin Kupitz">
+<meta property="og:image:alt" content="Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Honestly Auditing Modern Society: My Major Findings — Colin Kupitz">
-<meta name="twitter:description" content="A 14-part personal essay series auditing modern society—plus an Act I Interlude, Open Letter to the 0.01%, Epilogue, and seven optional book-length and dossier Long Takes: agency, joy, dishes, moral imperative, functionalist consciousness &amp; moral scaling, extractive capitalism, Society 2.0, public YouTube &amp; AI, copyright math, AI money fortresses, climate mobilization, universal healthcare &amp; anti-aging, Ride the Lightning, Politely With Permission, and The One True Enemy: Number Go Up.">
+<meta name="twitter:title" content="Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz">
+<meta name="twitter:description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and peer-reviewable Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/index.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -39,6 +39,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -596,6 +600,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -612,9 +753,9 @@
 </header>
 <div class="single-col">
   <div class="hero">
-    <div class="kicker">Personal Essays by Colin Kupitz &middot; 14-Part Series + Interlude + Open Letter + Epilogue + 7 Optional Long Takes</div>
-    <h1>Honestly Auditing Modern Society: My Major Findings</h1>
-    <p class="lead">Cognitive science, joy, dishes, shopping-cart paladin honor, functionalist consciousness &amp; moral scaling (AI pain levers, android backups, dogs, burgers &amp; mosquitoes), extractive capitalism, civic blueprints, public YouTube &amp; AI utilities, pirate-ship copyright math, accelerating AI money fortresses, 10% climate mobilization, universal-healthcare anti-aging moonshots, high-voltage courage, radical humility, the one true enemy underneath it all (Number Go Up), an open letter to the 0.01%, and one short humble request at the exit door. (40,935 words across 14 punchy essays + Interlude + Open Letter + Epilogue &middot; 102 verified primary citations &middot; plus <a href="#long-takes" style="color:var(--long-accent);">7 optional Long Takes</a>.)</p>
+    <div class="kicker">Living Three-Tier Document by Colin Kupitz &middot; Quick Takes &rarr; Long Takes &rarr; Enlightenment 2.0</div>
+    <h1>Honestly Auditing Modern Society</h1>
+    <p class="lead">An unnumbered, continuously updated <strong>living collection</strong> built on <a href="sane-information-transmission.html">three-tier multiresolution transmission</a>: start with a punchy <strong>Tier 1 Quick Take</strong>, expand into a deep <strong>Tier 2 Long Take</strong>, or verify every claim adversarially in <strong>Tier 3 Enlightenment 2.0</strong> working papers. Spanning cognitive science, information theory, moral scaling, extractive economics, Society 2.0, public digital commons &amp; AI, copyright math, climate mobilization, longevity, and market plumbing. (~43,872 words in Tier 1 &middot; 112 verified primary citations &middot; <a href="#long-takes" style="color:var(--long-accent);">8 Tier 2 Long Takes</a> &middot; <a href="#enlightenment-2-0" style="color:var(--e20-accent);">12 Tier 3 Academic Entries</a>.)</p>
   </div>
   <div class="start-banner">
     <div><strong>New here?</strong> Jump straight to your topic, grab DRM-free offline books, or subscribe via Atom—zero ads, zero tracking.</div>
@@ -626,116 +767,128 @@
       <a class="btn-inline" href="feed.xml">Atom Feed</a>
     </div>
   </div>
-  <div class="act-label">Act I · The Compass, Joy, Ordinary Tuesdays, Low-Cost Honor &amp; Who Counts</div><div class="card-grid"><a class="post-card" href="01-the-everything-heuristic.html">
-  <div class="meta"><span>Part 1 &middot; ~2,877 words (~13 min) &middot; 6 verified sources</span><span class="lt-pill">Long Take available</span></div>
+  <div class="act-label">Foundations · Agency, Joy, Bandwidth, Moral Scaling &amp; Information Design</div><div class="card-grid"><a class="post-card" href="01-the-everything-heuristic.html">
+  <div class="meta"><span>Quick Take &middot; ~2,888 words (~13 min) &middot; 6 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>The Everything Heuristic</h2>
   <p>Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.</p>
+</a><a class="post-card" href="sane-information-transmission.html">
+  <div class="meta"><span>Quick Take &middot; ~2,281 words (~10 min) &middot; 10 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
+  <h2>Sane Information Transmission</h2>
+  <p>Why one-size-fits-all writing fails—and a provisional, three-tier multiresolution architecture inspired by signal processing and information theory.</p>
 </a><a class="post-card" href="02-the-golden-standard-of-living.html">
-  <div class="meta"><span>Part 2 &middot; ~2,378 words (~10 min) &middot; 3 verified sources</span><span class="lt-pill">Long Take available</span></div>
+  <div class="meta"><span>Quick Take &middot; ~2,390 words (~10 min) &middot; 3 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span></span></div>
   <h2>The Golden Standard of Living</h2>
   <p>Why being alive rules, why joy needs no business case, and how not to be awful to live with.</p>
 </a><a class="post-card" href="03-save-the-world-dishes-first.html">
-  <div class="meta"><span>Part 3 &middot; ~1,799 words (~8 min) &middot; 3 verified sources</span><span class="lt-pill">Long Take available</span></div>
+  <div class="meta"><span>Quick Take &middot; ~1,798 words (~8 min) &middot; 3 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span></span></div>
   <h2>I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</h2>
   <p>Why fixing society should be everyone&#x27;s goal—and why maximizing your own life comes first anyway.</p>
 </a><a class="post-card" href="04-moral-imperative.html">
-  <div class="meta"><span>Part 4 &middot; ~2,205 words (~10 min) &middot; 4 verified sources</span></div>
+  <div class="meta"><span>Quick Take &middot; ~2,213 words (~10 min) &middot; 4 verified sources</span><span></span></div>
   <h2>Moral Imperative</h2>
   <p>Shopping carts, inner paladins, a trombone case in a parking lot, and why helping when you easily can should be honor-bound.</p>
 </a><a class="post-card" href="interlude-who-counts.html">
-  <div class="meta"><span>Interlude &middot; ~2,220 words (~10 min) &middot; 13 verified sources</span><span class="lt-pill">Long Take available</span></div>
+  <div class="meta"><span>Quick Take &middot; ~2,239 words (~10 min) &middot; 13 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>Who Counts? (And How Much?)</h2>
   <p>A functionalist Complexity–Agency–Perspective–Stakes take on consciousness vs. sentience, LLM pain levers, backed-up androids, dogs, burgers, and mosquitoes.</p>
-</a></div><div class="act-label">Act II · Auditing the Machine: Economics, Civics, Knowledge &amp; Culture</div><div class="card-grid"><a class="post-card" href="05-lets-cut-the-crap.html">
-  <div class="meta"><span>Part 5 &middot; ~4,271 words (~19 min) &middot; 22 verified sources</span><span class="lt-pill">Long Take available</span></div>
+</a></div><div class="act-label">Institutions &amp; Commons · Economics, Civics, Knowledge &amp; Culture</div><div class="card-grid"><a class="post-card" href="05-lets-cut-the-crap.html">
+  <div class="meta"><span>Quick Take &middot; ~4,297 words (~19 min) &middot; 22 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>Let&#x27;s Cut the Crap: Death to the Enshittification of Society</h2>
   <p>Extractionism, uBlock Origin, billionaires vs. homelessness, 8 UBI studies, and the Socialist Floor / Capitalist Ceiling.</p>
 </a><a class="post-card" href="06-society-2-0.html">
-  <div class="meta"><span>Part 6 &middot; ~2,975 words (~13 min) &middot; 7 verified sources</span></div>
+  <div class="meta"><span>Quick Take &middot; ~3,191 words (~14 min) &middot; 7 verified sources</span><span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>Society 2.0</h2>
-  <p>Blueprints for running government, justice, information commons, cities, and future stewardship without losing our minds.</p>
+  <p>Blueprints for running government, justice, digital commons (YouTube, Reddit, Discord), social-media sanity, cities, and future stewardship without losing our minds.</p>
 </a><a class="post-card" href="07-modern-enlightenment.html">
-  <div class="meta"><span>Part 7 &middot; ~1,984 words (~9 min) &middot; 3 verified sources</span></div>
+  <div class="meta"><span>Quick Take &middot; ~2,122 words (~9 min) &middot; 3 verified sources</span><span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>Modern Enlightenment</h2>
-  <p>Why positive propagation of true information is foundational—and why YouTube and AI should be public-access utilities.</p>
+  <p>Why positive propagation of true information is foundational—and why YouTube, Reddit, Discord, and AI should function as public-access utilities.</p>
 </a><a class="post-card" href="08-yo-ho-yo-ho.html">
-  <div class="meta"><span>Part 8 &middot; ~2,330 words (~10 min) &middot; 5 verified sources</span></div>
+  <div class="meta"><span>Quick Take &middot; ~2,335 words (~10 min) &middot; 5 verified sources</span><span></span></div>
   <h2>Yo-Ho, Yo-Ho</h2>
   <p>Downloading a car, short temporal gating, EU/copyright empirical receipts, and giving real weight to physical media, live shows, and theaters.</p>
-</a></div><div class="act-label">Act III · The Fire Alarms, The Moonshots, The Nerve, and The Open Invitation</div><div class="card-grid"><a class="post-card" href="09-world-is-a-dumpster-fire-this-is-fine.html">
-  <div class="meta"><span>Part 9 &middot; ~2,658 words (~12 min) &middot; 8 verified sources</span></div>
+</a></div><div class="act-label">Urgent Frontiers · AI, Climate, Longevity &amp; Market Plumbing</div><div class="card-grid"><a class="post-card" href="09-world-is-a-dumpster-fire-this-is-fine.html">
+  <div class="meta"><span>Quick Take &middot; ~2,645 words (~12 min) &middot; 8 verified sources</span><span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>The World Is a Dumpster Fire: This Is Fine</h2>
   <p>Accelerating AI, private IP money fortresses, and why the bill comes due faster than anyone in power is admitting.</p>
 </a><a class="post-card" href="10-seriously-though-guys-dont-look-up.html">
-  <div class="meta"><span>Part 10 &middot; ~3,115 words (~14 min) &middot; 8 verified sources</span><span class="lt-pill">Long Take available</span></div>
+  <div class="meta"><span>Quick Take &middot; ~3,140 words (~14 min) &middot; 8 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>Seriously Though, Guys — Don&#x27;t Look Up</h2>
   <p>Why climate change demands ~10% of global productive capacity right now, why nuclear/thorium/solar crush oil, and how Number Go Up keeps sabotaging the deflection mission.</p>
 </a><a class="post-card" href="11-come-together.html">
-  <div class="meta"><span>Part 11 &middot; ~2,513 words (~11 min) &middot; 6 verified sources</span></div>
+  <div class="meta"><span>Quick Take &middot; ~2,562 words (~11 min) &middot; 6 verified sources</span><span></span></div>
   <h2>Come Together</h2>
   <p>Dumping civilization&#x27;s resources ASAP into anti-aging and every medical domain—through universal healthcare—because even if we can&#x27;t save everyone, it can&#x27;t hurt to try.</p>
-</a><a class="post-card" href="12-ride-the-lightning.html">
-  <div class="meta"><span>Part 12 &middot; ~1,696 words (~7 min) &middot; 2 verified sources</span></div>
+</a><a class="post-card" href="14-the-one-true-enemy-number-go-up.html">
+  <div class="meta"><span>Quick Take &middot; ~4,280 words (~19 min) &middot; 10 verified sources</span><span><span class="lt-pill">Tier 2: Long Take</span></span></div>
+  <h2>The One True Enemy: Number Go Up</h2>
+  <p>GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel&#x27;s ugly historical math, and the dark flip side of The Everything Heuristic.</p>
+</a></div><div class="act-label">Ethos &amp; Open Letters · Courage, Permission &amp; The Open Ask</div><div class="card-grid"><a class="post-card" href="12-ride-the-lightning.html">
+  <div class="meta"><span>Quick Take &middot; ~1,710 words (~7 min) &middot; 2 verified sources</span><span></span></div>
   <h2>Ride the Lightning</h2>
   <p>Do awesome shit, own your fuck-ups, know when Gold needs teeth (even force against worse violence), and live it up.</p>
 </a><a class="post-card" href="13-politely-with-permission.html">
-  <div class="meta"><span>Part 13 &middot; ~1,566 words (~7 min) &middot; Pure honesty, zero citations</span></div>
+  <div class="meta"><span>Quick Take &middot; ~1,605 words (~7 min) &middot; Pure honesty, zero citations</span><span></span></div>
   <h2>Politely, With Permission</h2>
   <p>One broke dude doing his best, invitation-only (zero force), asking for help, and why nobody owes me a goddamn thing.</p>
-</a></div><div class="act-label">Final Closer, Open Letter &amp; Epilogue · Number Go Up, The 0.01% &amp; My Humble Request</div><div class="card-grid"><a class="post-card" href="14-the-one-true-enemy-number-go-up.html">
-  <div class="meta"><span>Part 14 &middot; ~4,190 words (~18 min) &middot; 10 verified sources</span><span class="lt-pill">Long Take available</span></div>
-  <h2>The One True Enemy: Number Go Up</h2>
-  <p>GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel&#x27;s ugly historical math, and the dark flip side of The Everything Heuristic.</p>
 </a><a class="post-card" href="open-letter-to-the-001-percent.html">
-  <div class="meta"><span>Open Letter &middot; ~1,192 words (~5 min) &middot; 2 verified sources</span></div>
+  <div class="meta"><span>Open Letter &middot; ~1,204 words (~5 min) &middot; 2 verified sources</span><span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
   <h2>An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</h2>
   <p>Congrats, Team Number Go Up—you beat the game. Now what? An anti-violence historical weather report (Hanauer, Scheidel), why money is useful plumbing that belongs in the second seat, and choosing Door B while permission is still on the table.</p>
 </a><a class="post-card" href="epilogue-my-humble-request.html">
-  <div class="meta"><span>Epilogue &middot; ~966 words (~4 min) &middot; Pure honesty, zero citations</span></div>
+  <div class="meta"><span>Open Ask &middot; ~972 words (~4 min) &middot; Pure honesty, zero citations</span><span></span></div>
   <h2>My Humble Request</h2>
-  <p>A short, grinning post-credits ask: join in on taking over the world for actual functional good—politely, with permission. Nobody owes me a thing, I&#x27;m allowed to be broke, and help at any altitude—big, small, or none at all—is welcome.</p>
+  <p>A short, grinning ask: join in on taking over the world for actual functional good—politely, with permission. Nobody owes me a thing, I&#x27;m allowed to be broke, and help at any altitude—big, small, or none at all—is welcome.</p>
 </a></div>
-  <div id="long-takes" class="act-label long-section">The Long Takes &middot; Standalone Books &amp; Deep Empirical Dossiers</div>
-<p class="section-intro">The essays above are the fast, punchy pass through the whole argument. When you want the full chapters, extra narratives, and deep philosophical, empirical, or forensic scaffolding—spanning four foundational book companions plus deep dossiers on functionalist consciousness &amp; moral scaling, climate mobilization, and market plumbing—every Long Take below stands cleanly on its own merits (~123,713 additional words across 7 companions, also available as <a href="downloads.html" style="color:var(--long-accent);font-weight:600;">free EPUB &amp; 6&times;9 PDF downloads</a>).</p>
+  <div id="long-takes" class="act-label long-section">Tier 2 · The Long Takes (Full Books &amp; Deep Empirical Dossiers)</div>
+<p class="section-intro">The Quick Takes above are the fast, honest base layer. When you want the full chapters, extra narratives, and deep philosophical, signal-processing, empirical, or forensic scaffolding, every Long Take below stands cleanly on its own merits (~131,575 additional words across 8 living companions, also available as <a href="downloads.html" style="color:var(--long-accent);font-weight:600;">free EPUB &amp; 6&times;9 PDF downloads</a>).</p>
 <div class="card-grid"><a class="post-card long-card" href="long-the-everything-heuristic.html">
-  <div class="meta"><span>Long Take · Full Book Edition (22 Chapters) &middot; ~72,687 words (~5.3 hr) &middot; 36 verified notes/sources</span><span class="lt-pill">Expands Part 1</span></div>
+  <div class="meta"><span>Tier 2 Long Take · Full Book Edition (22 Chapters) &middot; ~72,687 words (~5.3 hr) &middot; 36 verified notes/sources</span><span class="lt-pill">Tier 2 · The Everything Heuristic</span></div>
   <h2>The Everything Heuristic</h2>
-  <p>The complete 22-chapter literary-analytical treatise behind the series: maps and labeled loss, care and repair, government without the crown, a floor beneath markets, housing, future generations, and accountable AI—with 36 endnotes and full bibliography.</p>
+  <p>The complete 22-chapter literary-analytical treatise behind this living collection: maps and labeled loss, care and repair, government without the crown, a floor beneath markets, housing, future generations, and accountable AI—with 36 endnotes and full bibliography.</p>
+</a><a class="post-card long-card" href="long-sane-information-transmission.html">
+  <div class="meta"><span>Tier 2 Long Take · Information Theory &amp; Signal-Processing Dossier (7 Chapters · v0.9.1) &middot; ~7,783 words (~34 min) &middot; 20 verified notes/sources</span><span class="lt-pill">Tier 2 · Sane Information Transmission</span></div>
+  <h2>Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</h2>
+  <p>The full seven-chapter walkthrough behind our provisional three-tier living publishing architecture (v0.9.1): rate-distortion and working-memory bounds (Cowan, Sweller et al. 2019), Nyquist/Shannon sampling caveats, Equitz &amp; Cover successive refinement and Rimoldi rate penalties, custody-backed living archiving, live v0.9→v0.9.1 erratum, and honest limits.</p>
 </a><a class="post-card long-card" href="long-the-golden-standard.html">
-  <div class="meta"><span>Long Take · Curated Companion Essays (6 Chapters) &middot; ~8,683 words (~38 min)</span><span class="lt-pill">Expands Part 2</span></div>
+  <div class="meta"><span>Tier 2 Long Take · Curated Companion Essays (6 Chapters) &middot; ~8,683 words (~38 min)</span><span class="lt-pill">Tier 2 · The Golden Standard of Living</span></div>
   <h2>The Golden Standard: Selected Long-Form Essays</h2>
   <p>The six uniquely Golden Standard essays—curated out of an earlier 55,000-word manuscript that shared half its institutional chapters with The Everything Heuristic—so you get every fresh essay (including Gold Can Have Teeth and Civilization Has Maintenance Costs) with zero filler duplication.</p>
 </a><a class="post-card long-card" href="long-save-the-world-dishes.html">
-  <div class="meta"><span>Long Take · Complete Pocket Book (9 Chapters) &middot; ~7,682 words (~33 min)</span><span class="lt-pill">Expands Part 3</span></div>
+  <div class="meta"><span>Tier 2 Long Take · Complete Pocket Book (9 Chapters) &middot; ~7,682 words (~33 min)</span><span class="lt-pill">Tier 2 · Save the World / Dishes First</span></div>
   <h2>I Want to Save the World (There Are Also Dishes)</h2>
-  <p>A crisp, standalone ~33-minute pocket philosophy unifying the early themes of the series (peaches, crushed tomatoes, 8 loaves of bread, the Free Will Goblin, non-NPCs, win conditions, walk-away money, Wheatley, and knowing when to fold the card) into one sitting.</p>
+  <p>A crisp, standalone ~33-minute pocket philosophy unifying agency, joy, maps, dishes, the Free Will Goblin, non-NPCs, win conditions, walk-away money, Wheatley, and knowing when to fold the card into one sitting.</p>
 </a><a class="post-card long-card" href="long-who-counts.html">
-  <div class="meta"><span>Long Take · Philosophy of Mind &amp; Moral Scaling Dossier (7 Chapters) &middot; ~8,442 words (~37 min) &middot; 18 verified notes/sources</span><span class="lt-pill">Expands Interlude</span></div>
+  <div class="meta"><span>Tier 2 Long Take · Philosophy of Mind &amp; Moral Scaling Dossier (7 Chapters) &middot; ~8,474 words (~37 min) &middot; 18 verified notes/sources</span><span class="lt-pill">Tier 2 · Who Counts? (And How Much?)</span></div>
   <h2>Who Counts? Complexity, Agency, Perspective, and Stakes</h2>
-  <p>The full seven-chapter deep dive behind the Act I Interlude: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework and 9-tier matrix, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.</p>
+  <p>The full seven-chapter deep dive behind Who Counts?: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.</p>
 </a><a class="post-card long-card" href="long-lets-cut-the-crap.html">
-  <div class="meta"><span>Long Take · Full Short Book (10 Chapters) &middot; ~13,279 words (~58 min) &middot; 22 verified notes/sources</span><span class="lt-pill">Expands Part 5</span></div>
+  <div class="meta"><span>Tier 2 Long Take · Full Short Book (10 Chapters) &middot; ~13,279 words (~58 min) &middot; 22 verified notes/sources</span><span class="lt-pill">Tier 2 · Let&#x27;s Cut the Crap</span></div>
   <h2>Let&#x27;s Cut the Crap: Death to the Enshittification of Society</h2>
-  <p>The complete, unabridged three-part, ten-chapter economic companion: Baumol vs. extractionism, GDP Goodhart failure, uBlock Origin &amp; Manifest V3, billionaire moral math, all 8 UBI studies in full detail, five cost-compression pillars, Socialist Floor / Capitalist Ceiling, and post-scarcity readiness.</p>
+  <p>The complete, unabridged ten-chapter economic companion: Baumol vs. extractionism, GDP Goodhart failure, uBlock Origin &amp; Manifest V3, billionaire moral math, all 8 UBI studies in full detail, five cost-compression pillars, Socialist Floor / Capitalist Ceiling, and post-scarcity readiness.</p>
 </a><a class="post-card long-card" href="long-dont-look-up.html">
-  <div class="meta"><span>Long Take · Climate &amp; Energy Technical Dossier (7 Chapters) &middot; ~6,685 words (~29 min) &middot; 16 verified notes/sources</span><span class="lt-pill">Expands Part 10</span></div>
+  <div class="meta"><span>Tier 2 Long Take · Climate &amp; Energy Technical Dossier (7 Chapters) &middot; ~6,702 words (~29 min) &middot; 16 verified notes/sources</span><span class="lt-pill">Tier 2 · Seriously Though, Guys — Don&#x27;t Look Up</span></div>
   <h2>Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier</h2>
-  <p>The full quantitative engineering and policy dossier behind Part 10: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.</p>
+  <p>The full quantitative engineering and policy dossier behind Don&#x27;t Look Up: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.</p>
 </a><a class="post-card long-card" href="long-number-go-up.html">
-  <div class="meta"><span>Long Take · Forensic Market-Plumbing &amp; Capture Dossier (6 Chapters) &middot; ~6,255 words (~27 min) &middot; 14 verified notes/sources</span><span class="lt-pill">Expands Part 14</span></div>
+  <div class="meta"><span>Tier 2 Long Take · Forensic Market-Plumbing &amp; Capture Dossier (6 Chapters) &middot; ~6,285 words (~27 min) &middot; 14 verified notes/sources</span><span class="lt-pill">Tier 2 · The One True Enemy: Number Go Up</span></div>
   <h2>The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier</h2>
-  <p>The deep forensic companion to Part 14: explicit epistemic gates, the $9.7B Jan 28 DTCC waivers (Robinhood + Instinet), Cede &amp; Co., ETF operational shorting (JFE 2026), Archegos total return swaps, honest calibration on r/Superstonk misses &amp; 2024–2026 dilution, and the 1933 Pecora/Glass–Steagall blueprint.</p>
+  <p>The deep forensic companion to Number Go Up: explicit epistemic gates, the $9.7B Jan 28 DTCC waivers (Robinhood + Instinet), Cede &amp; Co., ETF operational shorting (JFE 2026), Archegos total return swaps, honest calibration on r/Superstonk misses &amp; 2024–2026 dilution, and the 1933 Pecora/Glass–Steagall blueprint.</p>
 </a></div>
-  <div id="enlightenment-2-0" class="act-label e20-section">Enlightenment 2.0 &middot; Separate Open Academic Working Papers</div>
-<p class="section-intro">Formal, claim-calibrated academic working papers translating the series into peer-reviewable philosophy of mind, cognitive science, political economy, and methodology (~68,620 words across 11 full manuscripts: 2 audited v1.1&ndash;v1.6 + 8 open pre-audit v0.9 &middot; <a href="enlightenment-2-0.html" style="color:var(--e20-accent);font-weight:600;">Open Dedicated Enlightenment 2.0 Hub &rarr;</a>).</p>
+  <div id="enlightenment-2-0" class="act-label e20-section">Tier 3 · Enlightenment 2.0 (Living Academic Repository)</div>
+<p class="section-intro">Formal, claim-calibrated academic working papers and policy stubs testing these ideas adversarially against the primary literature in philosophy of mind, information theory, cognitive science, political economy, and methodology (~83,155 words across 12 living academic entries &middot; <a href="enlightenment-2-0.html" style="color:var(--e20-accent);font-weight:600;">Open Dedicated Enlightenment 2.0 Hub &rarr;</a>).</p>
 <div class="card-grid"><a class="post-card e20-card" href="e20-caps-moral-patienthood.html">
   <div class="meta"><span>CAPS &middot; ~8,057 words (~35 min)</span><span class="lt-pill">Working Paper · Submission Version v1.6</span></div>
   <h2>Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</h2>
   <p>Full ~9,180-word philosophical working paper (47 references): structured uncalibrated Complexity–Agency–Perspective–Stakes framework (situated relative to Warren, Schwitzgebel &amp; Garza, and Butlin et al.), conditional recoverability &amp; severe digital harms, precaution under uncertainty for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</p>
 </a><a class="post-card e20-card" href="e20-responsible-co-cognition.html">
-  <div class="meta"><span>COCOG &middot; ~7,939 words (~35 min)</span><span class="lt-pill">Working Paper · Preprint Draft v1.3</span></div>
+  <div class="meta"><span>COCOG &middot; ~7,855 words (~34 min)</span><span class="lt-pill">Working Paper · Revised Draft v1.4</span></div>
   <h2>Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</h2>
-  <p>Full ~7,700-word academic working paper (30 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, Human-Specific Context Management (graduated youth competence gating + vetted dual-use expert access), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</p>
+  <p>Full ~6,566-word main-text academic working paper (31 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</p>
+</a><a class="post-card e20-card" href="e20-sane-information-transmission.html">
+  <div class="meta"><span>INFO-TIER &middot; ~9,275 words (~40 min)</span><span class="lt-pill">Working Draft v0.9.1 · R06-Rectified</span></div>
+  <h2>Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</h2>
+  <p>Full ~9,275-word working paper (20 references): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live v0.9→v0.9.1 worked cross-tier erratum.</p>
 </a><a class="post-card e20-card" href="e20-methods-compression.html">
   <div class="meta"><span>METHODS &middot; ~7,580 words (~33 min)</span><span class="lt-pill">Working Draft v0.9 · Open Pre-Audit</span></div>
   <h2>Process-Preserving Compression and Proportional Material-Loss Disclosure</h2>
@@ -769,9 +922,9 @@
   <h2>Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design</h2>
   <p>Full ~5,900-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</p>
 </a><a class="post-card e20-card" href="e20-sane-internet-identity.html">
-  <div class="meta"><span>ID-GATE &middot; ~2,696 words (~12 min)</span><span class="lt-pill">Architecture Stub v0.2 · Policy Scope</span></div>
-  <h2>Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure</h2>
-  <p>Focused ~2,500-word policy &amp; cryptographic architecture stub (12 references): rejecting both verification denialism and extractive ID surveillance via a globally federated Country–Corporation Verification Syndicate issuing unlinkable blind-signature attribute proofs, contextual verification (Discord Criterion), default ban on behavioral profiling (adult opt-in only), youth social-media gates &amp; banning algorithmic brain-rot casinos, and Tier 0–4 knowledge-gating standards.</p>
+  <div class="meta"><span>ID-GATE &middot; ~8,040 words (~35 min)</span><span class="lt-pill">Architecture Proposal v0.3 · R05-Rectified</span></div>
+  <h2>Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</h2>
+  <p>Full ~8,015-word policy &amp; technical architecture proposal (23 references): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), explicit Unknown / No-Credential baseline with 5-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, Moody/Paxton/Griffin/Fitch/EU DSA legal calibration, and 4-category harm governance.</p>
 </a></div>
   <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>

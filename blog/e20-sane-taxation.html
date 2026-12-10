@@ -44,6 +44,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -601,6 +605,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -666,6 +807,7 @@
         <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -674,7 +816,7 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
     <div class="series-nav-box">
@@ -686,9 +828,9 @@
   </nav>
   <main>
     <div class="e20-banner">
-  <strong>Enlightenment 2.0 &middot; ECON-TAX &middot; Working Draft v0.9 · Open Pre-Audit</strong><br>
+  <strong>Enlightenment 2.0 (Tier 3 · Living Document) &middot; ECON-TAX &middot; Working Draft v0.9 · Open Pre-Audit</strong><br>
   <strong>Declared Type:</strong> Normative fiscal-architecture &amp; institutional-implementation proposal (~6,624 words, ~29 min).<br>
-  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="open-letter-to-the-001-percent.html">Blog Companion: Open Letter to the 0.01%</a>
+  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="open-letter-to-the-001-percent.html">Tier 1 Open Letter: To the 0.01%</a>
 </div>
     <h1 id="broad-base-tax-parity-constructive-realization-and-anti-avoidance-sequencing-a-functionalist-fiscal-proposal">Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing: A Functionalist Fiscal Proposal</h1>
 <p><strong>Author:</strong> Colin N. Kupitz<br />

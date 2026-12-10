@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Books &amp; Downloads (EPUB &amp; 6×9 PDF) — Honestly Auditing Modern Society</title>
-<meta name="description" content="Free, DRM-free EPUB 3 and 6x9 print-ready PDF downloads of Honestly Auditing Modern Society (complete 14-part series) plus all seven standalone books and empirical dossiers.">
+<meta name="description" content="Free, DRM-free EPUB 3 and 6x9 print-ready PDF downloads of Honestly Auditing Modern Society (complete living collection) plus all standalone Long Take books and empirical dossiers.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Books &amp; Downloads (EPUB &amp; 6×9 PDF) — Honestly Auditing Modern Society">
-<meta property="og:description" content="Free, DRM-free EPUB 3 and 6x9 print-ready PDF downloads of Honestly Auditing Modern Society (complete 14-part series) plus all seven standalone books and empirical dossiers.">
+<meta property="og:description" content="Free, DRM-free EPUB 3 and 6x9 print-ready PDF downloads of Honestly Auditing Modern Society (complete living collection) plus all standalone Long Take books and empirical dossiers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kupitzc.github.io/blog/downloads.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/downloads.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Books &amp; Downloads (EPUB &amp; 6×9 PDF) — Honestly Auditing Modern Society">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Books &amp; Downloads (EPUB &amp; 6×9 PDF) — Honestly Auditing Modern Society">
-<meta name="twitter:description" content="Free, DRM-free EPUB 3 and 6x9 print-ready PDF downloads of Honestly Auditing Modern Society (complete 14-part series) plus all seven standalone books and empirical dossiers.">
+<meta name="twitter:description" content="Free, DRM-free EPUB 3 and 6x9 print-ready PDF downloads of Honestly Auditing Modern Society (complete living collection) plus all standalone Long Take books and empirical dossiers.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/downloads.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/downloads.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -39,6 +39,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -596,6 +600,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -619,48 +760,53 @@
 
   <div class="act-label">Complete Essay Series (Single Volume)</div>
   <div class="download-card featured">
-  <div class="meta">Complete Blog Series &middot; 14 Parts + Interlude + Open Letter + Epilogue &middot; ~40,935 words (~3.0 hr) &middot; 102 verified sources</div>
-  <h2>Honestly Auditing Modern Society: Complete Series Edition</h2>
-  <p>All fourteen essays, the Act I Interlude (<em>Who Counts?</em>), the Open Letter to the 0.01%, and the Epilogue compiled into a single offline reader with linked contents and footnotes—generated directly from the live web Markdown sources.</p>
-  <div class="dl-actions"><a class="btn-inline primary" href="downloads/honestly-auditing-modern-society-complete.epub">Download EPUB (230 KB)</a><a class="btn-inline" href="downloads/honestly-auditing-modern-society-complete.pdf">Download 6&times;9 PDF (1.88 MB &middot; 160 pp.)</a><a class="btn-inline" href="index.html">Read Online (Series Index)</a></div>
+  <div class="meta">Complete Living Collection &middot; 18 Quick Takes &amp; Open Letters &middot; ~43,872 words (~3.2 hr) &middot; 112 verified sources</div>
+  <h2>Honestly Auditing Modern Society: Complete Living Edition</h2>
+  <p>Every Quick Take essay and Open Letter in this living collection compiled into a single offline reader with linked contents and footnotes.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/honestly-auditing-modern-society-complete.epub">Download EPUB (224 KB)</a><a class="btn-inline" href="downloads/honestly-auditing-modern-society-complete.pdf">Download 6&times;9 PDF (2.16 MB &middot; 171 pp.)</a><a class="btn-inline" href="index.html">Read Online (Living Index)</a></div>
 </div>
 
   <div class="act-label long-section" style="margin-top:2rem;">Standalone Books &amp; Deep Empirical Dossiers (The Long Takes)</div>
   <div class="download-card">
-  <div class="meta">Long Take · Full Book Edition (22 Chapters) &middot; ~72,687 words (~5.3 hr) &middot; 36 verified notes/sources</div>
+  <div class="meta">Tier 2 Long Take · Full Book Edition (22 Chapters) &middot; ~72,687 words (~5.3 hr) &middot; 36 verified notes/sources</div>
   <h2>The Everything Heuristic</h2>
-  <p>The complete 22-chapter literary-analytical treatise behind the series: maps and labeled loss, care and repair, government without the crown, a floor beneath markets, housing, future generations, and accountable AI—with 36 endnotes and full bibliography.</p>
+  <p>The complete 22-chapter literary-analytical treatise behind this living collection: maps and labeled loss, care and repair, government without the crown, a floor beneath markets, housing, future generations, and accountable AI—with 36 endnotes and full bibliography.</p>
   <div class="dl-actions"><a class="btn-inline primary" href="downloads/the-everything-heuristic.epub">Download EPUB (265 KB)</a><a class="btn-inline" href="downloads/the-everything-heuristic.pdf">Download 6&times;9 PDF (1.45 MB &middot; 228 pp.)</a><a class="btn-inline" href="long-the-everything-heuristic.html">Read Online</a></div>
 </div><div class="download-card">
-  <div class="meta">Long Take · Curated Companion Essays (6 Chapters) &middot; ~8,683 words (~38 min)</div>
+  <div class="meta">Tier 2 Long Take · Information Theory &amp; Signal-Processing Dossier (7 Chapters · v0.9.1) &middot; ~7,783 words (~34 min) &middot; 20 verified notes/sources</div>
+  <h2>Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</h2>
+  <p>The full seven-chapter walkthrough behind our provisional three-tier living publishing architecture (v0.9.1): rate-distortion and working-memory bounds (Cowan, Sweller et al. 2019), Nyquist/Shannon sampling caveats, Equitz &amp; Cover successive refinement and Rimoldi rate penalties, custody-backed living archiving, live v0.9→v0.9.1 erratum, and honest limits.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/sane-information-transmission-dossier.epub">Download EPUB (144 KB)</a><a class="btn-inline" href="downloads/sane-information-transmission-dossier.pdf">Download 6&times;9 PDF (642 KB &middot; 37 pp.)</a><a class="btn-inline" href="long-sane-information-transmission.html">Read Online</a></div>
+</div><div class="download-card">
+  <div class="meta">Tier 2 Long Take · Curated Companion Essays (6 Chapters) &middot; ~8,683 words (~38 min)</div>
   <h2>The Golden Standard: Selected Long-Form Essays</h2>
   <p>The six uniquely Golden Standard essays—curated out of an earlier 55,000-word manuscript that shared half its institutional chapters with The Everything Heuristic—so you get every fresh essay (including Gold Can Have Teeth and Civilization Has Maintenance Costs) with zero filler duplication.</p>
-  <div class="dl-actions"><a class="btn-inline primary" href="downloads/the-golden-standard-selected.epub">Download EPUB (116 KB)</a><a class="btn-inline" href="downloads/the-golden-standard-selected.pdf">Download 6&times;9 PDF (251 KB &middot; 29 pp.)</a><a class="btn-inline" href="long-the-golden-standard.html">Read Online</a></div>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/the-golden-standard-selected.epub">Download EPUB (117 KB)</a><a class="btn-inline" href="downloads/the-golden-standard-selected.pdf">Download 6&times;9 PDF (251 KB &middot; 29 pp.)</a><a class="btn-inline" href="long-the-golden-standard.html">Read Online</a></div>
 </div><div class="download-card">
-  <div class="meta">Long Take · Complete Pocket Book (9 Chapters) &middot; ~7,682 words (~33 min)</div>
+  <div class="meta">Tier 2 Long Take · Complete Pocket Book (9 Chapters) &middot; ~7,682 words (~33 min)</div>
   <h2>I Want to Save the World (There Are Also Dishes)</h2>
-  <p>A crisp, standalone ~33-minute pocket philosophy unifying the early themes of the series (peaches, crushed tomatoes, 8 loaves of bread, the Free Will Goblin, non-NPCs, win conditions, walk-away money, Wheatley, and knowing when to fold the card) into one sitting.</p>
-  <div class="dl-actions"><a class="btn-inline primary" href="downloads/save-the-world-dishes.epub">Download EPUB (119 KB)</a><a class="btn-inline" href="downloads/save-the-world-dishes.pdf">Download 6&times;9 PDF (382 KB &middot; 33 pp.)</a><a class="btn-inline" href="long-save-the-world-dishes.html">Read Online</a></div>
+  <p>A crisp, standalone ~33-minute pocket philosophy unifying agency, joy, maps, dishes, the Free Will Goblin, non-NPCs, win conditions, walk-away money, Wheatley, and knowing when to fold the card into one sitting.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/save-the-world-dishes.epub">Download EPUB (120 KB)</a><a class="btn-inline" href="downloads/save-the-world-dishes.pdf">Download 6&times;9 PDF (382 KB &middot; 33 pp.)</a><a class="btn-inline" href="long-save-the-world-dishes.html">Read Online</a></div>
 </div><div class="download-card">
-  <div class="meta">Long Take · Philosophy of Mind &amp; Moral Scaling Dossier (7 Chapters) &middot; ~8,442 words (~37 min) &middot; 18 verified notes/sources</div>
+  <div class="meta">Tier 2 Long Take · Philosophy of Mind &amp; Moral Scaling Dossier (7 Chapters) &middot; ~8,474 words (~37 min) &middot; 18 verified notes/sources</div>
   <h2>Who Counts? Complexity, Agency, Perspective, and Stakes</h2>
-  <p>The full seven-chapter deep dive behind the Act I Interlude: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework and 9-tier matrix, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.</p>
-  <div class="dl-actions"><a class="btn-inline primary" href="downloads/who-counts-caps-dossier.epub">Download EPUB (144 KB)</a><a class="btn-inline" href="downloads/who-counts-caps-dossier.pdf">Download 6&times;9 PDF (567 KB &middot; 34 pp.)</a><a class="btn-inline" href="long-who-counts.html">Read Online</a></div>
+  <p>The full seven-chapter deep dive behind Who Counts?: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/who-counts-caps-dossier.epub">Download EPUB (144 KB)</a><a class="btn-inline" href="downloads/who-counts-caps-dossier.pdf">Download 6&times;9 PDF (569 KB &middot; 34 pp.)</a><a class="btn-inline" href="long-who-counts.html">Read Online</a></div>
 </div><div class="download-card">
-  <div class="meta">Long Take · Full Short Book (10 Chapters) &middot; ~13,279 words (~58 min) &middot; 22 verified notes/sources</div>
+  <div class="meta">Tier 2 Long Take · Full Short Book (10 Chapters) &middot; ~13,279 words (~58 min) &middot; 22 verified notes/sources</div>
   <h2>Let&#x27;s Cut the Crap: Death to the Enshittification of Society</h2>
-  <p>The complete, unabridged three-part, ten-chapter economic companion: Baumol vs. extractionism, GDP Goodhart failure, uBlock Origin &amp; Manifest V3, billionaire moral math, all 8 UBI studies in full detail, five cost-compression pillars, Socialist Floor / Capitalist Ceiling, and post-scarcity readiness.</p>
+  <p>The complete, unabridged ten-chapter economic companion: Baumol vs. extractionism, GDP Goodhart failure, uBlock Origin &amp; Manifest V3, billionaire moral math, all 8 UBI studies in full detail, five cost-compression pillars, Socialist Floor / Capitalist Ceiling, and post-scarcity readiness.</p>
   <div class="dl-actions"><a class="btn-inline primary" href="downloads/lets-cut-the-crap.epub">Download EPUB (146 KB)</a><a class="btn-inline" href="downloads/lets-cut-the-crap.pdf">Download 6&times;9 PDF (664 KB &middot; 53 pp.)</a><a class="btn-inline" href="long-lets-cut-the-crap.html">Read Online</a></div>
 </div><div class="download-card">
-  <div class="meta">Long Take · Climate &amp; Energy Technical Dossier (7 Chapters) &middot; ~6,685 words (~29 min) &middot; 16 verified notes/sources</div>
+  <div class="meta">Tier 2 Long Take · Climate &amp; Energy Technical Dossier (7 Chapters) &middot; ~6,702 words (~29 min) &middot; 16 verified notes/sources</div>
   <h2>Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier</h2>
-  <p>The full quantitative engineering and policy dossier behind Part 10: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.</p>
-  <div class="dl-actions"><a class="btn-inline primary" href="downloads/dont-look-up-climate-dossier.epub">Download EPUB (149 KB)</a><a class="btn-inline" href="downloads/dont-look-up-climate-dossier.pdf">Download 6&times;9 PDF (462 KB &middot; 32 pp.)</a><a class="btn-inline" href="long-dont-look-up.html">Read Online</a></div>
+  <p>The full quantitative engineering and policy dossier behind Don&#x27;t Look Up: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/dont-look-up-climate-dossier.epub">Download EPUB (150 KB)</a><a class="btn-inline" href="downloads/dont-look-up-climate-dossier.pdf">Download 6&times;9 PDF (470 KB &middot; 32 pp.)</a><a class="btn-inline" href="long-dont-look-up.html">Read Online</a></div>
 </div><div class="download-card">
-  <div class="meta">Long Take · Forensic Market-Plumbing &amp; Capture Dossier (6 Chapters) &middot; ~6,255 words (~27 min) &middot; 14 verified notes/sources</div>
+  <div class="meta">Tier 2 Long Take · Forensic Market-Plumbing &amp; Capture Dossier (6 Chapters) &middot; ~6,285 words (~27 min) &middot; 14 verified notes/sources</div>
   <h2>The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier</h2>
-  <p>The deep forensic companion to Part 14: explicit epistemic gates, the $9.7B Jan 28 DTCC waivers (Robinhood + Instinet), Cede &amp; Co., ETF operational shorting (JFE 2026), Archegos total return swaps, honest calibration on r/Superstonk misses &amp; 2024–2026 dilution, and the 1933 Pecora/Glass–Steagall blueprint.</p>
-  <div class="dl-actions"><a class="btn-inline primary" href="downloads/number-go-up-forensic-dossier.epub">Download EPUB (143 KB)</a><a class="btn-inline" href="downloads/number-go-up-forensic-dossier.pdf">Download 6&times;9 PDF (456 KB &middot; 31 pp.)</a><a class="btn-inline" href="long-number-go-up.html">Read Online</a></div>
+  <p>The deep forensic companion to Number Go Up: explicit epistemic gates, the $9.7B Jan 28 DTCC waivers (Robinhood + Instinet), Cede &amp; Co., ETF operational shorting (JFE 2026), Archegos total return swaps, honest calibration on r/Superstonk misses &amp; 2024–2026 dilution, and the 1933 Pecora/Glass–Steagall blueprint.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/number-go-up-forensic-dossier.epub">Download EPUB (144 KB)</a><a class="btn-inline" href="downloads/number-go-up-forensic-dossier.pdf">Download 6&times;9 PDF (465 KB &middot; 31 pp.)</a><a class="btn-inline" href="long-number-go-up.html">Read Online</a></div>
 </div>
 
   <div class="policy-box">
@@ -669,7 +815,7 @@
 
   <div class="post-pager">
     <a href="start-here.html">&larr; Start Here (Topic Guide)</a>
-    <a href="index.html">Back to Series Index &uarr;</a>
+    <a href="index.html">Back to Living Index &uarr;</a>
   </div>
 </div>
 <footer class="blog-footer">

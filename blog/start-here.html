@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start Here (By Topic) — Honestly Auditing Modern Society</title>
-<meta name="description" content="New to Honestly Auditing Modern Society? Start with the 3-essay fast track or jump directly by topic: enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
+<meta name="description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Start Here (By Topic) — Honestly Auditing Modern Society">
-<meta property="og:description" content="New to Honestly Auditing Modern Society? Start with the 3-essay fast track or jump directly by topic: enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
+<meta property="og:description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kupitzc.github.io/blog/start-here.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/start-here.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Start Here (By Topic) — Honestly Auditing Modern Society">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start Here (By Topic) — Honestly Auditing Modern Society">
-<meta name="twitter:description" content="New to Honestly Auditing Modern Society? Start with the 3-essay fast track or jump directly by topic: enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
+<meta name="twitter:description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/start-here.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/start-here.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -39,6 +39,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -596,6 +600,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -612,53 +753,71 @@
 </header>
 <div class="single-col">
   <div class="hero">
-    <div class="kicker">Reader Orientation &middot; Start Here</div>
-    <h1>Start Here: A Topic Guide to the Series</h1>
-    <p class="lead"><em>Honestly Auditing Modern Society</em> is an independent, ad-free personal essay series (~40,935 words across 14 parts + Interlude + Open Letter + Epilogue, plus ~123,713 words in 7 optional book-length Long Takes) written by Colin Kupitz, a cognitive scientist and Bayesian methodologist. The goal is plain: clear arguments, inspectable receipts, and meaningful intellectual exchange—zero clickbait, zero paywalls, zero tracking.</p>
+    <div class="kicker">Reader Orientation &middot; Living Three-Tier Collection</div>
+    <h1>Start Here: Explore by Topic &amp; Resolution</h1>
+    <p class="lead"><em>Honestly Auditing Modern Society</em> + <em>Enlightenment 2.0</em> form an unnumbered, dynamically scaling <strong>living document</strong> built on three tiers (<a href="sane-information-transmission.html">read why</a>): punchy <strong>Tier 1 Quick Takes</strong> (~43,872 words), deep <strong>Tier 2 Long Takes</strong> (~131,575 words), and adversarially audited <strong>Tier 3 Enlightenment 2.0</strong> scientific papers—zero clickbait, zero paywalls, zero tracking.</p>
   </div>
 
-  <div class="act-label">Short on Time? The 3-Essay Fast Track (~35 min total)</div>
-  <p class="section-intro">If you want the entire skeleton of the project in one sitting before branching into specific domains, read these three essays in order:</p>
+  <div class="act-label">Short on Time? Four Core Entry Points (~40 min total)</div>
+  <p class="section-intro">No required reading order—enter wherever curiosity pulls you. If you want the operating skeleton first, these four Quick Takes give you the compass, the architecture, the economic engine, and the rules of engagement:</p>
   <div class="card-grid">
     <a class="post-card" href="01-the-everything-heuristic.html">
-      <div class="meta"><span>Step 1 &middot; Part 1 &middot; ~13 min</span><span class="lt-pill">Core Compass</span></div>
+      <div class="meta"><span>Quick Take &middot; ~13 min</span><span class="lt-pill">Core Compass</span></div>
       <h2>The Everything Heuristic</h2>
       <p>Why maximizing global human agency and choice space—and explicitly labeling what every map leaves out—is the clearest operating metric we have.</p>
     </a>
+    <a class="post-card" href="sane-information-transmission.html">
+      <div class="meta"><span>Quick Take &middot; ~10 min &middot; Complete 3-Tier Triplet (v0.9.1)</span><span class="lt-pill">Information Architecture</span></div>
+      <h2>Sane Information Transmission</h2>
+      <p>Why one-size-fits-all writing fails—and why this site runs as an unnumbered, provisional three-tier multiresolution living document.</p>
+    </a>
     <a class="post-card" href="05-lets-cut-the-crap.html">
-      <div class="meta"><span>Step 2 &middot; Part 5 &middot; ~19 min &middot; 22 sources</span><span class="lt-pill">Economics &amp; Enshittification</span></div>
+      <div class="meta"><span>Quick Take &middot; ~19 min &middot; 22 sources</span><span class="lt-pill">Economics &amp; Enshittification</span></div>
       <h2>Let&#x27;s Cut the Crap: Death to the Enshittification of Society</h2>
       <p>uBlock Origin as the model boycott, Baumol vs. extractionism, all 8 major UBI trials (including OpenResearch 2026), and a Socialist Floor under a Capitalist Ceiling.</p>
     </a>
     <a class="post-card" href="13-politely-with-permission.html">
-      <div class="meta"><span>Step 3 &middot; Part 13 &middot; ~7 min</span><span class="lt-pill">Rules of Engagement</span></div>
+      <div class="meta"><span>Quick Take &middot; ~7 min</span><span class="lt-pill">Rules of Engagement</span></div>
       <h2>Politely, With Permission</h2>
       <p>Invitation-only reform (zero coercion), honest limits, asking for substantive pushback, and why nobody owes the author a goddamn thing.</p>
     </a>
   </div>
 
   <div class="act-label">Browse by Topic (Jump Straight to Your Domain)</div>
-  <p class="section-intro">Every essay stands on its own. Pick the problem space you care about most; slate links open the optional book-length or technical Long Take behind that topic.</p>
+  <p class="section-intro">Every piece stands on its own and evolves as a living document. Pick the problem space you care about most and zoom freely across Tiers 1, 2, and 3.</p>
   <div class="topic-grid">
     <section class="topic-card">
-      <h3>Enshittification, Economics &amp; UBI</h3>
-      <p>Why refusal has to live in defaults instead of willpower, auditing 8 UBI studies honestly, and separating productive markets from tollbooths.</p>
+      <h3>Information Theory, Method &amp; Epistemology</h3>
+      <p>Multiresolution 3-tier publishing (v0.9.1), process-preserving compression, material-loss disclosure, and honest register discipline.</p>
       <ul>
-        <li><a href="05-lets-cut-the-crap.html">Part 5: Let&#x27;s Cut the Crap</a> (~19 min &middot; 22 sources)</li>
-        <li><a class="lt-ref" href="long-lets-cut-the-crap.html">Long Take: Let&#x27;s Cut the Crap — Full 10-Ch Book</a> (~58 min)</li>
-        <li><a href="14-the-one-true-enemy-number-go-up.html">Part 14: The One True Enemy: Number Go Up</a> (~18 min)</li>
-        <li><a href="open-letter-to-the-001-percent.html">Open Letter: To the 0.01% (Kicking &amp; Screaming, or Politely?)</a> (~4 min)</li>
+        <li><a href="sane-information-transmission.html">Sane Information Transmission (Quick Take &middot; v0.9.1)</a></li>
+        <li><a class="lt-ref" href="long-sane-information-transmission.html">Long Take: Signal-Processing Walkthrough (v0.9.1)</a></li>
+        <li><a class="e20-ref" href="e20-sane-information-transmission.html">Enlightenment 2.0: Successive Refinement Paper (INFO-TIER v0.9.1)</a></li>
+        <li><a class="e20-ref" href="e20-methods-compression.html">Enlightenment 2.0: Process-Preserving Compression (METHODS)</a></li>
       </ul>
     </section>
 
     <section class="topic-card">
-      <h3>AI, Automation, Compute &amp; Digital Minds</h3>
-      <p>Private IP money fortresses, Acemoglu/Brynjolfsson/Stiglitz/Hinton convergence, public AI rails, and functionalist moral scaling for AI and animals.</p>
+      <h3>Enshittification, Economics &amp; UBI</h3>
+      <p>Why refusal has to live in defaults instead of willpower, auditing 8 UBI studies honestly, and separating productive markets from tollbooths.</p>
       <ul>
-        <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html">Part 9: The World Is a Dumpster Fire: This Is Fine</a> (~12 min)</li>
-        <li><a href="07-modern-enlightenment.html">Part 7: Modern Enlightenment (Public YouTube &amp; AI)</a> (~8 min)</li>
-        <li><a href="interlude-who-counts.html">Interlude: Who Counts? (CAPS Moral Scaling)</a> (~10 min)</li>
+        <li><a href="05-lets-cut-the-crap.html">Let&#x27;s Cut the Crap</a> (~19 min &middot; 22 sources)</li>
+        <li><a class="lt-ref" href="long-lets-cut-the-crap.html">Long Take: Let&#x27;s Cut the Crap — Full 10-Ch Book</a> (~58 min)</li>
+        <li><a href="14-the-one-true-enemy-number-go-up.html">The One True Enemy: Number Go Up</a> (~18 min)</li>
+        <li><a href="open-letter-to-the-001-percent.html">Open Letter: To the 0.01% (Kicking &amp; Screaming, or Politely?)</a> (~5 min)</li>
+      </ul>
+    </section>
+
+    <section class="topic-card">
+      <h3>AI, Digital Commons &amp; Digital Minds</h3>
+      <p>Private IP money fortresses, public-interest digital commons (YouTube, Reddit, Discord, AI), federated unlinkable ID governance, co-cognition, and CAPS moral scaling.</p>
+      <ul>
+        <li><a href="09-world-is-a-dumpster-fire-this-is-fine.html">The World Is a Dumpster Fire: This Is Fine</a> (~12 min)</li>
+        <li><a href="07-modern-enlightenment.html">Modern Enlightenment (Public Digital Commons &amp; AI)</a> (~9 min)</li>
+        <li><a href="interlude-who-counts.html">Who Counts? (CAPS Moral Scaling)</a> (~10 min)</li>
         <li><a class="lt-ref" href="long-who-counts.html">Long Take: Who Counts? 7-Ch Philosophy &amp; Neuro Dossier</a> (~37 min)</li>
+        <li><a class="e20-ref" href="e20-responsible-co-cognition.html">Enlightenment 2.0: Responsible Co-Cognition (v1.4)</a></li>
+        <li><a class="e20-ref" href="e20-sane-internet-identity.html">Enlightenment 2.0: Sane Internet Identity &amp; Context-Gating Governance (v0.3)</a></li>
       </ul>
     </section>
 
@@ -666,8 +825,9 @@
       <h3>Energy Physics &amp; Climate Mobilization</h3>
       <p>Non-tribal grid engineering: solar + storage learning curves, standardized nuclear (Messmer / Barakah vs. Vogtle), thorium MSR caveats, and a ~10% mobilization budget.</p>
       <ul>
-        <li><a href="10-seriously-though-guys-dont-look-up.html">Part 10: Seriously Though, Guys &mdash; Don&#x27;t Look Up</a> (~14 min)</li>
+        <li><a href="10-seriously-though-guys-dont-look-up.html">Seriously Though, Guys &mdash; Don&#x27;t Look Up</a> (~14 min)</li>
         <li><a class="lt-ref" href="long-dont-look-up.html">Long Take: Climate &amp; Energy Physics Dossier</a> (~29 min &middot; 16 sources)</li>
+        <li><a class="e20-ref" href="e20-bayesian-global-allocation.html">Enlightenment 2.0: Bayesian Adaptive Civic Budgeting</a></li>
       </ul>
     </section>
 
@@ -675,27 +835,19 @@
       <h3>Market Plumbing, Capture &amp; Civics</h3>
       <p>Separating verified SEC/House/DOJ records ($9.7B DTCC waivers, Archegos swaps, JFE 2026 ETF shorting) from crowd hype—plus Pecora/Glass&ndash;Steagall and Society 2.0 blueprints.</p>
       <ul>
-        <li><a href="14-the-one-true-enemy-number-go-up.html">Part 14: The One True Enemy: Number Go Up</a> (~18 min)</li>
-        <li><a href="open-letter-to-the-001-percent.html">Open Letter: To the 0.01% (Kicking &amp; Screaming, or Politely?)</a> (~4 min)</li>
+        <li><a href="14-the-one-true-enemy-number-go-up.html">The One True Enemy: Number Go Up</a> (~18 min)</li>
         <li><a class="lt-ref" href="long-number-go-up.html">Long Take: Forensic Plumbing &amp; Capture Dossier</a> (~27 min &middot; 14 sources)</li>
-        <li><a href="06-society-2-0.html">Part 6: Society 2.0 (Civics, Justice &amp; Cities)</a> (~12 min)</li>
+        <li><a href="06-society-2-0.html">Society 2.0 (Civics, Justice, Social Media &amp; Cities)</a> (~13 min)</li>
+        <li><a class="e20-ref" href="e20-tribalism-funny-hat.html">Enlightenment 2.0: Tribalism in a Funny Hat</a></li>
       </ul>
     </section>
 
     <section class="topic-card">
-      <h3>Copyright, Piracy &amp; Public Knowledge</h3>
-      <p>The suppressed &euro;360k EU piracy study, 15-year optimal copyright math (Pollock), Paul Heald&#x27;s disappearing-books data, and putting weight on live art and physical craft.</p>
+      <h3>Copyright, Piracy, Health &amp; Longevity</h3>
+      <p>The suppressed &euro;360k EU piracy study, 15-year optimal copyright math, Lancet single-payer administrative savings (&gt;$450B/yr), and geroscience healthspan math.</p>
       <ul>
-        <li><a href="08-yo-ho-yo-ho.html">Part 8: Yo-Ho, Yo-Ho</a> (~10 min &middot; 5 sources)</li>
-        <li><a href="07-modern-enlightenment.html">Part 7: Modern Enlightenment</a> (~8 min &middot; 3 sources)</li>
-      </ul>
-    </section>
-
-    <section class="topic-card">
-      <h3>Longevity, Medicine &amp; Universal Healthcare</h3>
-      <p>Pairing Lancet single-payer administrative savings (&gt;$450B/yr) with geroscience healthspan math ($38T&ndash;$367T) so anti-aging serves everyone instead of billionaires.</p>
-      <ul>
-        <li><a href="11-come-together.html">Part 11: Come Together</a> (~11 min &middot; 6 sources)</li>
+        <li><a href="08-yo-ho-yo-ho.html">Yo-Ho, Yo-Ho (Copyright &amp; Physical Craft)</a> (~10 min &middot; 5 sources)</li>
+        <li><a href="11-come-together.html">Come Together (Universal Healthcare &amp; Anti-Aging)</a> (~11 min &middot; 6 sources)</li>
       </ul>
     </section>
 
@@ -703,7 +855,7 @@
       <h3>Agency, Joy, Ordinary Tuesdays &amp; Ethics</h3>
       <p>The personal philosophy underneath the policy work: dishes first, joy without a business case, shopping-cart paladin honor, high-voltage living, and radical humility.</p>
       <ul>
-        <li><a href="01-the-everything-heuristic.html">Part 1</a> &middot; <a href="02-the-golden-standard-of-living.html">Part 2</a> &middot; <a href="03-save-the-world-dishes-first.html">Part 3</a> &middot; <a href="04-moral-imperative.html">Part 4</a> &middot; <a href="12-ride-the-lightning.html">Part 12</a> &middot; <a href="13-politely-with-permission.html">Part 13</a> &middot; <a href="epilogue-my-humble-request.html">Epilogue</a></li>
+        <li><a href="01-the-everything-heuristic.html">The Everything Heuristic</a> &middot; <a href="02-the-golden-standard-of-living.html">Golden Standard</a> &middot; <a href="03-save-the-world-dishes-first.html">Dishes First</a> &middot; <a href="04-moral-imperative.html">Moral Imperative</a> &middot; <a href="12-ride-the-lightning.html">Ride the Lightning</a> &middot; <a href="13-politely-with-permission.html">Politely, With Permission</a> &middot; <a href="epilogue-my-humble-request.html">My Humble Request</a></li>
         <li><a class="lt-ref" href="long-the-everything-heuristic.html">Full Book: The Everything Heuristic (22 Chapters)</a> (~5.3 hr)</li>
         <li><a class="lt-ref" href="long-the-golden-standard.html">Selected Essays: The Golden Standard</a> (~38 min)</li>
         <li><a class="lt-ref" href="long-save-the-world-dishes.html">Pocket Book: I Want to Save the World (There Are Also Dishes)</a> (~33 min)</li>
@@ -711,14 +863,14 @@
     </section>
 
     <section class="topic-card">
-      <h3>Enlightenment 2.0 (Open Academic Working Papers)</h3>
-      <p>The separate formal academic track translating series themes into scoped, reference-backed working papers and policy stubs (2 audited working papers + 8 open pre-audit drafts + 1 policy architecture stub).</p>
+      <h3>Enlightenment 2.0 (Tier 3 · Living Academic Track)</h3>
+      <p>The formal scientific layer testing ideas adversarially against the primary literature—unnumbered and updated openly as audits close.</p>
       <ul>
-        <li><a class="e20-ref" href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub (All 11 Academic Entries)</strong></a></li>
+        <li><a class="e20-ref" href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub (Full Living Repository)</strong></a></li>
         <li><a class="e20-ref" href="e20-caps-moral-patienthood.html">CAPS Functionalism: Moral Patienthood (Submission Draft v1.6)</a></li>
-        <li><a class="e20-ref" href="e20-responsible-co-cognition.html">Responsible Co-Cognition Under LLM Assistance (Working Paper v1.3)</a></li>
-        <li><a class="e20-ref" href="e20-sane-internet-identity.html">Sane Internet Identity &amp; Knowledge-Gating Governance (Architecture Stub v0.2)</a></li>
-        <li><a class="e20-ref" href="e20-methods-compression.html">Process-Preserving Compression &amp; Material-Loss Disclosure (v0.9)</a></li>
+        <li><a class="e20-ref" href="e20-responsible-co-cognition.html">Responsible Co-Cognition Under LLM Assistance (Revised Draft v1.4)</a></li>
+        <li><a class="e20-ref" href="e20-sane-information-transmission.html">Successive Refinement for Human Knowledge Transmission (v0.9.1)</a></li>
+        <li><a class="e20-ref" href="e20-sane-internet-identity.html">Sane Internet Identity &amp; Context-Gating Governance (Proposal v0.3)</a></li>
       </ul>
     </section>
 
@@ -726,7 +878,7 @@
       <h3>Offline Books, Feeds, Corrections &amp; Disclosure</h3>
       <p>Built for slow reading and durable correspondence—no algorithms, no newsletter pop-ups, no paywalls.</p>
       <ul>
-        <li><a href="downloads.html">Download Complete Series &amp; Long Takes (EPUB 3 &amp; 6&times;9 PDF)</a></li>
+        <li><a href="downloads.html">Download Living Collection &amp; Long Takes (EPUB 3 &amp; 6&times;9 PDF)</a></li>
         <li><a href="feed.xml">Subscribe via RSS / Atom Feed (feed.xml)</a></li>
         <li><a href="citations-and-corrections.html">Read the Citations &amp; Corrections Policy + Errata Log</a></li>
         <li><a href="../genai-disclosure.html">Read the Verbatim Gen AI Use &amp; Disclosure Statement</a></li>
@@ -736,8 +888,8 @@
   </div>
 
   <div class="post-pager">
-    <a href="01-the-everything-heuristic.html">Start Reading from Part 1 &rarr;</a>
-    <a href="index.html">View Complete Chronological Index &uarr;</a>
+    <a href="01-the-everything-heuristic.html">Start With The Everything Heuristic &rarr;</a>
+    <a href="index.html">View Complete Living Index &uarr;</a>
   </div>
 </div>
 <footer class="blog-footer">

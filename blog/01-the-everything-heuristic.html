@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 1: The Everything Heuristic — Honestly Auditing Modern Society</title>
+<title>The Everything Heuristic — Honestly Auditing Modern Society</title>
 <meta name="description" content="Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Part 1: The Everything Heuristic — Honestly Auditing Modern Society">
+<meta property="og:title" content="The Everything Heuristic — Honestly Auditing Modern Society">
 <meta property="og:description" content="Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/01-the-everything-heuristic.html">
@@ -15,10 +15,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Part 1: The Everything Heuristic — Honestly Auditing Modern Society">
+<meta property="og:image:alt" content="The Everything Heuristic — Honestly Auditing Modern Society">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part 1: The Everything Heuristic — Honestly Auditing Modern Society">
+<meta name="twitter:title" content="The Everything Heuristic — Honestly Auditing Modern Society">
 <meta name="twitter:description" content="Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/01-the-everything-heuristic.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/01-the-everything-heuristic.html">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -616,13 +757,13 @@
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
-<li><a href="#part-1-the-everything-heuristic">Part 1 · The Everything Heuristic</a><ul>
+<li><a href="#the-everything-heuristic">The Everything Heuristic</a><ul>
 <li><a href="#why-maximizing-human-agency-and-choice-space-is-the-smartest-overall-metric-weve-got">Why Maximizing Human Agency and Choice Space Is the Smartest Overall Metric We&rsquo;ve Got</a></li>
 <li><a href="#1-why-agency-and-choice-space-beats-single-number-traps">1. Why &ldquo;Agency and Choice Space&rdquo; Beats Single-Number Traps</a></li>
 <li><a href="#2-process-preserving-compression-and-why-almost-every-disaster-looks-like-42">2. Process-Preserving Compression (And Why Almost Every Disaster Looks Like &ldquo;42&rdquo;)</a></li>
 <li><a href="#3-inspect-the-win-condition-the-baba-is-you-rule">3. Inspect the Win Condition (The Baba Is You Rule)</a></li>
 <li><a href="#4-the-nearest-possible-good-no-spending-the-same-land-twice">4. The Nearest Possible Good (No Spending the Same Land Twice)</a><ul>
-<li><a href="#references-notes-part-1">References &amp; Notes (Part 1)</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -639,28 +780,30 @@
       </ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="active">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="active">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="long-heading">The Long Takes</h3>
+      <h3 class="long-heading">Tier 2 · Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -669,11 +812,12 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -682,24 +826,25 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
   <main>
-    <h1 id="part-1-the-everything-heuristic">Part 1 · The Everything Heuristic</h1>
+    <h1 id="the-everything-heuristic">The Everything Heuristic</h1>
 <h2 id="why-maximizing-human-agency-and-choice-space-is-the-smartest-overall-metric-weve-got">Why Maximizing Human Agency and Choice Space Is the Smartest Overall Metric We&rsquo;ve Got</h2>
-<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 1 of 14</em></p>
+<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-the-everything-heuristic.html">Expand to Tier 2: Full Book</a> · <a href="e20-methods-compression.html">Verify in Tier 3: Process-Preserving Compression</a></em></p>
 <hr />
-<aside class="long-take-callout" aria-label="Long-form companion edition">
-  <div class="lt-kicker">Optional Long Take Available</div>
-  <p>This essay is the crisp 12-minute distillation of the operating system. If you want the full 22-chapter literary-analytical book underneath Parts 1, 6, 9, and 13—complete with recurring characters, deep institutional and economic arguments, 36 endnotes, and a full bibliography—you can read it standalone here.</p>
-  <p><a class="lt-link" href="long-the-everything-heuristic.html">Read the full book: The Everything Heuristic (~72,700 words · 22 chapters) &rarr;</a></p>
+<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
+  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
+  <p>This Quick Take distills the core operating system in ~12 minutes. If you want the full 22-chapter literary-analytical book behind these foundations—complete with recurring characters, deep institutional and economic arguments, 36 endnotes, and a full bibliography—you can expand into the Long Take here.</p>
+  <p><a class="lt-link" href="long-the-everything-heuristic.html">Tier 2 · Full Book: The Everything Heuristic (~72,700 words · 22 chapters) &rarr;</a></p>
+  <p><a class="lt-link" href="e20-methods-compression.html">Tier 3 · Process-Preserving Compression &amp; Material-Loss Disclosure (Enlightenment 2.0) &rarr;</a></p>
 </aside>
 
 <p>If you want to audit a civilization without losing your mind—or turning into the insufferable guy at the party yelling slogans nobody can test—you need one thing before you open your mouth: <strong>a halfway decent ruler.</strong></p>
 <p>Most public arguments fail before the second sentence because everybody in the room is secretly measuring a different universe with a broken tape measure. One person says society is thriving because the S&amp;P 500 hit a new record. Another says it&rsquo;s collapsing because housing takes half their paycheck. A third insists everything comes down to &ldquo;maximizing happiness,&rdquo; until someone points out you could technically maximize brain-chemistry happiness by strapping humanity into warm pods full of morphine. A fourth waves a constitution around as if ink on parchment magically feeds a kid whose town lost its bus line.</p>
-<p>So before we get to living well (Part 2), surviving Tuesday&rsquo;s dishes (Part 3), torching extractive capitalism (Part 5), redesigning government (Part 6), or panicking appropriately about AI money fortresses (Part 9), let&rsquo;s lay down the <strong>operating system</strong> underneath all of it.</p>
+<p>So before we get to living well (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>), surviving Tuesday&rsquo;s dishes (<a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>), torching extractive capitalism (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>), redesigning government (<a href="06-society-2-0.html"><em>Society 2.0</em></a>), or panicking appropriately about AI money fortresses (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>), let&rsquo;s lay down the <strong>operating system</strong> underneath all of it.</p>
 <p>I call it <strong>The Everything Heuristic</strong>—which is a slightly cheeky title for a stubbornly practical idea:</p>
 <blockquote>
 <p><strong>The smartest overall metric for evaluating any rule, tool, institution, or civilization is whether it expands real human (and sentient-perspective) agency and choice space—starting from the bottom up, while telling the truth about what our maps leave out.</strong></p>
@@ -717,7 +862,7 @@
 <p>Suppose a mood tracker scores both afternoons an 8 out of 10. Are they morally identical?</p>
 <p><strong>Not remotely.</strong> Afternoon A contained a real choice that belonged to you. Afternoon B was engineered to keep you from noticing you had one.</p>
 <p>That gap is why <strong>agency and choice space</strong> is the superior master metric. <em>Agency</em> is the effective, real-world room a person has to notice what is happening, learn, choose, create, refuse, leave a bad arrangement, recover from a mistake, and steer a life they actually recognize as theirs.</p>
-<p>And put one non-negotiable guardrail right next to that definition: <strong>agency is a good to protect and expand, never an entrance exam for deserving care.</strong> A newborn baby, a person with severe dementia, or a neighbor hit by a drunk driver cannot negotiate a lease or optimize a career plan. Protecting them—and giving them whatever sliver of comfort, voice, and dignity remains reachable—doesn&rsquo;t wait for a productivity audit. (And if you&rsquo;re already asking the obvious follow-up—<em>&ldquo;Wait: which beings count as sentient perspectives, and how much moral weight do dogs, cows, mosquitoes, current LLMs, or future androids actually get?&rdquo;</em>—we dedicate the entire <strong><a href="interlude-who-counts.html">Interlude: Who Counts? (And How Much?)</a></strong> at the close of Act I to laying down a functionalist four-axis ruler for exactly that.)</p>
+<p>And put one non-negotiable guardrail right next to that definition: <strong>agency is a good to protect and expand, never an entrance exam for deserving care.</strong> A newborn baby, a person with severe dementia, or a neighbor hit by a drunk driver cannot negotiate a lease or optimize a career plan. Protecting them—and giving them whatever sliver of comfort, voice, and dignity remains reachable—doesn&rsquo;t wait for a productivity audit. (And if you&rsquo;re already asking the obvious follow-up—<em>&ldquo;Wait: which beings count as sentient perspectives, and how much moral weight do dogs, cows, mosquitoes, current LLMs, or future androids actually get?&rdquo;</em>—we dedicate all of <strong><a href="interlude-who-counts.html">Who Counts? (And How Much?)</a></strong> to laying down a functionalist four-axis ruler for exactly that.)</p>
 <p>Here is the kicker: I didn&rsquo;t just pull &ldquo;agency and choice space&rdquo; out of my ass on a long drive. Across psychology, welfare economics, and political philosophy, independent lines of serious research keep converging on this exact structure:</p>
 <ul>
 <li><strong>Self-Determination Theory (Psychology):</strong> In their landmark <em>American Psychologist</em> synthesis, <strong>Richard Ryan and Edward Deci (2000)</strong> demonstrated across cultures that sustained human motivation, mental health, and psychological well-being rest on three universal core needs: <strong>autonomy</strong> (feeling your actions are genuinely yours, not coerced or hijacked), <strong>competence</strong> (having real mastery and efficacy in your world), and <strong>relatedness</strong> (meaningful connection to other people).<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">1</a></sup> Strip away autonomy, and even well-fed humans wilt.</li>
@@ -748,7 +893,7 @@
 <p>Roughly 80% of adult rage comes from screaming at individuals inside a room where <strong>the blocks on the floor are spelling out a broken win condition.</strong></p>
 <p>Imagine a city hires a private contractor to maintain apartment elevators and writes a contract rewarding <strong>fast response time</strong>—measured by how quickly a technician acknowledges a call and opens a work ticket. Parts require separate reimbursement approval; keeping spare parts in stock costs the contractor money. Result? On the quarterly dashboard, &ldquo;response time&rdquo; is a blazing 99% green. Upstairs on the sixth floor, a resident using a walker has been trapped inside her apartment for four days.</p>
 <p>You don&rsquo;t need a single cartoon villain in that building! The procurement officer gets praised for a cheap bid. The contractor hits every SLA bonus. The technician clears ten tickets before lunch. Everyone with authority is winning the game printed on the floor—and the person upstairs has zero leverage to rewrite the blocks.</p>
-<p>This is <strong>Goodhart&rsquo;s Law</strong> (<em>&ldquo;When a measure becomes a target, it ceases to be a good measure&rdquo;</em>) operating in real life. It&rsquo;s why Wells Fargo employees opened millions of unauthorized fake accounts to hit branch sales quotas (CFPB Consent Order, 2016),<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">6</a></sup> and it&rsquo;s why—as we will unpack with a flamethrower in Part 5—running an entire economy on quarterly stock price systematically enshittifies everything it touches.</p>
+<p>This is <strong>Goodhart&rsquo;s Law</strong> (<em>&ldquo;When a measure becomes a target, it ceases to be a good measure&rdquo;</em>) operating in real life. It&rsquo;s why Wells Fargo employees opened millions of unauthorized fake accounts to hit branch sales quotas (CFPB Consent Order, 2016),<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">6</a></sup> and it&rsquo;s why—as we unpack with a flamethrower in <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>—running an entire economy on quarterly stock price systematically enshittifies everything it touches.</p>
 <p>Before you spend three hours debating whether everyone inside a failing institution is secretly evil, <strong>inspect the win condition</strong> with one two-part audit question:</p>
 <blockquote>
 <p><strong>If this metric went up while the actual human mission got worse, how would anyone know—and who has the power to pull the brake?</strong></p>
@@ -764,23 +909,23 @@
 3. <strong>Good:</strong> It measurably expands real dignity, breathing room, joy, or choice space—not just your own sense of moral superiority.</p>
 <p>The whole Everything Heuristic fits on the back of a cocktail napkin as a six-step loop:</p>
 <p><strong>Notice reality → Compress honestly → Label what&rsquo;s missing → Inspect the win condition → Execute the Nearest Possible Good → Watch what actually happens and update.</strong></p>
-<p>Notice how this same tiny engine scales cleanly across every single installment coming next in this series:
-* In <strong>Part 2 (<em>The Golden Standard of Living</em>)</strong>, we turn it inward toward joy, pop culture, friendship, and why being alive actually rules.
-* In <strong>Part 3 (<em>Save the World, Dishes First</em>)</strong>, we apply the mana-curve check to ordinary exhausted humans trying not to drown in global guilt.
-* In <strong>Part 4 (<em>Moral Imperative</em>)</strong>, we bolt on the mirror rule—returning the shopping cart, channeling your inner paladin whenever the cost is easily absorbable, and extrapolating a dollar of gas straight onto billionaires.
-* In the <strong><a href="interlude-who-counts.html">Act I Interlude (<em>Who Counts? And How Much?</em>)</a></strong>, we answer the foundational scope question head-on using a functionalist <strong>Complexity–Agency–Perspective–Stakes</strong> scale covering current AI pain levers, future backed-up androids, dogs, burgers, and mosquitoes.
-* In <strong>Part 5 (<em>Let&rsquo;s Cut the Crap</em>)</strong>, we aim the win-condition audit straight at modern extractive capitalism, uBlock Origin, billionaires, and the Socialist Floor / Capitalist Ceiling.
-* In <strong>Part 6 (<em>Society 2.0</em>)</strong>, we use it to blueprint governments, courts, cities, and algorithms that actually answer to the people living inside them.
-* In <strong>Parts 7 and 8 (<em>Modern Enlightenment</em> &amp; <em>Yo-Ho, Yo-Ho</em>)</strong>, we tackle knowledge, YouTube, AI as public utilities, and why digital culture shouldn&rsquo;t be locked in 95-year corporate vaults.
-* In <strong>Part 9 (<em>This Is Fine</em>)</strong>, we confront what happens when accelerating AI collides with broken win conditions inside private IP money fortresses.
-* In <strong>Part 10 (<em>Seriously Though, Guys — Don&rsquo;t Look Up</em>)</strong>, we stare straight at the planetary climate emergency—why loosely 10% of global productive capacity belongs on nuclear, thorium, solar, and stabilization right now.
-* In <strong>Part 11 (<em>Come Together</em>)</strong>, we follow agency maximization straight into dumping massive resources ASAP into anti-aging and every medical domain through universal healthcare.
-* In <strong>Part 12 (<em>Ride the Lightning</em>)</strong>, we talk courage, owning mistakes, and knowing when Gold needs teeth.
-* In <strong>Part 13 (<em>Politely, With Permission</em>)</strong>, we apply the ultimate check—humility—to ourselves.
-* And in our final closer, <strong>Part 14 (<em>The One True Enemy: Number Go Up</em>)</strong>, we label the ugliest loss of all—facing the dark flip side of <em>The Everything Heuristic</em> head-on.</p>
-<p>Keep the ruler in your pocket. Now let&rsquo;s go remember what all this serious machinery is actually <em>for</em>.</p>
+<p>Notice how this same tiny engine scales cleanly across every corner of this living collection:
+* In <strong><a href="02-the-golden-standard-of-living.html">The Golden Standard of Living</a></strong>, we turn it inward toward joy, pop culture, friendship, and why being alive actually rules.
+* In <strong><a href="03-save-the-world-dishes-first.html">I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</a></strong>, we apply the mana-curve check to ordinary exhausted humans trying not to drown in global guilt.
+* In <strong><a href="04-moral-imperative.html">Moral Imperative</a></strong>, we bolt on the mirror rule—returning the shopping cart, channeling your inner paladin whenever the cost is easily absorbable, and extrapolating a dollar of gas straight onto billionaires.
+* In <strong><a href="interlude-who-counts.html">Who Counts? (And How Much?)</a></strong>, we answer the foundational scope question head-on using a functionalist <strong>Complexity–Agency–Perspective–Stakes</strong> scale covering current AI pain levers, future backed-up androids, dogs, burgers, and mosquitoes.
+* In <strong><a href="05-lets-cut-the-crap.html">Let&rsquo;s Cut the Crap</a></strong>, we aim the win-condition audit straight at modern extractive capitalism, uBlock Origin, billionaires, and the Socialist Floor / Capitalist Ceiling.
+* In <strong><a href="06-society-2-0.html">Society 2.0</a></strong>, we use it to blueprint governments, courts, cities, and algorithms that actually answer to the people living inside them.
+* In <strong><a href="07-modern-enlightenment.html">Modern Enlightenment</a></strong> and <strong><a href="08-yo-ho-yo-ho.html">Yo-Ho, Yo-Ho</a></strong>, we tackle knowledge, YouTube, AI as public utilities, and why digital culture shouldn&rsquo;t be locked in 95-year corporate vaults.
+* In <strong><a href="09-world-is-a-dumpster-fire-this-is-fine.html">The World Is a Dumpster Fire: This Is Fine</a></strong>, we confront what happens when accelerating AI collides with broken win conditions inside private IP money fortresses.
+* In <strong><a href="10-seriously-though-guys-dont-look-up.html">Seriously Though, Guys — Don&rsquo;t Look Up</a></strong>, we stare straight at the planetary climate emergency—why loosely 10% of global productive capacity belongs on nuclear, thorium, solar, and stabilization right now.
+* In <strong><a href="11-come-together.html">Come Together</a></strong>, we follow agency maximization straight into dumping massive resources ASAP into anti-aging and every medical domain through universal healthcare.
+* In <strong><a href="12-ride-the-lightning.html">Ride the Lightning</a></strong>, we talk courage, owning mistakes, and knowing when Gold needs teeth.
+* In <strong><a href="13-politely-with-permission.html">Politely, With Permission</a></strong>, we apply the ultimate check—humility—to ourselves.
+* And in <strong><a href="14-the-one-true-enemy-number-go-up.html">The One True Enemy: Number Go Up</a></strong>, we label the ugliest loss of all—facing the dark flip side of <em>The Everything Heuristic</em> head-on.</p>
+<p>Keep the ruler in your pocket. Now let&rsquo;s go remember what all this serious machinery is actually <em>for</em>—starting in <a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>.</p>
 <hr />
-<h3 id="references-notes-part-1">References &amp; Notes (Part 1)</h3>
+<h3 id="references-notes">References &amp; Notes</h3>
 <div class="footnote">
 <hr />
 <ol>
@@ -808,8 +953,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <span></span>
-      <a href="02-the-golden-standard-of-living.html">Part 2: The Golden Standard of Living &rarr;</a>
+      <a href="index.html">&larr; Living Index</a>
+      <a href="sane-information-transmission.html">Sane Information Transmission &rarr;</a>
     </div>
   </main>
 </div>

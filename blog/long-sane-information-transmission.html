@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World (The Long Take) — Honestly Auditing Modern Society</title>
+<meta name="description" content="The full seven-chapter walkthrough behind our provisional three-tier living publishing architecture (v0.9.1): rate-distortion and working-memory bounds (Cowan, Sweller et al. 2019), Nyquist/Shannon sampling caveats, Equitz &amp; Cover successive refinement and Rimoldi rate penalties, custody-backed living archiving, live v0.9→v0.9.1 erratum, and honest limits.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World (The Long Take) — Honestly Auditing Modern Society">
+<meta property="og:description" content="The full seven-chapter walkthrough behind our provisional three-tier living publishing architecture (v0.9.1): rate-distortion and working-memory bounds (Cowan, Sweller et al. 2019), Nyquist/Shannon sampling caveats, Equitz &amp; Cover successive refinement and Rimoldi rate penalties, custody-backed living archiving, live v0.9→v0.9.1 erratum, and honest limits.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/long-sane-information-transmission.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/long-sane-information-transmission.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World (The Long Take) — Honestly Auditing Modern Society">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World (The Long Take) — Honestly Auditing Modern Society">
+<meta name="twitter:description" content="The full seven-chapter walkthrough behind our provisional three-tier living publishing architecture (v0.9.1): rate-distortion and working-memory bounds (Cowan, Sweller et al. 2019), Nyquist/Shannon sampling caveats, Equitz &amp; Cover successive refinement and Rimoldi rate penalties, custody-backed living archiving, live v0.9→v0.9.1 erratum, and honest limits.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-sane-information-transmission.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/long-sane-information-transmission.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+    .topic-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Book navigation">
+    <h3 class="long-heading">Chapters &amp; Sections</h3>
+    <div class="toc">
+<ul>
+<li><a href="#chapter-1-the-single-resolution-trap">Chapter 1 · The Single-Resolution Trap</a></li>
+<li><a href="#chapter-2-channels-working-memory-and-the-attention-bottleneck">Chapter 2 · Channels, Working Memory, and the Attention Bottleneck</a></li>
+<li><a href="#chapter-3-ratedistortion-theory-epistemic-aliasing">Chapter 3 · Rate–Distortion Theory &amp; Epistemic Aliasing</a></li>
+<li><a href="#chapter-4-preview-plus-detail-patterns-successive-refinement">Chapter 4 · Preview-Plus-Detail Patterns &amp; Successive Refinement</a></li>
+<li><a href="#chapter-5-anatomy-of-the-provisional-3-tier-living-protocol">Chapter 5 · Anatomy of the Provisional 3-Tier Living Protocol</a></li>
+<li><a href="#chapter-6-living-documents-custody-backed-archiving-and-the-pdf-question">Chapter 6 · Living Documents, Custody-Backed Archiving, and the PDF Question</a></li>
+<li><a href="#chapter-7-honest-limits-where-the-engineering-breaks">Chapter 7 · Honest Limits &amp; Where the Engineering Breaks</a></li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3 class="long-heading">All 8 Long Takes</h3>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="long-active">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
+    </div>
+    <div class="series-nav-box">
+      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <h1>Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</h1>
+    <h2 style="margin-top:0.2rem;font-weight:normal;color:var(--muted);font-size:1.22rem;">Rate-Distortion Bounds, Epistemic Aliasing, Wavelet &amp; Pyramid Inspirations, Custody-Backed Archiving, and Provisional Living Three-Tier Documents</h2>
+    <div class="long-take-banner">
+  <div class="lt-badge">Tier 2 Long Take · Information Theory &amp; Signal-Processing Dossier (7 Chapters · v0.9.1)</div>
+  <div class="lt-meta">~7,783 words (~34 min) &middot; 20 verified notes/sources</div>
+  <p style="margin:0;"><strong>What this is:</strong> The Tier 2 refinement layer (Version 0.9.1, synchronized with Tiers 1 and 3) for the <a href="sane-information-transmission.html">Quick Take on <em>Sane Information Transmission</em></a>—bridging everyday signal-processing intuition (progressive JPEG, mipmaps, anti-aliasing) with explicit analogy boundaries and the formal Tier 3 academic paper (<a href="e20-sane-information-transmission.html"><em>Successive Refinement for Human Knowledge Transmission</em></a>).</p>
+  <div class="lt-actions">
+    <a class="lt-btn" href="sane-information-transmission.html">&larr; Tier 1 Quick Take (Sane Information Transmission)</a>
+    <a class="lt-btn" href="e20-sane-information-transmission.html">Verify in Tier 3: Enlightenment 2.0 Paper (INFO-TIER v0.9.1) &rarr;</a>
+    <a class="lt-btn" href="downloads/sane-information-transmission-dossier.epub">Download EPUB (144 KB)</a>
+    <a class="lt-btn" href="downloads/sane-information-transmission-dossier.pdf">Download 6&times;9 PDF (642 KB &middot; 37 pp.)</a>
+    <a class="lt-btn" href="downloads.html">All Offline Editions</a>
+  </div>
+</div>
+    <p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 2 (The Long Take) · <strong>Version 0.9.1</strong> · Updated 2026-12-10 · Status: Revised Working Draft (Not Empirically Validated, Not Submitted, Not Peer Reviewed, Not Accepted) · Correction Owner: Colin Kupitz · Sync Status: Synchronized with Tier 1 &amp; Tier 3 v0.9.1 (a visible dated stale-sync banner is required whenever a deeper tier advances ahead of this page; stable paginated downloadable edition accompanies archival snapshots) · <a href="sane-information-transmission.html">Read Tier 1: Sane Information Transmission (Quick Take)</a> · <a href="e20-sane-information-transmission.html">Verify in Tier 3: Enlightenment 2.0 Paper</a></em></p>
+<blockquote>
+<p><strong>Upfront Scope Note (Version 0.9.1):</strong> We borrow the idea of a quick preview linked to deeper detail. We haven&rsquo;t established whether this improves judgment over a good summary and a linked paper. Sometimes one precise account is safer. Every signal-processing and coding concept below is used strictly as a bounded structural analogy—never as a claim that human reading obeys literal coding physics—and this draft distinguishes editorial audit targets from completed full-text verification or external peer review.</p>
+</blockquote>
+<hr />
+<h2 id="chapter-1-the-single-resolution-trap">Chapter 1 · The Single-Resolution Trap</h2>
+<p>Walk into a kitchen at 6:15 PM on a Tuesday with hungry kids asking when dinner is ready, and look up pan-seared chicken with a lemon butter pan sauce.</p>
+<p>Now imagine humanity only permits two cookbooks.</p>
+<p>The first is a 15-second vertical video. Someone slams chicken onto a smoking skillet, drops butter on top over booming bass, yells <em>&ldquo;Trust the process!&rdquo;</em>, flashes a plated dish for half a second, and cuts to black. No internal temperature, no hint to pat the meat dry, no warning to pull the skillet off the heat before whisking in cold butter so the emulsion doesn&rsquo;t split. You burn the garlic, break the sauce, and have nowhere to click to find out <em>why</em>.</p>
+<p>The second is a 45-page monograph behind a $45 paywall titled <em>A Thermodynamic Characterization of Gallus gallus Myofibrillar Denaturation and Lipid-Phase Colloidal Stability Under Conductive Heating</em>. The word &ldquo;pan&rdquo; shows up on page 11 after six pages of passive-voice literature review. By the time you extract the fact that wet chicken steams instead of browning, your kids have eaten dry cereal and gone to bed.</p>
+<p>Nobody would tolerate that choice in a kitchen. You want <strong>both</strong> options available: a crisp recipe card readable with flour on your thumb on Tuesday night, <strong>and</strong> a serious food-chemistry breakdown for Sunday afternoon when you want to understand Maillard browning and emulsion stability.</p>
+<p>Yet across economics, medicine, cognitive science, artificial intelligence, climate physics, and ethics, public discourse frequently pulls toward those two broken cookbooks. <strong>Too often, we try to transmit complex human knowledge at a single fixed resolution.</strong></p>
+<p>Look at the two defaults dominating public life:</p>
+<ol>
+<li><strong>The Soundbite Sewer (Over-Compressed, Zero Zoom):</strong> A 280-character post, a 45-second clip, or a press-release headline. You get the verdict in ten seconds—except every sample size, base rate, measurement limit, and counterexample went through a woodchipper, with <strong>nowhere to click</strong> to check whether the speaker verified their claim or invented it at a red light.</li>
+<li><strong>The Academic Brick Wall (Over-Encoded, Zero Entry Ramp):</strong> A dense journal PDF locked behind institutional paywalls, written defensively for three specialist referees rather than to orient an outside mind. Rigorous? Often, yes. Usable by a sharp, exhausted parent, nurse, engineer, voter, or scientist from <em>another</em> field who has twelve minutes before folding laundry? Rarely.</li>
+</ol>
+<p>Worse, the two defaults feed each other. Academics watch social media mangle careful work and retreat deeper behind specialist shorthand; public commentators see few outsiders can scale the brick wall and fill the vacuum with sleek confidence.</p>
+<p>Think instead about <strong>Google Maps</strong>. Planning a cross-state drive does not force a compromise between a blurry globe icon <em>or</em> a 1:500 surveyor&rsquo;s plat of the continent printed on one sheet. It opens on a clean regional overview and hands <strong>you</strong> the zoom wheel—interstate corridor, neighborhood, left turn onto Elm Street, or satellite imagery when checking whether a gravel road washed out.</p>
+<p>In <strong>signal processing, information theory, computer graphics, and human–computer interaction</strong>, engineers built distinct preview-plus-detail techniques for an analogous delivery problem: delivering a quick coarse representation first, then letting receivers load finer detail on demand. <strong>Keep one bright boundary visible right from Chapter 1:</strong> human meaning is <em>not</em> literally a digital waveform or a Gaussian signal, and none of the coding theorems below prove that a three-tier writing format works for human minds.</p>
+<p>In <a href="01-the-everything-heuristic.html">The Everything Heuristic</a>, we anchored clear thinking to one rule: every usable map leaves things out, so honest work <strong>preserves the process</strong> and <strong>labels the loss</strong> (expanded in <a href="e20-methods-compression.html">Process-Preserving Compression</a>). Here, we apply that rule to <strong>information transmission itself</strong>—proposing a synchronized three-tier living protocol as a testable alternative to unlinked soundbites and isolated specialist monoliths, tracing clearly where the engineering analogies stop holding, and staying candid about what hasn&rsquo;t been empirically proven yet.</p>
+<p>Start at the whiteboard with the practical bottleneck sitting between a reader&rsquo;s ears.</p>
+<hr />
+<h2 id="chapter-2-channels-working-memory-and-the-attention-bottleneck">Chapter 2 · Channels, Working Memory, and the Attention Bottleneck</h2>
+<p>Debates about public confusion often degenerate into moral scolding: academics blame short attention spans; critics blame elitist jargon. Both overlook the practical constraints underneath. <strong>Even if every adult woke up tomorrow with extraordinary patience, single-resolution writing would still face a severe mismatch across audiences.</strong> Part of that tension reflects limited reader time and working memory when encountering unfamiliar material—though as we keep explicit below, coding-theory theorems do <strong>not</strong> determine human attention in bits per minute.</p>
+<h3 id="21-constrained-channels-and-the-poverty-of-attention">2.1 Constrained Channels and the Poverty of Attention</h3>
+<p>In 1948, <strong>Claude Shannon</strong> laid the mathematical foundation of modern communication in <em>&ldquo;A Mathematical Theory of Communication.&rdquo;</em><sup id="fnref:shannon-1948"><a class="footnote-ref" href="#fn:shannon-1948">1</a></sup> Abstracting telegraphy, radio, and telephony into a clean mathematical skeleton—<strong>source</strong>, <strong>encoder</strong>, noisy <strong>channel</strong>, <strong>decoder</strong>, and <strong>receiver</strong>—Shannon showed that under explicit channel constraints (such as a discrete channel transition law, or bandwidth and signal-power limits in continuous channels), a channel has a finite <strong>channel capacity</strong> (<em>C</em>).<sup id="fnref2:shannon-1948"><a class="footnote-ref" href="#fn:shannon-1948">1</a></sup> Stay below <em>C</em> with suitable block coding and transmission error can be driven arbitrarily low; exceed <em>C</em> and reliable recovery fails. Critically, Shannon explicitly bracketed semantic meaning on page 379 as outside his engineering problem—without claiming that natural-language prose cannot be modeled probabilistically—and his coding theorems do <strong>not</strong> calculate human attention in bits per minute.<sup id="fnref3:shannon-1948"><a class="footnote-ref" href="#fn:shannon-1948">1</a></sup></p>
+<p>Twenty-three years later, <strong>Herbert Simon</strong> (1971, pp. 40–41) named the human bottleneck in an unforgettable passage:</p>
+<blockquote>
+<p><em>&ldquo;Similarly, in an information-rich world, the wealth of information means a dearth of something else: a scarcity of whatever it is that information consumes. What information consumes is rather obvious: it consumes the attention of its recipients. Hence a wealth of information creates a poverty of attention and a need to allocate that attention efficiently among the overabundance of information sources that might consume it.&rdquo;</em><sup id="fnref:simon-1971"><a class="footnote-ref" href="#fn:simon-1971">2</a></sup></p>
+</blockquote>
+<p>When copying turns nearly free, scarcity flips. Hundreds of thousands of studies, policy briefs, and oceans of synthetic text hit the wire weekly—while the human reader at the far end (juggling work, kids, groceries, bills, and sleep) still has twenty-four hours in a day.</p>
+<h3 id="22-working-memory-chunking-and-cognitive-load">2.2 Working Memory, Chunking, and Cognitive Load</h3>
+<p>In 1956, <strong>George Miller</strong> published <em>&ldquo;The Magical Number Seven, Plus or Minus Two,&rdquo;</em> reviewing limits on immediate memory and absolute judgment around roughly seven items—and highlighting <strong>recoding (chunking)</strong>, the mechanism by which grouping raw items into meaningful patterns changes how much information each memory slot can carry.<sup id="fnref:miller-1956"><a class="footnote-ref" href="#fn:miller-1956">3</a></sup> Twelve raw letters (<code>F B I C I A I R S N S A</code>) are hard to juggle; four familiar acronyms (<code>FBI · CIA · IRS · NSA</code>) fit easily.</p>
+<p>In 2001, <strong>Nelson Cowan</strong> revisited the memory literature in <em>&ldquo;The Magical Number 4 in Short-Term Memory.&rdquo;</em><sup id="fnref:cowan-2001"><a class="footnote-ref" href="#fn:cowan-2001">4</a></sup> Under constrained experimental tasks that prevent verbal rehearsal and pre-built chunking scaffolds, Cowan estimated a core focus-of-attention limit of roughly <strong>three to five chunks</strong> (often summarized around four).<sup id="fnref2:cowan-2001"><a class="footnote-ref" href="#fn:cowan-2001">4</a></sup></p>
+<p>Watch what chunking asymmetry does to specialist prose. To a Bayesian cognitive modeler, <em>&ldquo;non-centered hierarchical parameterization with weakly informative half-normal hyperpriors&rdquo;</em> behaves like a single familiar schema. To a sharp civil engineer, cardiologist, or history teacher reading at 9:30 PM, that exact phrase fractures into multiple unfamiliar technical pieces at once—because outside its home subfield, specialist jargon assumes a pre-built vocabulary that most outsiders simply do not carry for <em>that</em> discipline.</p>
+<p>That brings <strong>John Sweller&rsquo;s Cognitive Load Theory</strong> into view—with careful attention to how the theory actually developed:</p>
+<ul>
+<li>In <strong>1988</strong>, Sweller studied problem solving and showed that conventional <strong>means–ends problem solving</strong> can impose heavy cognitive load that competes with <strong>schema acquisition</strong> (learning the underlying structure of problems).<sup id="fnref:sweller-1988"><a class="footnote-ref" href="#fn:sweller-1988">5</a></sup></li>
+<li>Over the next three decades—synthesized twenty years after the 1998 formulation by <strong>Sweller, van Merriënboer, and Paas (2019)</strong>—cognitive load architecture distinguished <strong>intrinsic load</strong> (the complexity of interacting elements relative to the learner&rsquo;s prior knowledge) from <strong>extraneous load</strong> (preventable processing imposed by awkward instructional presentation), while explicitly treating <strong>germane processing</strong> as the <strong>reallocation</strong> of working-memory resources toward intrinsic schema construction rather than a separate third additive budget.<sup id="fnref:sweller-2019"><a class="footnote-ref" href="#fn:sweller-2019">6</a></sup></li>
+</ul>
+<p>Be candid about the jump from classroom problem solving to public writing: extending Sweller (1988) and Sweller et al. (2019) to cross-disciplinary public prose and prose load measurements is a <strong>motivating hypothesis</strong>, not a settled finding. Still, it captures an intuitive editorial tension cleanly: dense specialist framing can burn reader effort on decoding presentation before the reader even reaches the core argument.</p>
+<p>Picture <strong>lossless FLAC audio versus a 64 kbps MP3</strong>. Listener A sits in a mastering studio on gigabit fiber auditing cymbal decay; a heavily compressed stream hides what he needs to inspect. Listener B jogs in the rain on spotty cell service with $25 earbuds, deciding in twenty seconds whether she likes the melody; refuse anything smaller than a studio master and her stream stalls. Both listeners are reasonable—they simply operate under <strong>different constraints and goals.</strong> Putting Simon, Miller, Cowan, and Sweller together yields a practical point rather than a physical law: <strong>selective simplification is an everyday necessity when introducing unfamiliar material under limited time and working memory, not moral laziness.</strong> The editorial failure is locking every reader into one fixed resolution while hiding what was cut.</p>
+<hr />
+<h2 id="chapter-3-ratedistortion-theory-epistemic-aliasing">Chapter 3 · Rate–Distortion Theory &amp; Epistemic Aliasing</h2>
+<p>Once you accept that introductory writing leaves details out, two sharp structural questions follow: <em>How does an error criterion govern what survives compression?</em> And <em>what happens when caveats disappear without warning?</em></p>
+<p>Information theory and signal processing offer crisp structural lenses here—provided we state their exact mathematical assumptions and mark cleanly where human meaning diverges.</p>
+<h3 id="31-ratedistortion-theory-what-cannot-be-achieved-below-rd">3.1 Rate–Distortion Theory: What Cannot Be Achieved Below <em>R</em>(<em>D</em>)</h3>
+<p>In 1959, <strong>Claude Shannon</strong> extended earlier ideas from his 1948 paper in <em>&ldquo;Coding Theorems for a Discrete Source with a Fidelity Criterion,&rdquo;</em> founding <strong>rate–distortion theory</strong>—synthesized canonically by <strong>Thomas Cover and Joy Thomas (2006)</strong> in <em>Elements of Information Theory</em>.<sup id="fnref:shannon-1959"><a class="footnote-ref" href="#fn:shannon-1959">7</a></sup><sup id="fnref:cover-thomas-2006"><a class="footnote-ref" href="#fn:cover-thomas-2006">8</a></sup></p>
+<p>In its classic memoryless form, consider an i.i.d. discrete memoryless source <em>X</em> with probability distribution <em>p</em>(<em>x</em>) and a per-letter distortion measure <em>d</em>(<em>x</em>, <em>x̂</em>) scoring error between true symbol <em>x</em> and reconstruction <em>x̂</em>. Under asymptotic block coding over long blocks, the <strong>rate–distortion function <em>R</em>(<em>D</em>)</strong>—measured in <strong>bits per source symbol</strong> using base-2 logarithms—is the <strong>infimum</strong> (greatest lower bound) of mutual information <em>I</em>(<em>X</em>; <em>X̂</em>) over all conditional mappings <em>p</em>(<em>x̂</em> | <em>x</em>) whose expected per-letter distortion stays at or below <em>D</em>.<sup id="fnref2:shannon-1959"><a class="footnote-ref" href="#fn:shannon-1959">7</a></sup><sup id="fnref2:cover-thomas-2006"><a class="footnote-ref" href="#fn:cover-thomas-2006">8</a></sup></p>
+<p>Three exact guardrails keep the math honest:</p>
+<ol>
+<li><strong>The infimum defines the optimal boundary:</strong> Any particular encoding can have mutual information exceeding <em>R</em>(<em>D</em>). What the theorem guarantees is crisp: <strong>below <em>R</em>(<em>D</em>), target distortion <em>D</em> is unattainable under the specified source and distortion model.</strong></li>
+<li><strong>Compressing below source entropy <em>H</em>(<em>X</em>) does NOT automatically force nonzero scored error:</strong> Both the source distribution <em>and</em> the distortion metric matter! Take a simple counterexample: suppose source <em>X</em> consists of <strong>two independent fair coin-flip bits</strong> (so its entropy is <em>H</em>(<em>X</em>) = 2 bits per symbol), and suppose your distortion metric scores errors <strong>only on the first bit</strong>. Sending just 1 bit (the first bit) achieves <strong>zero scored error</strong> (<em>R</em>(0) = 1) even though <em>H</em>(<em>X</em>) = 2!</li>
+<li><strong>Everything turns on the distortion metric <em>d</em>(<em>x</em>, <em>x̂</em>):</strong> Change what counts as an error, and the &ldquo;optimal&rdquo; compressed output changes completely.<sup id="fnref3:cover-thomas-2006"><a class="footnote-ref" href="#fn:cover-thomas-2006">8</a></sup></li>
+</ol>
+<p>In public discourse, <strong>we specify no source probability distribution or agreed semantic loss</strong>—so rate–distortion is a structural diagnostic, not a fitted formula for prose. Look at what the diagnostic exposes anyway: engagement feeds behave as if they optimize an aggressive error criterion that penalizes boredom and rewards outrage or tribal validation, rather than penalizing decision-relevant inaccuracy. Stripping sample sizes, confidence intervals, and confounders doesn&rsquo;t hurt a clickbait objective; it helps it. The polemic stands without pretending prose is a memoryless code: <strong>hiding what got cut while optimizing for shock is broken communication.</strong> Process-preserving compression (<a href="01-the-everything-heuristic.html">The Everything Heuristic</a>; <a href="e20-methods-compression.html">Process-Preserving Compression</a>) argues instead for preserving decision-relevant structure and <strong>printing the omission label right on the front</strong>.</p>
+<h3 id="32-telegraph-bandwidth-ideal-sampling-and-epistemic-aliasing">3.2 Telegraph Bandwidth, Ideal Sampling, and Epistemic Aliasing</h3>
+<p>Clumsy downsampling in signal processing can do worse than blur detail—<strong>it can fabricate convincing falsehoods.</strong> Keep the historical lineage exact:</p>
+<ul>
+<li><strong>Harry Nyquist (1928)</strong> analyzed minimum bandwidth requirements for <strong>telegraph pulse signaling</strong> without intersymbol interference—a distinct historical precursor.<sup id="fnref:nyquist-1928"><a class="footnote-ref" href="#fn:nyquist-1928">9</a></sup></li>
+<li><strong>Claude Shannon (1949, Theorem 1)</strong> proved the standard <strong>ideal bandlimited sampling theorem</strong>: a continuous-time signal strictly bandlimited to frequency <em>W</em> can be reconstructed exactly from uniform samples spaced 1/(2<em>W</em>) apart.<sup id="fnref:shannon-1949"><a class="footnote-ref" href="#fn:shannon-1949">10</a></sup></li>
+</ul>
+<p>Precision matters even on the boundary: uniform sampling <strong>strictly above 2<em>W</em></strong> avoids an edge-case trap. Right at the band edge <em>W</em>, the pure sine wave sin(2π<em>Wt</em>) sampled at times <em>t</em><sub><em>n</em></sub> = <em>n</em>/(2<em>W</em>) hits sin(π<em>n</em>) = 0 at every sample—yielding all zeros! And when a signal contains frequencies above the Nyquist limit without prior anti-aliasing filtering, those excess frequencies <strong>can alias</strong>—folding into coherent yet spurious low-frequency waves.</p>
+<p>You have seen the everyday visual cousin on a <strong>helicopter rotor or spoked wagon wheel filmed at 24 frames per second</strong>. When blades spin near 23 revolutions per second, each frame catches them slightly behind their prior position. Play the film back and you do not see an honest warning that your frame rate is too slow—you see crisp blades drifting <strong>backward</strong> while six tons of steel climb into the sky.</p>
+<p>By bounded structural analogy, <strong>epistemic aliasing</strong> happens when caveats disappear without warning so conditional evidence reads like smooth, crisp certainty:</p>
+<ul>
+<li><strong>Pop-Health Headlines (Fictional Illustration):</strong> Imagine noisy observational diet logs barely clearing statistical noise folded into a fictional tabloid headline: <em>&ldquo;FOUR CUPS OF COFFEE CUTS DEATH RISK BY 18%!&rdquo;</em></li>
+<li><strong>AI Polarization:</strong> Jagged real-world capabilities (strong synthesis and coding scaffolds alongside brittle long-horizon verification) fold into twin cartoons: <em>&ldquo;AI WIPES OUT EVERY JOB NEXT TUESDAY&rdquo;</em> versus <em>&ldquo;AI IS JUST FANCY AUTOCOMPLETE.&rdquo;</em></li>
+<li><strong>Cognitive Modeling (My Day Job):</strong> Collapsing trial-level human choices into mean reaction time can mask impulsive responding (a low caution threshold) as phantom <em>&ldquo;faster processing speed.&rdquo;</em></li>
+</ul>
+<p>Be exact about what prose can and cannot do here. An audio engineer downsampling a 96 kHz recording to 44.1 kHz runs a literal mathematical low-pass filter so ultrasonic energy cannot alias into the audible band. <strong>In prose, an anti-aliasing pointer does no mathematical filtering—it simply alerts the reader to omissions</strong>, naming the main caveats and linking straight to the deeper tier where they live.</p>
+<h3 id="33-the-honest-boundary-zero-physics-envy">3.3 The Honest Boundary: Zero Physics Envy</h3>
+<p>Put the bright red stop sign right on the whiteboard again so nobody forgets it: <strong>human meaning is NOT a bandlimited Gaussian waveform measured by squared error.</strong></p>
+<ol>
+<li><strong>Here we specify no source distribution or agreed semantic loss.</strong> (That does not claim natural-language prose can never be modeled probabilistically—modern language models do that every day—only that this editorial protocol specifies no formal source law or scalar semantic error metric.) Distortion in prose is receiver-relative: skipping an estimator proof matters little to a voter checking the big picture and matters enormously to a statistical referee.</li>
+<li><strong>Ideas have no literal Fourier spectrum in Hertz.</strong> Calling core claims &ldquo;low-frequency&rdquo; and caveats &ldquo;high-frequency&rdquo; is a <strong>structural analogy</strong>, not a physical measurement—one flipped boundary assumption can overturn a headline conclusion.</li>
+<li><strong>Human readers are active interpreters, not passive decoders</strong>—bringing priors, skepticism, fatigue, and sometimes partisan loyalties to the page (Chapter 7).</li>
+</ol>
+<p>Treat Shannon, Nyquist, and Cover &amp; Thomas strictly as a <strong>structural design lens</strong>: exposing hidden omission costs, misaligned objectives, and unflagged simplifications disguised as certainty.</p>
+<hr />
+<h2 id="chapter-4-preview-plus-detail-patterns-successive-refinement">Chapter 4 · Preview-Plus-Detail Patterns &amp; Successive Refinement</h2>
+<p>Once you question locking complex writing to one fixed resolution, an obvious design question arises: <em>how have engineers and interface designers delivered a clean coarse preview linked to finer detail?</em></p>
+<p>Several <strong>distinct</strong> engineering and human–computer interaction traditions solved their own versions of this problem. Keeping their actual mechanisms separate—rather than lumping them into one mythical &ldquo;law&rdquo;—keeps our borrowing honest.</p>
+<h3 id="41-image-pyramids-orthogonal-wavelets-graphics-mipmaps-and-streaming">4.1 Image Pyramids, Orthogonal Wavelets, Graphics Mipmaps, and Streaming</h3>
+<ul>
+<li><strong>Burt &amp; Adelson (1983) — Laplacian Image Pyramids:</strong> Rather than choosing between tiny thumbnails and giant raw images, Burt and Adelson built a coarse-to-fine hierarchy where each bandpass residual level is computed as the <strong>difference after expanding (interpolating) the next coarser image</strong>, storing the <strong>residual pyramid and the final coarse base image</strong> so the full image reconstructs progressively.<sup id="fnref:burt-adelson-1983"><a class="footnote-ref" href="#fn:burt-adelson-1983">11</a></sup></li>
+<li><strong>Stéphane Mallat (1989) — Orthogonal Wavelet Multiresolution Analysis:</strong> Mallat formalized decomposing signals into nested approximation spaces paired with orthogonal wavelet detail subspaces.<sup id="fnref:mallat-1989"><a class="footnote-ref" href="#fn:mallat-1989">12</a></sup> Borrowing that nested-scale motif for prose is suggestive—while remembering that semantic consistency across tiers remains a separate editorial demand, not an automatic mathematical property of wavelets.</li>
+<li><strong>Graphics Mipmaps, Geometry Level-of-Detail (LOD), and Adaptive Bitrate Streaming:</strong> Modern 3D games pair prefiltered texture scales (mipmaps) with distance-based mesh simplification (LOD) so GPUs don&rsquo;t waste polygons on distant mortar cracks or shimmer with texture aliasing, while video players switch encoded streams to match network bandwidth. Each is its own engineering heuristic—distinct from image pyramids, wavelet bases, and information-theoretic optimality theorems.</li>
+</ul>
+<h3 id="42-successive-refinement-and-progressive-jpeg-keep-them-distinct">4.2 Successive Refinement and Progressive JPEG (Keep Them Distinct!)</h3>
+<p>Within information theory, <strong>William Equitz and Thomas Cover (1991)</strong> formalized <strong>Successive Refinement of Information</strong>,<sup id="fnref:equitz-cover-1991"><a class="footnote-ref" href="#fn:equitz-cover-1991">13</a></sup> and <strong>Bixio Rimoldi (1994)</strong> characterized the full achievable multi-stage rate–distortion region.<sup id="fnref:rimoldi-1994"><a class="footnote-ref" href="#fn:rimoldi-1994">14</a></sup></p>
+<p>Keep the rate notation and theorem condition exact (matching Tier 3): transmit a coarse reconstruction <em>X̂</em><sub>1</sub> at rate <strong><em>R</em><sub>1</sub></strong> (achieving distortion <em>D</em><sub>1</sub>), followed by an <strong>incremental refinement packet of rate <em>R</em><sub>2</sub> − <em>R</em><sub>1</sub></strong> (bringing <strong>total rate to <em>R</em><sub>2</sub></strong>) to obtain finer reconstruction <em>X̂</em><sub>2</sub> (achieving distortion <em>D</em><sub>2</sub> &lt; <em>D</em><sub>1</sub>).<sup id="fnref2:equitz-cover-1991"><a class="footnote-ref" href="#fn:equitz-cover-1991">13</a></sup><sup id="fnref2:rimoldi-1994"><a class="footnote-ref" href="#fn:rimoldi-1994">14</a></sup> For a fixed source, distortion measure, and target pair (<em>D</em><sub>1</sub>, <em>D</em><sub>2</sub>), achieving single-stage rate–distortion optimality at <em>both</em> stages simultaneously requires the two individually optimal test channels to <strong>admit a joint coupling</strong> satisfying the Markov chain:</p>
+<blockquote>
+<p><strong><em>X</em> → <em>X̂</em><sub>2</sub> → <em>X̂</em><sub>1</sub></strong></p>
+</blockquote>
+<p>—meaning conditional independence of the true source <em>X</em> and the coarse reconstruction <em>X̂</em><sub>1</sub> given the fine reconstruction <em>X̂</em><sub>2</sub>.<sup id="fnref3:equitz-cover-1991"><a class="footnote-ref" href="#fn:equitz-cover-1991">13</a></sup></p>
+<p>Notice four sharp limits right away: (1) this coupling condition imposes <strong>neither</strong> temporal Markov structure on the source <strong>nor</strong> semantic agreement between reconstructions; (2) failure of a single chosen coupling is inconclusive; (3) even when no optimal coupling exists, <strong>progressive delivery remains possible</strong>—merely at a rate penalty above <em>R</em>(<em>D</em><sub>2</sub>) mapped out by Rimoldi (1994); and (4) psychological unlearning in human minds is a <strong>separate cognitive hypothesis</strong>, not a corollary of Equitz &amp; Cover!</p>
+<p>Just as importantly, keep <strong>Progressive JPEG</strong>—documented in <strong>Gregory Wallace&rsquo;s (1992)</strong> overview of the IEEE JPEG standard—strictly separate from Laplacian pyramids and from Equitz &amp; Cover&rsquo;s optimality theorem.<sup id="fnref:wallace-1992"><a class="footnote-ref" href="#fn:wallace-1992">15</a></sup> Progressive JPEG encodes quantized cosine-transform blocks across multiple scans using two distinct mechanisms: <strong>spectral selection</strong> (sending bands of frequency coefficients progressively) and <strong>successive approximation</strong> (sending most-significant coefficient bits first, then refining bit precision).<sup id="fnref2:wallace-1992"><a class="footnote-ref" href="#fn:wallace-1992">15</a></sup> Progressive JPEG is <strong>not</strong> a Gaussian pyramid by definition, <strong>not</strong> a reader-request protocol, and <strong>not</strong> governed by an optimality theorem—it is a practical progressive scan format that happens to share the broad preview-before-detail motif.</p>
+<h3 id="43-evolutionary-hypertext-and-shneidermans-design-heuristic">4.3 Evolutionary Hypertext and Shneiderman&rsquo;s Design Heuristic</h3>
+<p>Two computing pioneers focused directly on human navigation of complex information:</p>
+<ul>
+<li>In <strong>1965</strong>—decades before the Web—<strong>Theodor H. Nelson</strong> presented <em>&ldquo;A File Structure for the Complex, the Changing and the Indeterminate&rdquo;</em> at the ACM National Conference (printed under the conference session header <em>&ldquo;Complex Information Processing&rdquo;</em>), coining <strong>&ldquo;hypertext&rdquo;</strong> and advocating non-sequential, evolutionary document structures.<sup id="fnref2:nelson-1965"><a class="footnote-ref" href="#fn:nelson-1965">16</a></sup> That 1965 paper laid the groundwork for linked living documents—distinct from Nelson&rsquo;s later <strong><em>stretchtext</em></strong> concept of prose expanding or contracting in place under a reader&rsquo;s control.<sup id="fnref3:nelson-1965"><a class="footnote-ref" href="#fn:nelson-1965">16</a></sup></li>
+<li>Three decades later, <strong>Ben Shneiderman (1996)</strong> proposed his Visual Information-Seeking Mantra in <em>&ldquo;The Eyes Have It&rdquo;</em> across seven tasks and seven visual data types:</li>
+</ul>
+<blockquote>
+<p><strong><em>&ldquo;Overview first, zoom and filter, then details-on-demand.&rdquo;</em></strong><sup id="fnref:shneiderman-1996"><a class="footnote-ref" href="#fn:shneiderman-1996">17</a></sup></p>
+</blockquote>
+<p>Treat Shneiderman&rsquo;s mantra accurately as an influential <strong>design heuristic and starting point</strong> for visual interfaces—not an established natural law of prose reading. Across pyramids, wavelets, successive refinement, progressive JPEG, hypertext, and Shneiderman&rsquo;s heuristic, we aren&rsquo;t looking at one unified theorem; we are borrowing a recurring <strong>design motif</strong> (quick preview linked to optional detail) and testing whether an explicit editorial protocol makes it work cleanly for complex writing.</p>
+<hr />
+<h2 id="chapter-5-anatomy-of-the-provisional-3-tier-living-protocol">Chapter 5 · Anatomy of the Provisional 3-Tier Living Protocol</h2>
+<p>Translate that preview-plus-detail motif into public scholarship and independent writing, and you get a testable editorial architecture: the <strong>Three-Tier Living Protocol</strong> used across <em>Honestly Auditing Modern Society</em> and its <em>Enlightenment 2.0</em> working papers.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Loose Structural Motif (Not Literal Math)</th>
+<th>Budget &amp; Register</th>
+<th>Primary Job</th>
+<th>Non-Negotiable Design Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tier 1 · Quick Take</strong></td>
+<td>Coarse preview layer (preview-first motif; not a literal Gaussian pyramid or JPEG scan)</td>
+<td>~5–12 min · Plainspoken essay (Register 3)</td>
+<td>Deliver thesis, causal skeleton, everyday anchor, and stakes fast</td>
+<td>Upfront provisional scope + explicit <strong>anti-aliasing loss pointers</strong> alerting readers to caveats + one-click zoom to Tiers 2 &amp; 3</td>
+</tr>
+<tr>
+<td><strong>Tier 2 · Long Take</strong></td>
+<td>Mid-scale mechanistic walkthrough</td>
+<td>~25–60 min · Whiteboard-meets-essay (Register 3/2)</td>
+<td>Unpack full machinery, history, analogies, trade-offs, and limits</td>
+<td>Immediate plain-English translation beside technical terms; labeled breaking points of analogies</td>
+</tr>
+<tr>
+<td><strong>Tier 3 · Adversarial Scientific Representation</strong></td>
+<td>Formal audit &amp; primary-corpus verification layer</td>
+<td>Full working paper · Strict formal academic prose (Register 1)</td>
+<td>Stress-test every claim adversarially against the primary corpus</td>
+<td>Declared claim status; closest-work credit; traceable citations separating completed metadata checks from ongoing full-text verification; steelmanned objections; worked errata</td>
+</tr>
+</tbody>
+</table>
+<p>The engine isn&rsquo;t merely having &ldquo;a short post and a long post.&rdquo; It sits in the <strong>explicit contract</strong> at each tier and the <strong>fidelity rule</strong> binding all three together.</p>
+<h3 id="51-tier-1-the-quick-dirty-base-approximation-layer">5.1 Tier 1 · The Quick &amp; Dirty (Base Approximation Layer)</h3>
+<p><em>Example: <a href="sane-information-transmission.html">Sane Information Transmission (Quick Take)</a>.</em></p>
+<p>Tier 1 respects limited reader time and unfamiliar-vocabulary friction unapologetically. Honest loss-signaling separates it from clickbait: clickbait deletes caveats to inflate certainty, whereas Tier 1 aims to strip unnecessary technical scaffolding while <strong>preserving the core logic</strong>, stating provisional boundaries upfront, and planting explicit anti-aliasing pointers right on the surface (<em>&ldquo;Here is what got simplified; here is where the boundary sits; click down for the deeper walkthrough and primary receipts&rdquo;</em>).</p>
+<h3 id="52-tier-2-the-long-take-mechanism-context-refinement-layer">5.2 Tier 2 · The Long Take (Mechanism &amp; Context Refinement Layer)</h3>
+<p><em>Examples: this essay, <a href="long-who-counts.html">Who Counts?</a>, and <a href="long-lets-cut-the-crap.html">Let&rsquo;s Cut the Crap</a>.</em></p>
+<p>Once Tier 1 sparks curiosity, jumping straight into a dense 40-page technical paper can feel like hitting a cliff. <strong>Tier 2 is the bridge conventional publishing often skips.</strong> Written like a sharp colleague walking you through the engine room at a whiteboard, it aims to lower preventable presentation friction so readers can allocate working-memory resources toward grasping the mechanism—a design hypothesis inspired by Sweller (1988) and Sweller et al. (2019), not a proven prose guarantee—anchoring ideas to everyday analogies while labeling explicitly where those analogies break.</p>
+<h3 id="53-tier-3-the-adversarial-scientific-representation-audit-verification-layer">5.3 Tier 3 · The Adversarial Scientific Representation (Audit &amp; Verification Layer)</h3>
+<p><em>Examples: <a href="e20-sane-information-transmission.html">Tier 3 Enlightenment 2.0 Paper</a>, <a href="e20-methods-compression.html">Process-Preserving Compression</a>, and <a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a>.</em></p>
+<p>Smooth metaphors can disguise weak claims for 6,000 words—which is why popular arguments sometimes crumble the moment a specialist opens the footnotes. <strong>The goal of Tier 3 is to subject the argument to adversarial scrutiny against the primary literature—showing, with open receipts, where every load-bearing claim comes from and where it stops holding.</strong></p>
+<p>Crucially, <strong>distinguish a working draft&rsquo;s audit targets from completed source checks or external peer review.</strong> Every Tier 3 paper aims at five targets—and stamps its current verification status honestly:
+1. <strong>Declared Claim-Status Honesty:</strong> Separating normative proposals, structural analogies, formal properties, and empirical findings.
+2. <strong>Traceable Primary Citations (Honest Check Status):</strong> Citing primary works directly while distinguishing completed bibliographic/DOI checks from ongoing full-text verification and external peer review.
+3. <strong>Closest-Work Credit:</strong> Crediting prior traditions accurately without forced-novelty caricatures.
+4. <strong>Steelmanned Rival Objections:</strong> Confronting the strongest critiques across adjacent disciplines.
+5. <strong>Explicit Scope &amp; Falsification Limits:</strong> Marking cleanly where analogies break and what evidence would refute practical claims.</p>
+<p>Bolting Tier 3 beneath Tier 1 and Tier 2 does <strong>not</strong> guarantee an error-free essay—plenty of mistakes survive public scrutiny until someone actually audits them (as our own R06 audit proved!). What it <em>does</em> is give skeptics an inspectable target and strip away the author&rsquo;s excuse for hiding qualifications.</p>
+<h3 id="54-the-cross-tier-fidelity-invariant">5.4 The Cross-Tier Fidelity Invariant</h3>
+<p>Without one strict coupling rule, a three-tier structure decays into corporate PR: flashy promises out front and a quiet basement disclaimer voiding them. That normative rule is the <strong>Cross-Tier Fidelity Invariant</strong>:</p>
+<blockquote>
+<p><strong>No higher-compression tier may assert an unconditional claim, causal certainty, or scope generalization that a deeper verification tier had to narrow, qualify, or retract.</strong></p>
+</blockquote>
+<p>Coupling flows both ways. <strong>Upstream (Tier 3 → Tier 2 → Tier 1):</strong> when auditing Equitz &amp; Cover (1991) clarifies that simultaneous rate optimality depends on optimal test channels admitting a joint coupling <em>X</em> → <em>X̂</em><sub>2</sub> → <em>X̂</em><sub>1</sub> (without imposing temporal Markov structure on the source), or when an audit catches an unsupported figure or citation error, the correction <em>must</em> propagate straight up into Tier 2 and Tier 1 under a tracked erratum. <strong>Downstream (Tier 1/2 → Tier 3):</strong> when plain-English explanation exposes fuzzy hand-waving, that friction pushes back into Tier 3 to tighten or drop the claim.</p>
+<h3 id="55-independent-maintenance-co-cognitive-tooling">5.5 Independent Maintenance &amp; Co-Cognitive Tooling</h3>
+<p>Historically, maintaining synchronized short essays, extended walkthroughs, and formal manuscripts imposed steep editorial overhead that favored well-staffed institutions. <strong>Disciplined human-first AI co-cognition</strong> (<a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a>) may lower some of that clerical burden—not by letting autocomplete fabricate citations or smooth over errors, but by keeping the <strong>human author strictly accountable</strong> for claims, judgment, analogies, and verification while deterministic scripts assist with link integrity, bibliography parity, and structural diffs. Whether guardrailed co-cognitive workflows actually keep net maintenance sustainable without subtle cross-tier drift remains an open empirical question tested in Tier 3&rsquo;s Track 3.</p>
+<hr />
+<h2 id="chapter-6-living-documents-custody-backed-archiving-and-the-pdf-question">Chapter 6 · Living Documents, Custody-Backed Archiving, and the PDF Question</h2>
+<p>There is a second half of sane information transmission shaped by print-era inertia: how we organize evolving collections, how we handle static PDFs, and what archival permanence actually takes.</p>
+<h3 id="61-topic-keyed-graphs-without-breaking-ordered-tutorials">6.1 Topic-Keyed Graphs Without Breaking Ordered Tutorials</h3>
+<p>Rigid print-era sequential numbering causes real friction when an open-ended essay collection discovers a missing pillar—forcing awkward fractional inserts or telegraphing false finality (<em>&ldquo;I finished thinking before pressing publish&rdquo;</em>). Organizing an evolving collection as a <strong>topic-keyed living graph</strong> linked by persistent topic slugs lets readers enter by curiosity and zoom vertically across Tiers 1, 2, and 3.</p>
+<p>Keep the claim proportional, though: <strong>ordered tutorials and curricula with persistent identifiers remain completely useful.</strong> Numbering per se need not break links when URLs use stable topic identifiers rather than fragile sequence numbers. The real bug is brittle installment-coupled URLs and pretending exploratory inquiry is permanently sealed—extending Nelson&rsquo;s (1965) call for structures built for <em>&ldquo;the complex, the changing and the indeterminate.&rdquo;</em><sup id="fnref:nelson-1965"><a class="footnote-ref" href="#fn:nelson-1965">16</a></sup></p>
+<h3 id="62-beyond-print-inertiawithout-pretending-hashes-replace-archival-custody">6.2 Beyond Print Inertia—Without Pretending Hashes Replace Archival Custody</h3>
+<p>Now tackle the sensitive institutional nerve directly: <strong>treating the single-resolution static journal PDF as the sole canonical vessel of scientific communication is an outdated print-era habit—yet fixing it requires precision rather than slogans.</strong></p>
+<p>Start by separating four institutional choices that debates routinely mash together:
+1. <strong>Presentation layout</strong> (paginated PDF versus layered interactive web view),
+2. <strong>Paywall / access policy</strong>,
+3. <strong>Evidence quality and peer-review rigor</strong>, and
+4. <strong>Revision and versioning policy</strong>.</p>
+<p>A static PDF can be open-access, rigorously audited, and update-tracked; a flashy interactive web article can be paywalled, sloppy, or silently edited at midnight. Indeed, existing scholarly infrastructure already proves static pagination and versioning can coexist: <strong><a href="https://f1000research.com/faqs">F1000Research</a></strong> publishes versioned articles paired with dated open peer-review reports, and <strong><a href="https://support.crossref.org/hc/en-us/articles/115000110883-Crossmark-FAQ">Crossmark</a></strong> lets readers check for post-publication updates and retractions even directly from a standalone PDF.</p>
+<p>Just as importantly, <strong>do not claim cryptographic hashes and DOIs magically solve archival permanence on their own.</strong> They don&rsquo;t!
+* A <strong>cryptographic hash</strong> checks byte fixity <em>only if the bytes are still available to hash</em>. If a server vanishes, a hash proves nothing except what used to exist.
+* A <strong>DOI</strong> is a persistent identifier that <strong>can outlive removed or retracted content</strong>, resolving to a tombstone page long after the underlying bytes are gone.</p>
+<p>Real scholarly durability requires <strong>active custody</strong>, paired with keeping a <strong>stable, paginated, accessible, downloadable edition</strong> (for exact citation, slow reading, offline access, printing, and low-bandwidth readers). Operational archiving for a living three-tier repository therefore demands concrete custodial rules:
+1. <strong>Maintained Archive Deposit + Independent Second Copy:</strong> Deposit each milestone as a self-contained dated bundle (all three tiers, tables, data/code where applicable, and errata record) in a maintained archival repository, and keep an independent second copy.
+2. <strong>Periodic Retrieval and Digest Checks:</strong> Verify both retrievability and cryptographic digests rather than trusting dead links.
+3. <strong>Stable Page and Paragraph Anchors:</strong> Preserve deterministic paragraph IDs and paginated anchors so scholars can cite exact passages reliably across revisions.
+4. <strong>Frozen Blinded Review Files With Diffs:</strong> Whenever submitting for external peer review, freeze the exact blinded review files and retain a clear diff to subsequent revisions.
+5. <strong>Version- and Tier-Bound Review Status:</strong> Bind status strictly to an exact version and tier, keeping <strong><code>submitted</code></strong>, <strong><code>peer reviewed</code></strong>, and <strong><code>accepted</code></strong> as three completely separate states.
+6. <strong>Separately Labeled Latest View + Paginated Downloadable Edition:</strong> Keep a clearly marked <em>latest</em> view distinct from frozen snapshots, alongside an accessible, paginated, downloadable edition.
+7. <strong>Dated Errata Including Warnings and Headings:</strong> Log a dated changelog entry even when revisions modify warnings, status badges, or section headings.</p>
+<p>Keep the core critique sharp without overreaching: forcing public orientation, deep explanation, and specialist verification into uncoupled, paywalled silos slows down cross-disciplinary learning and makes corrections harder to track. Pairing layered living views with custody-backed archival bundles and downloadable paginated editions tests whether we can keep everything good about paginated print while fixing the uncoupled single-resolution bottleneck.</p>
+<h3 id="63-four-operating-norms-for-a-living-collection">6.3 Four Operating Norms for a Living Collection</h3>
+<ol>
+<li><strong>Persistent Topic Graph (Plus Ordered Curricula Where Helpful):</strong> Link essays, long takes, and working papers by descriptive title and persistent relative slug—e.g., <a href="sane-information-transmission.html">Sane Information Transmission (Quick Take)</a>, the <a href="e20-sane-information-transmission.html">Tier 3 Enlightenment 2.0 Paper</a>, <a href="01-the-everything-heuristic.html">The Everything Heuristic</a>, <a href="e20-methods-compression.html">Process-Preserving Compression</a>, <a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a>, and <a href="e20-sane-internet-identity.html">Sane Internet Identity</a>.</li>
+<li><strong>Version- and Tier-Bound Status Stamps:</strong> Stamp every piece honestly with its exact semantic version and separate status state (<em>Working Draft</em>, <em>Submitted</em>, <em>Peer Reviewed</em>, <em>Accepted</em>)—never blurring unrefereed drafts with peer-reviewed or accepted publications.</li>
+<li><strong>Public Errata &amp; Resynchronization Ledger:</strong> Name a correction owner, enforce an explicit resynchronization trigger (48 hours from any substantive Tier 3 change), display a dated stale-sync banner on any lagging tier, and log every substantive, warning, or heading revision publicly (tracked in <a href="citations-and-corrections.html">Citations &amp; Corrections</a> and inline below).</li>
+<li><strong>Persistent Dynamic Zoom Controls + Downloadable Edition:</strong> Pair one-click vertical zoom across Tiers 1, 2, and 3 with a stable, paginated, accessible downloadable edition.</li>
+</ol>
+<h3 id="64-worked-cross-tier-erratum-in-action-v09-v091-2026-12-10">6.4 Worked Cross-Tier Erratum in Action (<code>v0.9</code> → <code>v0.9.1</code> · 2026-12-10)</h3>
+<p>The cleanest way to test a correction protocol is to run it on yourself. Version <code>0.9</code> of this triplet failed its own <strong>Cross-Tier Fidelity Invariant</strong>: Tier 3 framed three tiers as a provisional proposal, while Tier 1 and Tier 2 overstated it as a physically compulsory, already superior cure, carried unsourced reader percentages and team-size prerequisites, blurred rate–distortion and successive-refinement bounds, overstated hashes without custody, and left Tier 3 claiming blanket citation verification. Internal adversarial audit <strong>R06</strong> caught all five defects (<code>R06-F11</code>–<code>R06-F15</code>) and triggered a full synchronized update:</p>
+<ul>
+<li><strong>Version &amp; Date:</strong> <code>Version 0.9.1 · 2026-12-10</code> (superseding <code>v0.9</code>)</li>
+<li><strong>Correction Owner:</strong> Colin Kupitz</li>
+<li><strong>Exact Resynchronization Trigger:</strong> Any substantive narrowing of claim scope, formal bound, warning, heading, or citation entailment in Tier 3 triggers mandatory upward propagation to Tier 2 and Tier 1 within 48 hours.</li>
+<li><strong>Stale-Sync Banner Rule:</strong> Any tier lagging a deeper tier&rsquo;s semantic version must display a dated stale-sync warning banner at the top until all three tiers return to version parity.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Audit ID</th>
+<th>Before (<code>v0.9</code>)</th>
+<th>After (<code>v0.9.1</code>)</th>
+<th>Propagated Across</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R06-F11</strong> (Invariant breach)</td>
+<td>T1 heading equated bad summaries literally to aliasing; T1/T2 claimed physical compulsion and an optimal fix; T2 carried unsourced reader percentages, an unsourced team-size prerequisite, and an unlabeled coffee-mortality headline; T3 presupposed tested gains.</td>
+<td>T1 heading changed to <em>&ldquo;When a Caveat Disappears, Certainty Can Look Real&rdquo;</em>; all 3 tiers lead with provisional status (untested vs. good summary + linked paper; single precise account sometimes safer); unsourced numbers removed; coffee headline marked fictional; audit targets split from completed checks and peer review.</td>
+<td>T3, T2, T1</td>
+</tr>
+<tr>
+<td><strong>R06-F12</strong> (Engineering bounds)</td>
+<td>Claimed compression below entropy universally incurs distortion; described prose via an absent stationary symbol distribution; blurred Nyquist (1928) and Shannon (1949) without endpoint caveat; equated prose pointers to mathematical filters.</td>
+<td>Stated memoryless <em>R</em>(<em>D</em>) infimum (bits/symbol, asymptotic block coding, expected per-letter distortion, base-2 logs); replaced entropy claim with <em>&ldquo;Below R(D), target distortion D is unattainable under the specified model&rdquo;</em> + 2-fair-bit counterexample; stated we specify no source distribution or agreed semantic loss; separated Nyquist (1928) from Shannon (1949) strictly above 2<em>W</em> (noting sin(2π<em>Wt</em>) at <em>n</em>/(2<em>W</em>) gives all zeros); noted excess frequencies <em>can</em> alias and prose pointers only alert readers to omissions.</td>
+<td>T3, T2, T1</td>
+</tr>
+<tr>
+<td><strong>R06-F13</strong> (Progressive delivery vs. optimality)</td>
+<td>Lumped progressive JPEG, pyramids, mipmaps, adaptive bitrate, and Shneiderman&rsquo;s heuristic into one law; misstated Equitz &amp; Cover as requiring temporal source Markov structure and mismatched <em>R</em><sub>2</sub>; T3 called bias a formal Markov violation and labeled Track 2 topics mathematically non-refinable.</td>
+<td>Stated Equitz &amp; Cover (1991) accurately (optimal test channels admitting joint coupling <em>X</em> → <em>X̂</em><sub>2</sub> → <em>X̂</em><sub>1</sub>; no temporal Markov source; no semantic agreement; failure of one coupling inconclusive; progressive delivery remains possible with rate penalty; unlearning is a separate hypothesis); unified total <em>R</em><sub>2</sub> and increment <em>R</em><sub>2</sub> − <em>R</em><sub>1</sub>; separated Burt &amp; Adelson, Mallat, Wallace (spectral selection vs. successive approximation), mipmaps, and Shneiderman&rsquo;s design heuristic; relabeled bias as <em>possible carryover effect</em> and Track 2 by independently rated risk of misleading simplification.</td>
+<td>T3, T2, T1</td>
+</tr>
+<tr>
+<td><strong>R06-F14</strong> (Custodial archiving)</td>
+<td>Claimed hashes and DOIs alone beat static PDFs; merged layout, paywall, quality, and versioning; combined distinct peer-review statuses into one badge; omitted version headers and worked errata on T1/T2.</td>
+<td>Operationalized custodial archiving (archive deposit + second copy + digest/retrieval checks + stable page/paragraph anchors + frozen blinded review diffs + separate <code>submitted</code>, <code>peer reviewed</code>, and <code>accepted</code> states bound to version and tier + separately labeled latest view + paginated downloadable edition); cited F1000Research and Crossmark; allowed ordered tutorials with persistent IDs; added live v0.9.1 headers and worked errata across all tiers.</td>
+<td>T3, T2, T1</td>
+</tr>
+<tr>
+<td><strong>R06-F15</strong> (Source ledger &amp; check honesty)</td>
+<td>Missing Shannon (1948) Part II DOI; wrong Shannon (1959) convention venue; attributed later additive three-load budgets to Sweller (1988); overstated Kahan, Shneiderman, Miller, Clark &amp; Brennan, Whiting &amp; Davenport; started Simon quote mid-sentence; claimed blanket verification.</td>
+<td>Added Shannon (1948) Part II DOI; corrected Shannon (1959) to <em>IRE International Convention Record</em>, Vol. 7, Part 4, 142–163; split Sweller (1988) from Sweller et al. (2019) (20/20 parity); scoped all 19 original sources accurately; restored Simon&rsquo;s <em>&ldquo;Similarly,&rdquo;</em> (pp. 40–41); separated completed metadata/DOI checks from ongoing full-text verification.</td>
+<td>Bib, T3, T2, T1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="chapter-7-honest-limits-where-the-engineering-breaks">Chapter 7 · Honest Limits &amp; Where the Engineering Breaks</h2>
+<p>Every framework that sounds effortless on paper is hiding its bill in the fine print. Hold the Three-Tier Living Protocol under the same skeptical spotlight and name five places where the idea bends, strains, or needs a simpler alternative.</p>
+<h3 id="71-non-refinability-and-possible-carryover-effects">7.1 Non-Refinability and Possible Carryover Effects</h3>
+<p>In coding theory, <strong>Equitz and Cover (1991)</strong> proved—and <strong>Rimoldi (1994)</strong> mapped across the full achievable rate region—that <strong>simultaneous single-stage rate optimality is not universal.</strong><sup id="fnref4:equitz-cover-1991"><a class="footnote-ref" href="#fn:equitz-cover-1991">13</a></sup><sup id="fnref3:rimoldi-1994"><a class="footnote-ref" href="#fn:rimoldi-1994">14</a></sup> Reaching <em>R</em>(<em>D</em><sub>1</sub>) and <em>R</em>(<em>D</em><sub>2</sub>) with zero extra rate requires the two individually optimal test channels to admit a joint coupling <em>X</em> → <em>X̂</em><sub>2</sub> → <em>X̂</em><sub>1</sub> (conditional independence of <em>X</em> and <em>X̂</em><sub>1</sub> given <em>X̂</em><sub>2</sub>).<sup id="fnref5:equitz-cover-1991"><a class="footnote-ref" href="#fn:equitz-cover-1991">13</a></sup> That theorem imposes no temporal Markov structure on the source and no semantic agreement between reconstructions, failure of one chosen coupling is inconclusive, and even when no optimal coupling exists, progressive delivery remains possible with a rate penalty.<sup id="fnref6:equitz-cover-1991"><a class="footnote-ref" href="#fn:equitz-cover-1991">13</a></sup><sup id="fnref4:rimoldi-1994"><a class="footnote-ref" href="#fn:rimoldi-1994">14</a></sup></p>
+<p>Separate from that mathematical result lies an important <strong>cognitive hypothesis</strong>: <strong>possible carryover effects</strong> and psychological unlearning. Teachers recognize the pattern intuitively—an oversimplified &ldquo;solar system&rdquo; atom with orbiting marble electrons helps introduce basic valence, yet later quantum mechanics requires setting aside orbiting marbles completely. Similarly, introductory heuristics in economics or statistics can collide with nuanced exceptions later. Whether an introductory Tier 1 scaffold helps orientation or induces persistent carryover errors is an empirical question, not a coding theorem—and wherever independent judgment flags a high risk of misleading simplification, honest writing should post an upfront warning or skip tiered shortcuts altogether in favor of <strong>one precise account</strong>.</p>
+<h3 id="72-motivated-reasoning-tier-1-cherry-picking">7.2 Motivated Reasoning &amp; Tier 1 Cherry-Picking</h3>
+<p>Even a well-crafted three-tier essay cannot dissolve partisan distortion. In <strong>&ldquo;Ideology, Motivated Reasoning, and Cognitive Reflection&rdquo; (2013), Dan Kahan</strong> ran an experiment measuring participants&rsquo; judgments of a cognitive-reflection test&rsquo;s validity under differing climate-change-related cues—and found that higher scorers on the Cognitive Reflection Test showed <em>stronger</em> ideologically motivated evaluation in that design.<sup id="fnref:kahan-2013"><a class="footnote-ref" href="#fn:kahan-2013">18</a></sup></p>
+<p>Keep Kahan&rsquo;s actual scope accurate: that study tested judgments of test validity under climate-related cues; it did <strong>not</strong> measure multi-tier click behavior, report a broad multi-issue battery result, or establish a causal effect of increasing reflection.<sup id="fnref2:kahan-2013"><a class="footnote-ref" href="#fn:kahan-2013">18</a></sup> Even within that narrower scope, the cautionary point stands: bad-faith actors can still screenshot a single Tier 1 sentence out of context and ignore every caveat underneath. <strong>Clear tiered editing aims to reduce unnecessary friction and surface omitted caveats—though whether three tiers outperform a good summary paired with a linked paper remains untested, and formatting alone certainly cannot cure bad faith.</strong> What linked verification <em>can</em> do is give honest observers a fast way to check selective quoting against the full record.</p>
+<h3 id="73-medium-trade-offs-in-grounding">7.3 Medium Trade-Offs in Grounding</h3>
+<p>Even between two good-faith minds, communication carries medium-specific trade-offs. In <strong>&ldquo;Grounding in Communication&rdquo; (1991), Herbert Clark and Susan Brennan</strong> showed that mutual understanding is collaborative <strong>grounding</strong>—participants coordinating shared meaning (<em>&ldquo;Do you mean channel capacity or working memory?&rdquo; &ldquo;Good catch—let me split those&rdquo;</em>).<sup id="fnref:clark-brennan-1991"><a class="footnote-ref" href="#fn:clark-brennan-1991">19</a></sup></p>
+<p>Crucially, <strong>grounding costs shift across media rather than imposing a universal penalty on writing.</strong><sup id="fnref2:clark-brennan-1991"><a class="footnote-ref" href="#fn:clark-brennan-1991">19</a></sup> Leaving face-to-face conversation for asynchronous prose sacrifices real-time cotemporality and visual cues (an essay cannot watch your eyebrows furrow at paragraph six and adjust immediately), while <strong>gaining written reviewability and careful revisability</strong>—readers can reread dense passages at their own pace, check footnotes, and audit revisions directly. Public critique loops, versioned errata, and external peer review narrow the asynchronous gap over time without pretending text works identically to a live whiteboard.</p>
+<h3 id="74-the-plain-language-translation-tightrope">7.4 The Plain-Language Translation Tightrope</h3>
+<p>Translating technical evidence into honest plain prose is genuinely hard editorial work. In Chapter 13 of the <em>Cochrane Handbook for Systematic Reviews of Diagnostic Test Accuracy</em> (2023, pp. 377–397), <strong>Penny Whiting and Clare Davenport</strong> provide detailed guidance on writing Plain Language Summaries for diagnostic test accuracy reviews.<sup id="fnref:whiting-davenport-2023"><a class="footnote-ref" href="#fn:whiting-davenport-2023">20</a></sup> Strip diagnostic nuances—sensitivity, specificity, pretest prevalence, confidence intervals, risk of bias—too aggressively, and readers can overestimate a screening test&rsquo;s certainty; leave every statistical caveat in technical shorthand, and non-specialists struggle to extract practical meaning.<sup id="fnref2:whiting-davenport-2023"><a class="footnote-ref" href="#fn:whiting-davenport-2023">20</a></sup></p>
+<p>Note the scope carefully: Whiting and Davenport&rsquo;s chapter is practical guidance for diagnostic test accuracy summaries—separate empirical evidence is needed to evaluate reader comprehension gains or institutional publicity drift. The editorial lesson for our protocol is straightforward: <strong>cross-tier translation is skilled craft, not mechanical shortening.</strong> Asking an author—or an AI tool—to <em>&ldquo;shrink 8,000 words into 900&rdquo;</em> creates a serious risk of dropping load-bearing caveats unless checked carefully against the deeper tier.</p>
+<h3 id="75-synchronization-and-maintenance-debt">7.5 Synchronization and Maintenance Debt</h3>
+<p>Finally, own the operational bill plainly: <strong>living three-tier documents carry ongoing maintenance debt.</strong> A frozen essay costs zero upkeep once published; a synchronized triplet is a coupled system. Whenever evidence shifts or an audit narrows Tier 3, the correction owner owes a three-way update across prose, warnings, headings, citations, archival exports, and errata within the 48-hour resynchronization trigger.</p>
+<p>Let upkeep slide and a living collection decays into <strong>cross-tier drift</strong>, with Tier 1 still broadcasting retired claims Tier 3 already narrowed. The practical defenses are proportional scope (use a single precise account or a summary-plus-paper pair whenever three tiers aren&rsquo;t justified), automated citation and link checks, custodial retrieval/digest audits, and a blunt <strong>dated stale-sync warning banner</strong> stamped on any tier temporarily lagging behind a deeper revision.</p>
+<hr />
+<h3 id="the-sane-information-transmission-pocket-card-v091">The Sane Information Transmission Pocket Card (v0.9.1)</h3>
+<ul>
+<li><strong>Start Honest About Status:</strong> We borrow the preview-linked-to-detail motif; we haven&rsquo;t yet proven empirically that three tiers beat a well-crafted summary plus linked paper, and sometimes a single precise account is safer.</li>
+<li><strong>Attention &amp; Memory Reality (Without Physics Envy):</strong> Attention is scarce (Simon 1971, pp. 40–41), constrained channels have finite capacities under explicit constraints without determining human attention in bits per minute (Shannon 1948), recoding packs more into immediate memory (Miller 1956), constrained focus-of-attention tasks yield ~3–5 chunks (Cowan 2001), and means–ends search vs. evolved intrinsic/extraneous/germane-reallocation models motivate clear prose as a testable hypothesis (Sweller 1988; Sweller et al. 2019).</li>
+<li><strong>Bounded Engineering Lenses:</strong> Below <em>R</em>(<em>D</em>), target distortion <em>D</em> is unattainable under a specified memoryless source and distortion model (though scoring only bit 1 of 2 fair bits achieves zero scored error at 1 bit despite <em>H</em>(<em>X</em>) = 2; Shannon 1959; Cover &amp; Thomas 2006). Separate Nyquist (1928) telegraph bandwidth from Shannon (1949) ideal sampling strictly above 2<em>W</em> (noting sin(2π<em>Wt</em>) at <em>n</em>/(2<em>W</em>) gives all zeros); excess frequencies <em>can</em> alias, and prose pointers only alert readers to omissions.</li>
+<li><strong>Keep Preview-Plus-Detail Patterns Distinct:</strong> Laplacian pyramids (Burt &amp; Adelson 1983), orthogonal wavelets (Mallat 1989), Equitz–Cover optimal joint coupling <em>X</em> → <em>X̂</em><sub>2</sub> → <em>X̂</em><sub>1</sub> and Rimoldi&rsquo;s rate region with total <em>R</em><sub>2</sub> and increment <em>R</em><sub>2</sub> − <em>R</em><sub>1</sub> (1991, 1994), progressive JPEG&rsquo;s spectral selection and successive approximation (Wallace 1992), hypertext (Nelson 1965), and Shneiderman&rsquo;s design heuristic (1996) are distinct tools—not one law.</li>
+<li><strong>Custody-Backed Living Publishing:</strong> Separate layout, paywall, evidence quality, and revision policy; credit F1000Research and Crossmark; allow ordered tutorials with persistent IDs; back archival snapshots with maintained deposit, second copy, digest/retrieval checks, stable anchors, frozen blinded review diffs, separate <code>submitted</code> / <code>peer reviewed</code> / <code>accepted</code> states bound to version and tier, a separately labeled latest view, a stable paginated downloadable edition, and dated errata including warning and heading changes.</li>
+<li><strong>Label Limits Plainly:</strong> Distinguish mathematical rate penalties from possible cognitive carryover effects; respect Kahan&rsquo;s (2013) cautionary scope on motivated evaluation, Clark &amp; Brennan&rsquo;s (1991) shifting grounding trade-offs (including written reviewability and revisability), Whiting &amp; Davenport&rsquo;s (2023) diagnostic plain-language guidance, and real maintenance debt.</li>
+</ul>
+<hr />
+<h3 id="choose-your-zoom-level">Choose Your Zoom Level</h3>
+<ul>
+<li><strong>Want the 8-minute base overview</strong> (to orient quickly or share with a busy friend)? → <strong><a href="sane-information-transmission.html">Read Tier 1: Sane Information Transmission (Quick Take)</a></strong></li>
+<li><strong>Want the formal adversarial audit</strong> (strict Register 1 specification, exact mathematical bounds and counterexamples, closest-work audit across 20 primary references with completed metadata/DOI checks separated from ongoing full-text verification and external peer review, live worked erratum, steelmanned objections, and three falsifiable empirical test tracks)? → <strong><a href="e20-sane-information-transmission.html">Verify in Tier 3: Enlightenment 2.0 Paper</a></strong></li>
+</ul>
+<hr />
+<h3 id="references-primary-sources">References &amp; Primary Sources</h3>
+<p><em>Audit note (v0.9.1 · 2026-12-10): Bibliographic metadata (authors, years, venues, and supplied DOIs) across the 20 works below was checked against publisher, institutional, and bibliographic records and known R06 claim-entailment defects were repaired; exhaustive full-text verification of every referenced passage and external peer review remain ongoing stages.</em></p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:shannon-1948">
+<p>Claude E. Shannon, <em>&ldquo;A Mathematical Theory of Communication,&rdquo;</em> <em>Bell System Technical Journal</em> 27(3) (July 1948): 379–423, https://doi.org/10.1002/j.1538-7305.1948.tb01338.x; 27(4) (October 1948): 623–656, https://doi.org/10.1002/j.1538-7305.1948.tb00917.x.&#160;<a class="footnote-backref" href="#fnref:shannon-1948" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:shannon-1948" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:shannon-1948" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:simon-1971">
+<p>Herbert A. Simon, <em>&ldquo;Designing Organizations for an Information-Rich World,&rdquo;</em> in M. Greenberger (Ed.), <em>Computers, Communications, and the Public Interest</em> (Johns Hopkins Press, 1971), pp. 37–72 (quotation on pp. 40–41).&#160;<a class="footnote-backref" href="#fnref:simon-1971" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:miller-1956">
+<p>George A. Miller, <em>&ldquo;The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information,&rdquo;</em> <em>Psychological Review</em> 63(2) (1956): 81–97, https://doi.org/10.1037/h0043158.&#160;<a class="footnote-backref" href="#fnref:miller-1956" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cowan-2001">
+<p>Nelson Cowan, <em>&ldquo;The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity,&rdquo;</em> <em>Behavioral and Brain Sciences</em> 24(1) (2001): 87–114, https://doi.org/10.1017/S0140525X01003922.&#160;<a class="footnote-backref" href="#fnref:cowan-2001" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:cowan-2001" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sweller-1988">
+<p>John Sweller, <em>&ldquo;Cognitive Load During Problem Solving: Effects on Learning,&rdquo;</em> <em>Cognitive Science</em> 12(2) (1988): 257–285, https://doi.org/10.1207/s15516709cog1202_4.&#160;<a class="footnote-backref" href="#fnref:sweller-1988" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sweller-2019">
+<p>John Sweller, Jeroen J. G. van Merriënboer, &amp; Fred Paas, <em>&ldquo;Cognitive Architecture and Instructional Design: 20 Years Later,&rdquo;</em> <em>Educational Psychology Review</em> 31(2) (2019): 261–292, https://doi.org/10.1007/s10648-019-09465-5.&#160;<a class="footnote-backref" href="#fnref:sweller-2019" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shannon-1959">
+<p>Claude E. Shannon, <em>&ldquo;Coding Theorems for a Discrete Source with a Fidelity Criterion,&rdquo;</em> <em>IRE International Convention Record</em>, Vol. 7, Part 4 (1959): 142–163.&#160;<a class="footnote-backref" href="#fnref:shannon-1959" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:shannon-1959" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:cover-thomas-2006">
+<p>Thomas M. Cover &amp; Joy A. Thomas, <em>Elements of Information Theory</em>, 2nd ed. (John Wiley &amp; Sons, 2006), https://doi.org/10.1002/047174882X.&#160;<a class="footnote-backref" href="#fnref:cover-thomas-2006" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:cover-thomas-2006" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:cover-thomas-2006" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nyquist-1928">
+<p>Harry Nyquist, <em>&ldquo;Certain Topics in Telegraph Transmission Theory,&rdquo;</em> <em>Transactions of the American Institute of Electrical Engineers</em> 47(2) (1928): 617–644, https://doi.org/10.1109/T-AIEE.1928.5055024.&#160;<a class="footnote-backref" href="#fnref:nyquist-1928" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shannon-1949">
+<p>Claude E. Shannon, <em>&ldquo;Communication in the Presence of Noise,&rdquo;</em> <em>Proceedings of the IRE</em> 37(1) (1949): 10–21, https://doi.org/10.1109/JRPROC.1949.232969.&#160;<a class="footnote-backref" href="#fnref:shannon-1949" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:burt-adelson-1983">
+<p>Peter J. Burt &amp; Edward H. Adelson, <em>&ldquo;The Laplacian Pyramid as a Compact Image Code,&rdquo;</em> <em>IEEE Transactions on Communications</em> 31(4) (1983): 532–540, https://doi.org/10.1109/TCOM.1983.1095851.&#160;<a class="footnote-backref" href="#fnref:burt-adelson-1983" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:mallat-1989">
+<p>Stéphane G. Mallat, <em>&ldquo;A Theory for Multiresolution Signal Decomposition: The Wavelet Representation,&rdquo;</em> <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 11(7) (1989): 674–693, https://doi.org/10.1109/34.192463.&#160;<a class="footnote-backref" href="#fnref:mallat-1989" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:equitz-cover-1991">
+<p>William H. R. Equitz &amp; Thomas M. Cover, <em>&ldquo;Successive Refinement of Information,&rdquo;</em> <em>IEEE Transactions on Information Theory</em> 37(2) (1991): 269–275, https://doi.org/10.1109/18.75242.&#160;<a class="footnote-backref" href="#fnref:equitz-cover-1991" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:equitz-cover-1991" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:equitz-cover-1991" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:equitz-cover-1991" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:equitz-cover-1991" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:equitz-cover-1991" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rimoldi-1994">
+<p>Bixio Rimoldi, <em>&ldquo;Successive Refinement of Information: Characterization of the Achievable Rates,&rdquo;</em> <em>IEEE Transactions on Information Theory</em> 40(1) (1994): 253–259, https://doi.org/10.1109/18.272493.&#160;<a class="footnote-backref" href="#fnref:rimoldi-1994" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:rimoldi-1994" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:rimoldi-1994" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:rimoldi-1994" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:wallace-1992">
+<p>Gregory K. Wallace, <em>&ldquo;The JPEG Still Picture Compression Standard,&rdquo;</em> <em>IEEE Transactions on Consumer Electronics</em> 38(1) (1992): xviii–xxxiv, https://doi.org/10.1109/30.125072.&#160;<a class="footnote-backref" href="#fnref:wallace-1992" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:wallace-1992" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:nelson-1965">
+<p>Theodor H. Nelson, <em>&ldquo;A File Structure for the Complex, the Changing and the Indeterminate&rdquo;</em> [Conference session header: <em>&ldquo;Complex Information Processing&rdquo;</em>], <em>Proceedings of the 1965 20th National Conference (ACM &lsquo;65)</em> (ACM, 1965), pp. 84–100, https://doi.org/10.1145/800197.806036.&#160;<a class="footnote-backref" href="#fnref:nelson-1965" title="Jump back to footnote 16 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:nelson-1965" title="Jump back to footnote 16 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:nelson-1965" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shneiderman-1996">
+<p>Ben Shneiderman, <em>&ldquo;The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations,&rdquo;</em> <em>Proceedings 1996 IEEE Symposium on Visual Languages</em> (1996): 336–343, https://doi.org/10.1109/VL.1996.545307.&#160;<a class="footnote-backref" href="#fnref:shneiderman-1996" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kahan-2013">
+<p>Dan M. Kahan, <em>&ldquo;Ideology, Motivated Reasoning, and Cognitive Reflection,&rdquo;</em> <em>Judgment and Decision Making</em> 8(4) (2013): 407–424, https://doi.org/10.1017/S1930297500005271.&#160;<a class="footnote-backref" href="#fnref:kahan-2013" title="Jump back to footnote 18 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:kahan-2013" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:clark-brennan-1991">
+<p>Herbert H. Clark &amp; Susan E. Brennan, <em>&ldquo;Grounding in Communication,&rdquo;</em> in L. B. Resnick, J. M. Levine, &amp; S. D. Teasley (Eds.), <em>Perspectives on Socially Shared Cognition</em> (American Psychological Association, 1991), pp. 127–149, https://doi.org/10.1037/10096-006.&#160;<a class="footnote-backref" href="#fnref:clark-brennan-1991" title="Jump back to footnote 19 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:clark-brennan-1991" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:whiting-davenport-2023">
+<p>Penny Whiting &amp; Clare Davenport, <em>&ldquo;Writing a Plain Language Summary,&rdquo;</em> in <em>Cochrane Handbook for Systematic Reviews of Diagnostic Test Accuracy</em> (John Wiley &amp; Sons, 2023), pp. 377–397, https://doi.org/10.1002/9781119756194.ch13.&#160;<a class="footnote-backref" href="#fnref:whiting-davenport-2023" title="Jump back to footnote 20 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:whiting-davenport-2023" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
+  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+</aside>
+    <div class="post-pager">
+      <a href="sane-information-transmission.html">&larr; Back to Sane Information Transmission</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Living Index &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

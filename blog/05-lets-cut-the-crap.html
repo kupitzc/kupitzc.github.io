@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 5: Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society</title>
+<title>Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society</title>
 <meta name="description" content="Extractionism, uBlock Origin, billionaires vs. homelessness, 8 UBI studies, and the Socialist Floor / Capitalist Ceiling.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Part 5: Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society">
+<meta property="og:title" content="Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society">
 <meta property="og:description" content="Extractionism, uBlock Origin, billionaires vs. homelessness, 8 UBI studies, and the Socialist Floor / Capitalist Ceiling.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/05-lets-cut-the-crap.html">
@@ -15,10 +15,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Part 5: Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society">
+<meta property="og:image:alt" content="Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part 5: Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society">
+<meta name="twitter:title" content="Let&#x27;s Cut the Crap: Death to the Enshittification of Society — Honestly Auditing Modern Society">
 <meta name="twitter:description" content="Extractionism, uBlock Origin, billionaires vs. homelessness, 8 UBI studies, and the Socialist Floor / Capitalist Ceiling.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/05-lets-cut-the-crap.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/05-lets-cut-the-crap.html">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -616,7 +757,7 @@
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
-<li><a href="#part-5-lets-cut-the-crap-death-to-the-enshittification-of-society">Part 5 · Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</a><ul>
+<li><a href="#lets-cut-the-crap-death-to-the-enshittification-of-society">Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</a><ul>
 <li><a href="#extractionism-ublock-origin-billionaires-vs-homelessness-8-ubi-studies-and-the-socialist-floor-under-a-capitalist-ceiling">Extractionism, uBlock Origin, Billionaires vs. Homelessness, 8 UBI Studies, and the Socialist Floor Under a Capitalist Ceiling</a></li>
 <li><a href="#1-capitalism-vs-extractionism-dont-confuse-the-lemon-stand-with-the-tollbooth">1. Capitalism vs. Extractionism (Don&rsquo;t Confuse the Lemon Stand With the Tollbooth)</a></li>
 <li><a href="#2-number-go-up-is-a-societal-suicide-pact">2. Number Go Up Is a Societal Suicide Pact</a></li>
@@ -625,7 +766,7 @@
 <li><a href="#5-audit-all-eight-ubi-studiesthen-patch-the-damn-hole-in-the-roof">5. Audit All Eight UBI Studies—Then Patch the Damn Hole in the Roof</a></li>
 <li><a href="#6-the-socialist-floor-the-capitalist-ceiling-and-four-real-tracks">6. The Socialist Floor, the Capitalist Ceiling, and Four Real Tracks</a><ul>
 <li><a href="#the-anti-enshittification-audit-card-six-questions-for-any-company-or-pitch">The Anti-Enshittification Audit Card (Six Questions for Any Company or Pitch)</a></li>
-<li><a href="#references-notes-part-5">References &amp; Notes (Part 5)</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -642,28 +783,30 @@
       </ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="active">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="active">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="long-heading">The Long Takes</h3>
+      <h3 class="long-heading">Tier 2 · Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -672,11 +815,12 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -685,22 +829,23 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
   <main>
-    <h1 id="part-5-lets-cut-the-crap-death-to-the-enshittification-of-society">Part 5 · Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</h1>
+    <h1 id="lets-cut-the-crap-death-to-the-enshittification-of-society">Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</h1>
 <h2 id="extractionism-ublock-origin-billionaires-vs-homelessness-8-ubi-studies-and-the-socialist-floor-under-a-capitalist-ceiling">Extractionism, uBlock Origin, Billionaires vs. Homelessness, 8 UBI Studies, and the Socialist Floor Under a Capitalist Ceiling</h2>
-<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 5 of 14</em></p>
+<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-lets-cut-the-crap.html">Expand to Tier 2: Full Short Book</a> · <a href="e20-money-second-seat.html">Verify in Tier 3: Money as Coordination Instrument</a></em></p>
 <hr />
-<aside class="long-take-callout" aria-label="Long-form companion edition">
-  <div class="lt-kicker">Optional Long Take Available</div>
-  <p>This installment gives you the punchy ~19-minute version keeping all 22 verified primary sources. If you want the full three-part, ten-chapter deep dive—unpacking every UBI trial, cost-compression pillar, billionaire counter-argument, and post-scarcity roadmap at full length—read the Long Take here.</p>
-  <p><a class="lt-link" href="long-lets-cut-the-crap.html">Read the full book: Let&#x27;s Cut the Crap (~13,300 words · 10 chapters) &rarr;</a></p>
+<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
+  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
+  <p>This Quick Take gives you the punchy ~19-minute version keeping all 22 verified primary sources. If you want the full ten-chapter deep dive—unpacking every UBI trial, cost-compression pillar, billionaire counter-argument, and post-scarcity roadmap at full length—read the Long Take here.</p>
+  <p><a class="lt-link" href="long-lets-cut-the-crap.html">Tier 2 · Full Book: Let&#x27;s Cut the Crap (~13,300 words · 10 chapters) &rarr;</a></p>
+  <p><a class="lt-link" href="e20-money-second-seat.html">Tier 3 · Money as Coordination Instrument &amp; Executive Pay Ceilings (Enlightenment 2.0) &rarr;</a></p>
 </aside>
 
-<p>Welcome to <strong>Act II</strong>. In Act I, we laid down the operating system (Part 1), remembered why being alive actually rules (Part 2), gave ordinary exhausted people permission to wash their own dishes first (Part 3), and bolted on the shopping-cart paladin rule comparing twenty minutes and a dollar of gas against ten-figure hoarding (Part 4).</p>
+<p>Across the foundational essays of this collection, we laid down the operating system (<a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>), remembered why being alive actually rules (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>), gave ordinary exhausted people permission to wash their own dishes first (<a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>), and bolted on the shopping-cart paladin rule comparing twenty minutes and a dollar of gas against ten-figure hoarding (<a href="04-moral-imperative.html"><em>Moral Imperative</em></a>).</p>
 <p>Now we stop politely clearing our throats while somebody quietly strips the copper wiring out of the walls.</p>
 <p>Here is the unvarnished truth that polite economic language spends billions of dollars trying to obscure: <strong>a vast, dominant share of modern capitalism is no longer in the business of making life better. It is in the business of extraction.</strong></p>
 <p>Not every corner bakery, mechanic, nurse, or indie coder trying to solve a real problem for a neighbor. We are going to keep that line razor-sharp—because throwing away decentralized markets for lemons and orange cake along with private-equity nursing homes is how you trade one disaster for another. The enemy isn&rsquo;t trade, craft, or paying somebody extra because they worked harder, took a real risk, or built a quieter refrigerator.</p>
@@ -726,7 +871,7 @@
 <p>You don&rsquo;t even need the executives running these machines to be comic-book psychopaths. They sit inside a financial win condition where failing to extract every legally extractable dollar gets you replaced by someone who will.</p>
 <hr />
 <h2 id="2-number-go-up-is-a-societal-suicide-pact">2. Number Go Up Is a Societal Suicide Pact</h2>
-<p>In Part 1, we met <strong>Goodhart&rsquo;s Law</strong> (<em>when a measure becomes a target, it ceases to be a good measure</em>)—the exact bug behind Wells Fargo employees opening millions of unauthorized fake accounts to hit branch sales quotas (CFPB Consent Order, 2016).<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">7</a></sup></p>
+<p>In <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>, we met <strong>Goodhart&rsquo;s Law</strong> (<em>when a measure becomes a target, it ceases to be a good measure</em>)—the exact bug behind Wells Fargo employees opening millions of unauthorized fake accounts to hit branch sales quotas (CFPB Consent Order, 2016).<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">7</a></sup></p>
 <p>At the level of an entire civilization, wiring our institutions straight into uncalibrated scalar metrics—<strong>GDP, quarterly earnings per share, stock-market cap, daily engagement</strong>—doesn&rsquo;t merely nudge us off course. It actively <em>rewards</em> destroying the things that make life worth living.</p>
 <p>In 2009, Nobel laureates <strong>Joseph Stiglitz</strong> and <strong>Amartya Sen</strong>, alongside <strong>Jean-Paul Fitoussi</strong>, published <em>Mismeasuring Our Lives: Why GDP Doesn&rsquo;t Add Up</em>.<sup id="fnref:ssf"><a class="footnote-ref" href="#fn:ssf">8</a></sup> Their diagnosis was blunt: <strong>GDP is not a measure of human well-being; it is a cash-register tally of monetized throughput.</strong>
 * A refinery poisons a river and society spends $400 million on cleanup crews, oncology wards, and lawyers? <strong>GDP goes up.</strong>
@@ -762,7 +907,7 @@
 <p>And the three standard defenses crumble on contact:
 1. <strong><em>&ldquo;They created it solo!&rdquo;</em></strong> No billionaire ever built a fortune without taxpayer-funded internet, GPS, public university science, roads, courts, educated workers, and bailouts—plus Baumol monopoly rents and lock-in.
 2. <strong><em>&ldquo;It&rsquo;s just illiquid paper stock!&rdquo;</em></strong> Billionaires routinely monetize stock tax-free via <strong>buy-borrow-die</strong> credit lines, and equity represents legally enforceable claims diverting real steel, land, and skilled human labor toward backup support yachts instead of housing and clinics.
-3. <strong><em>&ldquo;What about billionaire charity?&rdquo;</em></strong> Remember <strong>Philip Pettit&rsquo;s</strong> locked hotel door from Part 1: living decently at a benevolent patron&rsquo;s whim isn&rsquo;t freedom; it is feudalism with nicer PR, letting unelected individuals override democratic priorities while dodging the taxes that would fund ten hospitals without asking their permission.</p>
+3. <strong><em>&ldquo;What about billionaire charity?&rdquo;</em></strong> Remember <strong>Philip Pettit&rsquo;s</strong> locked hotel door from <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>: living decently at a benevolent patron&rsquo;s whim isn&rsquo;t freedom; it is feudalism with nicer PR, letting unelected individuals override democratic priorities while dodging the taxes that would fund ten hospitals without asking their permission.</p>
 <p>Worse, extreme wealth converts directly into <strong>private jurisdiction</strong>—buying newspapers, platforms, primaries, and think tanks until democracy becomes an oligarchy holding occasional opinion polls. Becoming a billionaire isn&rsquo;t proof of superhuman virtue; it is a red warning light proving our tax, antitrust, and bargaining rules failed simultaneously.</p>
 <p>And how do we measure society <em>instead</em> of GDP? Look at <strong>Tyler VanderWeele, Byron Johnson, and colleagues&rsquo; Global Flourishing Study (2025, <em>Nature Mental Health</em>)</strong>—tracking <strong>&gt;200,000 participants across 22 countries</strong> (~64% of humanity) across <strong>six disaggregated domains</strong>: happiness/life satisfaction, physical/mental health, meaning/purpose, character/virtue, close social relationships, and financial/material stability.<sup id="fnref:gfs-2025"><a class="footnote-ref" href="#fn:gfs-2025">12</a></sup> Paired with <strong>Sen and Nussbaum&rsquo;s Capabilities Approach</strong><sup id="fnref:sen-nussbaum"><a class="footnote-ref" href="#fn:sen-nussbaum">13</a></sup> and Stiglitz–Sen–Fitoussi&rsquo;s bottom-decile focus, the rule is simple: <strong>never collapse the six domains back into one Goodhartable scalar, and pair every metric with binding brake pedals and exit rights.</strong></p>
 <hr />
@@ -818,9 +963,9 @@
 </ol>
 <hr />
 <p>Economics is plumbing, not a religion. When the pipes flood your basement while billing you a monthly &ldquo;hydration subscription&rdquo; to hold a bucket, shut off the valve and lay down better pipe.</p>
-<p>And once we fix the economic plumbing, we still have to redesign everything <em>outside</em> the paycheck—government, courts, bureaucracy, information feeds, cities, and seats for future generations. That is <strong>Part 6: <em>Society 2.0</em></strong>, coming right up.</p>
+<p>And once we fix the economic plumbing, we still have to redesign everything <em>outside</em> the paycheck—government, courts, bureaucracy, information feeds, cities, and seats for future generations. That blueprint lives in <strong><a href="06-society-2-0.html">Society 2.0</a></strong>.</p>
 <hr />
-<h3 id="references-notes-part-5">References &amp; Notes (Part 5)</h3>
+<h3 id="references-notes">References &amp; Notes</h3>
 <div class="footnote">
 <hr />
 <ol>
@@ -896,8 +1041,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="interlude-who-counts.html">&larr; Interlude: Who Counts? (And How Much?)</a>
-      <a href="06-society-2-0.html">Part 6: Society 2.0 &rarr;</a>
+      <a href="interlude-who-counts.html">&larr; Who Counts? (And How Much?)</a>
+      <a href="06-society-2-0.html">Society 2.0 &rarr;</a>
     </div>
   </main>
 </div>

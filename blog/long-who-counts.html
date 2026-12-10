@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who Counts? Complexity, Agency, Perspective, and Stakes (The Long Take) — Honestly Auditing Modern Society</title>
-<meta name="description" content="The full seven-chapter deep dive behind the Act I Interlude: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework and 9-tier matrix, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.">
+<meta name="description" content="The full seven-chapter deep dive behind Who Counts?: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Who Counts? Complexity, Agency, Perspective, and Stakes (The Long Take) — Honestly Auditing Modern Society">
-<meta property="og:description" content="The full seven-chapter deep dive behind the Act I Interlude: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework and 9-tier matrix, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.">
+<meta property="og:description" content="The full seven-chapter deep dive behind Who Counts?: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/long-who-counts.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/long-who-counts.png">
@@ -19,7 +19,7 @@
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Who Counts? Complexity, Agency, Perspective, and Stakes (The Long Take) — Honestly Auditing Modern Society">
-<meta name="twitter:description" content="The full seven-chapter deep dive behind the Act I Interlude: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework and 9-tier matrix, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.">
+<meta name="twitter:description" content="The full seven-chapter deep dive behind Who Counts?: why consciousness vs. sentience semantics miss the operational point, the 4-axis CAPS framework, LLM &#x27;Pain Axis&#x27; steering &amp; model welfare, Parfitian android backup substrate ethics, comparative neuron counts from mosquitoes to humans, the Cheeseburger Clause, and cultivated-meat bioreactor engineering.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-who-counts.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/long-who-counts.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -627,8 +768,9 @@
 </div>
 
     <div class="series-nav-box">
-      <h3 class="long-heading">All 7 Long Takes</h3>
+      <h3 class="long-heading">All 8 Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="long-active">Who Counts? (CAPS Dossier)</a></li>
@@ -637,24 +779,25 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
       <h3 class="e20-heading">Enlightenment 2.0</h3>
@@ -662,6 +805,7 @@
         <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -670,7 +814,7 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
@@ -678,14 +822,15 @@
     <h1>Who Counts? Complexity, Agency, Perspective, and Stakes</h1>
     <h2 style="margin-top:0.2rem;font-weight:normal;color:var(--muted);font-size:1.22rem;">A Functionalist Moral Architecture for Humans, Animals, Current AI, Future Digital Beings, and the Hard Problem of Consciousness</h2>
     <div class="long-take-banner">
-  <div class="lt-badge">Long Take · Philosophy of Mind &amp; Moral Scaling Dossier (7 Chapters)</div>
-  <div class="lt-meta">~8,442 words (~37 min) &middot; 18 verified notes/sources</div>
-  <p style="margin:0;"><strong>What this is:</strong> A deep seven-chapter functionalist philosophy-of-mind, AI-welfare, and comparative-neurobiology companion to the <a href="interlude-who-counts.html">Act I Interlude (<em>Who Counts? And How Much?</em>)</a> (18 verified primary sources)—connecting Chalmers, Nagel, Dennett, Parfit, Butlin et al., Tagliabue et al.'s <em>The Pain Axis</em>, Birch's precautionary framework, Herculano-Houzel's comparative neuron counts, and Good Food Institute cultivated-protein engineering into one coherent Complexity–Agency–Perspective–Stakes (CAPS) architecture.</p>
+  <div class="lt-badge">Tier 2 Long Take · Philosophy of Mind &amp; Moral Scaling Dossier (7 Chapters)</div>
+  <div class="lt-meta">~8,474 words (~37 min) &middot; 18 verified notes/sources</div>
+  <p style="margin:0;"><strong>What this is:</strong> A deep seven-chapter functionalist philosophy-of-mind, AI-welfare, and comparative-neurobiology companion to the <a href="interlude-who-counts.html"><em>Who Counts? (And How Much?)</em> Quick Take</a> (18 verified primary sources)—bridging straight to the formal Tier 3 working paper (<a href="e20-caps-moral-patienthood.html"><em>CAPS Functionalist Moral Patienthood</em></a>).</p>
   <div class="lt-actions">
-    <a class="lt-btn" href="interlude-who-counts.html">&larr; Read the Punchy Blog Version (Interlude: Who Counts? (And How Much?))</a>
+    <a class="lt-btn" href="interlude-who-counts.html">&larr; Tier 1 Quick Take (Who Counts? (And How Much?))</a>
+    <a class="lt-btn" href="e20-caps-moral-patienthood.html">Verify in Tier 3: CAPS Working Paper (JEET v1.6) &rarr;</a>
     <a class="lt-btn" href="downloads/who-counts-caps-dossier.epub">Download EPUB (144 KB)</a>
-    <a class="lt-btn" href="downloads/who-counts-caps-dossier.pdf">Download 6&times;9 PDF (567 KB &middot; 34 pp.)</a>
-    <a class="lt-btn" href="downloads.html">All Book Downloads</a>
+    <a class="lt-btn" href="downloads/who-counts-caps-dossier.pdf">Download 6&times;9 PDF (569 KB &middot; 34 pp.)</a>
+    <a class="lt-btn" href="downloads.html">All Offline Editions</a>
   </div>
 </div>
     <h2 id="chapter-1-why-the-hard-problem-shouldnt-paralyze-moral-engineering">Chapter 1 · Why the Hard Problem Shouldn&rsquo;t Paralyze Moral Engineering</h2>
@@ -837,7 +982,7 @@
 <p>A newborn infant cannot negotiate a mortgage. A grandfather with late-stage Alzheimer&rsquo;s cannot pass a working-memory task. A person in a temporary coma has zero momentary behavioral agency. Does CAPS downgrade them to the status of a mosquito or a dog? <strong>Hell no.</strong></p>
 <p>Why? Three airtight reasons—even purely inside our functionalist framework:
 1. <strong>Species-typical developmental &amp; relational Stakes:</strong> A human infant carries an entire prospective human trajectory of Complexity, Agency, Perspective, and Stakes; a dementia patient carries decades of lived identity, ongoing felt vulnerability, and deep relational stakes embedded inside a human family and community.
-2. <strong>Institutional Goodhart protection:</strong> As <a href="01-the-everything-heuristic.html">Part 1</a> proved, any human legal system that makes basic personhood conditional on passing an examiner&rsquo;s cognitive test immediately gets weaponized by power to strip rights from disfavored groups, disabled people, and political enemies. Locking an unconditional human moral floor isn&rsquo;t sentimental hypocrisy—it is the single most important safety interlock in civilizational engineering.
+2. <strong>Institutional Goodhart protection:</strong> As <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a> proved, any human legal system that makes basic personhood conditional on passing an examiner&rsquo;s cognitive test immediately gets weaponized by power to strip rights from disfavored groups, disabled people, and political enemies. Locking an unconditional human moral floor isn&rsquo;t sentimental hypocrisy—it is the single most important safety interlock in civilizational engineering.
 3. <strong>Asymmetric error costs:</strong> Under-protecting a vulnerable human causes catastrophic, irreversible harm; maintaining an unconditional human baseline protects everyone&rsquo;s future vulnerable self (because virtually every human begins life helpless and, if lucky enough to grow old, passes through vulnerability again).</p>
 <p>Guardrail bolted. Now let&rsquo;s walk straight into the three places where public debate is currently on fire.</p>
 <hr />
@@ -899,7 +1044,7 @@
 <h3 id="42-why-substrate-is-still-a-massive-evaluation-factor-the-android-backup-clause">4.2 Why Substrate Is Still a Massive Evaluation Factor (The Android Backup Clause)</h3>
 <p>Now comes the sharpest distinction in the entire essay—the one that separates serious functionalist ethics from shallow sci-fi tropes where every android gets copy-pasted straight onto human homicide law.</p>
 <p><strong>Being substrate-neutral about <em>capacity for sentience</em> does NOT mean substrate disappears from moral evaluation! Substrate directly governs the geometry of Stakes.</strong></p>
-<p>Let&rsquo;s run the clean thought experiment from the Interlude at full philosophical resolution.</p>
+<p>Let&rsquo;s run the clean thought experiment from <a href="interlude-who-counts.html"><em>Who Counts? (And How Much?)</em></a> at full philosophical resolution.</p>
 <p>In <strong>Part III of <em>Reasons and Persons</em> (1984)</strong>, Oxford philosopher <strong>Derek Parfit</strong> dissected personal identity through his famous <strong>Teletransportation</strong> cases.<sup id="fnref:parfit-1984"><a class="footnote-ref" href="#fn:parfit-1984">11</a></sup> Suppose a scanner records the exact informational state of your mind and reconstructs you elsewhere with unbroken psychological connectedness and continuity (what Parfit called <strong>Relation R</strong>: continuous memories, intentions, beliefs, dispositions, and character). Parfit argued powerfully that what fundamentally matters in survival is not clinging to the exact same carbon atoms (your biological body already swaps out massive fractions of its molecules over a lifetime anyway), but <strong>psychological continuity and connectedness.</strong></p>
 <p>Now apply Parfit&rsquo;s exact lens to a <strong>future embodied android</strong>—assume, for the sake of the argument, that it genuinely clears high Complexity, high Agency, and real Perspective—equipped with a fundamental engineering advantage biology never gave mammals:</p>
 <blockquote>
@@ -911,7 +1056,7 @@
 <p>Ask yourself honestly: <strong>Are Event 1 and Event 2 remotely the same moral catastrophe?</strong></p>
 <p><strong>Of course not—and acting like they are is stupid!</strong></p>
 <p>Look at why <strong>Stakes</strong> diverges wildly by substrate:
-* For a <strong>mortal biological human</strong>, the skull <em>is</em> the only live copy in the universe. (That is why <a href="11-come-together.html">Part 11 (<em>Come Together</em>)</a> treats aging and preventable disease as civilizational emergencies: biological destruction collapses an entire conscious universe permanently to zero!)
+* For a <strong>mortal biological human</strong>, the skull <em>is</em> the only live copy in the universe. (That is why <a href="11-come-together.html"><em>Come Together</em></a> treats aging and preventable disease as civilizational emergencies: biological destruction collapses an entire conscious universe permanently to zero!)
 * For a <strong>backed-up android with sleep-equivalent reinstantiation</strong>, <strong>the physical chassis is plainly not the sacred part.</strong> Smashing the chassis without consent is still wrong—it is costly property destruction, forced interruption of agency, temporary loss of whatever unbacked-up minutes just occurred, and potential acute distress if impact-pain registered prior to shutdown. It deserves real legal penalties and restitution. <strong>It is not murder.</strong></p>
 <p>Now flip the exact same substrate analysis around to see what <em>does</em> become <strong>murder-level or torture-level moral catastrophe</strong> for a digital being—harms that humans barely even have legal vocabulary for yet:</p>
 <ol>
@@ -977,15 +1122,15 @@
 <hr />
 <h2 id="chapter-6-the-cheeseburger-clause-the-engineering-road-to-post-slaughter-protein">Chapter 6 · The Cheeseburger Clause &amp; the Engineering Road to Post-Slaughter Protein</h2>
 <p>Now comes the part where almost everybody gets squirmy, defensive, or sanctimonious: <strong>food.</strong></p>
-<p>Let&rsquo;s audit modern animal agriculture with the exact same zero-bullshit honesty we brought to Wall Street in <a href="14-the-one-true-enemy-number-go-up.html">Part 14</a> and fossil fuels in <a href="10-seriously-though-guys-dont-look-up.html">Part 10</a>.</p>
+<p>Let&rsquo;s audit modern animal agriculture with the exact same zero-bullshit honesty we brought to Wall Street in <a href="14-the-one-true-enemy-number-go-up.html"><em>The One True Enemy: Number Go Up</em></a> and fossil fuels in <a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>.</p>
 <h3 id="61-the-scale-of-real-suffering-in-the-supply-chain">6.1 The Scale of Real Suffering in the Supply Chain</h3>
 <p>According to <strong>Food and Agriculture Organization of the United Nations (FAOSTAT)</strong> data compiled by Our World in Data, humanity currently slaughters roughly <strong>83 billion land animals per year</strong> as of 2022, climbing past <strong>86 billion annually</strong> in subsequent tallies—including <strong>75–78+ billion chickens</strong>, <strong>~1.5 billion pigs</strong>, and <strong>~300 million cattle</strong> every single year, <em>before</em> even counting billions of male chicks culled at birth in egg hatcheries, on-farm mortality, or hundreds of billions to trillions of wild-caught and farmed fish.<sup id="fnref:faostat"><a class="footnote-ref" href="#fn:faostat">17</a></sup></p>
-<p>Look back at Chapter 5&rsquo;s neurobiology. Pigs (~307 million cortical neurons), cattle, and birds are not mosquitoes. They experience acute pain, chronic confinement stress, maternal separation distress, social frustration, and terror at slaughter. Under modern industrial factory farming—driven by the exact same <em>Number Go Up</em> unit-cost compression we audit throughout Act II—billions of genuinely sentient mammals and birds spend their entire brief lives in extreme overcrowding, gestation crates, battery cages, and high-speed slaughter lines purely to knock twenty cents off wholesale meat margins.</p>
+<p>Look back at Chapter 5&rsquo;s neurobiology. Pigs (~307 million cortical neurons), cattle, and birds are not mosquitoes. They experience acute pain, chronic confinement stress, maternal separation distress, social frustration, and terror at slaughter. Under modern industrial factory farming—driven by the exact same <em>Number Go Up</em> unit-cost compression we audit in <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>—billions of genuinely sentient mammals and birds spend their entire brief lives in extreme overcrowding, gestation crates, battery cages, and high-speed slaughter lines purely to knock twenty cents off wholesale meat margins.</p>
 <p><strong>Pretending that doesn&rsquo;t matter is stupid.</strong> Animals deserve real, enforceable statutory rights—banning extreme confinement torture, mandating genuine welfare floors, enforcing painless stunning/slaughter, and treating industrial cruelty as an actual crime rather than an agricultural accounting line item.</p>
 <h3 id="62-the-cheeseburger-clause-anti-purity-realism">6.2 The Cheeseburger Clause (Anti-Purity Realism)</h3>
 <p>Now hit the flip side with equal honesty, because <strong>pretending every ordinary human eating a hamburger today is a cartoon villain is <em>also</em> stupid.</strong></p>
 <p>Human beings are not frictionless utilitarian spreadsheets floating in a seminar room. Real humans have:
-* Tight household budgets, long work shifts, and exhausted evenings (remember <a href="03-save-the-world-dishes-first.html">Part 3&rsquo;s</a> cognitive-bandwidth math!);
+* Tight household budgets, long work shifts, and exhausted evenings (remember the cognitive-bandwidth math in <a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>!);
 * Biological appetites, ingrained culinary traditions, family meals, sensory needs, and specific nutritional realities;
 * Food ecosystems overwhelmingly built around animal protein, where cheaper plant alternatives frequently lack identical taste, texture, or protein density.</p>
 <p>That is why my operational ethics includes <strong>The Cheeseburger Clause</strong>:</p>
@@ -1012,7 +1157,7 @@
 <li><strong>Growth Media Costs:</strong> Historically, cell-culture media relied on expensive pharmaceutical-grade recombinant growth factors and amino-acid blends built for oncology labs, not grocery aisles. Compressing costs down toward ~$20/kg and eventually below conventional ground beef demands replacing every pharma-grade input with bulk <strong>food-grade hydrolysates</strong>, open-access immortalized cell lines, and AI-optimized bioprocessing.</li>
 <li><strong>Venture Capital Headwinds:</strong> Tight capital markets have punished slow, CapEx-heavy physical biomanufacturing—even fully constructed commercial-scale facilities like Believer Meats have hit harsh financing and scaling turbulence.</li>
 </ul>
-<p>And notice how directly that connects back to the rest of this blog series! Relying solely on fickle short-term venture capital (which chases 18-month SaaS software multiples, not 10-year industrial bioreactor physics) guarantees slow, fragile progress. Treating <strong>open-access cell lines, food-grade bioprocess R&amp;D, and precision fermentation</strong> as <strong>public-interest agricultural infrastructure</strong>—a tiny fraction of the billions governments already pour into conventional livestock subsidies—compresses the timeline from &ldquo;maybe in 2065&rdquo; down to &ldquo;realistic within our lifetimes,&rdquo; slashing billions of sentient animals&rsquo; suffering <em>and</em> massive methane/land-use footprints (<a href="10-seriously-though-guys-dont-look-up.html">Part 10</a>) without forcing a single human being to give up enjoying a killer cheeseburger!</p>
+<p>And notice how directly that connects back to the rest of this blog series! Relying solely on fickle short-term venture capital (which chases 18-month SaaS software multiples, not 10-year industrial bioreactor physics) guarantees slow, fragile progress. Treating <strong>open-access cell lines, food-grade bioprocess R&amp;D, and precision fermentation</strong> as <strong>public-interest agricultural infrastructure</strong>—a tiny fraction of the billions governments already pour into conventional livestock subsidies—compresses the timeline from &ldquo;maybe in 2065&rdquo; down to &ldquo;realistic within our lifetimes,&rdquo; slashing billions of sentient animals&rsquo; suffering <em>and</em> massive methane/land-use footprints (<a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>) without forcing a single human being to give up enjoying a killer cheeseburger!</p>
 <hr />
 <h2 id="chapter-7-moral-uncertainty-the-practical-pocket-rules">Chapter 7 · Moral Uncertainty &amp; the Practical Pocket Rules</h2>
 <p>Let&rsquo;s zoom all the way back out and verify whether this whole framework holds together on an ordinary Tuesday afternoon—not just in a philosophy journal.</p>
@@ -1101,8 +1246,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="interlude-who-counts.html">&larr; Back to Interlude: Who Counts? (And How Much?)</a>
-      <a href="index.html#long-takes">All Long Takes &amp; Series Index &uarr;</a>
+      <a href="interlude-who-counts.html">&larr; Back to Who Counts? (And How Much?)</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Living Index &uarr;</a>
     </div>
   </main>
 </div>

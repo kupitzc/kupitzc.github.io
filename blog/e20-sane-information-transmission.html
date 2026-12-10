@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (INFO-TIER): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification — Colin Kupitz</title>
+<meta name="description" content="Full ~9,275-word working paper (20 references): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live v0.9→v0.9.1 worked cross-tier erratum.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (INFO-TIER): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification — Colin Kupitz">
+<meta property="og:description" content="Full ~9,275-word working paper (20 references): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live v0.9→v0.9.1 worked cross-tier erratum.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-sane-information-transmission.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-sane-information-transmission.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (INFO-TIER): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (INFO-TIER): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification — Colin Kupitz">
+<meta name="twitter:description" content="Full ~9,275-word working paper (20 references): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live v0.9→v0.9.1 worked cross-tier erratum.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-sane-information-transmission.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-sane-information-transmission.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.85rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 1.35rem 0;
+    padding: 0.85rem 1.2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
+    nav.sidebar { position: static; max-height: none; }
+    .topic-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html" class="nav-active">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Article navigation">
+    <h3 class="e20-heading">On This Page</h3>
+    <div class="toc">
+<ul>
+<li><a href="#successive-refinement-for-human-knowledge-transmission-a-three-tier-multiresolution-architecture-bridging-public-synthesis-and-adversarial-scientific-verification">Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</a></li>
+<li><a href="#2-formal-inspiration-information-theory-signal-processing-and-cognitive-constraints">2. Formal Inspiration: Information Theory, Signal Processing, and Cognitive Constraints</a><ul>
+<li><a href="#21-finite-receiver-capacity-and-the-ratedistortion-trade-off">2.1 Finite Receiver Capacity and the Rate–Distortion Trade-Off</a></li>
+<li><a href="#22-signaling-bandwidth-ideal-sampling-and-epistemic-aliasing">2.2 Signaling Bandwidth, Ideal Sampling, and Epistemic Aliasing</a></li>
+<li><a href="#23-multiresolution-decompositions-progressive-coding-and-successive-refinement">2.3 Multiresolution Decompositions, Progressive Coding, and Successive Refinement</a></li>
+<li><a href="#24-explicit-analogy-boundary-audit">2.4 Explicit Analogy-Boundary Audit</a></li>
+</ul>
+</li>
+<li><a href="#3-the-three-tier-hierarchical-transmission-architecture">3. The Three-Tier Hierarchical Transmission Architecture</a><ul>
+<li><a href="#31-specification-of-the-three-synchronized-tiers">3.1 Specification of the Three Synchronized Tiers</a></li>
+<li><a href="#32-four-normative-design-invariants">3.2 Four Normative Design Invariants</a></li>
+</ul>
+</li>
+<li><a href="#4-live-self-referential-cash-out-and-operational-failure-matrix">4. Live Self-Referential Cash-Out and Operational Failure Matrix</a><ul>
+<li><a href="#41-live-self-referential-cash-out-worked-cross-tier-erratum-v09-v091">4.1 Live Self-Referential Cash-Out: Worked Cross-Tier Erratum (v0.9 → v0.9.1)</a></li>
+<li><a href="#42-integration-with-material-loss-disclosure-and-responsible-co-cognition">4.2 Integration With Material-Loss Disclosure and Responsible Co-Cognition</a></li>
+<li><a href="#43-operational-failure-matrix">4.3 Operational Failure Matrix</a></li>
+</ul>
+</li>
+<li><a href="#5-objections-and-replies">5. Objections and Replies</a><ul>
+<li><a href="#51-the-physics-envy-and-metaphor-overreach-objection">5.1 The Physics-Envy and Metaphor-Overreach Objection</a></li>
+<li><a href="#52-the-non-refinability-and-carryover-objection">5.2 The Non-Refinability and Carryover Objection</a></li>
+<li><a href="#53-the-motivated-reasoning-and-tier-1-cherry-picking-objection">5.3 The Motivated Reasoning and Tier-1 Cherry-Picking Objection</a></li>
+<li><a href="#54-the-living-document-citation-stability-and-custody-objection">5.4 The Living-Document Citation Stability and Custody Objection</a></li>
+<li><a href="#55-the-already-solved-by-abstracts-press-releases-and-plain-language-summaries-objection">5.5 The "Already Solved by Abstracts, Press Releases, and Plain-Language Summaries" Objection</a></li>
+<li><a href="#56-the-author-maintenance-burden-and-asymmetric-effort-objection">5.6 The Author Maintenance Burden and Asymmetric Effort Objection</a></li>
+</ul>
+</li>
+<li><a href="#6-conclusion-and-bounded-empirical-research-agenda">6. Conclusion and Bounded Empirical Research Agenda</a><ul>
+<li><a href="#track-1-randomized-three-tier-vs-summary-plus-paper-comprehension-and-calibration-trials">Track 1: Randomized Three-Tier vs. Summary-Plus-Paper Comprehension and Calibration Trials</a></li>
+<li><a href="#track-2-misleading-simplification-loss-pointer-and-motivated-decoding-studies">Track 2: Misleading-Simplification, Loss-Pointer, and Motivated-Decoding Studies</a></li>
+<li><a href="#track-3-longitudinal-cross-tier-audit-propagation-custody-and-maintenance-cost-benchmarks">Track 3: Longitudinal Cross-Tier Audit-Propagation, Custody, and Maintenance-Cost Benchmarks</a></li>
+</ul>
+</li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <div class="series-nav-box">
+      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="active">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+      </ul>
+    </div>
+    <div class="series-nav-box">
+      <h3>Honestly Auditing Series</h3>
+      <ul>
+        <li><a href="index.html"><strong>All Personal Essays &rarr;</strong></a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <div class="e20-banner">
+  <strong>Enlightenment 2.0 (Tier 3 · Living Document) &middot; INFO-TIER &middot; Working Draft v0.9.1 · R06-Rectified</strong><br>
+  <strong>Declared Type:</strong> Provisional conceptual synthesis &amp; normative communication-architecture proposal (Information Theory &amp; HCI) (~9,275 words, ~40 min).<br>
+  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="sane-information-transmission.html">Tier 1 Quick Take: Sane Information Transmission</a> &middot; <a href="long-sane-information-transmission.html">Tier 2 Long Take: Signal-Processing Walkthrough</a>
+</div>
+    <h1 id="successive-refinement-for-human-knowledge-transmission-a-three-tier-multiresolution-architecture-bridging-public-synthesis-and-adversarial-scientific-verification">Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</h1>
+<p><strong>Author:</strong> Colin N. Kupitz<br />
+<strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
+<strong>Correspondence:</strong> kupitzc@gmail.com<br />
+<strong>Version &amp; Date:</strong> Version 0.9.1 (2026-12-10; revised following internal adversarial audit R06)<br />
+<strong>Status:</strong> Revised Working Draft — Not Submitted, Not Peer Reviewed, Not Accepted (Synchronized with Tier 1 Quick Take &amp; Tier 2 Long Take, v0.9.1; stable paginated downloadable edition paired with any archival deposit)<br />
+<strong>Correction Owner &amp; Resynchronization Trigger:</strong> Colin N. Kupitz. Any substantive narrowing of claim scope, formal bound, warning, heading, or citation entailment in Tier 3 triggers mandatory upward synchronization across Tiers 2 and 1 within 48 hours; a visible dated stale-sync banner is required immediately on any lagging tier until all three share one semantic version.<br />
+<strong>Companion Living Tiers:</strong> <a href="sane-information-transmission.html">Sane Information Transmission (Quick Take)</a> · <a href="long-sane-information-transmission.html">Long Take</a> · <a href="e20-methods-compression.html">Process-Preserving Compression</a> · <a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a><br />
+<strong>Article Type and Claim Status:</strong> Conceptual synthesis and normative communication-architecture proposal. We borrow the design motif of a quick preview linked to deeper detail. We have not yet established empirically whether a three-tier structure improves reader judgment over a well-crafted summary paired with a linked paper, and in some contexts a single precise account is safer. Drawing explicitly bounded structural inspirations from information theory, signal processing, cognitive psychology, and human–computer interaction, this working draft specifies a synchronized three-tier publishing protocol for living repositories. It does <strong>not</strong> claim that human semantic comprehension obeys memoryless rate–distortion coding, ideal bandlimited sampling, or orthogonal wavelet decompositions, and it reports no completed human-subjects trials or external peer review. Its design invariants, operational failure matrix, and editorial checks are unvalidated proposals paired with falsifiable empirical test tracks; bibliographic metadata and DOI checks completed to date are separated explicitly from ongoing full-text verification.</p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>We borrow the design motif of a quick preview linked to deeper detail. We have not yet established empirically whether a three-tier structure improves reader judgment over a well-crafted summary paired with a linked paper, and in some domains a single precise account is safer. Public and scientific writing frequently pull toward two single-resolution extremes: compressed summaries that strip caveats without signaling omission, and dense specialist manuscripts that exclude outside readers. Because layout, paywall access, evidence quality, and revision policy are separable choices—and paginated downloadable editions remain essential for slow reading, offline use, printing, and exact citation—the editorial problem lies in uncoupled single-resolution workflows rather than pagination itself. Grounded in visualization heuristics, cognitive load theory, hypertext, psycholinguistic grounding, diagnostic plain-language guidance, and versioned publishing precedents (including F1000Research and Crossmark), this conceptual synthesis and normative proposal draws explicitly bounded inspiration from rate–distortion theory, ideal bandlimited sampling, multiresolution decompositions, and successive refinement to specify three synchronized prose tiers: a base overview (Tier 1), a mechanistic walkthrough (Tier 2), and an adversarial primary-corpus audit layer (Tier 3). Four normative invariants—cross-tier non-contradiction, explicit loss-pointer alerts, monotonic upward qualification propagation, and custody-backed living-graph versioning—are paired with a live worked cross-tier erratum (v0.9 to v0.9.1), an operational failure matrix, six steelmanned objections, and three falsifiable empirical test tracks.</p>
+<p><strong>Keywords:</strong> successive refinement; multiresolution knowledge transmission; epistemic aliasing; scientific communication architecture; cross-tier fidelity; living documents; archival custody</p>
+<hr />
+<h2 id="1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</h2>
+<p>We borrow the design motif of a quick preview linked to deeper detail. We have not yet established empirically whether a three-tier structure improves reader judgment over a well-crafted summary paired with a linked paper, and in some contexts a single precise account is safer.</p>
+<p>Public and scientific communication face a recurring mismatch between the complexity of verified inquiry and the finite attention budgets of human readers. Many written artifacts still commit at publication time to a single fixed resolution, pulling discourse toward two opposite failure modes.</p>
+<p>At the low-resolution extreme, short-form media, policy briefs, and press releases deliver rapid conclusions for readers with minutes to spare. Rapid synthesis is necessary: busy citizens, practitioners, and outside scientists need fast orientation to decide what merits deeper inspection. Trouble arises when compression strips sample constraints, boundary conditions, rival mechanisms, and uncertainty without marking omissions or linking to an audited primary record—reading smoothly precisely because qualifying structure has vanished silently.</p>
+<p>At the high-resolution extreme, peer-reviewed journal articles prioritize disciplinary precision, provenance, and subfield engagement. That rigor is indispensable for error correction, yet treating the static print-derived Introduction–Methods–Results–Discussion (IMRaD) PDF as the sole default medium of scientific transmission carries trade-offs that warrant scrutiny rather than unexamined habit. Crucially, four institutional choices must remain analytically separate: <strong>presentation layout</strong> (paginated PDF versus layered web interface), <strong>paywall access</strong>, <strong>evidence quality</strong>, and <strong>revision policy</strong>. Existing publishing infrastructure already demonstrates that static pagination need not prevent versioning or update tracking: platforms such as F1000Research version articles alongside dated open peer reviews, and Crossref's Crossmark service can flag post-publication updates directly from standalone PDFs. Moreover, stable, paginated, accessible downloadable editions remain essential for slow reading, offline access, printing, low-bandwidth environments, and exact citation. The narrower institutional hypothesis tested here is that keeping public orientation, mechanistic explanation, and specialist verification uncoupled across separate workflows imposes avoidable comprehension and calibration friction on cross-disciplinary and public readers—a hypothesis that requires empirical comparison against well-crafted single summaries paired with linked papers rather than being presupposed upfront.</p>
+<p>Diagnosing this uncoupled workflow does not imply that existing communication fields have ignored the problem. Five mature research traditions have already built strong partial foundations; crediting their actual scope clarifies the narrower operational gap addressed here.</p>
+<ol>
+<li><strong>Multiresolution Information Seeking in Human–Computer Interaction.</strong> Shneiderman (1996) articulated the Visual Information-Seeking Mantra—<em>"Overview first, zoom and filter, then details-on-demand"</em>—as a proposed design starting point organized across seven visual data types and seven tasks. That influential visualization heuristic guides graphical interfaces rather than establishing an empirical law of prose comprehension, claim-scope synchronization, or bibliographic auditing across linked essays and manuscripts.</li>
+<li><strong>Cognitive Load Theory in Instructional Design.</strong> Sweller (1988) showed in problem-solving research that conventional means–ends search can impose heavy cognitive load that competes with schema acquisition. Subsequent cognitive-load architecture—synthesized twenty years after the 1998 formulation by Sweller, van Merriënboer, and Paas (2019)—distinguishes intrinsic load (tied to element interactivity relative to learner knowledge) from extraneous load (unnecessary processing caused by presentation design), while treating germane processing as the reallocation of working-memory resources toward intrinsic schema construction rather than an independent third additive budget. Extending instructional problem-solving theory to cross-disciplinary public prose, cross-tier carryover, and prose load scales remains an empirical hypothesis requiring direct testing.</li>
+<li><strong>Non-Linear Evolutionary Document Architectures.</strong> Nelson (1965), in <em>"A File Structure for the Complex, the Changing and the Indeterminate"</em> (published under the conference session header <em>"Complex Information Processing"</em>), coined <em>hypertext</em> and proposed non-sequential, evolutionary file structures (conceptually preceding his later <em>stretchtext</em> idea of expandable prose). Hypertext provides the connective substrate for linked revisions, yet syntactic links alone provide no epistemic invariant preventing an engaging summary node from contradicting the evidentiary node beneath it.</li>
+<li><strong>Audience-Calibrated Grounding in Psycholinguistics.</strong> Clark and Brennan (1991) analyzed communication as updating <em>common ground</em> under medium-specific grounding costs shaped by copresence, cotemporality, reviewability, and revisability. Grounding costs shift across media rather than imposing a universal net penalty on text: asynchronous writing forfeits real-time turn-by-turn repair while gaining written reviewability and careful revisability. Because one-to-many prose lacks live conversational feedback, explicit editorial conventions are needed to preserve shared context across resolution levels.</li>
+<li><strong>Plain-Language Guidance for Diagnostic Evidence Summaries.</strong> Within clinical epidemiology, Whiting and Davenport (2023)—Chapter 13 of the <em>Cochrane Handbook for Systematic Reviews of Diagnostic Test Accuracy</em> (pp. 377–397)—provide practical editorial guidance for writing Plain Language Summaries of diagnostic test accuracy reviews. Their guidance illustrates the delicate balance required to communicate sensitivity, specificity, risk of bias, and certainty of evidence accurately in accessible prose; independent empirical studies remain necessary to evaluate reader comprehension outcomes or longitudinal publicity drift across institutions.</li>
+</ol>
+<p>Taken together, these five traditions establish overview-first interface heuristics, cognitive-load principles, non-linear linking, medium-sensitive grounding trade-offs, and diagnostic plain-language guidance. The narrower missing piece—especially across independent, cross-disciplinary, and living online scholarship—is an <strong>explicit architectural protocol synchronizing three prose resolutions under enforceable cross-tier fidelity invariants anchored to an adversarial primary-corpus audit layer and custody-backed archiving</strong>. Standard practice still treats the short essay, extended walkthrough, and specialist manuscript as uncoupled genres with no binding rule forcing audit corrections to propagate upward into public summaries.</p>
+<p>This article advances a scoped <strong>conceptual synthesis and normative communication-architecture proposal</strong> addressing that gap. Section 2 draws explicitly bounded structural inspiration from information theory, signal processing, and cognitive psychology while charting exact mathematical boundaries where coding theory diverges from human language. Section 3 specifies the three-tier architecture and four normative design invariants. Section 4 grounds the protocol in a live self-referential worked erratum (<code>v0.9</code> to <code>v0.9.1</code>) alongside <a href="sane-information-transmission.html">Sane Information Transmission (Quick Take)</a>, the companion <a href="long-sane-information-transmission.html">Long Take</a>, <a href="e20-methods-compression.html">Process-Preserving Compression</a>, and <a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a>, plus an operational failure matrix. Section 5 confronts six steelmanned objections, and Section 6 defines three falsifiable empirical test tracks.</p>
+<hr />
+<h2 id="2-formal-inspiration-information-theory-signal-processing-and-cognitive-constraints">2. Formal Inspiration: Information Theory, Signal Processing, and Cognitive Constraints</h2>
+<p>Borrowing terms from coding theory and signal processing invites legitimate skepticism whenever entropy or aliasing is invoked as prestige metaphor disconnected from formal assumptions. Shannon (1948, p. 379) explicitly bracketed semantic meaning as irrelevant to the engineering problem of reproducing a discrete message—without claiming that natural-language prose cannot be modeled probabilistically. Respecting that boundary is foundational here: the formal results below serve strictly as <strong>structural design inspirations and failure-mode diagnostics</strong>, never as fitted models of human reading or claims that prose obeys Hilbert-space orthogonality.</p>
+<h3 id="21-finite-receiver-capacity-and-the-ratedistortion-trade-off">2.1 Finite Receiver Capacity and the Rate–Distortion Trade-Off</h3>
+<p>Human communication operates downstream of practical attention and working-memory constraints. Simon (1971, pp. 40–41) stated the scarcity consequence directly: <em>"Similarly, in an information-rich world, the wealth of information means a dearth of something else... a wealth of information creates a poverty of attention."</em> Miller (1956) reviewed limits on immediate memory span ("seven, plus or minus two" items) and emphasized that recoding details into meaningful <strong>chunks</strong> changes how much information each memory slot carries. Re-examining experiments that prevent verbal rehearsal and pre-built grouping scaffolds, Cowan (2001) converged on a core focus-of-attention limit of approximately three to five chunks (often summarized around four).</p>
+<p>Neither Miller (1956) nor Cowan (2001) implies that human minds operate as fixed-bitrate wires carrying four literal bits, and Shannon's (1948) channel capacity theorems—which yield a finite capacity only under explicit channel constraints such as a discrete transition law or continuous bandwidth and power limits—do <strong>not</strong> determine human attention in bits per minute. Specialists routinely process complex concepts as unified schemas retrieved from long-term memory (Sweller, 1988; Sweller et al., 2019). Even so, when readers confront unfamiliar cross-disciplinary arguments under limited time, selective omission is difficult to avoid during initial orientation; how much of that bottleneck reflects working-memory constraints versus reading goals remains an empirical question.</p>
+<p>In coding theory, Shannon (1959)—developing earlier ideas from Shannon (1948) and synthesized canonically in Cover and Thomas (2006)—formalized the rate–fidelity trade-off via <strong>rate–distortion theory</strong>. Consider an i.i.d. discrete memoryless source $X$ with distribution $p(x)$ and a per-letter distortion measure $d(x, \hat{x})$ scoring reconstruction error between symbol $x$ and reproduction $\hat{x}$. Under asymptotic block coding over long blocks ($n \to \infty$), the minimum achievable rate $R(D)$ in <strong>bits per source symbol</strong> (using base-2 logarithms) that maintains expected per-letter distortion $\mathbb{E}[d(X, \hat{X})] \le D$ is:</p>
+<p>$$R(D) = \inf_{p(\hat{x}\mid x):\, \mathbb{E}[d(X,\hat{X})] \le D} I(X;\hat{X}),$$</p>
+<p>where $I(X;\hat{X})$ denotes the mutual information (in bits per symbol) between source and reconstruction. Two mathematical details matter directly:</p>
+<ol>
+<li><strong>The infimum defines the optimal frontier.</strong> Any particular test channel $p(\hat{x}\mid x)$ achieving expected distortion $\le D$ can have mutual information strictly exceeding $R(D)$. Below $R(D)$, the target expected distortion $D$ is unattainable under the specified source and distortion model.</li>
+<li><strong>Compressing below source entropy $H(X)$ does not universally force nonzero scored error.</strong> Both the source distribution <em>and</em> the distortion metric govern the required rate. As a simple counterexample, let $X = (B_1, B_2)$ consist of two independent fair bits, so $H(X) = 2$ bits per symbol, and let $d(x, \hat{x}) = \mathbf{1}[b_1 \ne \hat{b}_1]$ score errors strictly on the first bit. Transmitting only $B_1$ uses $1$ bit per symbol and achieves zero scored error ($R(0) = 1 &lt; H(X) = 2$).</li>
+</ol>
+<p>Introduced strictly as <strong>formal inspiration rather than a cognitive model</strong>, this framework sharpens two editorial points: under any specified model of source and error criterion, target accuracy cannot be achieved below $R(D)$, and what survives compression depends entirely on the error penalty $d(x, \hat{x})$. Platforms optimizing short summaries for emotional shock or shareability penalize boredom rather than evidential omission. Because here we specify no source probability distribution or agreed semantic distortion function, no single automated summary metric can satisfy every reader's stakes—motivating the proposal of reader-controlled depth over single-resolution compression.</p>
+<h3 id="22-signaling-bandwidth-ideal-sampling-and-epistemic-aliasing">2.2 Signaling Bandwidth, Ideal Sampling, and Epistemic Aliasing</h3>
+<p>Historical precursors must be kept distinct from the standard bandlimited sampling theorem. Nyquist (1928) analyzed minimum bandwidth requirements for telegraph pulse signaling without intersymbol interference. Building on that lineage, Shannon (1949, Theorem 1) proved that an ideal continuous-time signal strictly bandlimited to frequency $W$ can be reconstructed from uniform samples spaced $1/(2W)$ apart. Careful statement requires either uniform sampling strictly above $2W$ or explicit endpoint conditions: right at the band edge $W$, a pure sine wave $\sin(2\pi W t)$ sampled at $t_n = n/(2W)$ evaluates to $\sin(\pi n) = 0$ at every sample, yielding all zeros. When signals containing frequency components above the Nyquist limit are sampled without adequate prior anti-aliasing filtering, excess high-frequency energy <strong>can</strong> alias, folding into coherent yet spurious lower-frequency oscillations (as when a spinning rotor appears to turn slowly backward on low-frame-rate video).</p>
+<p>By explicitly bounded structural analogy, <strong>epistemic aliasing</strong> refers to the editorial failure in which stripping evidential qualifiers—sample constraints, confounders, identification assumptions, or null replications—makes conditional evidence read like smooth, categorical certainty. A headline asserting that a study "proves X causes Y" bears no visible mark of omitted caveats. Unlike an electrical low-pass filter, however, a prose <strong>anti-aliasing loss pointer</strong> performs no mathematical filtering: it simply <strong>alerts readers to omissions</strong> and points to deeper layers where the omitted qualifiers reside.</p>
+<h3 id="23-multiresolution-decompositions-progressive-coding-and-successive-refinement">2.3 Multiresolution Decompositions, Progressive Coding, and Successive Refinement</h3>
+<p>Engineering disciplines have developed several <strong>distinct</strong> hierarchical and progressive delivery techniques that should not be collapsed into one theorem or construction:</p>
+<ul>
+<li><strong>Laplacian image pyramids (Burt &amp; Adelson, 1983)</strong> form each bandpass residual layer as the difference between an image level and an expanded (interpolated) version of the next coarser level, storing the residual pyramid <strong>and</strong> the final coarse base image so the original can be reconstructed progressively.</li>
+<li><strong>Orthogonal wavelet multiresolution analysis (Mallat, 1989)</strong> decomposes square-integrable signals into nested approximation spaces paired with orthogonal wavelet detail subspaces; transferring the nested-scale motif to prose still leaves semantic consistency across tiers as a separate editorial demand.</li>
+<li><strong>Progressive JPEG (Wallace, 1992)</strong> transmits quantized discrete cosine transform blocks across multiple scans using two distinct modes—<strong>spectral selection</strong> (sending bands of frequency coefficients sequentially) and <strong>successive approximation</strong> (sending most-significant coefficient bits first, then refining bit precision). Progressive JPEG is neither a Gaussian pyramid by definition, nor a reader-request protocol, nor an instance of an information-theoretic optimality theorem.</li>
+<li><strong>Graphics mipmaps, geometry level-of-detail (LOD), and adaptive bitrate streaming</strong> represent separate engineering heuristics for prefiltered textures, geometric meshes, and network-rate switching rather than corollaries of coding optimality.</li>
+</ul>
+<p>Within information theory, <strong>successive refinement of information</strong> was formalized by Equitz and Cover (1991) and generalized across the complete achievable rate region $(R_1, R_2)$ by Rimoldi (1994). For a fixed memoryless source $X$, fixed distortion measure $d$, and target distortion pair $(D_1, D_2)$ with $D_2 &lt; D_1$, consider transmitting a coarse reconstruction $\hat{X}_1$ at rate $R_1$ followed by an incremental refinement packet of rate $R_2 - R_1$ (bringing total rate to $R_2$) to obtain finer reconstruction $\hat{X}_2$. Single-stage rate–distortion optimality is achieved at both stages simultaneously ($R_1 = R(D_1)$ and $R_2 = R(D_2)$) <strong>if and only if</strong> the two individually rate–distortion optimal test channels <strong>admit a joint coupling</strong> satisfying the Markov chain:</p>
+<p>$$X \longrightarrow \hat{X}_2 \longrightarrow \hat{X}_1,$$</p>
+<p>meaning conditional independence of the source $X$ and the coarse reconstruction $\hat{X}_1$ given the fine reconstruction $\hat{X}_2$.</p>
+<p>Four boundaries prevent misreading Equitz and Cover (1991): (1) the Markov chain is a joint-coupling condition on test channels and imposes <strong>neither</strong> temporal Markov structure on the source $X$ <strong>nor</strong> semantic agreement between reconstructions; (2) failure of a single chosen coupling is inconclusive, because optimality requires only that <em>some</em> joint coupling of optimal test channels exist; (3) Equitz and Cover's counterexample demonstrates that when no such coupling exists, both single-stage optima cannot be attained simultaneously—yet <strong>progressive delivery remains possible</strong> with a rate penalty characterized by Rimoldi (1994); and (4) <strong>psychological unlearning</strong> (a reader struggling to revise an intuitive early mental model when finer caveats arrive) is a <strong>separate cognitive hypothesis</strong>, not a theorem of successive refinement.</p>
+<h3 id="24-explicit-analogy-boundary-audit">2.4 Explicit Analogy-Boundary Audit</h3>
+<p>Table 1 separates each formal or cognitive construct's transferred structural insight from the exact mathematical or empirical boundary where human prose diverges.</p>
+<table>
+<thead>
+<tr>
+<th>Source &amp; Formal Construct</th>
+<th>Structural Insight Transferred</th>
+<th>Exact Boundary Where Human Prose &amp; Semantics Diverge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shannon (1948)</strong> — Source entropy &amp; channel capacity</td>
+<td>Finite capacity under explicit constraints motivates purposeful encoding over uncalibrated flooding.</td>
+<td>Shannon bracketed semantics (p. 379) without claiming prose cannot be modeled probabilistically; here we specify no source distribution or agreed semantic loss, and channel capacity does not determine human attention in bits per minute.</td>
+</tr>
+<tr>
+<td><strong>Shannon (1959); Cover &amp; Thomas (2006)</strong> — Rate–distortion $R(D)$</td>
+<td>Below $R(D)$, target expected per-letter distortion $D$ is unattainable under a specified memoryless source and distortion model (whereas scoring only a subset of bits can yield zero scored error below $H(X)$).</td>
+<td>Human discourse specifies no fixed source distribution or universal computable distortion metric $d(x, \hat{x})$; error severity depends on reader priors and decision stakes.</td>
+</tr>
+<tr>
+<td><strong>Nyquist (1928); Shannon (1949)</strong> — Telegraph bandwidth vs. ideal sampling</td>
+<td>Sampling strictly above $2W$ (or with endpoint assumptions, since $\sin(2\pi W t)$ at $n/(2W)$ gives all zeros) avoids aliasing, where excess frequencies <em>can</em> fold into spurious low-frequency signal.</td>
+<td>Prose arguments are not bandlimited waveforms; prose loss pointers perform no frequency filtering and only alert readers to omissions.</td>
+</tr>
+<tr>
+<td><strong>Burt &amp; Adelson (1983)</strong> — Laplacian pyramid</td>
+<td>Forming residuals as differences after expanding the coarser image—storing residual pyramid plus final coarse image—inspires pairing a compact base with layered detail.</td>
+<td>Prose tiers cannot be constructed by literal pixel subtraction; finer tiers must re-contextualize claims in coherent narrative, not isolated diffs.</td>
+</tr>
+<tr>
+<td><strong>Mallat (1989)</strong> — Orthogonal wavelet multiresolution analysis</td>
+<td>Nested approximation and orthogonal detail subspaces inspire scale-separated inspection of overview versus fine detail.</td>
+<td>Semantic propositions do not form orthogonal Hilbert-space bases; semantic consistency across tiers remains a separate editorial demand.</td>
+</tr>
+<tr>
+<td><strong>Equitz &amp; Cover (1991)</strong> — Successive refinement ($X \to \hat{X}_2 \to \hat{X}_1$)</td>
+<td>Simultaneous single-stage optimality requires optimal test channels to admit a joint coupling with $X \perp \hat{X}_1 \mid \hat{X}_2$; otherwise a rate penalty applies though progressive delivery remains possible.</td>
+<td>The theorem imposes no temporal Markov structure on the source and no semantic agreement; early-tier misconceptions biasing later reading are a <em>possible carryover effect</em> (a separate psychological hypothesis), not a formal Markov violation.</td>
+</tr>
+<tr>
+<td><strong>Rimoldi (1994)</strong> — Achievable rate region $(R_1, R_2)$</td>
+<td>Explicit total rate $R_2$ and incremental rate $R_2 - R_1$ bounds illustrate that progressive refinement can carry extra overhead.</td>
+<td>Reading costs combine time, fatigue, and comprehension friction rather than additive scalar bitrates.</td>
+</tr>
+<tr>
+<td><strong>Wallace (1992)</strong> — Progressive JPEG scans</td>
+<td>Spectral selection and successive approximation deliver coarse imagery early before refining bands or bit precision—a distinct engineering pattern from pyramids or coding optima.</td>
+<td>Progressive JPEG is neither a Gaussian pyramid by definition nor a reader-request protocol; human readers are active interpreters rather than passive scan decoders.</td>
+</tr>
+<tr>
+<td><strong>Miller (1956)</strong> — Immediate memory &amp; chunking (~7±2)</td>
+<td>Recoding raw detail into meaningful conceptual chunks changes how much information fits in each immediate-memory slot.</td>
+<td>Chunk boundaries vary steeply with prior expertise; Miller's review does not specify a fixed prose dropout threshold.</td>
+</tr>
+<tr>
+<td><strong>Cowan (2001)</strong> — Focus-of-attention capacity (~3–5 chunks)</td>
+<td>Tight unrehearsed working-memory capacity under constrained tasks motivates disciplined novel-concept pacing in introductory tiers.</td>
+<td>Cowan's ~3–5 chunk estimate assumes controlled tasks preventing rehearsal and chunking; readers use notes, rereading, diagrams, and long-term schemas.</td>
+</tr>
+<tr>
+<td><strong>Sweller (1988); Sweller, van Merriënboer, &amp; Paas (2019)</strong> — Cognitive load architecture</td>
+<td>Means–ends problem solving can compete with schema acquisition (1988); evolved architecture separates intrinsic and extraneous load while treating germane processing as resource reallocation rather than a third additive budget (2019).</td>
+<td>Applying instructional problem-solving theory to cross-disciplinary public prose, carryover effects, and self-report prose load scales remains a testable hypothesis requiring separate evidence.</td>
+</tr>
+<tr>
+<td><strong>Simon (1971)</strong> — Attention scarcity (pp. 40–41)</td>
+<td>Information abundance creates attention scarcity, motivating deliberate allocation of reader focus.</td>
+<td>Reader attention is also shaped by social identity, institutional incentives, and motivated avoidance, not search efficiency alone.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. Formal and cognitive inspirations paired explicitly with transferred structural insights and exact boundaries where human prose transmission diverges.</em></p>
+<hr />
+<h2 id="3-the-three-tier-hierarchical-transmission-architecture">3. The Three-Tier Hierarchical Transmission Architecture</h2>
+<p>Drawing on Section 1's precedents and Section 2's bounded inspirations, this section specifies a <strong>normative three-tier multiresolution communication architecture</strong> for living repositories. Consistent with our declared claim status, the rules below are <strong>provisional normative design invariants and operational criteria</strong> awaiting empirical evaluation, not deductive theorems or validated standards.</p>
+<h3 id="31-specification-of-the-three-synchronized-tiers">3.1 Specification of the Three Synchronized Tiers</h3>
+<p>Rather than treating uncoupled short summaries and dense specialist papers as independent worlds—while explicitly retaining stable, paginated, accessible downloadable editions for slow reading, offline use, printing, and exact citation—the architecture packages substantial cross-disciplinary arguments as a synchronized <strong>triplet</strong> sharing a single claim core across differentiated resolution, register, and audit density (Table 2).</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Tier 1: Base Approximation (<em>Quick Take</em>)</th>
+<th>Tier 2: Mechanism &amp; Context Refinement (<em>Long Take</em>)</th>
+<th>Tier 3: Adversarial Primary-Corpus &amp; Audit Layer (<em>Working Paper</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Functional Role</strong></td>
+<td>Rapid, honest global orientation helping bounded readers judge core logic and decide whether to zoom deeper.</td>
+<td>Full mechanistic unpacking, worked examples, historical/institutional context, edge cases, and failure analysis without unnecessary jargon.</td>
+<td>Strict Register 1 adversarial grounding against peer-reviewed literature, explicit claim-status boundaries, rival objections, and audit logs.</td>
+</tr>
+<tr>
+<td><strong>Reading Budget</strong></td>
+<td>~5–12 minutes (~900–2,000 words).</td>
+<td>~25–60 minutes (~4,500–12,000 words).</td>
+<td>Governed by target journal or archival caps (~5,000–10,000 words plus tables/appendices).</td>
+</tr>
+<tr>
+<td><strong>Primary Audience</strong></td>
+<td>Busy citizens, policymakers, engineers, and outside scientists choosing where to inspect further.</td>
+<td>Engaged readers, students, analysts, and practitioners seeking working mastery of the machinery.</td>
+<td>Specialists, journal referees, skeptics, replication auditors, and institutional evaluators inspecting primary evidence.</td>
+</tr>
+<tr>
+<td><strong>Cognitive-Load &amp; Register Target</strong></td>
+<td>Plainspoken, concrete, low-extraneous-load design hypothesis (Sweller, 1988; Sweller et al., 2019); restrained novel-concept pacing (Cowan, 2001).</td>
+<td>Plain-English explanatory prose with immediate parenthetical translations of technical terms and explicit trade-offs.</td>
+<td>Formal scientific prose (Register 1): unpretentious, non-performative, zero hype, notation restricted to load-bearing statements.</td>
+</tr>
+<tr>
+<td><strong>Mandatory Anchors (Design Targets)</strong></td>
+<td>Headline thesis; upfront provisional scope; explicit <strong>anti-aliasing loss pointers</strong> alerting readers to top caveats; direct zoom links to Tiers 2 and 3; version stamp and errata link.</td>
+<td>Causal walkthroughs; concrete comparators; labeled breaking points of analogies; bidirectional links to Tiers 1 and 3; version stamp and errata record.</td>
+<td>Declared article type &amp; claim status; closest-work audit; traceable primary citations separating completed metadata/DOI checks from ongoing full-text verification; <em>Objections and Replies</em>; worked errata ledger.</td>
+</tr>
+<tr>
+<td><strong>Prohibited Failures</strong></td>
+<td>Unflagged categorical certainty, omitted boundary limits, uncoupled claims stronger than Tier 3.</td>
+<td>Untranslated jargon walls, unflagged leaps from analogy to proof, silent divergence from Tier 3 caveats.</td>
+<td>Decorative theorems lacking derivations, blanket verification claims, unchecked citation scope, silent unlogged edits.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 2. Functional specification of the three-tier multiresolution transmission architecture.</em></p>
+<p>Three tiers reflect a pragmatic <strong>granularity hypothesis</strong>, not a natural law: two tiers may leave a steep jump between brief orientation and specialist debate, whereas five or six micro-tiers multiply synchronization overhead. Three coordinated layers—<em>orientation</em>, <em>mechanistic depth</em>, and <em>adversarial verification</em>—adapt Shneiderman's (1996) heuristic progression to prose while keeping audit overhead bounded. In domains where introductory compression carries high risk of misleading simplification, a single precise account remains the safer option.</p>
+<h3 id="32-four-normative-design-invariants">3.2 Four Normative Design Invariants</h3>
+<p>Publishing a short post, a longer essay, and an academic draft on one topic does not by itself create cross-tier fidelity; conventional workflows routinely yield summaries that overstate what the underlying paper actually supports. Four normative invariants bind three documents into a <strong>synchronized architecture</strong>.</p>
+<h4 id="design-invariant-1-cross-tier-fidelity-non-contradiction">Design Invariant 1 — Cross-Tier Fidelity Non-Contradiction</h4>
+<p><em>Compression across tiers may omit intermediate derivations, secondary comparators, and exhaustive citation machinery, yet no upper tier (Tier 1 or Tier 2) may assert a stronger empirical, causal, normative, or scope claim than the adversarial primary layer (Tier 3) currently substantiates.</em></p>
+<p>Invariant 1 enforces operational monotonicity of claim scope without demanding identical phrasing. Tier 1 may translate conditional reasoning into accessible everyday examples—provided its stated scope matches Tier 3 (explicitly scoping signal processing as structural inspiration rather than physical law, and keeping provisional status upfront). Upgrading an untested proposal into a proven cure, inventing unsourced percentages, or dropping a decisive boundary condition present in Tier 3 violates Invariant 1 regardless of prose polish.</p>
+<h4 id="design-invariant-2-anti-aliasing-loss-pointer-propagation">Design Invariant 2 — Anti-Aliasing Loss-Pointer Propagation</h4>
+<p><em>Whenever compressing from Tier 3 to Tier 2 or Tier 1 omits a load-bearing caveat, formal assumption, misleading-simplification risk, or boundary restriction, the compressed tier must include an explicit <strong>anti-aliasing loss pointer</strong> alerting readers to what was simplified and linking directly to the finer tier where the full qualification resides.</em></p>
+<p>Structurally inspired by sampling aliasing (Nyquist, 1928; Shannon, 1949) while acknowledging that prose pointers perform no mathematical filtering, Invariant 2 is intended to alert readers who stop after eight minutes at Tier 1 that deliberate simplifications were made and where fuller qualifications reside. Whether such prose alerts actually improve reader calibration without inducing indiscriminate skepticism is an open empirical question tested in Section 6.</p>
+<h4 id="design-invariant-3-monotonic-qualification-preservation-tier-3-tier-2-tier-1">Design Invariant 3 — Monotonic Qualification Preservation (Tier 3 → Tier 2 → Tier 1)</h4>
+<p><em>Evidential authority flows asymmetrically upward from adversarial verification to public synthesis. Whenever Tier 3 auditing—source-entailment checking, peer review, counterexample testing, or replication failure—narrows a scope condition, modifies a warning or heading, corrects a formal bound, or retracts a source, that qualification must propagate monotonically from Tier 3 through Tier 2 into Tier 1 within a defined synchronization window.</em></p>
+<p>In standard publishing, specialist corrigenda frequently circulate separately from earlier summaries. Invariant 3 binds all three tiers to a named <strong>correction owner</strong>, an explicit <strong>resynchronization trigger</strong> (here, mandatory upward synchronization within 48 hours of any substantive Tier 3 narrowing, formal fix, citation repair, or warning/heading revision), and a visible <strong>dated stale-sync banner</strong> stamped immediately on any lagging tier until all three share one semantic version. Conversely, Tier 1 and Tier 2 readers provide valuable downward diagnostics, exposing jargon traps or fuzzy reasoning that sharpen Tier 3 without lowering its evidential threshold.</p>
+<h4 id="design-invariant-4-custody-backed-living-graph-versioning-and-auditability">Design Invariant 4 — Custody-Backed Living-Graph Versioning and Auditability</h4>
+<p><em>Living repositories should organize multi-tier contributions around persistent topic identifiers, explicit tier links, semantic version stamps, version-and-tier-bound review statuses, custody-backed archival snapshots, stable downloadable paginated editions, and a dated public errata ledger.</em></p>
+<p>Organizing evolving multi-tier scholarship as a topic-keyed living graph extends Nelson's (1965) evolutionary hypertext vision while respecting ordered curricula: <strong>ordered tutorials with persistent identifiers remain completely compatible</strong>, because numbering per se need not break links when persistent topic slugs govern URLs. Crucially, archival durability requires <strong>active custody</strong>, not cryptographic slogans alone. A cryptographic hash tests fixity only <em>given available bytes</em>, and a DOI can outlive removed or retracted content (leaving a tombstone record after bytes disappear). Operational compliance with Invariant 4 therefore requires seven concrete custodial safeguards:</p>
+<ol>
+<li><strong>Maintained Archive Deposit + Second Copy:</strong> Deposit each milestone as a self-contained dated bundle (all three tiers, tables, data/code where applicable, and errata snapshot) in a maintained archival repository while retaining an independent second custodial copy.</li>
+<li><strong>Periodic Retrieval and Digest Verification:</strong> Audit both retrieval availability and cryptographic digests on a scheduled basis rather than assuming links stay intact.</li>
+<li><strong>Stable Page and Paragraph Anchors:</strong> Preserve deterministic paragraph IDs and stable paginated numbering so external scholars can cite exact passages reliably across revisions.</li>
+<li><strong>Frozen Blinded Review Files With Diffs:</strong> Whenever submitting for external peer review, freeze the exact blinded review artifact and preserve an explicit diff linking that evaluated snapshot to subsequent revisions.</li>
+<li><strong>Version- and Tier-Bound Review States:</strong> Bind review status strictly to an exact semantic version and exact tier, treating <strong><code>submitted</code></strong>, <strong><code>peer reviewed</code></strong>, and <strong><code>accepted</code></strong> as three distinct states (never conflated into a combined badge).</li>
+<li><strong>Separately Labeled Latest View + Paginated Downloadable Edition:</strong> Keep a clearly labeled <em>latest</em> view separate from frozen historical snapshots, and provide a stable, paginated, accessible, downloadable edition (e.g., print-ready PDF/HTML bundle) for exact citation, slow reading, offline access, printing, and low-bandwidth readers.</li>
+<li><strong>Dated Errata Including Warnings and Headings:</strong> Record a dated changelog entry even when changes modify warnings, status badges, or section headings—recognizing that existing infrastructure such as F1000Research (versioned articles and open reviews) and Crossmark (update-status flagging inside PDFs) already demonstrates practical precedents for version-aware scholarly publishing.</li>
+</ol>
+<hr />
+<h2 id="4-live-self-referential-cash-out-and-operational-failure-matrix">4. Live Self-Referential Cash-Out and Operational Failure Matrix</h2>
+<p>Normative communication frameworks must cash out in concrete editorial practice and testable failure criteria. Rather than presenting a hypothetical example, this section documents an actual internal failure-and-repair cycle (<code>v0.9</code> to <code>v0.9.1</code>) executed across this triplet following internal adversarial audit R06, clarifies integration with companion frameworks, and maps five operational failure modes.</p>
+<h3 id="41-live-self-referential-cash-out-worked-cross-tier-erratum-v09-v091">4.1 Live Self-Referential Cash-Out: Worked Cross-Tier Erratum (<code>v0.9</code> → <code>v0.9.1</code>)</h3>
+<p>Version 0.9 of this triplet supplied an unintended live test of Invariant 1 and Invariant 3: while Tier 3 framed three-tier publishing as a provisional, unvalidated proposal, Tier 1 and Tier 2 overstated the proposal as a physically compulsory, already superior cure, carried unsourced reader percentages and an unsourced team-size prerequisite, blurred mathematical bounds in rate–distortion and successive refinement, overstated cryptographic hashing without custody, and left Tier 3 making blanket citation-verification claims.</p>
+<p>In accordance with Invariant 3, internal audit R06 triggered a full cross-tier resynchronization from <strong>v0.9 to v0.9.1 (2026-12-10)</strong> under correction owner <strong>Colin N. Kupitz</strong>. Table 3 logs the concrete before-and-after propagation across all three tiers—including heading and warning revisions—and establishes the verification baseline explicitly: bibliographic metadata (authors, years, venues, and supplied DOIs) across all 20 referenced works was checked against publisher, institutional, and bibliographic records and known R06 claim-entailment defects were repaired, whereas exhaustive line-by-line full-text verification of every referenced passage and external peer review remain ongoing stages rather than completed certifications.</p>
+<ul>
+<li><strong>Version &amp; Date:</strong> <code>v0.9.1</code> · <code>2026-12-10</code> (superseding <code>v0.9</code>)</li>
+<li><strong>Correction Owner:</strong> Colin N. Kupitz</li>
+<li><strong>Resynchronization Trigger:</strong> Any substantive Tier 3 edit to claim scope, formal statement, warning, heading, or citation entailment requires propagation to Tier 2 and Tier 1 within 48 hours.</li>
+<li><strong>Stale-Sync Banner Rule:</strong> If any tier lags a deeper tier's semantic version during revision, a visible dated stale-sync banner must appear at the top of the lagging tier until version parity is restored.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Audit ID</th>
+<th>Before (<code>v0.9</code>)</th>
+<th>After (<code>v0.9.1</code>)</th>
+<th>Cross-Tier Propagation (T3 → T2 → T1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R06-F11</strong> (Invariant breach &amp; overclaiming)</td>
+<td>T1 heading equated bad summaries literally to aliasing; T1/T2 framed three tiers as physically compulsory and the optimal fix; T2 carried unsourced reader percentages, an unsourced team-size prerequisite, and an unlabeled coffee-mortality headline; T3 presupposed benefits its empirical tracks are meant to test.</td>
+<td>T1 heading changed to <em>"When a Caveat Disappears, Certainty Can Look Real"</em>; all three tiers open with explicit provisional status (untested vs. summary + linked paper; single precise account sometimes safer); unsourced percentages and team sizes removed; coffee example marked fictional; editorial audit targets separated from completed checks and peer review.</td>
+<td>Propagated identically across T3 Abstract/§1–§6, T2 opening/Ch. 1–7, and T1 opening/§1–§6.</td>
+</tr>
+<tr>
+<td><strong>R06-F12</strong> (Engineering &amp; coding bounds)</td>
+<td>Claimed compression below source entropy universally forces distortion; described natural language via an absent stationary symbol distribution; blurred Nyquist (1928) telegraph signaling with Shannon (1949) ideal sampling without endpoint caveats; equated prose pointers to mathematical filters.</td>
+<td>Stated memoryless $R(D)$ infimum (bits/symbol, asymptotic block coding, expected per-letter distortion, base-2 logs); replaced entropy claim with <em>"Below $R(D)$, target distortion $D$ is unattainable under the specified model"</em> plus 2-fair-bit counterexample; stated we specify no source distribution or agreed semantic loss; separated Nyquist (1928) from Shannon (1949) strictly above $2W$ (noting $\sin(2\pi W t)$ at $n/(2W)$ gives all zeros); noted excess frequencies <em>can</em> alias and prose pointers only alert readers to omissions.</td>
+<td>Tightened formally in T3 §2.1–§2.2 &amp; Table 1; aligned conceptually in T2 Ch. 2–3 and T1 §1.</td>
+</tr>
+<tr>
+<td><strong>R06-F13</strong> (Progressive delivery vs. rate optimality)</td>
+<td>Lumped progressive JPEG, pyramids, mipmaps, adaptive bitrate, and Shneiderman's heuristic into one engineering law; misstated Equitz &amp; Cover as requiring temporal source Markov structure and mismatched T2 incremental rate notation; labeled Tier 1 reader bias a formal Markov violation and Track 2 topics as mathematically non-refinable.</td>
+<td>Stated Equitz &amp; Cover (1991) accurately as optimal test channels admitting a joint coupling $X \to \hat{X}_2 \to \hat{X}_1$ (no temporal Markov source, no semantic agreement, single-coupling failure inconclusive, progressive delivery remains possible with rate penalty, unlearning is a separate hypothesis); unified total $R_2$ and increment $R_2 - R_1$; separated Burt &amp; Adelson, Mallat, Wallace (spectral selection vs. successive approximation), mipmaps, and Shneiderman's design heuristic; relabeled T3 bias as <em>possible carryover effect</em> and Track 2 by independently rated risk of misleading simplification.</td>
+<td>Repaired in T3 §2.3–§2.4, §5.2, §6 Track 2; matched notation and distinctions in T2 Ch. 4–5, Ch. 7 and T1 §2, §5.</td>
+</tr>
+<tr>
+<td><strong>R06-F14</strong> (Custody-backed archiving &amp; PDF framing)</td>
+<td>Claimed hashes and DOIs alone outperform static PDFs; conflated layout, paywall, quality, and versioning; merged distinct peer-review statuses into one badge; lacked worked erratum and semantic version headers on T1/T2.</td>
+<td>Specified custodial archiving (maintained archive deposit, independent second copy, digest/retrieval verification, stable page/paragraph anchors, frozen blinded review diffs, separately tracked <code>submitted</code>, <code>peer reviewed</code>, and <code>accepted</code> states bound to version and tier, separately labeled latest view, stable paginated downloadable edition); cited F1000Research and Crossmark; permitted ordered tutorials with persistent IDs; added live v0.9.1 version headers and worked errata across all tiers.</td>
+<td>Operationalized in T3 §1, §3.2, §4.1, §5.4; propagated across T2 Ch. 6 and T1 §4, §6.</td>
+</tr>
+<tr>
+<td><strong>R06-F15</strong> (19-source ledger + Sweller et al., 2019 &amp; check-status honesty)</td>
+<td>Missing Shannon (1948) Part II DOI; wrong Shannon (1959) convention venue; attributed later additive three-load budgets to Sweller (1988); overstated Kahan (2013), Shneiderman (1996), Miller (1956), Clark &amp; Brennan (1991), Whiting &amp; Davenport (2023); started Simon (1971) quote mid-sentence; claimed blanket citation verification.</td>
+<td>Added Shannon (1948) Part II DOI (<code>10.1002/j.1538-7305.1948.tb00917.x</code>); fixed Shannon (1959) to <em>IRE International Convention Record</em>, Vol. 7, Part 4, 142–163; split Sweller (1988) from Sweller, van Merriënboer, &amp; Paas (2019) (20/20 refs); scoped Kahan, Clark &amp; Brennan, Whiting &amp; Davenport, Miller, Cowan, Nelson, Burt &amp; Adelson, Wallace, and Simon (pp. 40–41) accurately; separated completed metadata/DOI checks from ongoing full-text verification.</td>
+<td>Updated across <code>references.bib</code>, T3 body/Tables/References (20/20 parity), T2 body/footnotes, and T1 body/footnotes.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3. Worked cross-tier erratum record documenting how internal audit R06 findings (<code>R06-F11</code>–<code>R06-F15</code>) propagated from Tier 3 through Tier 2 into Tier 1 in version <code>0.9.1</code> (2026-12-10).</em></p>
+<h3 id="42-integration-with-material-loss-disclosure-and-responsible-co-cognition">4.2 Integration With Material-Loss Disclosure and Responsible Co-Cognition</h3>
+<p>Within the living repository, this document-level protocol interlocks with two companion proposals covering adjacent layers of the transmission pipeline:</p>
+<ul>
+<li><strong>Document-Scale Resolution vs. Metric-Scale Disclosure (<a href="e20-methods-compression.html">Process-Preserving Compression</a>).</strong> <em>Process-Preserving Compression</em> addresses <strong>metric-level handoffs</strong>, exposing <em>consequential equivalence masking</em> (identical headline averages concealing divergent generative processes) via a four-entry <em>Material Loss Disclosure Card</em> scaled to stakes. The present architecture operates one level above, governing <strong>document- and corpus-level zoom</strong> across heterogeneous audiences: Tier 1 loss pointers apply the same loss-signaling discipline in prose, while quantitative Tier 3 papers can pair empirical tables with Material Loss Disclosure Cards.</li>
+<li><strong>Feasibility and Hazards Under Co-Cognitive Workflows (<a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a>).</strong> Maintaining synchronized triplets imposes substantial editorial effort. Human-first AI co-cognition may assist with clerical checks—such as structural diffs, link verification, and bibliography parity scripts—yet introduces acute countervailing hazards, notably <em>coherence inflation</em> (fluent prose masking weak evidence or fabricated sources) and <em>oversight erosion</em> (rubber-stamping automated edits). Whether guardrailed co-cognitive workflows reduce net maintenance overhead without introducing subtle cross-tier drift is an empirical question evaluated in Track 3 rather than an established gain.</li>
+</ul>
+<h3 id="43-operational-failure-matrix">4.3 Operational Failure Matrix</h3>
+<p>Implementing living multiresolution publishing requires naming its concrete failure modes, operational remedies, and candidate evaluation metrics upfront (Table 4). Consistent with our declared claim status, these metrics are proposed evaluation criteria rather than validated benchmarks.</p>
+<table>
+<thead>
+<tr>
+<th>Failure Mode</th>
+<th>Mechanism of Failure</th>
+<th>Operational Remedy</th>
+<th>Candidate Empirical Evaluation Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Epistemic Aliasing</strong></td>
+<td>Tier 1 strips sample limits, confounders, or identification assumptions, leaving conditional findings reading like categorical certainty.</td>
+<td>Enforce <strong>Invariant 2</strong> (mandatory Tier 1 anti-aliasing loss pointers) and <strong>Invariant 1</strong> (explicit claim-scope parity with Tier 3).</td>
+<td>Reader error-detection rate on out-of-scope probes; qualification-calibration gap between reader certainty and Tier 3 evidential scope.</td>
+</tr>
+<tr>
+<td><strong>2. Misleading-Simplification &amp; Carryover Distortion</strong></td>
+<td>A topic carries high risk that an intuitive Tier 1 heuristic induces a <em>possible carryover effect</em> impeding later Tier 2/3 comprehension (a cognitive hypothesis distinct from Equitz &amp; Cover's rate-penalty theorem).</td>
+<td>Flag an explicit <em>pedagogical-scaffold warning</em> where intuition reverses; default to a single precise account where coarse compression is unsafe.</td>
+<td>Transfer-error rate moving from Tier 1 to Tier 2/3 counterexamples; error persistence after exposure to counterexamples.</td>
+</tr>
+<tr>
+<td><strong>3. Disconnect Between Public Summary &amp; Primary Evidence</strong></td>
+<td>Public summaries are authored outside primary stewardship or simplify diagnostic/empirical uncertainty inaccurately (a translation tension documented for diagnostic reviews by Whiting &amp; Davenport, 2023).</td>
+<td>Enforce <strong>Invariant 1</strong> and <strong>Invariant 3</strong> (named correction owner, shared claim ledger, 48-hour upward propagation trigger, dated stale-sync banners).</td>
+<td>Blinded auditor contradiction rate across paired Tier 1–Tier 3 claims; median synchronization lag (hours/days) from Tier 3 erratum to Tier 1/2 patch.</td>
+</tr>
+<tr>
+<td><strong>4. Citation &amp; Custody Drift in Living Documents</strong></td>
+<td>External scholars cite a living draft whose wording changes, bytes disappear despite an active DOI, or review states blur across versions.</td>
+<td>Enforce <strong>Invariant 4</strong> (maintained archive deposit + independent second copy, periodic digest/retrieval checks, stable page/paragraph anchors, frozen blinded review diffs, version/tier-bound <code>submitted</code> / <code>peer reviewed</code> / <code>accepted</code> states, paginated downloadable edition, dated errata including warning/heading changes).</td>
+<td>Archival retrieval and digest verification pass rate; quote-and-anchor resolvability across historical citations; share of substantive and warning/heading edits logged with dated diffs.</td>
+</tr>
+<tr>
+<td><strong>5. Co-Cognitive Maintenance Debt</strong></td>
+<td>Tripling publication surface area invites stale tiers, ritual compliance, or unverified AI-generated drift and coherence inflation.</td>
+<td>Apply <strong>proportional tier triggers</strong> (full triplets reserved for high-stakes cross-disciplinary work) plus deterministic parity scripts and strict human sign-off (<a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a>).</td>
+<td>Net author maintenance hours per substantive update; silent-drift defect rate (unlogged contradictions or citation-scope errors) detected by blinded audits.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 4. Operational failure matrix mapping five failure modes of multiresolution living publication to remedies and candidate empirical metrics.</em></p>
+<hr />
+<h2 id="5-objections-and-replies">5. Objections and Replies</h2>
+<p>Six specialist objections test the boundaries of this proposal. Each reply states plainly whether the architecture resolves the concern operationally, accommodates it via boundary conditions, or narrows its own scope.</p>
+<h3 id="51-the-physics-envy-and-metaphor-overreach-objection">5.1 The Physics-Envy and Metaphor-Overreach Objection</h3>
+<p><strong>Objection.</strong> <em>Invoking Shannon's rate–distortion theorem, Shannon's ideal sampling theorem, and Mallat's wavelets in a writing protocol exemplifies physics envy. Human comprehension is interpretive and context-dependent—not a bandlimited waveform crossing a memoryless channel. Importing coding notation lends borrowed mathematical prestige to ordinary editorial guidelines.</em></p>
+<p><strong>Reply (Accommodated via explicit formal boundary).</strong> This critique flags a genuine interdisciplinary hazard, and the framework concedes its mathematical premise completely. While natural-language prose can be modeled probabilistically in other settings, <strong>here we specify no source distribution or agreed semantic loss</strong> (Table 1). Shannon (1948, p. 379) bracketed semantics from the engineering reproduction problem, and none of Section 3's design invariants are theorems derived from Shannon (1959), Nyquist (1928), Shannon (1949), or Equitz and Cover (1991).</p>
+<p>Engineering concepts earn retention only where they clarify concrete editorial pitfalls more cleanly than informal slogans: rate–distortion highlights how the choice of error criterion dictates what survives compression, sampling aliasing illustrates how missing caveats can leave smooth-looking false certainty (even though prose pointers only alert readers to omissions rather than filtering frequencies), and Equitz and Cover's coupling condition serves as a cautionary reminder against assuming progressive presentation is universally cost-free. The lineage acts solely as a bounded design scaffold; practical value depends entirely on empirical trials (Section 6).</p>
+<h3 id="52-the-non-refinability-and-carryover-objection">5.2 The Non-Refinability and Carryover Objection</h3>
+<p><strong>Objection.</strong> <em>Even for discrete memoryless sources with fixed distortion metrics, Equitz and Cover (1991) proved—and Rimoldi (1994) characterized—that simultaneous single-stage rate optimality fails whenever optimal test channels admit no joint coupling $X \to \hat{X}_2 \to \hat{X}_1$. In counterintuitive scientific topics, a breezy Tier 1 model may plant misconceptions that persist when readers encounter Tier 3.</em></p>
+<p><strong>Reply (Accommodated via boundary condition and scope restriction).</strong> Two distinct issues must be separated here. Mathematically, when Equitz and Cover's (1991) joint-coupling condition fails, progressive delivery still remains possible with a rate penalty characterized by Rimoldi (1994). Psychologically, whether an intuitive Tier 1 scaffold creates a <strong>possible carryover effect</strong> that interferes with subsequent Tier 2/3 comprehension is a <strong>separate cognitive hypothesis</strong>—motivated broadly by schema-acquisition research (Sweller, 1988; Sweller et al., 2019), yet requiring direct empirical testing in prose rather than following from coding theory or progressive JPEG scan decoding (Wallace, 1992).</p>
+<p>Two operational rules accommodate that risk directly. First, where independent reviewers flag a high risk of misleading simplification, Invariant 2 mandates an upfront <strong>pedagogical-scaffold warning</strong> marking where the introductory picture bends or reverses, linked directly to the deeper qualification. Second, the protocol rejects universal mandates: whenever a technical claim admits no safe introductory compression, publishing a <strong>single precise account</strong> remains the safer default.</p>
+<h3 id="53-the-motivated-reasoning-and-tier-1-cherry-picking-objection">5.3 The Motivated Reasoning and Tier-1 Cherry-Picking Objection</h3>
+<p><strong>Objection.</strong> <em>Placing Tier 2 mechanisms and Tier 3 citations below Tier 1 assumes an idealized readership. In Kahan's (2013) experiment—which measured judgments of a test's validity under differing climate-change-related cues—participants scoring higher on the Cognitive Reflection Test exhibited stronger ideologically motivated cognition. Partisan actors may simply quote punchy Tier 1 lines while ignoring Tier 3.</em></p>
+<p><strong>Reply (Scoped honestly).</strong> Kahan's (2013) findings warrant genuine caution, though their scope must be stated accurately: the experiment tested judgments of test validity under differing climate-related cues and did not measure multi-tier click-through, a broad multi-issue battery, or a causal intervention raising cognitive reflection. Even with that narrower empirical scope, this protocol makes <strong>no claim</strong> to neutralize motivated reasoning or prevent bad-faith selective quoting.</p>
+<p>The proposal targets two narrower institutional goals. First, it aims to serve good-faith cross-disciplinary scientists, journalists, students, and citizens navigating complex topics under limited time—though whether three tiers outperform a strong single summary paired with a linked paper remains untested. Second, it strengthens <strong>public accountability</strong>: binding Tier 1 directly to a versioned, custody-backed Tier 3 audit record lowers the cost for independent observers to expose misquotation and strips away the excuse that caveats could not fit the format.</p>
+<h3 id="54-the-living-document-citation-stability-and-custody-objection">5.4 The Living-Document Citation Stability and Custody Objection</h3>
+<p><strong>Objection.</strong> <em>Scholarly critique requires fixed, retrievable targets. If a living repository edits text continuously, external researchers cannot cite exact passages stably, links and DOIs can outlive removed bytes, and authors can quietly rewrite past errors or blur unrefereed drafts with peer-reviewed publications.</em></p>
+<p><strong>Reply (Resolved operationally via custodial archiving and strict state separation).</strong> Silent editing destroys scholarly accountability, and <strong>hashes or DOIs alone do not solve preservation</strong>: a cryptographic hash checks fixity only when bytes remain accessible, and a DOI can persist as a tombstone long after underlying content disappears. Equally, defenders of single-resolution workflows should not conflate four separable institutional choices: <strong>layout</strong>, <strong>paywall</strong>, <strong>evidence quality</strong>, and <strong>revision policy</strong>. Existing publishing infrastructure already shows that versioning and static pagination can coexist—F1000Research versions articles alongside dated open reviews, and Crossmark flags updates directly inside standalone PDFs.</p>
+<p>Invariant 4 therefore makes custodial archiving operational rather than rhetorical: (1) deposit self-contained dated milestone bundles in a maintained archive and keep an independent second copy; (2) verify retrieval and cryptographic digests periodically; (3) preserve stable page and paragraph anchors for exact citation; (4) freeze blinded review snapshots alongside explicit diffs to subsequent revisions; (5) bind review status strictly to exact version and tier, separating <strong><code>submitted</code></strong>, <strong><code>peer reviewed</code></strong>, and <strong><code>accepted</code></strong> as distinct states; (6) keep a separately labeled <em>latest</em> view; (7) publish a stable, paginated, accessible, downloadable edition for exact citation, slow reading, offline reading, printing, and low-bandwidth readers; and (8) maintain a dated errata record covering even changes to warnings and headings. Ordered tutorials with persistent identifiers remain fully compatible, because numbering need not break persistent links.</p>
+<h3 id="55-the-already-solved-by-abstracts-press-releases-and-plain-language-summaries-objection">5.5 The "Already Solved by Abstracts, Press Releases, and Plain-Language Summaries" Objection</h3>
+<p><strong>Objection.</strong> <em>Science already operates across 200-word abstracts, press releases, review articles, and Cochrane diagnostic Plain Language Summaries (Whiting &amp; Davenport, 2023), alongside hypertext (Nelson, 1965), overview-first interface heuristics (Shneiderman, 1996), and versioned platforms such as F1000Research and Crossmark. Why propose another three-tier framework?</em></p>
+<p><strong>Reply (Scoped as operational synthesis and testable synchronization hypothesis).</strong> As Section 1 credits directly, these existing precedents accomplish substantial parts of the work—Whiting and Davenport (2023) document careful editorial guidance for diagnostic test accuracy plain-language summaries, while F1000Research and Crossmark address article versioning and update signaling. What remains largely uncoupled in day-to-day publishing—especially outside well-funded medical consortia—is <strong>synchronized editorial stewardship across public orientation, mechanistic depth, and adversarial auditing</strong>.</p>
+<p>Conventional abstracts often retain dense specialist shorthand (hypothesized to impose avoidable extraneous load on outside readers under Sweller, 1988; Sweller et al., 2019, though prose load effects require direct empirical measurement). Press releases and popular essays are routinely written separately from technical audits, without binding rules propagating post-audit narrowing upward. Crucially, this paper does <strong>not</strong> assume that three synchronized tiers beat a well-crafted single plain-language summary paired with a linked primary paper (or a single precise account); Track 1 in Section 6 directly tests that comparator head-to-head.</p>
+<h3 id="56-the-author-maintenance-burden-and-asymmetric-effort-objection">5.6 The Author Maintenance Burden and Asymmetric Effort Objection</h3>
+<p><strong>Objection.</strong> <em>Writing one rigorous manuscript already strains researcher capacity. Maintaining three synchronized tiers—and propagating every audit edit upward within 48 hours—imposes heavy recurring labor that may invite shallow AI padding or quiet drift.</em></p>
+<p><strong>Reply (Accommodated via proportional tier triggers and bounded co-cognition).</strong> Maintenance burden is a decisive constraint, and full triplets are <strong>not</strong> proposed as a blanket mandate for every research output. Adapting the proportionality rule from <a href="e20-methods-compression.html">Process-Preserving Compression</a>, tier depth should scale with <strong>audience heterogeneity, risk of misleading simplification, and decision stakes</strong>:</p>
+<ul>
+<li><em>Narrow Specialist or High-Misinterpretation Scope:</em> When an artifact serves one homogeneous technical community—or when coarse compression risks dangerous misunderstanding—a single precise account remains the safer, lower-cost default.</li>
+<li><em>Moderate Cross-Disciplinary Scope:</em> Pairing a Tier 3 manuscript with a compact Tier 1 brief carrying explicit loss pointers may capture much of any orientation or calibration benefit at substantially lower maintenance cost than a full triplet.</li>
+<li><em>High-Stakes Public or Foundational Synthesis:</em> Full synchronized triplets are the primary candidate domain where extra maintenance might justify itself—specifically where complex arguments cross civic and disciplinary borders—pending direct empirical evidence from Section 6.</li>
+</ul>
+<p>Within that proportional scope, human-accountable co-cognitive tooling (per <a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a>) can automate mechanical link, anchor, and bibliography parity checks, while whether net maintenance effort stays sustainable under realistic workloads remains an open test question in Track 3.</p>
+<hr />
+<h2 id="6-conclusion-and-bounded-empirical-research-agenda">6. Conclusion and Bounded Empirical Research Agenda</h2>
+<p>Single-resolution workflows frequently pull complex inquiry toward two uncomfortable poles: compressed public summaries that drop qualifying caveats silently, or specialist manuscripts that exclude readers outside a narrow subfield. Borrowing the engineering and interface motif of a quick preview linked to deeper detail—while explicitly separating layout, paywall access, evidence quality, and revision policy, and preserving stable paginated downloadable editions—this working draft has proposed a synchronized <strong>three-tier multiresolution communication architecture</strong> governed by four normative invariants: cross-tier fidelity non-contradiction, explicit anti-aliasing loss-pointer alerts, monotonic upward qualification propagation under a named correction owner and resynchronization trigger, and custody-backed living-graph versioning.</p>
+<p>Consistent with our upfront claim-status declaration, this architecture remains an <strong>unvalidated conceptual synthesis and normative publishing proposal</strong>. We have not yet established empirically whether three tiers improve reader judgment over a well-crafted summary paired with a linked paper, and in some contexts a single precise account is safer. Advancing the proposal beyond a working experiment requires three bounded, falsifiable empirical test tracks.</p>
+<h3 id="track-1-randomized-three-tier-vs-summary-plus-paper-comprehension-and-calibration-trials">Track 1: Randomized Three-Tier vs. Summary-Plus-Paper Comprehension and Calibration Trials</h3>
+<ul>
+<li><strong>Design and Comparators ($\mathcal{C}$):</strong> Preregistered randomized trials recruiting stratified cohorts (general public, interdisciplinary practitioners, domain specialists) across complex empirical topics (e.g., clinical diagnostic test accuracy, policy causal inference, AI evaluation). Randomly assign identical underlying evidence via: (a) the three-tier interactive architecture (Tier 1 with loss pointers plus optional zoom to Tiers 2–3), (b) a <strong>well-crafted single summary paired directly with the linked primary paper</strong> (including a Cochrane-style diagnostic plain-language summary modeled on Whiting &amp; Davenport, 2023), or (c) a <strong>single precise account</strong> without tiered scaffolding (or specialist manuscript with a standard 200-word abstract).</li>
+<li><strong>Primary Outcomes ($Y_k$):</strong> Core mechanism comprehension accuracy; <em>qualification-calibration accuracy</em> (distinguishing within-scope claims from out-of-scope extrapolations under proper scoring rules); psychometrically validated prose cognitive-load ratings (explicitly testing extraneous-load hypotheses extended from Sweller, 1988, and Sweller et al., 2019, rather than assuming off-the-shelf instructional scales); reading duration; and voluntary inspection depth across expertise strata.</li>
+<li><strong>Falsification Criterion:</strong> If three synchronized tiers fail to improve qualification calibration or comprehension over a well-crafted summary paired with a linked paper—or impose higher dropout and confusion than a single precise account—the added Tier 2 synchronization overhead is unjustified for general audiences.</li>
+</ul>
+<h3 id="track-2-misleading-simplification-loss-pointer-and-motivated-decoding-studies">Track 2: Misleading-Simplification, Loss-Pointer, and Motivated-Decoding Studies</h3>
+<ul>
+<li><strong>Design and Comparators ($\mathcal{C}$):</strong> Controlled vignettes contrasting deliberately <em>aliased</em> short summaries (decisive sample, confounding, or reversal caveats omitted) against <em>anti-aliased</em> Tier 1 summaries carrying explicit loss pointers and Tier 3 links across topics <strong>classified by independently rated risk of misleading simplification</strong> (explicitly avoiding Equitz &amp; Cover's coding theorem to classify empirical scientific domains by refinability), stratified by prior issue attitude and cognitive reflection (motivated by Kahan, 2013).</li>
+<li><strong>Primary Outcomes ($Y_k$):</strong> Error-detection rate on unsupported decision extrapolations; <em>possible carryover effects</em> moving from introductory heuristics to counterintuitive Tier 2/3 mechanisms; and interaction between prior attitude, cognitive reflection, and voluntary click-through to Tier 3 evidence.</li>
+<li><strong>Falsification Criterion:</strong> If loss pointers fail to reduce false-certainty transfer on high-risk topics—or trigger blanket cynicism causing readers to discount well-supported claims whenever caveats appear upfront—the loss-pointer format requires empirical redesign or restriction to single precise accounts.</li>
+</ul>
+<h3 id="track-3-longitudinal-cross-tier-audit-propagation-custody-and-maintenance-cost-benchmarks">Track 3: Longitudinal Cross-Tier Audit-Propagation, Custody, and Maintenance-Cost Benchmarks</h3>
+<ul>
+<li><strong>Design and Comparators ($\mathcal{C}$):</strong> Field deployments across living research repositories, policy institutes, and preprint-linked essays comparing human-only three-tier maintenance against guardrailed human-first co-cognitive workflows (automated claim-ledger diffing, anchor auditing, and bibliography parity checks) and uncoupled summary-plus-paper baselines.</li>
+<li><strong>Primary Outcomes ($Y_k$):</strong> Blinded third-party contradiction rate across paired Tier 1–3 claims; median synchronization lag (hours/days) from a logged Tier 3 erratum (including warning/heading edits) to Tier 1/2 patches; custodial verification pass rate across primary archive deposits, independent second copies, digests, and stable anchors; accuracy of version- and tier-bound review labels (<code>submitted</code>, <code>peer reviewed</code>, <code>accepted</code>); and net author maintenance hours plus silent-drift defect rates.</li>
+<li><strong>Falsification Criterion:</strong> If synchronized triplets routinely accrue silent cross-tier drift under realistic workloads—or impose maintenance costs disproportionate to measured error reduction even under proportional tier triggers—adoption should remain restricted to dedicated editorial teams or replaced by simpler summary-plus-paper workflows.</li>
+</ul>
+<p>Only empirical results across these three tracks—paired with substantive institutional and archival critique—can determine where multiresolution living transmission outperforms well-crafted single summaries paired with linked papers or single precise accounts. Until tested, treating the protocol as an auditable, versioned working experiment practices the calibration discipline it advocates.</p>
+<hr />
+<h2 id="declarations">Declarations</h2>
+<p><strong>Claim Status, Audit Scope, and Provenance.</strong> This revised working draft (<code>v0.9.1</code>, 2026-12-10; not submitted, not peer reviewed, not accepted) advances a conceptual synthesis and normative communication-architecture proposal alongside a live self-referential worked erratum (<code>v0.9</code> to <code>v0.9.1</code>) and operational failure matrix. It reports no newly collected human-subjects data or completed empirical trials, and all references to information theory and signal processing are scoped strictly as bounded structural inspirations rather than fitted cognitive models. Bibliographic metadata (authors, years, venues, and supplied DOIs) for all 20 referenced works has been checked against publisher, institutional, and bibliographic records and known R06 claim-entailment defects were corrected; exhaustive line-by-line full-text verification of every secondary passage and external peer review remain ongoing stages rather than completed certifications.</p>
+<p><strong>Competing Interests and Funding.</strong> The author declares no competing financial or non-financial interests and received no dedicated external grant funding for this draft.</p>
+<p><strong>Ethical Approval.</strong> Not applicable; no human or animal subjects were enrolled.</p>
+<p><strong>Generative AI Disclosure.</strong> Generative AI tools were used under direct author direction during manuscript drafting, structural editing, cross-tier consistency auditing, and bibliographic metadata and parity verification. All conceptual architecture, analogy-boundary constraints, claim-status scoping, and final editorial responsibility rest with the author. Full workflow provenance and verification standards are documented at https://kupitzc.github.io/genai-disclosure.html.</p>
+<hr />
+<h2 id="references">References</h2>
+<p>Burt, P. J., &amp; Adelson, E. H. (1983). The Laplacian pyramid as a compact image code. <em>IEEE Transactions on Communications</em>, 31(4), 532–540. https://doi.org/10.1109/TCOM.1983.1095851</p>
+<p>Clark, H. H., &amp; Brennan, S. E. (1991). Grounding in communication. In L. B. Resnick, J. M. Levine, &amp; S. D. Teasley (Eds.), <em>Perspectives on socially shared cognition</em> (pp. 127–149). American Psychological Association. https://doi.org/10.1037/10096-006</p>
+<p>Cover, T. M., &amp; Thomas, J. A. (2006). <em>Elements of information theory</em> (2nd ed.). John Wiley &amp; Sons. https://doi.org/10.1002/047174882X</p>
+<p>Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <em>Behavioral and Brain Sciences</em>, 24(1), 87–114. https://doi.org/10.1017/S0140525X01003922</p>
+<p>Equitz, W. H. R., &amp; Cover, T. M. (1991). Successive refinement of information. <em>IEEE Transactions on Information Theory</em>, 37(2), 269–275. https://doi.org/10.1109/18.75242</p>
+<p>Kahan, D. M. (2013). Ideology, motivated reasoning, and cognitive reflection. <em>Judgment and Decision Making</em>, 8(4), 407–424. https://doi.org/10.1017/S1930297500005271</p>
+<p>Mallat, S. G. (1989). A theory for multiresolution signal decomposition: The wavelet representation. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 11(7), 674–693. https://doi.org/10.1109/34.192463</p>
+<p>Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. <em>Psychological Review</em>, 63(2), 81–97. https://doi.org/10.1037/h0043158</p>
+<p>Nelson, T. H. (1965). A file structure for the complex, the changing and the indeterminate [Conference session header: Complex information processing]. In <em>Proceedings of the 1965 20th National Conference (ACM '65)</em> (pp. 84–100). ACM. https://doi.org/10.1145/800197.806036</p>
+<p>Nyquist, H. (1928). Certain topics in telegraph transmission theory. <em>Transactions of the American Institute of Electrical Engineers</em>, 47(2), 617–644. https://doi.org/10.1109/T-AIEE.1928.5055024</p>
+<p>Rimoldi, B. (1994). Successive refinement of information: Characterization of the achievable rates. <em>IEEE Transactions on Information Theory</em>, 40(1), 253–259. https://doi.org/10.1109/18.272493</p>
+<p>Shannon, C. E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal</em>, 27(3), 379–423 (https://doi.org/10.1002/j.1538-7305.1948.tb01338.x); 27(4), 623–656 (https://doi.org/10.1002/j.1538-7305.1948.tb00917.x).</p>
+<p>Shannon, C. E. (1949). Communication in the presence of noise. <em>Proceedings of the IRE</em>, 37(1), 10–21. https://doi.org/10.1109/JRPROC.1949.232969</p>
+<p>Shannon, C. E. (1959). Coding theorems for a discrete source with a fidelity criterion. <em>IRE International Convention Record</em>, Vol. 7, Part 4, 142–163.</p>
+<p>Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. In <em>Proceedings 1996 IEEE Symposium on Visual Languages</em> (pp. 336–343). IEEE. https://doi.org/10.1109/VL.1996.545307</p>
+<p>Simon, H. A. (1971). Designing organizations for an information-rich world. In M. Greenberger (Ed.), <em>Computers, communications, and the public interest</em> (pp. 37–72). Johns Hopkins Press.</p>
+<p>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science</em>, 12(2), 257–285. https://doi.org/10.1207/s15516709cog1202_4</p>
+<p>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. <em>Educational Psychology Review</em>, 31(2), 261–292. https://doi.org/10.1007/s10648-019-09465-5</p>
+<p>Wallace, G. K. (1992). The JPEG still picture compression standard. <em>IEEE Transactions on Consumer Electronics</em>, 38(1), xviii–xxxiv. https://doi.org/10.1109/30.125072</p>
+<p>Whiting, P., &amp; Davenport, C. (2023). Writing a plain language summary. In <em>Cochrane Handbook for Systematic Reviews of Diagnostic Test Accuracy</em> (pp. 377–397). John Wiley &amp; Sons. https://doi.org/10.1002/9781119756194.ch13</p>
+    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
+  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+</aside>
+    <div class="post-pager">
+      <a href="e20-responsible-co-cognition.html">&larr; COCOG: Responsible Co-Cognition</a>
+      <a href="e20-methods-compression.html">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

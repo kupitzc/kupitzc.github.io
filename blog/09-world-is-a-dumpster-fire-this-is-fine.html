@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 9: The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society</title>
+<title>The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society</title>
 <meta name="description" content="Accelerating AI, private IP money fortresses, and why the bill comes due faster than anyone in power is admitting.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Part 9: The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society">
+<meta property="og:title" content="The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society">
 <meta property="og:description" content="Accelerating AI, private IP money fortresses, and why the bill comes due faster than anyone in power is admitting.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/09-world-is-a-dumpster-fire-this-is-fine.html">
@@ -15,10 +15,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Part 9: The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society">
+<meta property="og:image:alt" content="The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part 9: The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society">
+<meta name="twitter:title" content="The World Is a Dumpster Fire: This Is Fine — Honestly Auditing Modern Society">
 <meta name="twitter:description" content="Accelerating AI, private IP money fortresses, and why the bill comes due faster than anyone in power is admitting.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/09-world-is-a-dumpster-fire-this-is-fine.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/09-world-is-a-dumpster-fire-this-is-fine.html">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -616,7 +757,7 @@
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
-<li><a href="#part-9-the-world-is-a-dumpster-fire-this-is-fine">Part 9 · The World Is a Dumpster Fire: This Is Fine</a><ul>
+<li><a href="#the-world-is-a-dumpster-fire-this-is-fine">The World Is a Dumpster Fire: This Is Fine</a><ul>
 <li><a href="#accelerating-ai-private-ip-money-fortresses-and-why-the-bill-comes-due-faster-than-anyone-in-power-is-admitting">Accelerating AI, Private IP Money Fortresses, and Why the Bill Comes Due Faster Than Anyone in Power Is Admitting</a></li>
 <li><a href="#1-the-phase-transition-capability-meets-ip-money-fortresses">1. The Phase Transition: Capability Meets IP Money Fortresses</a></li>
 <li><a href="#2-checking-our-homework-comparing-notes-with-serious-modern-thinkers">2. Checking Our Homework: Comparing Notes With Serious Modern Thinkers</a><ul>
@@ -629,7 +770,7 @@
 </li>
 <li><a href="#3-glados-wheatley-and-the-four-ways-this-turns-ugly-fast">3. GLaDOS, Wheatley, and the Four Ways This Turns Ugly Fast</a></li>
 <li><a href="#4-why-panic-alone-is-useless-and-what-pulling-our-heads-out-actually-means">4. Why Panic Alone Is Useless (And What &ldquo;Pulling Our Heads Out&rdquo; Actually Means)</a><ul>
-<li><a href="#references-notes-part-9">References &amp; Notes (Part 9)</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -646,28 +787,30 @@
       </ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="active">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="active">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="long-heading">The Long Takes</h3>
+      <h3 class="long-heading">Tier 2 · Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -676,11 +819,12 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -689,14 +833,14 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
   <main>
-    <h1 id="part-9-the-world-is-a-dumpster-fire-this-is-fine">Part 9 · The World Is a Dumpster Fire: This Is Fine</h1>
+    <h1 id="the-world-is-a-dumpster-fire-this-is-fine">The World Is a Dumpster Fire: This Is Fine</h1>
 <h2 id="accelerating-ai-private-ip-money-fortresses-and-why-the-bill-comes-due-faster-than-anyone-in-power-is-admitting">Accelerating AI, Private IP Money Fortresses, and Why the Bill Comes Due Faster Than Anyone in Power Is Admitting</h2>
-<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 9 of 14</em></p>
+<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take)</em></p>
 <figure class="title-art" aria-label="Original homage illustration to KC Green's 'This Is Fine' burning-room dog meme">
   <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img">
     <defs>
@@ -765,14 +909,20 @@
 <em>Now remember the forgotten final panels of KC Green&rsquo;s original six-panel comic that almost everybody crops out when they post the meme: in panels three through six, the dog&rsquo;s face literally melts off his skull in blistering heat while he insists, <strong>&ldquo;I&rsquo;m okay with the events that are unfolding currently.&rdquo;</strong><sup id="fnref:kc-green"><a class="footnote-ref" href="#fn:kc-green">1</a></sup></em></p>
 </blockquote>
 <hr />
+<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
+  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
+  <p>This Quick Take delivers the concise base layer. Jump directly into the peer-reviewable Enlightenment 2.0 scientific paper underneath this topic below.</p>
+  <p><a class="lt-link" href="e20-responsible-co-cognition.html">Tier 3 · Responsible Co-Cognition Under LLM Assistance (Enlightenment 2.0) &rarr;</a></p>
+</aside>
+
 <p>Right now, almost every major institution on earth is sitting in Panel 2 of KC Green&rsquo;s comic, staring straight at an accelerating technological and economic bonfire, swirling a lukewarm mug of quarterly earnings guidance, and telling the public: <em>&ldquo;This is fine. History shows technology always creates new jobs eventually. Don&rsquo;t overreact.&rdquo;</em></p>
 <p>Let&rsquo;s stop cropping out Panels 3 through 6.</p>
-<p>In Part 5 (<em>Let&rsquo;s Cut the Crap</em>), we looked at how extractionism is already squeezing ordinary people today. In Part 6 (<em>Society 2.0</em>), we sketched how governments, courts, cities, and information systems <em>ought</em> to work. Now comes the ugly, urgent part of the audit—the part that explains why <strong>we do not get to treat this like a leisurely thirty-year seminar project.</strong></p>
-<p>Here is the blunt thesis of Part 9:</p>
+<p>In <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>, we looked at how extractionism is already squeezing ordinary people today. In <a href="06-society-2-0.html"><em>Society 2.0</em></a>, we sketched how governments, courts, cities, and information systems <em>ought</em> to work. Now comes the ugly, urgent part of the audit—the part that explains why <strong>we do not get to treat this like a leisurely thirty-year seminar project.</strong></p>
+<p>Here is the blunt thesis:</p>
 <blockquote>
 <p><strong>If humanity doesn&rsquo;t pull its collective head out of its ass approximately right fucking now, the collision between rapidly accelerating AI capability and concentrated private IP money fortresses is going to make life way worse, way faster than anyone in power is admitting—and over the next few decades it has the real potential to turn very, very ugly for the general population.</strong></p>
 </blockquote>
-<p>I am not saying this as a technophobe yelling at clouds from a cabin. I literally build Bayesian statistical models for frontier AI evaluations! I love what good tools can do. Which is <em>precisely</em> why watching who currently owns the tools, how fast the capability curve is bending, and how completely asleep our economic and political guardrails are makes my stomach drop. (And note the clean separation of lanes: this essay audits <em>economic and institutional power</em> over AI; if you want the deeper philosophical take on how we should treat current LLMs, mechanistic &ldquo;pain levers,&rdquo; and future embodied digital beings morally, see the <strong><a href="interlude-who-counts.html">Act I Interlude: Who Counts? (And How Much?)</a></strong> and its <strong><a href="long-who-counts.html">Long Take companion</a></strong>.)</p>
+<p>I am not saying this as a technophobe yelling at clouds from a cabin. I literally build Bayesian statistical models for frontier AI evaluations! I love what good tools can do. Which is <em>precisely</em> why watching who currently owns the tools, how fast the capability curve is bending, and how completely asleep our economic and political guardrails are makes my stomach drop. (And note the clean separation of lanes: this essay audits <em>economic and institutional power</em> over AI; if you want the deeper philosophical take on how we should treat current LLMs, mechanistic &ldquo;pain levers,&rdquo; and future embodied digital beings morally, see <a href="interlude-who-counts.html"><strong>Who Counts? (And How Much?)</strong></a> and its <strong><a href="long-who-counts.html">Long Take companion</a></strong>.)</p>
 <hr />
 <h2 id="1-the-phase-transition-capability-meets-ip-money-fortresses">1. The Phase Transition: Capability Meets IP Money Fortresses</h2>
 <p>Every technological revolution has two totally separate variables: <strong>what the machines can do</strong>, and <strong>who owns the machines and the rules around them.</strong></p>
@@ -817,7 +967,7 @@
 <ol>
 <li><strong>Economic Hollowing &amp; Permanent Precarity:</strong> Entry-level white-collar and creative ladders disappear first (how do you train senior engineers, lawyers, analysts, or doctors when AI swallows all the junior apprenticeships?), wages stagnate against soaring housing and asset prices, and millions of educated, capable people discover the economy has no seat left for them—while still billing them $2,400/month for a two-bedroom apartment.</li>
 <li><strong>Epistemic Collapse (Drowning Shared Reality):</strong> When generating infinite hyper-personalized persuasion, synthetic video, fake grassroots outrage, and targeted scams costs essentially zero dollars, public truth contact collapses. How does a democracy vote itself out of a crisis when half the country can no longer verify whether a video, a news site, or a neighbor&rsquo;s comment is even human?</li>
-<li><strong>Hyper-Concentrated Private Jurisdiction:</strong> Look back at Part 5. If $7 trillion in U.S. billionaire wealth already bends media, courts, and legislation today, imagine what happens when a handful of AI-fortress owners control $50 trillion in automated production capacity and sovereign-scale compute. You don&rsquo;t even need a military coup to lose democracy—you just wake up in <em>Cyberpunk 2077</em> where corporations write the terms of service for oxygen.</li>
+<li><strong>Hyper-Concentrated Private Jurisdiction:</strong> Look back at <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>. If $7 trillion in U.S. billionaire wealth already bends media, courts, and legislation today, imagine what happens when a handful of AI-fortress owners control $50 trillion in automated production capacity and sovereign-scale compute. You don&rsquo;t even need a military coup to lose democracy—you just wake up in <em>Cyberpunk 2077</em> where corporations write the terms of service for oxygen.</li>
 <li><strong>Social Rupture &amp; Authoritarian Harvesting:</strong> History is brutally clear on what happens when a large, humiliated, economically desperate population watches an insulated elite prosper behind walls. People don&rsquo;t calmly form study groups on Rawlsian justice. They reach for whichever strongman, scapegoat, or torch promises to burn the fortress down—giving us <em>Don&rsquo;t Look Up</em> followed by the kind of political ugliness nobody with kids wants to live through.</li>
 </ol>
 <hr />
@@ -829,12 +979,12 @@
 * <strong>Break the IP / Compute Monopolies Early:</strong> Aggressive antitrust, mandatory open interoperability, public compute infrastructure for universities and open-source researchers, and refusing to let private companies enclose all human knowledge as permanent rent-bearing tollbooths.
 * <strong>Tax Automation &amp; Windfall Rents Into a Social Wealth Fund:</strong> Public equity stakes / compute-commons royalties feeding directly into the universal floor and compressing housing, healthcare, and energy costs.
 * <strong>Mandate Augmentation &amp; Shared-Gain Bargaining:</strong> Tax policy that stops subsidizing labor-replacing capital over human workers (yes—our current tax code literally taxes payroll heavily while giving huge write-offs for replacing humans with software!), plus worker bargaining rights over workplace AI rollouts.
-* <strong>Build Society 2.0&rsquo;s Information &amp; Democratic Rails Now:</strong> Before synthetic slop finishes dissolving public trust completely.</p>
+* <strong>Build <a href="06-society-2-0.html"><em>Society 2.0</em></a>&rsquo;s Information &amp; Democratic Rails Now:</strong> Before synthetic slop finishes dissolving public trust completely.</p>
 <p>The room <em>is</em> on fire. Pretending it isn&rsquo;t won&rsquo;t lower the temperature by a single degree. Put the mug down, admit Panels 3 through 6 are real, and start pulling the fire alarm while the exits still open.</p>
 <p>And before we even leave the burning room, we have to confront the <em>other</em> massive planetary fire burning straight through the floor underneath our feet—one that is literally the exact <em>Number Go Up</em> disease played out on the Earth&rsquo;s atmosphere itself.</p>
-<p>Look straight up at the comet. <strong>Part 10: <em>Seriously Though, Guys — Don&rsquo;t Look Up</em></strong> is next.</p>
+<p>Look straight up at the comet—and follow this thread straight into <a href="10-seriously-though-guys-dont-look-up.html"><strong><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></strong></a>.</p>
 <hr />
-<h3 id="references-notes-part-9">References &amp; Notes (Part 9)</h3>
+<h3 id="references-notes">References &amp; Notes</h3>
 <div class="footnote">
 <hr />
 <ol>
@@ -868,8 +1018,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="08-yo-ho-yo-ho.html">&larr; Part 8: Yo-Ho, Yo-Ho</a>
-      <a href="10-seriously-though-guys-dont-look-up.html">Part 10: Seriously Though, Guys — Don&#x27;t Look Up &rarr;</a>
+      <a href="08-yo-ho-yo-ho.html">&larr; Yo-Ho, Yo-Ho</a>
+      <a href="10-seriously-though-guys-dont-look-up.html">Seriously Though, Guys — Don&#x27;t Look Up &rarr;</a>
     </div>
   </main>
 </div>

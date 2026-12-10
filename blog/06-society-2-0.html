@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 6: Society 2.0 — Honestly Auditing Modern Society</title>
-<meta name="description" content="Blueprints for running government, justice, information commons, cities, and future stewardship without losing our minds.">
+<title>Society 2.0 — Honestly Auditing Modern Society</title>
+<meta name="description" content="Blueprints for running government, justice, digital commons (YouTube, Reddit, Discord), social-media sanity, cities, and future stewardship without losing our minds.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Part 6: Society 2.0 — Honestly Auditing Modern Society">
-<meta property="og:description" content="Blueprints for running government, justice, information commons, cities, and future stewardship without losing our minds.">
+<meta property="og:title" content="Society 2.0 — Honestly Auditing Modern Society">
+<meta property="og:description" content="Blueprints for running government, justice, digital commons (YouTube, Reddit, Discord), social-media sanity, cities, and future stewardship without losing our minds.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/06-society-2-0.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/06-society-2-0.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Part 6: Society 2.0 — Honestly Auditing Modern Society">
+<meta property="og:image:alt" content="Society 2.0 — Honestly Auditing Modern Society">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part 6: Society 2.0 — Honestly Auditing Modern Society">
-<meta name="twitter:description" content="Blueprints for running government, justice, information commons, cities, and future stewardship without losing our minds.">
+<meta name="twitter:title" content="Society 2.0 — Honestly Auditing Modern Society">
+<meta name="twitter:description" content="Blueprints for running government, justice, digital commons (YouTube, Reddit, Discord), social-media sanity, cities, and future stewardship without losing our minds.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/06-society-2-0.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/06-society-2-0.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -616,7 +757,7 @@
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
-<li><a href="#part-6-society-20">Part 6 · Society 2.0</a><ul>
+<li><a href="#society-20">Society 2.0</a><ul>
 <li><a href="#blueprints-for-running-government-justice-information-cities-and-the-future-without-losing-our-minds">Blueprints for Running Government, Justice, Information, Cities, and the Future Without Losing Our Minds</a></li>
 <li><a href="#1-government-without-the-crown-subsidiarity-citizens-assemblies-loaned-power">1. Government Without the Crown (Subsidiarity + Citizens&rsquo; Assemblies + Loaned Power)</a><ul>
 <li><a href="#law-1-match-jurisdiction-to-consequence-subsidiarity-with-teeth">Law 1: Match Jurisdiction to Consequence (Subsidiarity With Teeth)</a></li>
@@ -629,7 +770,7 @@
 <li><a href="#4-information-commons-20-a-library-with-an-exit-not-a-casino-host">4. Information Commons 2.0: A Library With an Exit, Not a Casino Host</a></li>
 <li><a href="#5-cities-commons-education-20-rooms-worth-growing-up-inside">5. Cities, Commons &amp; Education 2.0: Rooms Worth Growing Up Inside</a></li>
 <li><a href="#6-seats-for-people-who-havent-been-born-yet">6. Seats for People Who Haven&rsquo;t Been Born Yet</a><ul>
-<li><a href="#references-notes-part-6">References &amp; Notes (Part 6)</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -646,28 +787,30 @@
       </ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="active">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="active">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="long-heading">The Long Takes</h3>
+      <h3 class="long-heading">Tier 2 · Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -676,11 +819,12 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -689,20 +833,26 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
   <main>
-    <h1 id="part-6-society-20">Part 6 · Society 2.0</h1>
+    <h1 id="society-20">Society 2.0</h1>
 <h2 id="blueprints-for-running-government-justice-information-cities-and-the-future-without-losing-our-minds">Blueprints for Running Government, Justice, Information, Cities, and the Future Without Losing Our Minds</h2>
-<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 6 of 14</em></p>
+<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="e20-tribalism-funny-hat.html">Verify in Tier 3: Tribalism in a Funny Hat</a></em></p>
 <hr />
-<p>In Part 5 (<em>Let&rsquo;s Cut the Crap</em>), we took a sledgehammer to extractive capitalism and laid out the economic blueprint: compress the true required cost of existence, bolt down a rock-solid <strong>socialist floor</strong>, and reward effort, craft, and risk under an honest <strong>capitalist ceiling</strong>.</p>
+<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
+  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
+  <p>This Quick Take delivers the concise base layer. Jump directly into the peer-reviewable Enlightenment 2.0 scientific paper underneath this topic below.</p>
+  <p><a class="lt-link" href="e20-tribalism-funny-hat.html">Tier 3 · Tribalism in a Funny Hat &amp; Sane Internet Identity (Enlightenment 2.0) &rarr;</a></p>
+</aside>
+
+<p>In <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>, we took a sledgehammer to extractive capitalism and laid out the economic blueprint: compress the true required cost of existence, bolt down a rock-solid <strong>socialist floor</strong>, and reward effort, craft, and risk under an honest <strong>capitalist ceiling</strong>.</p>
 <p>Now comes the trap that swallows half of all reformers whole: assuming that once you fix the economy, the rest of civilization magically runs itself.</p>
 <p>It doesn&rsquo;t. You can have the cleanest basic income and universal healthcare budget on earth and still end up trapped inside a Kafkaesque DMV from hell, a two-party clown car where every election feels like choosing which knee gets hit with a pipe, a court system only accessible if you have $500 an hour for a retainer, an algorithmic information sewer optimized to make you despise your neighbors, and cities built strictly for F-250s where nobody has a third place left to sit without buying a $9 latte.</p>
-<p>So <strong>Part 6</strong> is <strong>Society 2.0</strong>: my non-economic blueprints for how large human structures—government, bureaucracy, courts, information ecosystems, cities, education, and long-term stewardship—<em>could</em> and <em>should</em> actually work if we collectively got our heads out of our asses.</p>
-<p>None of this requires inventing magically virtuous citizens. Every piece below is grounded in real institutions already tested in the wild—just assembled coherently around the <strong>Everything Heuristic</strong> metric: <em>Does this expand real human agency, truth contact, and the ability to say no to arbitrary power?</em></p>
+<p>So <strong>Society 2.0</strong> lays out my non-economic blueprints for how large human structures—government, bureaucracy, courts, information ecosystems, cities, education, and long-term stewardship—<em>could</em> and <em>should</em> actually work if we collectively got our heads out of our asses.</p>
+<p>None of this requires inventing magically virtuous citizens. Every piece below is grounded in real institutions already tested in the wild—just assembled coherently around the <a href="01-the-everything-heuristic.html"><strong>Everything Heuristic</strong></a> metric: <em>Does this expand real human agency, truth contact, and the ability to say no to arbitrary power?</em></p>
 <hr />
 <h2 id="1-government-without-the-crown-subsidiarity-citizens-assemblies-loaned-power">1. Government Without the Crown (Subsidiarity + Citizens&rsquo; Assemblies + Loaned Power)</h2>
 <p>Start with a flooded river valley.</p>
@@ -741,13 +891,13 @@
 <h2 id="4-information-commons-20-a-library-with-an-exit-not-a-casino-host">4. Information Commons 2.0: A Library With an Exit, Not a Casino Host</h2>
 <p>How does a democracy think if its public square is owned by three advertising casinos whose engagement models discovered that rage, tribal contempt, and synthetic slop keep eyeballs glued to the glass longest?</p>
 <p>Spoiler: it stops thinking and starts hallucinating.</p>
-<p>And this isn&rsquo;t just vibes—it&rsquo;s empirically verified. In a major randomized field experiment published in <strong><em>Nature</em> (2026)</strong>, <strong>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya</strong> randomly assigned U.S. users on X to either the algorithmically ranked feed or the chronological feed for roughly seven weeks—and documented measurable shifts in users&rsquo; reported policy priorities and political opinions driven strictly by flipping the feed-ranking switch, effects that didn&rsquo;t simply snap back the instant the setting was toggled off.<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">5</a></sup></p>
+<p>And this isn&rsquo;t just vibes—we actually have real field-experiment data on how feed design moves people, even with honest limits. In a seven-week 2023 U.S. field experiment on X published in <strong><em>Nature</em> (2026)</strong>, <strong>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya</strong> found a striking asymmetry: switching the algorithmic feed <em>on</em> for users who started on the chronological feed boosted engagement and shifted selected political attitudes in a conservative direction, whereas switching it <em>off</em> for users already on the algorithmic feed did not comparably reverse attitudes—and affective polarization and self-reported partisanship didn&rsquo;t significantly budge either way (with continuing to follow accounts surfaced by the algorithm offering a plausible persistence mechanism).<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">5</a></sup> One experiment doesn&rsquo;t prove every feed redesign in advance—but it kills the lazy excuse that ranking defaults are neutral plumbing.</p>
 <p>Here is the cleanest design distinction I know—expanded in <a href="long-the-everything-heuristic.html#ch19">Chapter 19 of the full <em>Everything Heuristic</em> book</a>: <strong>a librarian versus a casino host.</strong></p>
 <p>Both a librarian and a casino host can remember your tastes and recommend something awesome. The difference shows up at 11:00 p.m. when you want to go home. <strong>A librarian counts it as a roaring success when you find the exact book you needed and walk out the front door.</strong> A casino host gets fired if you leave with money still in your pocket.</p>
 <p>Society 2.0 builds an <strong>Information Commons designed like a library</strong>:
-1. <strong>Human-First Algorithms &amp; Banning the Brain-Rot Casinos:</strong> Separate the underlying social graph/hosting pipe from the ranking algorithm—by law, major platforms must expose open APIs so you can switch feeds as easily as switching browsers, and default ranking must be recalibrated away from outrage/engagement maximization toward <strong>genuine human-to-human interaction</strong> wherever possible. Equally plainly: <strong>blanket-ban the predatory infinite-scroll, short-form algorithmic brain-rot / rage-bait attention casinos</strong> (TikTok-style autoplay dopamine slot machines) as an unsafe consumer product architecture. Obviously, if you&rsquo;re an adult who genuinely wants to look up stupid manga memes or goofy short videos <em>on purpose</em>, knock yourself out—nobody is outlawing dumb fun! What gets banned is the predatory autoplay slot-machine feed engineered to ambush your brain stem.
-2. <strong>Social Media Sanity Tiers, Default Privacy &amp; Sane Verification:</strong> Kids do not need social media at all (zero accounts for young children); teens should require explicit parent/guardian approval; adults stay free to use it while being far more deliberate about not letting a feed run their day. Across the board, disable cross-site behavioral profiling <strong>categorically by default</strong> (strictly opt-in only for consenting adults who willingly want targeted ads), and rely on minimal, privacy-preserving attribute verification only where genuinely warranted (e.g., checking an anonymous <code>adult &gt;= 18</code> proof for explicit adult servers while demanding <em>zero</em> identity disclosure for ordinary human discourse—outlined in the <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity &amp; Knowledge-Gating</em></a> policy stub).
-3. <strong>Public-Utility Digital Commons &amp; Open Knowledge:</strong> The handful of platforms that already function as humanity&rsquo;s best-in-class digital commons—<strong>YouTube</strong> for audiovisual tutorials, <strong>Reddit</strong> for searchable topic forums, and <strong>Discord</strong> for real-time community coordination—should operate as ad-free, non-extractive public utilities (Part 7). Pair that with democratic <strong>civic journalism vouchers</strong> ($50–$100/year directed by citizens to whichever accredited non-partisan local newsroom, science outlet, or investigative co-op they actually trust—zero government bureaucrats picking winners!) and <strong>100% open access</strong> by default for all publicly funded scientific research—zero tax-funded papers locked behind $45 Elsevier paywalls.</p>
+1. <strong>User-Controlled Feeds &amp; Disarming the Brain-Rot Casinos:</strong> Separate the underlying hosting rail from the ranking algorithm so users can pick a <strong>nonprofiled chronological feed or an open user-chosen feed</strong> as easily as switching browsers—and treat <strong>human-first ranking</strong> (built around human control and genuine connection rather than raw dwell-time extraction) as a testable design preference worth prototyping, while keeping consensual recommenders and assistive tools on the table. On the delivery side, target observable slot-machine mechanics directly: kill forced autoplay, break up involuntary infinite-scroll traps with clear stopping points and session controls, ban deceptive switching back into engagement feeds, and push ambitiously to restrict TikTok-style autoplay dopamine casinos altogether. (To be straight with you: drawing the line between regulating exploitative product mechanics and policing protected editorial curation faces real First Amendment and design-line debates, so this is an ambitious policy proposal, not settled law.) And obviously, if you&rsquo;re an adult who genuinely wants to look up stupid manga memes or goofy short videos <em>on purpose</em>, knock yourself out—nobody is outlawing dumb fun! The target is the involuntary autoplay trap engineered to ambush your brain stem, not your sense of humor.
+2. <strong>Youth Safeguards, Default Privacy &amp; Minimal Verification:</strong> Aim youth limits at the actual hazard instead of swinging a blunt axe: as a policy proposal, keep young children off <strong>commercial algorithmic social-media feeds</strong> altogether and put teens behind staged defaults and scoped parent/guardian permission—explicitly distinct from family chat, school and educational tools, public read-only information, and confidential help so safety rules never block a kid who needs support (while adults stay free to use feeds deliberately). Across the board, turn <strong>commercial cross-context behavioral profiling off by default</strong>—keeping basic local preferences (accessibility settings, language, chosen subscriptions) and narrow anti-abuse security intact, keeping ads nonprofiled for minors and unknown-age users, and allowing specific, reversible opt-in only for consenting adults. Keep ordinary reading and pseudonymous discourse open without compulsory ID checks, reserving attribute-minimized, unlinkable verification strictly for genuinely restricted contexts such as legally age-restricted explicit spaces (explored in the explicitly unvalidated <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity &amp; Knowledge-Gating</em></a> policy proposal stub).
+3. <strong>Protected Digital Commons &amp; Open Knowledge:</strong> Treat the core functions people already rely on—public educational video archives such as <strong>YouTube</strong>, searchable topic forums such as <strong>Reddit</strong>, and real-time community coordination tools such as <strong>Discord</strong>—as digital commons worth protecting through open standards, user-controlled portability, non-extractive defaults, and viable public-interest or cooperative alternatives (see <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>). That does <em>not</em> mean nationalizing private companies, turning private Discord conversations into public records, or stripping communities of moderation—it means ensuring intentionally public knowledge and civic rooms aren&rsquo;t trapped inside extractive walled gardens. Pair that with democratic <strong>civic journalism vouchers</strong> ($50–$100/year directed by citizens to whichever accredited non-partisan local newsroom, science outlet, or investigative co-op they actually trust—zero government bureaucrats picking winners!) and <strong>100% open access</strong> by default for all publicly funded scientific research—zero tax-funded papers locked behind $45 Elsevier paywalls.</p>
 <hr />
 <h2 id="5-cities-commons-education-20-rooms-worth-growing-up-inside">5. Cities, Commons &amp; Education 2.0: Rooms Worth Growing Up Inside</h2>
 <p>Look at what we did to the physical fabric of American neighborhoods over the last seventy years: we outlawed corner cafes, duplexes, and walkable streets across 75% of residential land, stretched everything three miles apart across six-lane stroads, destroyed free <strong>&ldquo;third places&rdquo;</strong> (sociologist Ray Oldenburg&rsquo;s term for places that aren&rsquo;t home and aren&rsquo;t work where humans casually bump into neighbors without swiping a credit card), and then acted mystified when loneliness and teen anxiety hit historic records!</p>
@@ -763,10 +913,10 @@
 <p>Scale that up into Society 2.0: give every legislature and major infrastructure authority an independent, well-funded <strong>Office of Long-Term Stewardship</strong> with mandatory public impact audits, binding ecological/fiscal debt guardrails, and standing to force a public supermajority override whenever today&rsquo;s officials try to finance a short-term stunt by torching tomorrow&rsquo;s foundation.</p>
 <hr />
 <p>Step back and look at <strong>Society 2.0</strong>. Notice there isn&rsquo;t a single glowing crystal pyramid or totalitarian utopia anywhere in the blueprint. It&rsquo;s just <strong>grown-up, evidence-backed institutional craftsmanship</strong>: local where possible, shared where necessary, citizen assemblies breaking partisan rot, plain-English rights without Kafka traps, courts you can actually use, libraries instead of rage casinos, walkable neighborhoods, and someone in the room checking whether the bridge will still stand for our grandkids.</p>
-<p>Before we step into the burning room of accelerating AI money fortresses (Part 9), there are two massive pieces of modern infrastructure that sit right at the heart of a functioning Society 2.0: <strong>how true information travels</strong> (Part 7: <em>Modern Enlightenment</em>) and <strong>how human culture gets shared and paid for</strong> (Part 8: <em>Yo-Ho, Yo-Ho</em>).</p>
-<p>Let&rsquo;s start by turning humanity&rsquo;s biggest video library and cognitive engines into public utilities. <strong>Part 7</strong> is next.</p>
+<p>Alongside the burning room of accelerating AI money fortresses (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>), two massive pieces of modern infrastructure sit right at the heart of a functioning Society 2.0: <strong>how true information travels</strong> (<a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>) and <strong>how human culture gets shared and paid for</strong> (<a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>).</p>
+<p>Start by building public-interest commons around humanity&rsquo;s audiovisual knowledge, community rooms, and cognitive engines in <strong><a href="07-modern-enlightenment.html">Modern Enlightenment</a></strong>.</p>
 <hr />
-<h3 id="references-notes-part-6">References &amp; Notes (Part 6)</h3>
+<h3 id="references-notes">References &amp; Notes</h3>
 <div class="footnote">
 <hr />
 <ol>
@@ -797,8 +947,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="05-lets-cut-the-crap.html">&larr; Part 5: Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a>
-      <a href="07-modern-enlightenment.html">Part 7: Modern Enlightenment &rarr;</a>
+      <a href="05-lets-cut-the-crap.html">&larr; Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a>
+      <a href="07-modern-enlightenment.html">Modern Enlightenment &rarr;</a>
     </div>
   </main>
 </div>

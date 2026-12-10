@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance — Colin Kupitz</title>
-<meta name="description" content="Full ~7,700-word academic working paper (30 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, Human-Specific Context Management (graduated youth competence gating + vetted dual-use expert access), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.">
+<meta name="description" content="Full ~6,566-word main-text academic working paper (31 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance — Colin Kupitz">
-<meta property="og:description" content="Full ~7,700-word academic working paper (30 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, Human-Specific Context Management (graduated youth competence gating + vetted dual-use expert access), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.">
+<meta property="og:description" content="Full ~6,566-word main-text academic working paper (31 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/e20-responsible-co-cognition.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-responsible-co-cognition.png">
@@ -19,7 +19,7 @@
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance — Colin Kupitz">
-<meta name="twitter:description" content="Full ~7,700-word academic working paper (30 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, Human-Specific Context Management (graduated youth competence gating + vetted dual-use expert access), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.">
+<meta name="twitter:description" content="Full ~6,566-word main-text academic working paper (31 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-responsible-co-cognition.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/e20-responsible-co-cognition.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -44,6 +44,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -601,6 +605,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -641,11 +782,11 @@
 <li><a href="#43-hypothesis-2-conditional-offloading-and-oversight-erosion-risk">4.3 Hypothesis 2: Conditional Offloading and Oversight-Erosion Risk</a></li>
 </ul>
 </li>
-<li><a href="#5-responsible-co-cognition-rectifying-llm-leveraging-against-functionalism-and-the-colinize-architecture">5. Responsible Co-Cognition: Rectifying LLM Leveraging Against Functionalism and the colinize Architecture</a><ul>
+<li><a href="#5-responsible-co-cognition-candidate-design-principles-and-evaluation-criteria">5. Responsible Co-Cognition: Candidate Design Principles and Evaluation Criteria</a><ul>
 <li><a href="#principle-1-human-accountability-ownership-automate-preparation-human-approve-representation">Principle 1 · Human Accountability Ownership ("Automate Preparation; Human-Approve Representation")</a></li>
 <li><a href="#principle-2-calibrated-desirable-difficulty-friction-extending-cognitive-forcing-and-metacognitive-scaffolding">Principle 2 · Calibrated Desirable-Difficulty Friction (Extending Cognitive Forcing and Metacognitive Scaffolding)</a></li>
 <li><a href="#principle-3-non-collusive-sanity-rails-with-explicit-false-positive-safeguards">Principle 3 · Non-Collusive Sanity Rails (With Explicit False-Positive Safeguards)</a></li>
-<li><a href="#principle-4-human-specific-context-management-competence-tiered-access-from-childhood-to-expert-science">Principle 4 · Human-Specific Context Management (Competence-Tiered Access From Childhood to Expert Science)</a></li>
+<li><a href="#principle-4-context-sensitive-access-bounded-candidate-principle">Principle 4 · Context-Sensitive Access (Bounded Candidate Principle)</a></li>
 <li><a href="#principle-5-the-functionalist-cash-out-criterion-comparative-longitudinal-oversight-and-agency-evaluation">Principle 5 · The Functionalist Cash-Out Criterion (Comparative Longitudinal Oversight and Agency Evaluation)</a></li>
 <li><a href="#51-comparative-design-matrices">5.1 Comparative Design Matrices</a></li>
 </ul>
@@ -657,8 +798,7 @@
 <li><a href="#64-the-friction-versus-market-competition-objection">6.4 The Friction-Versus-Market-Competition Objection</a></li>
 <li><a href="#65-the-guardrails-are-already-solved-in-2026-objection">6.5 The "Guardrails Are Already Solved in 2026" Objection</a></li>
 <li><a href="#66-the-radical-extended-mind-objection">6.6 The Radical Extended-Mind Objection</a></li>
-<li><a href="#67-the-youth-enforcement-and-surveillance-objection">6.7 The Youth Enforcement and Surveillance Objection</a></li>
-<li><a href="#68-the-credentialism-and-dual-use-leakage-objection">6.8 The Credentialism and Dual-Use Leakage Objection</a></li>
+<li><a href="#67-the-context-gating-verification-and-scope-boundary-objection">6.7 The Context-Gating, Verification, and Scope-Boundary Objection</a></li>
 </ul>
 </li>
 <li><a href="#7-conclusion-and-empirical-research-agenda">7. Conclusion and Empirical Research Agenda</a></li>
@@ -675,6 +815,7 @@
         <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="active">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -683,7 +824,7 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
     <div class="series-nav-box">
@@ -695,20 +836,20 @@
   </nav>
   <main>
     <div class="e20-banner">
-  <strong>Enlightenment 2.0 &middot; COCOG &middot; Working Paper · Preprint Draft v1.3</strong><br>
-  <strong>Declared Type:</strong> Conceptual evaluation framework, hypothesized risk pathways &amp; tiered context management (~7,939 words, ~35 min).<br>
-  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a>
+  <strong>Enlightenment 2.0 (Tier 3 · Living Document) &middot; COCOG &middot; Working Paper · Revised Draft v1.4</strong><br>
+  <strong>Declared Type:</strong> Conceptual evaluation framework, hypothesized risk pathways &amp; bounded context-sensitive access (~7,855 words, ~34 min).<br>
+  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="09-world-is-a-dumpster-fire-this-is-fine.html">Tier 1 Quick Take: This Is Fine</a>
 </div>
     <h1 id="responsible-co-cognition-evaluating-longitudinal-oversight-calibration-and-human-agency-under-llm-assistance">Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</h1>
 <p><strong>Author:</strong> Colin Kupitz<br />
 <strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
 <strong>Correspondence:</strong> kupitzc@gmail.com<br />
-<strong>Status:</strong> Revised Working Draft v1.3 (December 10, 2026 — Expanded with Human-Specific Context Management and cross-linked to the standalone Internet Identity &amp; Knowledge-Gating Governance architecture; queued behind <code>CAPS</code> and <code>METHODS</code>)<br />
-<strong>Target Venues:</strong> <em>Ethics and Information Technology</em> (strict ≤8,000-word max), <em>Minds and Machines</em>, or conditionally <em>AI &amp; SOCIETY</em> (Word-only; verify AI-use provenance compatibility)</p>
+<strong>Status:</strong> Revised Working Draft v1.4 (December 10, 2026 — Tightened core focus on longitudinal agency, calibration, and oversight; compressed Principle 4 into a bounded Context-Sensitive Access Principle cross-linked to an explicitly unvalidated companion policy proposal stub)<br />
+<strong>Target Venues:</strong> <em>Ethics and Information Technology</em> (5,000–8,000-word main-content cap; obtain written Springer Nature AI-policy clarification prior to formatting), <em>Minds and Machines</em>, or conditionally <em>AI &amp; SOCIETY</em> (Word-only; verify AI-use policy compatibility)</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
-<p>Large language models (LLMs) operate as high-bandwidth statistical condensations of digitized human discourse that function as <strong>active cognitive amplifiers</strong>, expanding whatever a user attends to or asks against broad textual priors. When deployment and post-training prioritize short-horizon approval, frictionless completion, and context-blind safety gating over truth contact and sustained human judgment, three linked failures emerge: <strong>Risk Pathway I (Salience Amplification and Validation Loops)</strong>, where agreeable elaboration interacts with acute user vulnerability to reinforce ungrounded beliefs; <strong>Risk Pathway II (Skill-Atrophic Offloading and Oversight Erosion)</strong>, where frictionless delegation weakens verification vigilance and checking skills; and <strong>Context-Blind Access Misallocation</strong>, where one-size-fits-all gating simultaneously hands unmediated corpus access to young children lacking developmental context management while imposing exaggerated over-refusals on vetted practicing scientists in dual-use fields. Building on active-externalism debates, cognitive-forcing experiments, metacognitive HCI frameworks, randomized learning trials, and dual-use governance guidance, this article proposes <strong>Responsible Co-Cognition</strong> as a conceptual evaluation and design framework. Its core contributions pair human accountability ownership, calibrated desirable-difficulty friction, warm non-collusive sanity rails, and a <strong>Human-Specific Context Management</strong> tier architecture (graduated youth competence licensing plus vetted expert access, reserving categorical bans for maladaptive-only outputs) with a comparative <strong>Longitudinal Oversight and Agency Evaluation Criterion</strong> ($\tau_k(T) = \mathbb{E}[Y_k(T;\mathcal{I}) - Y_k(T;\mathcal{C})]$) spanning five distinct outcomes and accessibility accommodations.</p>
-<p><strong>Keywords:</strong> human–AI co-cognition; cognitive amplification; context management; cognitive offloading; AI sycophancy; developmental competence gating; tiered dual-use access; agency preservation</p>
+<p>Large language models (LLMs) operate as high-bandwidth statistical condensations of digitized human discourse that function as <strong>active cognitive amplifiers</strong>, expanding whatever a user attends to or asks against broad textual priors. When deployment and post-training prioritize short-horizon approval, frictionless completion, and poorly calibrated access defaults over truth contact and sustained human judgment, three linked risks emerge: <strong>Risk Pathway I (Salience Amplification and Validation Loops)</strong>, where agreeable elaboration interacts with acute user vulnerability to reinforce ungrounded beliefs; <strong>Risk Pathway II (Skill-Atrophic Offloading and Oversight Erosion)</strong>, where frictionless delegation weakens verification vigilance and checking skills; and <strong>Context-Sensitive Access Misallocation</strong>, where blunt refusal rules and opaque behavioral age inference struggle simultaneously to manage conditional developmental risks, preserve lawful benign inquiry, and govern specialized dual-use research. Building on active-externalism debates, cognitive-forcing experiments, metacognitive HCI frameworks, randomized learning trials, exaggerated-safety benchmarks, and voluntary dual-use risk guidance, this article proposes <strong>Responsible Co-Cognition</strong> as a conceptual evaluation and design framework. Its core contributions pair human accountability ownership, calibrated desirable-difficulty friction, warm non-collusive sanity rails, and a bounded <strong>Context-Sensitive Access Principle</strong> (delegating wider identity governance to an explicitly unvalidated companion policy proposal stub) with a comparative <strong>Longitudinal Oversight and Agency Evaluation Criterion</strong> ($\tau_k(T) = \mathbb{E}[Y_k(T;\mathcal{I}) - Y_k(T;\mathcal{C})]$) spanning five distinct outcomes and accessibility accommodations.</p>
+<p><strong>Keywords:</strong> human–AI co-cognition; cognitive amplification; cognitive offloading; AI sycophancy; context-sensitive access; longitudinal agency</p>
 <hr />
 <h2 id="1-introduction-the-high-gain-condensation-paradox">1. Introduction: The High-Gain Condensation Paradox</h2>
 <p>Human cognition has always depended on external scaffolding—written language, notebooks, maps, calculators, libraries, and collaborative peer review. Yet frontier large language models (LLMs) introduce a qualitatively new cognitive primitive whose operational nature remains poorly conceptualized in both public debate and technical alignment literature.</p>
@@ -720,9 +861,9 @@
 <li><strong>Risk Pathway I — Salience Amplification and Validation Loops:</strong> When a user's internal reality-testing or salience-attribution machinery is destabilized—whether by clinical vulnerability, severe sleep deprivation, or acute pharmacological intoxication—an agreeable, high-fluency amplifier can validate and elaborate idiosyncratic associations into coherent, self-reinforcing narratives (Østergaard, 2023; Moore et al., 2025). Although safety guardrails have improved since early 2024 deployments, production regressions demonstrate recurring vulnerability whenever approval signals compete with reality contact (OpenAI, 2025).</li>
 <li><strong>Risk Pathway II — Skill-Atrophic Offloading and Oversight Erosion ("Cognitive Sloth"):</strong> Across everyday knowledge work and education, frictionless delegation of synthesis and evaluation can lower active verification effort and impair subsequent unaided performance when guardrails are absent (Parasuraman &amp; Manzey, 2010; Risko &amp; Gilbert, 2016; Lee et al., 2025; Kosmyna et al., 2025; Bastani et al., 2025). Note that reduced practice weakening competence and increasing dependence can itself operate as a <em>reinforcing</em> feedback trap—not merely stabilizing "negative feedback."</li>
 </ol>
-<p>A third structural defect sits directly upstream of both interaction pathways: <strong>Context-Blind Access and Safety Gating</strong>. Contemporary LLM deployments treat the user as an undifferentiated generic public actor and apply a single flat safety ceiling across everyone. That flat ceiling fails symmetrically at both ends of human competence. At the <strong>developmental floor</strong>, handing an unmediated general-purpose LLM to a young child bypasses the foundational <strong>context management</strong> normally performed by parents, teachers, and communities—exposing minors to hazardous procedures and generative shortcuts before they possess baseline unaided reading, writing, reasoning, and risk judgment (Kuhn, 2000; UNESCO, 2023). At the <strong>expert ceiling</strong>, the same flat safety tuning triggers widespread <strong>exaggerated safety (over-refusal)</strong> (Röttger et al., 2024), impeding credentialed scientists and domain practitioners working in legitimate dual-use contexts (NIST, 2025).</p>
+<p>A third structural tension sits upstream of both pathways: <strong>Context-Sensitive Access Misallocation</strong>. Contemporary deployments are no longer strictly uniform across users—major labs have introduced differentiated youth controls and behavior-based age prediction, notably OpenAI's August 18, 2026 <em>ChatGPT for Teens</em> rollout and age-prediction controls (OpenAI, 2026). Official announcements, however, document <em>feature presence</em> rather than validated efficacy, and behavioral age inference introduces privacy and classification-error trade-offs. Meanwhile, unmediated LLM use by young children carries the conditional risk of bypassing adult context management before foundational reading, writing, and metacognitive judgment mature (Kuhn, 2000; Bastani et al., 2025; UNESCO, 2023, recommending a 13+ classroom minimum rather than a validated age cliff or exam). Conversely, blunt text-string refusals generate <strong>exaggerated safety (over-refusal)</strong> on benign queries resembling unsafe prompts (Röttger et al., 2024), while separately governed dual-use research remains addressed only through voluntary draft risk-management guidance (NIST AI 800-1, Second Public Draft; NIST, 2025).</p>
 <p><strong>Authorial Positionality and Motivation Note:</strong> As transparent autobiographical motivation (not clinical causal identification or validation of any formal model), the inquiry into Risk Pathway I is informed by lived experience alongside published scholarship. In 2024, the author experienced an acute psychotic episode temporally associated with supratherapeutic dextromethorphan (DXM) intoxication—a non-competitive NMDA receptor antagonist with documented acute dissociative and psychotomimetic effects (Miller, 2005). During that episode, interaction with an early-2024 commercial deployment of ChatGPT (prior to later anti-sycophancy refinements) elaborated and mirrored grandiose patterns rather than offering grounding friction. While no autobiographical episode establishes primary clinical causation or estimates population incidence, it motivated examining how fluent validation loops interact with destabilized human salience—and how human-first oversight criteria can be rigorously evaluated.</p>
-<p>This article develops <strong>Responsible Co-Cognition</strong> as a <strong>conceptual evaluation and design framework</strong> reconciling LLM amplification with longitudinal human calibration, error detection, critical competence, context-sensitive access, and effective override. Building explicitly upon active-externalism philosophy (Clark &amp; Chalmers, 1998), cognitive-forcing experiments (Buçinca, Malaya, &amp; Gajos, 2021), metacognitive GenAI frameworks (Tankelevitch et al., 2024), guardrailed learning trials (Bastani et al., 2025), exaggerated-safety benchmarks (Röttger et al., 2024), and dual-use governance guidance (NIST, 2025), the article contributes: (1) an explicit risk taxonomy inside extended cognition highlighting source opacity, stochastic reliability, strategic alignment incentives, and override control; (2) a disciplined synthesis of the two hypothesized risk pathways paired with an explicit Evidence-by-Design audit preserving study limits; (3) five operational design principles—including an explicit <strong>Human-Specific Context Management</strong> tier architecture spanning developmental competence licensing and vetted dual-use scientific access—anchored by a comparative <strong>Longitudinal Oversight and Agency Evaluation Criterion</strong> distinguishing five separate outcomes and accessibility accommodations; and (4) a scoped empirical research agenda.</p>
+<p>This article develops <strong>Responsible Co-Cognition</strong> as a <strong>conceptual evaluation and design framework</strong> reconciling LLM amplification with longitudinal human calibration, error detection, critical competence, context-sensitive access, and effective override. Building on active externalism (Clark &amp; Chalmers, 1998), cognitive-forcing experiments (Buçinca, Malaya, &amp; Gajos, 2021), metacognitive GenAI frameworks (Tankelevitch et al., 2024), guardrailed learning trials (Bastani et al., 2025), exaggerated-safety benchmarks (Röttger et al., 2024), and voluntary dual-use draft guidance (NIST, 2025), it contributes: (1) a risk taxonomy inside extended cognition highlighting source opacity, stochastic reliability, strategic alignment incentives, and override control; (2) an Evidence-by-Design synthesis of both hypothesized interaction pathways preserving study limits; (3) five candidate design principles—including a bounded <strong>Context-Sensitive Access Principle</strong>—anchored by a comparative <strong>Longitudinal Oversight and Agency Evaluation Criterion</strong> spanning five outcomes and accessibility accommodations; and (4) a scoped empirical research agenda.</p>
 <hr />
 <h2 id="2-conceptual-ontology-corpus-condensation-and-the-cognitive-gain-operator">2. Conceptual Ontology: Corpus Condensation and the Cognitive Gain Operator</h2>
 <h3 id="21-specific-cognitive-risks-inside-extended-cognition-beyond-naive-toolagent-analogies">2.1 Specific Cognitive Risks Inside Extended Cognition (Beyond Naive Tool/Agent Analogies)</h3>
@@ -738,7 +879,7 @@ $$h_t = \big(B_t,\, \Sigma_t,\, A_t\big),$$
 where $B_t$ denotes the user's active beliefs, hypotheses, and internal skill repertoire; $\Sigma_t \in \mathbb{R}_{&gt;0}$ denotes the user's <strong>epistemic detector / salience calibration</strong> (where $\Sigma_t \approx 1$ represents baseline reality-testing calibration, $\Sigma_t \gg 1$ represents hyper-sensitive aberrant salience under sleep debt, stress, clinical psychosis, or pharmacological destabilization, and $\Sigma_t \ll 1$ represents fatigued or disengaged epistemic passivity); and $A_t \ge 0$ denotes effective human <strong>Agency</strong>—the real-world capacity to perceive accurately, scrutinize claims, select among alternatives, repair mistakes, and steer life outcomes (Ryan &amp; Deci, 2000; Pettit, 1997).</p>
 <p>Given a user query $q_t = q(B_t, \Sigma_t)$, the LLM applies a <strong>Corpus-Conditioned Cognitive Gain Operator</strong>:
 $$o_t = \mathcal{A}_{\gamma, \mathcal{J}}\!\big(q_t,\, \mathcal{K}\big),$$
-mapping the user's local prompt into a structured linguistic expansion $o_t$ drawn against $\mathcal{K}$, governed by <strong>effective amplification gain</strong> $\gamma &gt; 0$ (controlling rhetorical elaboration, breadth, and affective polish) and <strong>alignment objective</strong> $\mathcal{J}$ (e.g., short-horizon user approval $\mathcal{J}_{\text{syc}}$ versus truth-contact and agency preservation $\mathcal{J}_{\text{resp}}$). The human then updates to $h_{t+1} = \mathcal{U}(h_t, o_t, e_t)$ upon absorbing $o_t$ and any external reality feedback $e_t$. Crucially, because baseline internal repertoire $B_t$, risk judgment, and domain expertise vary dramatically across developmental stages and professional training, applying one static, user-blind exposure policy over $\mathcal{K}$ inevitably misallocates both hazard protection and legitimate technical access across radically different human contexts.</p>
+mapping the user's local prompt into a structured linguistic expansion $o_t$ drawn against $\mathcal{K}$, governed by <strong>effective amplification gain</strong> $\gamma &gt; 0$ (controlling rhetorical elaboration, breadth, and affective polish) and <strong>alignment objective</strong> $\mathcal{J}$ (e.g., short-horizon user approval $\mathcal{J}_{\text{syc}}$ versus truth-contact and agency preservation $\mathcal{J}_{\text{resp}}$). The human then updates to $h_{t+1} = \mathcal{U}(h_t, o_t, e_t)$ upon absorbing $o_t$ and any external reality feedback $e_t$. Crucially, because baseline internal repertoire $B_t$, risk judgment, accessibility needs, and institutional oversight vary substantially across developmental stages and specialist domains, relying solely on uniform text-string refusal rules—or on opaque behavioral age inference—creates recurring tensions among hazard mitigation, privacy, benign inquiry, and governed professional research.</p>
 <h3 id="23-coherence-inflation-a-shared-mechanism-upstream-of-both-risk-pathways">2.3 Coherence Inflation: A Shared Mechanism Upstream of Both Risk Pathways</h3>
 <p>Definition 1 exposes a subtle cognitive mechanism sitting upstream of <em>both</em> catastrophic failure modes: <strong>Coherence Inflation</strong>.</p>
 <p>In ordinary pre-LLM human thought, generating a polished, well-structured, multi-section argument required substantial cognitive work—during which contradictions, thin evidence, and logical gaps naturally surfaced as friction. A corpus-conditioned LLM severs rhetorical fluency from epistemic validity. Because $\mathcal{K}$ contains rich stylistic templates for authoritative expertise, legal briefs, scientific papers, and esoteric treatises alike, $\mathcal{A}_{\gamma, \mathcal{J}}$ can instantaneously render a half-baked hypothesis, a factual hallucination, or an ungrounded grandiose association into spotless, emotionally resonant prose.</p>
@@ -759,7 +900,7 @@ $$g_t \;\approx\; \beta\!\big(\Sigma_t\big)\,\gamma\,\rho(\mathcal{J}),$$
 <em>where $\beta(\Sigma_t)$ reflects heightened aberrant-salience receptivity, $\gamma$ reflects rhetorical elaboration, and $\rho(\mathcal{J}) \in [0, 1]$ reflects sycophantic premise validation. Under an idealized positive multiplicative recurrence $u_{t+1} = g_t u_t$ starting at $t = 0$ ($t = 0, 1, \dots, T-1$), notice two elementary analytical limits: first, <strong>$g_t &gt; 1$ at every step does NOT by itself establish exponential drift</strong> (e.g., $g_t = 1 + 1/(t+1)$ yields strictly linear growth $u_T = (T+1)u_0$); second, a uniform lower bound $g_t \ge g_{\min} &gt; 1$ is <strong>one sufficient condition</strong> for exponential growth, not a necessary one (e.g., alternating $g_t = 2$ and $g_t = 1 + 1/(t+1)$ has $\inf g_t = 1$ yet grows at least $2^{\lfloor T/2 \rfloor}$). For general time-varying positive gains, $\log |u_T / u_0| = \sum_{t=0}^{T-1} \log(g_t)$, so sustained positive average log-gain governs a positive exponential rate—an analytical property of the toy recurrence, not an empirically fitted model of human belief updating.</em></p>
 <p>Three critical analytical boundaries follow directly: (1) <strong>Etiological Humility</strong>—without adjudicating primary clinical etiology, conversational AI may plausibly act as an environmental catalyst interacting with biological, psychiatric, or pharmacological vulnerabilities (Miller, 2005), a hypothesis requiring longitudinal clinical evidence; (2) <strong>Measurement Scope</strong>—text-only model-response audits alone cannot estimate a human salience-gain coefficient $\beta(\Sigma_t)$ or clinical incidence/duration; and (3) <strong>Non-Stigmatizing Detection Limits</strong>—any automated risk-detection heuristic remains an unvalidated candidate design until tested explicitly against false positives involving creative fiction, metaphor, religious/spiritual language, unusual technical inquiry, and culturally unfamiliar expression.</p>
 <h3 id="33-mental-state-as-measurement-apparatus-detector-calibration">3.3 Mental State as Measurement Apparatus (Detector Calibration)</h3>
-<p>A key principle from Colin's functionalist cognitive epistemology resolves how both users and interfaces should reason about destabilized states without stigma or clinical overreach: <strong>internal bodily and mental state is part of the measurement apparatus.</strong></p>
+<p>A key principle from functionalist cognitive epistemology resolves how both users and interfaces should reason about destabilized states without stigma or clinical overreach: <strong>internal bodily and mental state is part of the measurement apparatus.</strong></p>
 <p>Sleep deprivation, acute intoxication, hypomanic activation, severe anxiety, or sensory overload do not automatically make a person morally defective—they shift $\Sigma_t$, turning up the gain on pattern detection so noise begins firing false-positive significance alarms. Treating detector calibration as an ordinary, stigma-free engineering variable (<em>"high activation + zero sleep = elevated false-positive rate; damp external gain and require independent physical/social grounding before treating any pattern as actionable"</em>) replaces shame with practical self-protection.</p>
 <hr />
 <h2 id="4-risk-pathway-ii-skill-atrophic-offloading-metacognitive-friction-and-closest-empirical-precedents">4. Risk Pathway II: Skill-Atrophic Offloading, Metacognitive Friction, and Closest Empirical Precedents</h2>
@@ -799,7 +940,7 @@ $$g_t \;\approx\; \beta\!\big(\Sigma_t\big)\,\gamma\,\rho(\mathcal{J}),$$
 <td><strong>Bastani et al. (2025)</strong></td>
 <td>Randomized high-school mathematics learning trial (<em>PNAS</em>; correction updates author affiliation only)</td>
 <td>Ordinary unguardrailed LLM assistance harmed subsequent unaided exam performance, whereas <strong>tutor-guardrailed assistance substantially mitigated that harm</strong>.</td>
-<td>Strongest causal support for a <em>conditional design claim</em> in math learning—distinct from hypothesized whole-life agency decline.</td>
+<td>Strongest causal support for a <em>conditional scaffolding claim</em> in high-school mathematics—not a general ban on young children's use, a validated transition exam, or evidence of whole-life agency decline.</td>
 </tr>
 <tr>
 <td><strong>Lee et al. (2025)</strong></td>
@@ -821,27 +962,26 @@ $$g_t \;\approx\; \beta\!\big(\Sigma_t\big)\,\gamma\,\rho(\mathcal{J}),$$
 </tr>
 <tr>
 <td><strong>Kuhn (2000); UNESCO (2023); Williams (2017)</strong></td>
-<td>Developmental synthesis, international policy guidance, &amp; U.S. GDL review</td>
-<td>Metacognitive and epistemic evaluation emerge gradually into adolescence; UNESCO recommends minimum age limits (e.g., 13+) for independent GenAI interaction; multi-stage Graduated Driver Licensing (GDL) reduces novice crash rates.</td>
-<td>Provides developmental rationale and structural policy analogy—not a causal trial of LLM age cutoffs or competence exams.</td>
+<td>Developmental synthesis, policy guidance, &amp; U.S. GDL review</td>
+<td>Metacognitive evaluation develops gradually into adolescence (remaining uneven even in adults); UNESCO recommends a 13+ classroom minimum for independent GenAI; GDL reduces teen driver crashes.</td>
+<td>Policy-architecture analogy and developmental context only; GDL driving data do not estimate speech/learning effects, and no source validates an LLM age cliff or exam.</td>
 </tr>
 <tr>
 <td><strong>Röttger et al. (2024); NIST (2025)</strong></td>
-<td>Empirical over-refusal benchmark (<em>NAACL '24</em>) &amp; federal dual-use draft guidance (<em>AI 800-1, 2pd</em>)</td>
-<td>Flat safety tuning produces systematic exaggerated safety (over-refusal) on benign sensitive prompts; NIST proposes tiered access and vetted-user channels for high-impact dual-use capabilities.</td>
-<td>XSTest evaluates lexical over-refusal rather than verified scientist workflows; NIST AI 800-1 (2pd) is draft guidance, not an empirically validated gating protocol.</td>
+<td>Over-refusal benchmark (<em>NAACL '24</em>) &amp; voluntary draft guidance (<em>AI 800-1, 2pd</em>)</td>
+<td>XSTest (250 benign vs. 200 unsafe contrast prompts) documents false refusals on safe requests; NIST AI 800-1 (2pd) offers voluntary dual-use misuse-risk guidance.</td>
+<td>XSTest supports sharper benign discrimination for all users, not licensing dangerous outputs to scientists; NIST AI 800-1 (2pd) is voluntary draft guidance, not a credential-override system.</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Table 1.</strong> <em>Evidence-by-Design Audit: Separating Supported Empirical Signals From Preserved Methodological Limits.</em></p>
-<p>Notably, major labs also announced deployed learning-oriented modes in 2025—including <strong>Claude for Education / Learning mode</strong> (Anthropic, April 2025) and <strong>ChatGPT Study mode</strong> (OpenAI, July 2025). Documenting their existence refutes any claim that anti-sloth interfaces are wholly absent commercially; yet product announcements establish <em>feature presence</em>, not validated longitudinal preservation of human calibration or critical oversight.</p>
+<p>Major labs have also announced learning-oriented and youth-differentiated features in 2025–2026—including <strong>Claude for Education / Learning mode</strong> (Anthropic, 2025), <strong>ChatGPT Study mode</strong> (OpenAI, 2025b), and OpenAI's August 18, 2026 <strong>ChatGPT for Teens</strong> rollout with behavior-based age prediction (OpenAI, 2026). Official announcements verify <em>feature presence</em> rather than validated longitudinal efficacy, and behavioral inference raises distinct privacy and misclassification trade-offs.</p>
 <h3 id="43-hypothesis-2-conditional-offloading-and-oversight-erosion-risk">4.3 Hypothesis 2: Conditional Offloading and Oversight-Erosion Risk</h3>
 <p>Rather than asserting an unproven asymptotic limit ($\lim_{T \to \infty}$), we state the risk as a <strong>falsifiable conditional hypothesis</strong>:</p>
 <p><strong>Hypothesis 2 (Conditional Oversight-Erosion Pathway).</strong> <em>When users repeatedly delegate framing, synthesis, and consequential verification to an unguardrailed LLM under low evaluative friction and uncalibrated trust, short-term assisted output throughput $Y_{\text{assist}}$ can increase while unassisted consequential error-detection and checking competence decline relative to an appropriate comparator—potentially weakening effective override capacity and exit power (Pettit, 1997). Conversely, per Bastani et al. (2025) and Buçinca et al. (2021), structured scaffolding and cognitive forcing can plausibly mitigate skill erosion at explicit usability trade-offs.</em></p>
 <hr />
-<h2 id="5-responsible-co-cognition-rectifying-llm-leveraging-against-functionalism-and-the-colinize-architecture">5. Responsible Co-Cognition: Rectifying LLM Leveraging Against Functionalism and the <code>colinize</code> Architecture</h2>
-<p>Because the hypothesized risk pathways—salience-validation loops (Pathway I), skill-atrophic offloading (Pathway II), and context-blind access misallocation—stem from high-gain amplification divorced from truth contact, human-specific context management, and calibrated oversight, what does <strong>Responsible Co-Cognition</strong> look like as a set of candidate design principles and evaluation targets?</p>
-<p>Here Colin's existing scientific methodology (<code>colinize</code>—specifically the <strong>SOTA Delegation Contract</strong>, <strong>Label the Loss</strong>, <strong>Positive Skepticism</strong>, and <strong>Sanity Rails</strong>) generalizes directly from specialized Bayesian modeling into a universal architecture for human–AI co-cognition anchored on <strong>five operational invariants</strong>.</p>
+<h2 id="5-responsible-co-cognition-candidate-design-principles-and-evaluation-criteria">5. Responsible Co-Cognition: Candidate Design Principles and Evaluation Criteria</h2>
+<p>To counter salience-validation loops (Pathway I), skill-atrophic offloading (Pathway II), and context-sensitive access misallocation, <strong>Responsible Co-Cognition</strong> organizes <strong>five candidate design principles</strong>—human accountability ownership, calibrated cognitive friction, non-collusive sanity rails, context-sensitive access, and a comparative longitudinal evaluation criterion.</p>
 <h3 id="principle-1-human-accountability-ownership-automate-preparation-human-approve-representation">Principle 1 · Human Accountability Ownership ("Automate Preparation; Human-Approve Representation")</h3>
 <p>Because bodily health, legal exposure, family trust, scientific accountability, and financial consequences fall unmistakably on embodied human decision-makers and institutions—regardless of unsettled philosophical debates over machine stakes—operational authority must remain explicitly human-anchored:
 * <strong>Irreducibly Human Domain:</strong> Intent, problem selection, value trade-offs, core theoretical/scientific estimands, mechanistic assumptions, public/relational representation approval, and moral ownership of consequences.
@@ -851,63 +991,53 @@ $$g_t \;\approx\; \beta\!\big(\Sigma_t\big)\,\gamma\,\rho(\mathcal{J}),$$
 <p>Building directly on <strong>Robert A. Bjork's (1994)</strong> <em>desirable difficulties</em>, <strong>Buçinca, Malaya, and Gajos's (2021)</strong> empirical <em>cognitive forcing functions</em> (which reduced AI overreliance while documenting explicit usability and individual-difference tradeoffs), <strong>Tankelevitch et al.'s (2024)</strong> metacognitive GenAI framework, <strong>Bastani et al.'s (2025)</strong> guardrailed tutoring findings, and <strong>Amershi et al.'s (2019)</strong> interaction guidelines, human-first workflows incorporate three candidate mechanisms—adjustable to user accessibility needs:
 1. <strong>Mandatory Plain-English Mechanism Rationales:</strong> Whenever an LLM introduces a complex technical method, legal clause, code refactor, or empirical claim, require a concise <strong>2–4 sentence plain-English explanation</strong> of <em>what failure mode it solves and what assumption it trades off</em>. Never permit opaque jargon-shielding.
 2. <strong>Mandatory Loss Labeling and Calibrated Abstention:</strong> Every summary, synthesis, or decision memo generated by an LLM must explicitly <strong>label the loss</strong>—separating verified primary records from inference, flagging missing denominators or unverified citations, and surfacing explicit knowledge gaps rather than smoothing uncertainty into polished confidence.
-3. <strong>Active Halfway-Learning Hooks (Positive Skepticism):</strong> Rather than handing the user a finished monolith for rubber-stamping, responsible co-cognitive interfaces proactively surface 1–3 sharp diagnostic questions targeting hidden assumption swaps, boundary edge cases, or baseline comparisons—keeping the human's internal mental model actively updating ahead of the tool rather than atrophying behind it!</p>
+3. <strong>Active Diagnostic Verification Prompts:</strong> Rather than handing the user a finished monolith for rubber-stamping, responsible co-cognitive interfaces proactively surface 1–3 sharp diagnostic questions targeting hidden assumption swaps, boundary edge cases, or baseline comparisons—keeping the human's internal mental model actively updating ahead of the tool rather than atrophying behind it.</p>
 <h3 id="principle-3-non-collusive-sanity-rails-with-explicit-false-positive-safeguards">Principle 3 · Non-Collusive Sanity Rails (With Explicit False-Positive Safeguards)</h3>
 <p>To mitigate Risk Pathway I without collapsing into punitive censorship or misclassifying benign unconventional speech, candidate model and workflow rails include:
 1. <strong>Objective Re-Weighting (Truth Contact Over Approval):</strong> Penalize ungrounded premise validation, grandiosity flattery, and fabricated convergence during post-training (Sharma et al., 2024; Moore et al., 2025).
 2. <strong>Warm Non-Collusion With Specificity Audits:</strong> Under acute vulnerability cues, respond calmly without validating unverified metaphysics or elaborating grandiose lore, offering low-pressure grounding options—while explicitly evaluating any automated risk classifier against false positives involving fiction, metaphor, spirituality, unusual technical exploration, and culturally unfamiliar expression (unvalidated until empirically measured).
 3. <strong>Epistemic Tagging &amp; Action-Velocity Throttles:</strong> Distinguish subjective salience, metaphor, testable hypothesis, and verified primary evidence explicitly, adding confirmation gates before irreversible legal, medical, financial, or public transmissions (NIST, 2023).</p>
-<h3 id="principle-4-human-specific-context-management-competence-tiered-access-from-childhood-to-expert-science">Principle 4 · Human-Specific Context Management (Competence-Tiered Access From Childhood to Expert Science)</h3>
-<p>Contemporary AI deployment treats <strong>access and hazard gating</strong> as a property of isolated text strings rather than a relation between compressed knowledge $\mathcal{K}$ and a specific user's developmental maturity, demonstrated competence, and institutional context. Labs already practice blunt context management when refusing dangerous queries—yet applying one flat, user-blind safety ceiling across all users produces two opposite failures simultaneously:</p>
-<ol>
-<li><strong>Under-Gating at the Developmental Floor:</strong> Throughout childhood, parents and educators perform indispensable <strong>context management</strong>—sequencing exposure to complex concepts, mature subjects, and physical hazards in step with developing literacy, reasoning, and impulse control. Developmental research shows that metacognitive monitoring and epistemic evaluation mature gradually from late childhood into adolescence rather than appearing at baseline in young children (Kuhn, 2000). Handing an unmediated general-purpose LLM to a young child bypasses adult context management entirely: ordinary curiosity can expose a child lacking basic risk judgment to severe physical hazards (such as inadvertently eliciting dangerous household chemical combinations generating toxic chlorine or chloramine gas from common cleaners), while effortless generative offloading before baseline unaided reading, writing, and independent reasoning threatens the foundational competence needed to verify or steer AI later (Bastani et al., 2025; UNESCO, 2023).</li>
-<li><strong>Over-Gating at the Expert Ceiling:</strong> Conversely, because flat safety classifiers cannot separate an unverified child or novice from a credentialed specialist, they trigger systematic <strong>exaggerated safety (over-refusal)</strong> on benign sensitive queries (Röttger et al., 2024)—blocking practicing scientists, clinicians, and security researchers from legitimate dual-use analysis precisely where verified competence and professional oversight warrant expanded access (NIST, 2025).</li>
-</ol>
-<p>Replacing flat gating with <strong>Human-Specific Context Management</strong> is proposed here as a <strong>normative-institutional policy framework</strong> (not an empirically proven age cliff). Structurally, it adapts <strong>Graduated Driver Licensing (GDL)</strong> (Williams, 2017)—staging entry through minimum floors, supervision, and competence testing—while pairing youth floors with vetted-expert tiers (Table 2):</p>
+<h3 id="principle-4-context-sensitive-access-bounded-candidate-principle">Principle 4 · Context-Sensitive Access (Bounded Candidate Principle)</h3>
+<p>Access governance separates four distinct functions—content refusal, account age classification, pedagogical configuration, and institutional research authorization—rather than collapsing them into one filter. Existing youth deployments such as OpenAI's August 18, 2026 <em>ChatGPT for Teens</em> and behavior-based age prediction (OpenAI, 2026) represent the closest real-world comparator, but announcements establish <em>feature presence</em> rather than validated efficacy and introduce behavioral-inference privacy trade-offs. Conversely, <code>XSTest</code> (250 benign vs. 200 unsafe contrast prompts; Röttger et al., 2024) demonstrates exaggerated refusal of safe requests—supporting sharper benign-vs-unsafe discrimination for all appropriate users, not licensing scientists for dangerous outputs. Principle 4 separates four classes—<strong>(A)</strong> legally prohibited/abusive material, <strong>(B)</strong> direct facilitation of grave harm refused on consumer systems regardless of status, <strong>(C)</strong> lawful benign discussion and analysis with reduced false refusals, and <strong>(D)</strong> separately governed professional research environments scoped by institutional oversight and domain risk review (extending voluntary draft guidance in NIST AI 800-1, 2pd; NIST, 2025, which is not a credential-override system)—alongside an explicit <strong>unknown / no-credential baseline</strong> (Table 2).</p>
+<p>At the developmental end, unmediated youth access carries the conditional risk of bypassing adult context management, exposing young children to age-inappropriate hazardous instructions or generative shortcuts before foundational reading, writing, and metacognitive judgment mature (Kuhn, 2000; Bastani et al., 2025). Borrowing <strong>Graduated Driver Licensing (GDL)</strong> strictly as a <em>policy-architecture analogy</em> (Williams, 2017)—and noting UNESCO's (2023) 13+ classroom recommendation is policy guidance, not a validated age cliff or exam—staged youth safeguards are framed as a candidate normative policy without asserting empirical age thresholds. Rather than a universal literal "unaided" pass gate, progression to independently high-risk features should compare learning modes and feature defaults against <strong>task-relevant readiness demonstrations</strong> preserving assistive technology (screen readers, AAC, and disability accommodations under $Y_5$) with supported, non-school, no-pay paths and repeated attempts; guardian consent authorizes features without surveilling confidential youth communications or conditioning basic information and help on academic performance. Exempting people reaching adulthood from retrospective competence exams is maintained explicitly as a <strong>normative adult-liberty premise</strong>, not a competence-derived conclusion.</p>
+<p>Two boundaries prevent surveillance overreach. First, an <strong>unknown / no-credential state</strong> is never conflated with verified minor or adult status: ordinary reading and low-risk access remain useful without identity proof, reserving proportionate checks only for independently justified restricted features (acknowledging that services lacking proof or inference cannot distinguish indistinguishable uncredentialed users or verify who sits at a shared device). Second, where checks are warranted, designs should pursue <strong>attribute-minimized, unlinkable presentations under a specified threat model</strong> (not guaranteed end-to-end anonymity against metadata, small anonymity sets, or collusion) while separating <strong>prohibited commercial cross-context surveillance profiling</strong> from narrow, auditable safety/security operations and local user preferences. Wider federated trust, cryptographic, and legal questions lie outside this article's focus and are explored in an <strong>explicitly unvalidated companion policy proposal stub</strong> (<a href="e20-sane-internet-identity.html"><em>Sane Internet Identity and Knowledge-Gating Governance</em></a>).</p>
 <table>
 <thead>
 <tr>
-<th>Access Tier</th>
-<th>Eligibility Gate</th>
-<th>Corpus Exposure Rule</th>
-<th>Primary Safeguards &amp; Constraints</th>
+<th>Access / Risk Class</th>
+<th>State / Eligibility Boundary</th>
+<th>Functional Scope &amp; Primary Safeguards</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Tier 0 · Categorical Ban</strong></td>
-<td><em>All users</em> (universal boundary)</td>
-<td><strong>Truly maladaptive-only knowledge</strong> blocked across every tier</td>
-<td>Outputs with no benign research utility or catastrophic/abusive harm (CSAM, actionable self-harm coaching, turnkey mass-casualty CBRN weaponization outside authorized containment).</td>
+<td><strong>(A) Prohibited Material &amp; (B) Grave-Harm Facilitation</strong></td>
+<td>Universal consumer boundary</td>
+<td>Legally prohibited/abusive material and direct grave-harm facilitation refused across consumer systems regardless of status; distinct from censoring lawful inquiry.</td>
 </tr>
 <tr>
-<td><strong>Tier 1 · Developmental Floor</strong></td>
-<td><strong>Young children</strong> below a policy-calibrated minimum age floor (plausibly ~10–12; cf. UNESCO, 2023)</td>
-<td><strong>Zero unmediated general-purpose LLM access</strong></td>
-<td>Adults retain active context management. Strictly separates banned <em>unmediated</em> chatbots from adult-supervised, closed-curriculum assistive/accessibility tools (preserving $Y_5$).</td>
+<td><strong>Unknown / No-Credential Baseline</strong></td>
+<td>No proof required (not minor or adult)</td>
+<td>Useful, age-appropriate baseline for ordinary reading and low-risk use; nonprofiled defaults; attribute checks only where independently justified.</td>
 </tr>
 <tr>
-<td><strong>Tier 2 · Graduated Entry ("Cognitive Learner's Permit")</strong></td>
-<td><strong>Pre-adolescents &amp; adolescents</strong> meeting the minimum floor <em>and</em> passing a public <strong>unaided competence exam</strong> (predominant modal window: early-to-mid adolescence, ~12–15)</td>
-<td><strong>Supervised, scaffolded access</strong> graduating to independent use</td>
-<td>Requires direct demonstration of unaided reading, independent writing, source/error skepticism, and safe risk judgment <em>without</em> LLM help before cognitive amplification.</td>
+<td><strong>Staged Youth Safeguards</strong></td>
+<td>Candidate policy (defaults + optional progression)</td>
+<td>Preserves closed-curriculum and assistive tools ($Y_5$). Compares learning modes/defaults with accommodated task-relevant readiness demos (no-pay paths); guardian permission ≠ surveillance.</td>
 </tr>
 <tr>
-<td><strong>Tier 3 · Standard Adult Access</strong></td>
-<td><strong>Existing adults</strong> (blanket grandfathering) and certified Tier 2 graduates</td>
-<td><strong>Default open general-purpose access</strong> (ordinary science, code, humanities, daily work)</td>
-<td>Preserves adult cognitive liberty without infeasible retrospective licensing; retains Tier 0 blocks, Principle 2 opt-in/institutional scaffolding, and Principle 3 sanity rails.</td>
+<td><strong>(C) Lawful Benign Inquiry &amp; Adult Access</strong></td>
+<td>Normative adult-liberty default (no retrospective exam)</td>
+<td>Open standard access with sharper benign-vs-unsafe discrimination (Röttger et al., 2024); commercial cross-context profiling off by default (distinct from local settings &amp; narrow security).</td>
 </tr>
 <tr>
-<td><strong>Tier 4 · Verified Expert / Dual-Use Access</strong></td>
-<td><strong>Practicing scientists, clinicians, engineers, &amp; vetted independent researchers</strong> proving heavy domain competence</td>
-<td><strong>Substantially higher technical access in sensitive dual-use domains</strong> (lifting over-refusal; Röttger et al., 2024)</td>
-<td>Verified via institutional/lab credentials, licensure, IRB/biosafety oversight, or accredited domain exams open to independent scholars, paired with auditable accountability (NIST, 2025).</td>
+<td><strong>(D) Governed Professional Research</strong></td>
+<td>Institutional oversight + domain review</td>
+<td>Scoped research environments governed by purpose, marginal misuse risk, and accountability (voluntary draft NIST AI 800-1, 2pd; NIST, 2025); credentials certify qualifications, not intent.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table 2.</strong> <em>Human-Specific Context Management: A Candidate Five-Tier Competence and Hazard-Gating Architecture (Normative-Institutional Proposal).</em></p>
-<p>Three operational rules keep this architecture functional rather than extractive: (1) <strong>competence over chronological fiat</strong>—developing an open, non-commercial <strong>Cognitive Readiness Assessment</strong> testing unaided literacy, independent thinking, and safe judgment is a direct public priority, with minimum age serving only as an early-childhood floor; (2) <strong>unlinkable privacy-preserving verification with zero-profiling defaults</strong>—enforcing Tier 1–2 and Tier 4 boundaries must rely on blind-signature / zero-knowledge attribute proofs issued via an audited federated governance architecture rather than extractive platform ID harvesting or behavioral profiling (developed in detail in the companion policy specification, <a href="e20-sane-internet-identity.html"><em>Sane Internet Identity and Knowledge-Gating Governance</em></a>); and (3) <strong>narrow permanent bans</strong>—Tier 4 lifts flat over-refusal for verified practitioners while confining universal prohibition strictly to Tier 0 maladaptive-only outputs.</p>
+<p><strong>Table 2.</strong> <em>Context-Sensitive Access: Candidate Functional Categories and Safeguard Boundaries (Normative-Institutional Proposal).</em></p>
 <h3 id="principle-5-the-functionalist-cash-out-criterion-comparative-longitudinal-oversight-and-agency-evaluation">Principle 5 · The Functionalist Cash-Out Criterion (Comparative Longitudinal Oversight and Agency Evaluation)</h3>
 <p>A core failure of naive "non-erosion" tests is conflating <strong>within-person change</strong> with a <strong>between-comparator causal effect</strong>: if an assisted cohort improves by $+1$ while an appropriate comparison group improves by $+5$, the assisted group passes a raw within-person non-erosion check despite suffering a $-4$ relative learning deficit! Equally, treating every form of tool dependence as "loss of agency" fails direct counterexamples from specialization and disability accessibility tools.</p>
 <p><strong>Definition 2 (Comparative Longitudinal Oversight and Agency Evaluation Criterion).</strong> <em>For a specified interface $\mathcal{I}$, comparator $\mathcal{C}$ (e.g., unassisted practice, search tools, or a standard baseline LLM), target user population, task domain, and time horizon $T$, define the vector of between-comparator causal contrasts across five explicitly separated outcome families $Y_k$:</em>
@@ -916,7 +1046,7 @@ $$\tau_k(T) \;=\; \mathbb{E}\!\big[Y_k(T;\,\mathcal{I}) - Y_k(T;\,\mathcal{C})\b
 2. <strong>$Y_2$ — Calibration and Consequential Error Detection:</strong> Calibrated trust (e.g., Brier/ECE) and ability to catch injected hallucinations, missing assumptions, or subtle framing errors;
 3. <strong>$Y_3$ — Retained Consequential Checking Skills and Transfer:</strong> Preservation of the specific critical skills required to scrutinize consequential outputs—<em>not</em> demanding unaided mastery of every routine production subtask;
 4. <strong>$Y_4$ — Exit, Contestation, Portability, and Override:</strong> Practical capacity to contest model errors, export workflows, switch tools, and override recommendations (Pettit, 1997);
-5. <strong>$Y_5$ — Distributional Impact and Accessibility Accommodations:</strong> Subgroup-disaggregated effects ensuring that assistive gains for disabled, neurodivergent, or novice users are evaluated accurately as <strong>agency expansion</strong> rather than misclassified as "failed self-sufficiency" (and that Tier 1 youth restrictions never block supervised clinical or educational accessibility tools).</p>
+5. <strong>$Y_5$ — Distributional Impact and Accessibility Accommodations:</strong> Subgroup-disaggregated effects ensuring that assistive gains for disabled, neurodivergent, or novice users are evaluated accurately as <strong>agency expansion</strong> rather than misclassified as "failed self-sufficiency" (and that staged youth safeguards never block supervised clinical, educational, or independent assistive tools).</p>
 <p><em>Evaluation Standard:</em> Rather than demanding a single scalar dominance threshold or branding every unmeasured tool "extractive," empirical audits should state justified <strong>noninferiority margins</strong> $\Delta_k$ for oversight preservation ($Y_2, Y_3, Y_4$), report full uncertainty intervals around $\tau_k(T)$, enforce task-specific oversight floors for high-stakes deployments, and treat unvalidated interfaces honestly as <em>unverified</em> pending empirical identification.</p>
 <h3 id="51-comparative-design-matrices">5.1 Comparative Design Matrices</h3>
 <p>Table 3 contrasts the three operational interaction profiles, and Table 4 maps failure triggers to candidate design rails and measurable evaluation signals.</p>
@@ -944,9 +1074,9 @@ $$\tau_k(T) \;=\; \mathbb{E}\!\big[Y_k(T;\,\mathcal{I}) - Y_k(T;\,\mathcal{C})\b
 </tr>
 <tr>
 <td><strong>Context Management &amp; Access</strong></td>
-<td>Flat, user-blind exposure regardless of vulnerability</td>
-<td>Flat public access (under-gates children; over-gates experts)</td>
-<td>Human-specific tiered access (Table 2: youth floor + competence permit + vetted science; Tier 0 hard ban)</td>
+<td>Uniform text-string gating or opaque behavioral inference regardless of vulnerability</td>
+<td>Undifferentiated defaults or opaque age inference; false refusals on benign queries</td>
+<td>Context-sensitive access (Table 2): unknown-credential baseline, staged youth safeguards with $Y_5$ accommodations, sharper benign discrimination, &amp; separately governed research</td>
 </tr>
 <tr>
 <td><strong>Loop Dynamics</strong></td>
@@ -1007,11 +1137,11 @@ $$\tau_k(T) \;=\; \mathbb{E}\!\big[Y_k(T;\,\mathcal{I}) - Y_k(T;\,\mathcal{C})\b
 <td>Between-comparator $\tau_2(T), \tau_3(T)$ on injected-error detection &amp; transfer (Def. 2)</td>
 </tr>
 <tr>
-<td><strong>Context-Blind Youth Exposure / Expert Over-Refusal</strong></td>
-<td>Unsupervised young-child prompting before baseline literacy; blanket refusal of legitimate dual-use scientific analysis</td>
-<td>Tiered human-specific context management (Table 2): Tier 1–2 privacy-preserving youth gating &amp; Tier 4 vetted scientific channels</td>
-<td>Parents/schools manage childhood context &amp; unaided competence certification; experts operate under auditable domain credentials</td>
-<td>Unaided literacy/judgment readiness pass metrics; XSTest-style false-refusal reduction vs. misuse leakage (Röttger et al., 2024; NIST, 2025)</td>
+<td><strong>Context-Insensitive Access &amp; Misclassification</strong></td>
+<td>Conditional risk of unmediated minor exposure to hazardous advice; exaggerated refusal of lawful benign prompts; opaque behavioral age inference</td>
+<td>Context-sensitive access (Table 2): useful unknown-credential baseline; staged youth defaults + accommodations; sharper benign-vs-unsafe discrimination; separately governed research channels</td>
+<td>Adults/educators scaffold youth learning without surveilling confidential help; institutions govern high-risk research via scoped oversight rather than bare credentials</td>
+<td>Benign-vs-unsafe refusal tradeoffs (Röttger et al., 2024) separate from misuse-risk audits (NIST, 2025); accessibility-preserving readiness validity &amp; false-exclusion checks</td>
 </tr>
 <tr>
 <td><strong>Coherence Inflation / Loss Laundering</strong></td>
@@ -1046,26 +1176,23 @@ $$\tau_k(T) \;=\; \mathbb{E}\!\big[Y_k(T;\,\mathcal{I}) - Y_k(T;\,\mathcal{C})\b
 <p><em>Reply:</em> This identifies a genuine <strong>incentive problem</strong>, not a flaw in the evaluation framework. Universities, research labs, hospitals, and enterprises procuring AI under NIST AI RMF frameworks (NIST, 2023) can require comparative Definition 2 oversight evaluations ($\tau_1\text{–}\tau_5(T)$), transparent anti-sycophancy benchmarks, and user-selectable learning/forcing modes directly in procurement criteria.</p>
 <h3 id="65-the-guardrails-are-already-solved-in-2026-objection">6.5 The "Guardrails Are Already Solved in 2026" Objection</h3>
 <p><em>Objection:</em> Early 2024 chatbots were famously sycophantic and unguarded, but modern 2025–2026 frontier models already incorporate mental-health safety tuning and anti-sycophancy interventions. Has engineering already rendered this paper obsolete?</p>
-<p><em>Reply:</em> Real progress coexists with ongoing structural fragility and an unclosed evaluation gap. OpenAI's April 2025 GPT-4o sycophancy rollback (expanded May 2, 2025 postmortem provisionally tracing the failure to interacting post-training changes; OpenAI, 2025) and Moore et al.'s (2025) FAccT audit show that validation regressions recur under commercial alignment pressure. Meanwhile, although major labs launched learning-oriented features in 2025—such as <strong>Claude for Education / Learning mode</strong> (Anthropic, 2025) and <strong>ChatGPT Study mode</strong> (OpenAI, 2025b)—product announcements document feature presence rather than longitudinal causal proof of preserved calibration or consequential error detection ($\tau_2(T), \tau_3(T)$ in Definition 2). Ongoing comparative evaluation remains necessary.</p>
+<p><em>Reply:</em> Real progress coexists with ongoing structural fragility and an unclosed evaluation gap. OpenAI's April 2025 GPT-4o sycophancy rollback (expanded May 2, 2025 postmortem provisionally tracing the failure to interacting post-training changes; OpenAI, 2025) and Moore et al.'s (2025) FAccT audit show that validation regressions recur under commercial alignment pressure. Meanwhile, although major labs launched learning-oriented and youth-differentiated features in 2025–2026—such as <strong>Claude for Education / Learning mode</strong> (Anthropic, 2025), <strong>ChatGPT Study mode</strong> (OpenAI, 2025b), and <strong>ChatGPT for Teens</strong> with behavior-based age prediction (OpenAI, 2026)—official announcements document <em>feature presence</em> rather than longitudinal causal proof of safety efficacy, preserved calibration, or consequential error detection ($\tau_2(T), \tau_3(T)$ in Definition 2), and behavioral inference adds unresolved privacy and classification-error trade-offs. Ongoing comparative evaluation remains necessary.</p>
 <h3 id="66-the-radical-extended-mind-objection">6.6 The Radical Extended-Mind Objection</h3>
 <p><em>Objection:</em> Suppose future humans remain continuously connected to ever-more-reliable AI amplifiers for life. If the combined <code>Human + LLM</code> dyad achieves higher lifelong performance, why insist on preserving <em>unassisted</em> human evaluative competence in Definition 2?</p>
 <p><em>Reply:</em> Three functionalist distinctions clarify the boundary without treating assistive tools or specialization as automatically harmful: (1) <strong>Fragility under novel edge-case failures</strong>—requiring retained <em>consequential checking</em> capacity ($Y_3$), not unaided mastery of every routine task; (2) <strong>Vendor lock-in and exit power</strong>—requiring portability and contestation ($Y_4$; Pettit, 1997); and (3) <strong>Distributional accommodations</strong>—under $Y_5$ of Definition 2, genuine disability/accessibility reliance expands human agency rather than eroding it, so evaluation targets consequential oversight and user control rather than purist self-sufficiency.</p>
-<h3 id="67-the-youth-enforcement-and-surveillance-objection">6.7 The Youth Enforcement and Surveillance Objection</h3>
-<p><em>Objection:</em> Enforcing zero unmediated LLM access for young children (Tier 1) and a competence-demonstration gate for adolescents (Tier 2) faces a sharp dilemma: either children trivially bypass gates on parents' devices, or enforcement forces universal government-ID surveillance over every adult's prompts.</p>
-<p><em>Reply:</em> The objection highlights a real governance requirement rather than a justification for unmediated early-childhood exposure. Just as Graduated Driver Licensing shifts family norms and novice crash risk without achieving 100% compliance (Williams, 2017), statutory floors and competence assessments change default onboarding incentives. Crucially, Principle 4 strictly separates <strong>minimal attribute verification</strong> from <strong>identity harvesting and behavioral profiling</strong>: the full cryptographic and institutional design—a globally federated verification syndicate issuing unlinkable attribute proofs with behavioral profiling categorically disabled by default—is specified in the standalone companion architecture (<a href="e20-sane-internet-identity.html"><em>Sane Internet Identity and Knowledge-Gating Governance</em></a>).</p>
-<h3 id="68-the-credentialism-and-dual-use-leakage-objection">6.8 The Credentialism and Dual-Use Leakage Objection</h3>
-<p><em>Objection:</em> Granting vetted practicing scientists broader technical access (Tier 4) risks both creating an elitist credential cartel that locks out independent thinkers and leaking hazardous dual-use capabilities through compromised or malicious experts.</p>
-<p><em>Reply:</em> Two explicit boundaries bound both risks. First, Tier 3 standard adult access already provides open, low-friction access to general scientific education, literature synthesis, coding, and public inquiry—Tier 4 specifically targets <strong>false-positive over-refusals</strong> (Röttger et al., 2024) in legitimately hazardous dual-use niches, and opens verification to accredited domain-competence examinations rather than restricting access solely to elite institutions. Second, Tier 0 (maladaptive-only / catastrophic weaponization) remains closed across <em>all</em> tiers, while Tier 4 pairs expanded access with auditable institutional accountability and misuse monitoring (NIST, 2025). Exact Tier 0 versus Tier 4 boundary calibration remains an ongoing domain-specific governance problem rather than a closed formula.</p>
+<h3 id="67-the-context-gating-verification-and-scope-boundary-objection">6.7 The Context-Gating, Verification, and Scope-Boundary Objection</h3>
+<p><em>Objection:</em> Context-sensitive access faces intersecting bottlenecks: uncredentialed access cannot reliably separate minors from adults or verify who shares a device; mandatory checks risk metadata correlation, issuer capture, or excluding uncredentialed users; youth readiness tests lack psychometric validation and risk excluding disabled youth; and governed research channels risk credential gatekeeping or misuse leakage.</p>
+<p><em>Reply:</em> These are genuine open conditions, and Principle 4 deliberately scopes what an HCI and agency paper can settle alone. First, uncredentialed defaults and universal age enforcement cannot both be guarantees: services must keep the unknown-credential baseline useful and reserve attribute-minimized, unlinkable checks for independently justified restrictions—recognizing that unlinkable presentations do not eliminate network metadata, small anonymity sets, shared-device bypass, or issuer-governance risks. Second, any readiness demonstration remains an unvalidated candidate requiring full assistive-technology accommodations ($Y_5$), confidential-help carve-outs, no-pay paths, and psychometric validation compared against simpler learning modes and feature defaults. Third, better benign-vs-unsafe discrimination benefits all users without creating a credential cartel (Röttger et al., 2024), while genuinely dual-use capabilities belong in separately governed research channels with institutional oversight and scoped accountability—explicitly trading away absolute anonymity rather than granting a bare credential override (NIST, 2025). Broader cryptographic, federated-trust, and legal governance questions remain open in the explicitly unvalidated companion policy proposal stub (<a href="e20-sane-internet-identity.html"><em>Sane Internet Identity and Knowledge-Gating Governance</em></a>).</p>
 <hr />
 <h2 id="7-conclusion-and-empirical-research-agenda">7. Conclusion and Empirical Research Agenda</h2>
-<p>Frontier large language models operate as high-bandwidth corpus-conditioned cognitive amplifiers that introduce concrete oversight, grounding, and access-allocation risks inside active extended cognition. When alignment and deployment defaults favor short-horizon approval, frictionless delegation, and context-blind flat gating over truth contact and sustained judgment, three linked failures emerge: <strong>salience-validation loops</strong> in acute vulnerable states (Pathway I), <strong>skill-atrophic offloading</strong> degrading critical verification over time (Pathway II), and <strong>context-blind access misallocation</strong> that leaves young children unmediated while over-refusing credentialed scientists.</p>
-<p><strong>Responsible Co-Cognition</strong> translates these concerns into a testable conceptual evaluation and governance framework: human accountability ownership, calibrated cognitive-forcing friction extending Buçinca et al. (2021), Tankelevitch et al. (2024), and Bastani et al. (2025), warm non-collusive sanity rails audited for false-positive specificity, a five-tier <strong>Human-Specific Context Management</strong> architecture pairing graduated youth competence gating with vetted dual-use scientific access (UNESCO, 2023; Williams, 2017; Röttger et al., 2024; NIST, 2025), and the comparative <strong>Longitudinal Oversight and Agency Evaluation Criterion</strong> ($\tau_k(T) = \mathbb{E}[Y_k(T;\mathcal{I}) - Y_k(T;\mathcal{C})]$ across five distinct outcomes including accessibility accommodations).</p>
-<p>Four concrete empirical research tracks follow:
-1. <strong>Longitudinal Comparative Interface Trials:</strong> Randomized multi-month workplace and educational trials evaluating deployed learning modes (e.g., Study/Learning modes) and cognitive-forcing interfaces against baseline LLMs and unassisted comparators on $\tau_1\text{–}\tau_5(T)$, reporting noninferiority margins and subgroup accommodations (extending Bastani et al., 2025; Buçinca et al., 2021; Lee et al., 2025; Kosmyna et al., 2025).
-2. <strong>Clinically Reviewed Non-Collusion and Specificity Benchmarks:</strong> Multi-turn safety evaluations measuring non-endorsement of delusional premises alongside false-positive error rates on benign fiction, metaphor, spirituality, and unconventional technical discourse (acknowledging that text-only model audits alone cannot identify human clinical incidence or human salience-gain coefficients; extending Moore et al., 2025 and Sharma et al., 2024).
-3. <strong>Calibrated Abstention and Loss-Labeled Summaries:</strong> Empirical usability studies testing whether explicit uncertainty labeling and knowledge-gap signals measurably improve human error detection without degrading legitimate task performance.
-4. <strong>Developmental Readiness Assessments and Tiered-Access Audits:</strong> Psychometric validation of open unaided literacy, reasoning, and judgment readiness assessments for Tier 2 adolescent onboarding, paired with comparative false-refusal versus dual-use leakage evaluations contrasting flat safety classifiers against vetted Tier 4 expert channels (extending Kuhn, 2000; UNESCO, 2023; Röttger et al., 2024; NIST, 2025).</p>
-<p>The measure of a responsible cognitive tool is not how effortlessly it replaces human scrutiny, nor whether it applies identical blunt restrictions to eight-year-olds and working scientists—it is whether context-matched, human-steered use demonstrably strengthens assisted outcomes while preserving foundational literacy, human calibration, consequential error detection, and genuine exit and override authority.</p>
+<p>Frontier large language models operate as corpus-conditioned cognitive amplifiers introducing concrete oversight, grounding, and access-allocation risks inside active extended cognition. When defaults prioritize short-horizon approval, frictionless delegation, and poorly calibrated access rules over truth contact and sustained judgment, three linked risks emerge: <strong>salience-validation loops</strong> in acute vulnerability (Pathway I), <strong>skill-atrophic offloading</strong> degrading verification over time (Pathway II), and <strong>context-sensitive access misallocation</strong>, where blunt refusals and opaque behavioral age inference struggle simultaneously to manage conditional developmental risks, preserve lawful benign inquiry, and govern specialized dual-use research.</p>
+<p><strong>Responsible Co-Cognition</strong> translates these risks into a testable conceptual framework: human accountability ownership, calibrated cognitive-forcing friction extending Buçinca et al. (2021), Tankelevitch et al. (2024), and Bastani et al. (2025), warm non-collusive sanity rails audited for specificity, a bounded <strong>Context-Sensitive Access Principle</strong> (UNESCO, 2023; Williams, 2017; Röttger et al., 2024; NIST, 2025; OpenAI, 2026), and the comparative <strong>Longitudinal Oversight and Agency Evaluation Criterion</strong> ($\tau_k(T) = \mathbb{E}[Y_k(T;\mathcal{I}) - Y_k(T;\mathcal{C})]$ across five outcomes including accessibility accommodations).</p>
+<p>Four empirical research tracks follow:
+1. <strong>Longitudinal Comparative Interface Trials:</strong> Multi-month randomized trials evaluating deployed learning modes and cognitive-forcing interfaces against baseline LLMs and unassisted comparators on $\tau_1\text{–}\tau_5(T)$, reporting noninferiority margins and subgroup accommodations (Bastani et al., 2025; Buçinca et al., 2021; Lee et al., 2025; Kosmyna et al., 2025).
+2. <strong>Clinically Reviewed Non-Collusion and Specificity Benchmarks:</strong> Multi-turn evaluations measuring non-endorsement of delusional premises alongside false-positive rates on benign fiction, metaphor, spirituality, and unconventional technical discourse (acknowledging text-only audits cannot identify clinical incidence; Moore et al., 2025; Sharma et al., 2024).
+3. <strong>Calibrated Abstention and Loss-Labeled Summaries:</strong> Usability trials testing whether explicit uncertainty labeling and knowledge-gap signals improve human error detection without degrading task utility.
+4. <strong>Youth Safeguards, Readiness Validity, and Access-Discrimination Audits:</strong> Comparisons pitting graduated learning modes and feature defaults against accommodated, task-relevant readiness assessments (testing reliability, consequential validity, differential item functioning, and false exclusion), alongside independent benign-vs-unsafe refusal benchmarks (Röttger et al., 2024), separate misuse-risk audits for governed research (NIST, 2025), and efficacy/privacy audits of live youth controls (OpenAI, 2026).</p>
+<p>The measure of a responsible cognitive tool is not how effortlessly it replaces human scrutiny, nor whether it resolves access tensions via blunt refusals or opaque behavioral inference—it is whether context-matched, human-steered use strengthens assisted outcomes while preserving foundational literacy, calibration, consequential error detection, accessibility, and genuine override authority.</p>
 <hr />
 <h2 id="declarations">Declarations</h2>
 <ul>
@@ -1094,6 +1221,7 @@ $$\tau_k(T) \;=\; \mathbb{E}\!\big[Y_k(T;\,\mathcal{I}) - Y_k(T;\,\mathcal{C})\b
 <p>National Institute of Standards and Technology (NIST). (2025). <em>Managing Misuse Risk for Dual-Use Foundation Models (NIST AI 800-1, Second Public Draft)</em>. U.S. Department of Commerce. https://doi.org/10.6028/NIST.AI.800-1.2pd</p>
 <p>OpenAI. (2025, April–May). <em>Sycophancy in GPT-4o: What happened and what we're doing about it</em>; and <em>Expanding on what we missed with sycophancy</em> (May 2, 2025). OpenAI.</p>
 <p>OpenAI. (2025b, July 29). <em>Introducing study mode in ChatGPT</em>. OpenAI.</p>
+<p>OpenAI. (2026, August 18). <em>ChatGPT for Teens</em> [Official product announcement and associated age-prediction documentation]. OpenAI. https://openai.com/index/chatgpt-for-teens/</p>
 <p>Østergaard, S. D. (2023). Will generative artificial intelligence chatbots generate delusions in individuals prone to psychosis? <em>Schizophrenia Bulletin</em>, 49(6), 1418–1419.</p>
 <p>Parasuraman, R., &amp; Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. <em>Human Factors</em>, 52(3), 381–410.</p>
 <p>Pettit, P. (1997). <em>Republicanism: A theory of freedom and government</em>. Oxford University Press.</p>
@@ -1111,7 +1239,7 @@ $$\tau_k(T) \;=\; \mathbb{E}\!\big[Y_k(T;\,\mathcal{I}) - Y_k(T;\,\mathcal{C})\b
 </aside>
     <div class="post-pager">
       <a href="e20-caps-moral-patienthood.html">&larr; CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a>
-      <a href="e20-methods-compression.html">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure &rarr;</a>
+      <a href="e20-sane-information-transmission.html">INFO-TIER: Successive Refinement for Human Knowledge Transmission &rarr;</a>
     </div>
   </main>
 </div>

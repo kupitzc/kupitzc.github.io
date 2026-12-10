@@ -39,6 +39,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -596,6 +600,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -614,14 +755,14 @@
   <div class="hero">
     <div class="kicker">Epistemic Hygiene &middot; Public Errata</div>
     <h1>Citations &amp; Corrections Policy</h1>
-    <p class="lead">Part 1&#x27;s core rule is <strong>label the loss</strong>—every map omits something, and independent authors get things wrong. This page documents how sources are handled across the series, discloses the production workflow plainly, and tracks corrections openly.</p>
+    <p class="lead">The core rule from <em>The Everything Heuristic</em> is <strong>label the loss</strong>—every map omits something, and independent authors get things wrong. This page documents how sources are handled across this living collection, discloses the production workflow plainly, and tracks corrections openly.</p>
   </div>
 
   <h2>1. Evidence Standards &amp; Explicit Separation</h2>
   <p>Across the essays and technical dossiers, claims are separated into three distinct registers rather than blended together:</p>
   <ul>
     <li><strong>Primary Empirical &amp; Official Sources:</strong> Peer-reviewed journal articles, official government and regulatory filings (SEC staff reports, U.S. House Financial Services reports, DOJ court records, HUD homelessness counts, IPCC/IMF/CBO data), and primary statutory or technical documents.</li>
-    <li><strong>Contested or Evolving Estimates:</strong> Where active scientific or econometric debate exists, the essays aim to flag the spread explicitly rather than cherry-picking the loudest number—for example, proactively excluding the retracted Kotz et al. (2024, <em>Nature</em>) climate damage study, noting where Bilal &amp; K&auml;nzig sits in the literature, and partitioning official January 2021 market-plumbing records from unproven retail crowd theories in Part 14 and its forensic dossier.</li>
+    <li><strong>Contested or Evolving Estimates:</strong> Where active scientific or econometric debate exists, the essays aim to flag the spread explicitly rather than cherry-picking the loudest number—for example, proactively excluding the retracted Kotz et al. (2024, <em>Nature</em>) climate damage study, noting where Bilal &amp; K&auml;nzig sits in the literature, and partitioning official January 2021 market-plumbing records from unproven retail crowd theories in <em>The One True Enemy: Number Go Up</em> and its forensic dossier.</li>
     <li><strong>Normative &amp; Value Arguments:</strong> Claims about human agency, dignity floors, joy, and moral priority are philosophical and civic arguments, not theorems—and are presented plainly as arguments you are completely free to contest.</li>
   </ul>
 
@@ -653,26 +794,38 @@
     </thead>
     <tbody>
       <tr>
+        <td>2026-12-10</td>
+        <td>COCOG (v1.4), ID-GATE (v0.3), INFO-TIER (v0.9.1), Society 2.0 &amp; Modern Enlightenment</td>
+        <td>Adversarial Audit Closure (R05 &amp; R06-F11&ndash;F15)</td>
+        <td>Closed all R05 findings across <a href="e20-responsible-co-cognition.html">Responsible Co-Cognition (v1.4)</a> (31/31 refs, OpenAI Aug 2026 Teens comparator, compact Principle 4), <a href="e20-sane-internet-identity.html">Sane Internet Identity (v0.3)</a> (23/23 refs, Federated Attribute-Verification Network, 5-row acceptance fixture, 5-role threat matrix, NIST SP 800-63-4/63C-4 July 2025, IETF RFC 9576, Moody/Paxton/Griffin/Fitch/EU DSA), and <a href="06-society-2-0.html">Society 2.0</a> / <a href="07-modern-enlightenment.html">Modern Enlightenment</a> (exact Gauthier et al. 2026 asymmetry, protection-of-function commons framing); closed all R06-F11&ndash;F15 findings across all three synchronized tiers of <a href="sane-information-transmission.html">Sane Information Transmission (v0.9.1)</a> (20/20 refs including Sweller et al. 2019 &amp; Shannon 1948 Part II DOI, exact rate&ndash;distortion/sampling/Equitz&ndash;Cover bounds, custody-backed archiving, and live worked cross-tier erratum).</td>
+      </tr>
+      <tr>
+        <td>2026-12-10</td>
+        <td>Site-wide (Blog &amp; Enlightenment 2.0)</td>
+        <td>Living-Document Architecture &amp; New Triplet</td>
+        <td>Converted both the blog and Enlightenment 2.0 to an unnumbered, dynamically scaling three-tier living document (Tier 1 Quick Takes &harr; Tier 2 Long Takes &harr; Tier 3 Academic Papers) and published the complete <a href="sane-information-transmission.html">Sane Information Transmission</a> triplet.</td>
+      </tr>
+      <tr>
         <td>2026-12-09</td>
         <td>Site-wide &amp; Enlightenment 2.0</td>
         <td>New Section &amp; Disclosure</td>
-        <td>Published Colin&#x27;s verbatim, hand-typed <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> statement, added the separate <a href="enlightenment-2-0.html">Enlightenment 2.0</a> academic working-papers &amp; concept-briefs section (11 articles), and published the Open Letter to the 0.01%.</td>
+        <td>Published Colin&#x27;s verbatim, hand-typed <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> statement, added the separate <a href="enlightenment-2-0.html">Enlightenment 2.0</a> academic working-papers section, and published the Open Letter to the 0.01%.</td>
       </tr>
       <tr>
         <td>2026-12-08</td>
-        <td>Series-wide</td>
+        <td>Collection-wide</td>
         <td>Policy Baseline</td>
         <td>Established public Citations &amp; Corrections Policy, Atom feed (<code>feed.xml</code>), sitemap, Open Graph cards, and EPUB/PDF editions synced to the same Markdown sources.</td>
       </tr>
       <tr>
         <td>2026-12-07</td>
-        <td>Part 10 &amp; Climate Dossier</td>
+        <td>Don&#x27;t Look Up &amp; Climate Dossier</td>
         <td>Pre-Publication Audit</td>
         <td>Explicitly excluded Kotz et al. (2024, <em>Nature</em>) following its December 2025 retraction and calibrated econometric damage references alongside IMF subsidy and Sepulveda firm-power studies.</td>
       </tr>
       <tr>
         <td>2026-12-07</td>
-        <td>Part 14 &amp; Forensic Dossier</td>
+        <td>Number Go Up &amp; Forensic Dossier</td>
         <td>Pre-Publication Audit</td>
         <td>Added explicit 3-bucket epistemic gates separating verified SEC/House/DOJ filings ($9.7B Jan 28 DTCC waivers, Archegos swaps, JFE 2026 ETF shorting) from unproven crowd theories and 2024&ndash;2026 dilution math.</td>
       </tr>
@@ -681,7 +834,7 @@
 
   <div class="post-pager">
     <a href="start-here.html">&larr; Start Here (Topic Guide)</a>
-    <a href="index.html">Back to Series Index &uarr;</a>
+    <a href="index.html">Back to Living Index &uarr;</a>
   </div>
 </div>
 <footer class="blog-footer">

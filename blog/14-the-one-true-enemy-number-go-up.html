@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Part 14: The One True Enemy: Number Go Up — Honestly Auditing Modern Society</title>
+<title>The One True Enemy: Number Go Up — Honestly Auditing Modern Society</title>
 <meta name="description" content="GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel&#x27;s ugly historical math, and the dark flip side of The Everything Heuristic.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
-<meta property="og:title" content="Part 14: The One True Enemy: Number Go Up — Honestly Auditing Modern Society">
+<meta property="og:title" content="The One True Enemy: Number Go Up — Honestly Auditing Modern Society">
 <meta property="og:description" content="GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel&#x27;s ugly historical math, and the dark flip side of The Everything Heuristic.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/14-the-one-true-enemy-number-go-up.html">
@@ -15,10 +15,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Part 14: The One True Enemy: Number Go Up — Honestly Auditing Modern Society">
+<meta property="og:image:alt" content="The One True Enemy: Number Go Up — Honestly Auditing Modern Society">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Part 14: The One True Enemy: Number Go Up — Honestly Auditing Modern Society">
+<meta name="twitter:title" content="The One True Enemy: Number Go Up — Honestly Auditing Modern Society">
 <meta name="twitter:description" content="GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel&#x27;s ugly historical math, and the dark flip side of The Everything Heuristic.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/14-the-one-true-enemy-number-go-up.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/14-the-one-true-enemy-number-go-up.html">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -616,7 +757,7 @@
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
-<li><a href="#part-14-the-one-true-enemy-number-go-up">Part 14 · The One True Enemy: Number Go Up</a><ul>
+<li><a href="#the-one-true-enemy-number-go-up">The One True Enemy: Number Go Up</a><ul>
 <li><a href="#gamestop-receipts-bipartisan-capture-ugly-historical-math-and-the-dark-flip-side-of-the-everything-heuristic">GameStop Receipts, Bipartisan Capture, Ugly Historical Math, and the Dark Flip Side of The Everything Heuristic</a></li>
 <li><a href="#1-exhibit-a-in-broad-daylight-how-the-casino-unplugged-gamestop">1. Exhibit A in Broad Daylight: How the Casino Unplugged GameStop</a><ul>
 <li><a href="#receipt-1-they-shorted-more-shares-than-literally-existedthen-turned-off-the-buy-button">Receipt 1: They Shorted More Shares Than Literally Existed—Then Turned Off the Buy Button</a></li>
@@ -626,7 +767,7 @@
 <li><a href="#2-why-politics-isnt-rescuing-us-both-parties-run-on-team-money-go-up">2. Why Politics Isn&rsquo;t Rescuing Us: Both Parties Run on Team Money Go Up</a></li>
 <li><a href="#3-the-ugly-historical-math-what-happens-if-the-money-men-refuse-to-play-nice">3. The Ugly Historical Math: What Happens If the Money Men Refuse to Play Nice</a></li>
 <li><a href="#4-closing-the-loop-the-ugly-side-of-the-everything-heuristic">4. Closing the Loop: The Ugly Side of The Everything Heuristic</a><ul>
-<li><a href="#references-notes-part-14">References &amp; Notes (Part 14)</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
 </ul>
 </li>
 </ul>
@@ -643,28 +784,30 @@
       </ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="active">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="active">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="long-heading">The Long Takes</h3>
+      <h3 class="long-heading">Tier 2 · Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -673,11 +816,12 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -686,42 +830,42 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
   <main>
-    <h1 id="part-14-the-one-true-enemy-number-go-up">Part 14 · The One True Enemy: Number Go Up</h1>
+    <h1 id="the-one-true-enemy-number-go-up">The One True Enemy: Number Go Up</h1>
 <h2 id="gamestop-receipts-bipartisan-capture-ugly-historical-math-and-the-dark-flip-side-of-the-everything-heuristic">GameStop Receipts, Bipartisan Capture, Ugly Historical Math, and the Dark Flip Side of <em>The Everything Heuristic</em></h2>
-<p><em>Series: <strong>Honestly Auditing Modern Society: My Major Findings</strong> · Installment 14 of 14 (Final Closer)</em></p>
+<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-number-go-up.html">Expand to Tier 2: Forensic Plumbing Dossier</a></em></p>
 <blockquote>
 <p><em>&ldquo;Basically, there&rsquo;s no silver bullet. But considering the entire situation, no other model has any probability mass left.&rdquo;</em><br />
 — Me, ranting to friends in Discord, May 20, 2021 (right before posting a Willy Wonka meme: <em>&ldquo;Come with me and you&rsquo;ll be&hellip; in a world of pure manipulation&rdquo;</em>)</p>
 </blockquote>
 <hr />
-<aside class="long-take-callout" aria-label="Long-form companion edition">
-  <div class="lt-kicker">Optional Long Take Available</div>
-  <p>This closer hits the core argument in 18 minutes. If you want the full forensic dossier—separating verified SEC/House/court facts ($9.7B DTCC waivers, Instinet, Archegos swaps, ETF operational shorting) from unproven crowd theories and 2024–2026 dilution math, plus the 1933 Pecora/Glass–Steagall blueprint for breaking captured finance peacefully—read the Long Take here.</p>
-  <p><a class="lt-link" href="long-number-go-up.html">Read the forensic dossier: The One True Enemy — Market Plumbing &amp; Capture (~6,200 words · 14 sources) &rarr;</a></p>
+<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
+  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
+  <p>This Quick Take hits the core argument in 18 minutes. If you want the full forensic dossier—separating verified SEC/House/court facts ($9.7B DTCC waivers, Instinet, Archegos swaps, ETF operational shorting) from unproven crowd theories and 2024–2026 dilution math, plus the 1933 Pecora/Glass–Steagall blueprint for breaking captured finance peacefully—read the Long Take here.</p>
+  <p><a class="lt-link" href="long-number-go-up.html">Tier 2 · Forensic Dossier: The One True Enemy — Market Plumbing &amp; Capture (~6,200 words · 14 sources) &rarr;</a></p>
 </aside>
 
-<p>Wait. Hold the door before you turn off the lights on Part 13.</p>
-<p>Remember the single most unforgiving rule from <strong>Part 1 (<em>The Everything Heuristic</em>)</strong>? <strong>Label the loss.</strong> Never hand someone a clean, uplifting model while sweeping its ugliest failure mode under the rug.</p>
-<p>In <strong>Part 13 (<em>Politely, With Permission</em>)</strong>, I meant every word: I am one broke dude doing his best, nobody owes me a goddamn thing, and the right way to upgrade civilization is by invitation, democratic consent, and zero authoritarian coercion.</p>
+<p>Wait. Hold the door before you turn off the lights on <a href="13-politely-with-permission.html"><em>Politely, With Permission</em></a>.</p>
+<p>Remember the single most unforgiving rule from <a href="01-the-everything-heuristic.html"><strong><em>The Everything Heuristic</em></strong></a>? <strong>Label the loss.</strong> Never hand someone a clean, uplifting model while sweeping its ugliest failure mode under the rug.</p>
+<p>In <a href="13-politely-with-permission.html"><strong><em>Politely, With Permission</em></strong></a>, I meant every word: I am one broke dude doing his best, nobody owes me a goddamn thing, and the right way to upgrade civilization is by invitation, democratic consent, and zero authoritarian coercion.</p>
 <p>Now let&rsquo;s label the massive, terrifying loss sitting right behind that polite curtain call:</p>
 <p><strong>What happens when the people currently holding all the chips look at your polite invitation, laugh in your face, buy the referee, unplug the scoreboard, and keep driving the species straight into a wall anyway?</strong></p>
-<p>Across thirteen installments, we kept bumping into the exact same villain wearing thirteen different Halloween masks:
-* Turning the open web into an ad-infested surveillance casino (Part 5).
-* Letting 771,480 neighbors sleep on pavement while billionaire wealth swells into the trillions (Part 5).
-* Burying public rights under Kafkaesque administrative burdens (Part 6).
-* Putting two unskippable gambling ads in front of a 90-second video on fixing a flooding toilet (Part 7).
-* Locking human culture in 95-year copyright vaults while deleting &ldquo;purchased&rdquo; movies (Part 8).
-* Consolidating frontier AI inside private IP money fortresses (Part 9).
-* Paying $7 trillion a year in fossil subsidies while ignoring a +1.5°C planetary fire alarm (Part 10).
-* Spending $4.9 trillion a year billing sick Americans dead-last healthcare outcomes while starving basic anti-aging biology (Part 11).</p>
+<p>Across this entire audit, we kept bumping into the exact same villain wearing a dozen different Halloween masks:
+* Turning the open web into an ad-infested surveillance casino (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>).
+* Letting 771,480 neighbors sleep on pavement while billionaire wealth swells into the trillions (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>).
+* Burying public rights under Kafkaesque administrative burdens (<a href="06-society-2-0.html"><em>Society 2.0</em></a>).
+* Putting two unskippable gambling ads in front of a 90-second video on fixing a flooding toilet (<a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>).
+* Locking human culture in 95-year copyright vaults while deleting &ldquo;purchased&rdquo; movies (<a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>).
+* Consolidating frontier AI inside private IP money fortresses (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>).
+* Paying $7 trillion a year in fossil subsidies while ignoring a +1.5°C planetary fire alarm (<a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>).
+* Spending $4.9 trillion a year billing sick Americans dead-last healthcare outcomes while starving basic anti-aging biology (<a href="11-come-together.html"><em>Come Together</em></a>).</p>
 <p>Stop calling those eight separate glitches. <strong>They are all one single operating-system enemy.</strong></p>
 <p><strong>Number Go Up.</strong></p>
-<p>And here is the ugly, stripped-down, unapologetically venomous closer to this entire series:</p>
+<p>And here is the ugly, stripped-down, unapologetically venomous indictment at the heart of this collection:</p>
 <blockquote>
 <p><strong>Current societal organization—subordinating human survival, truth, markets, democracy, and the biosphere to <em>Number Go Up</em>—is going to get us all killed if we don&rsquo;t dismantle it. The money men behind it—extractive hedge funds, oligarchic billionaires, private-equity vampires, and captured institutional cronies—have already concentrated so much power into so many fortified bastions that even if every polite idea in this blog goes <em>as well as it possibly could</em>, society may still face genuinely ugly, high-friction reckonings if they refuse to play nice and let the rest of humanity flourish. Fuck them all. For real.</strong></p>
 </blockquote>
@@ -769,41 +913,41 @@
 <p><strong>And notice the punchline: they are <em>still</em> losing anyway!</strong></p>
 <p>Why? Because even when honest reformers win seats and bring real receipts, they are running uphill into a hurricane of <strong>captured information distribution:</strong>
 * The vast majority of legacy television, cable, and entertainment reach is consolidated under a handful of corporate mega-conglomerates (historically the &ldquo;Big Six&rdquo;), while major legacy newspapers like <em>The Washington Post</em> and <em>The Los Angeles Times</em> are privately owned directly by tech and biotech billionaires—who have repeatedly intervened in editorial direction when corporate or political stakes spiked.<sup id="fnref:opensecrets-2024"><a class="footnote-ref" href="#fn:opensecrets-2024">9</a></sup>
-* Meanwhile, the digital public square—X, YouTube, Meta, TikTok—runs on the exact billionaire-owned attention-casino algorithms we audited in Parts 5, 6, and 7 (backed by <strong>Gauthier et al., 2026, <em>Nature</em></strong> proving algorithmic feeds quietly steer citizens&rsquo; political priorities).</p>
+* Meanwhile, the digital public square—X, YouTube, Meta, TikTok—runs on the exact billionaire-owned attention-casino algorithms we audited in <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>, <a href="06-society-2-0.html"><em>Society 2.0</em></a>, and <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a> (backed by <strong>Gauthier et al., 2026, <em>Nature</em></strong> proving algorithmic feeds quietly steer citizens&rsquo; political priorities).</p>
 <p>When Team <em>Number Go Up</em> owns the clearinghouses, funds both parties&rsquo; campaign war chests, <em>and</em> owns the megaphones deciding which stories reach 100 million eyeballs before dinner, <strong>polite incrementalism walks straight into a woodchipper.</strong></p>
 <hr />
 <h2 id="3-the-ugly-historical-math-what-happens-if-the-money-men-refuse-to-play-nice">3. The Ugly Historical Math: What Happens If the Money Men Refuse to Play Nice</h2>
-<p>Now comes the part nobody writing a polite LinkedIn thought-piece is willing to say out loud—and the exact reason this essay exists as the dark counterweight to Part 13.</p>
-<p>Even if <em>everything</em> I proposed across Parts 1 through 12—the Socialist Floor, uBlock-grade user self-defense, Citizens&rsquo; Assemblies, public YouTube and AI utilities, 10% climate mobilization, universal-healthcare longevity—caught fire tomorrow and went <strong>as well as humanly possible</strong>, look at the sheer wall of fortified bastions already erected against it:
+<p>Now comes the part nobody writing a polite LinkedIn thought-piece is willing to say out loud—and the exact reason this essay exists as the dark counterweight to <a href="13-politely-with-permission.html"><em>Politely, With Permission</em></a>.</p>
+<p>Even if <em>everything</em> I proposed across this collection—the Socialist Floor, uBlock-grade user self-defense, Citizens&rsquo; Assemblies, public YouTube and AI utilities, 10% climate mobilization, universal-healthcare longevity—caught fire tomorrow and went <strong>as well as humanly possible</strong>, look at the sheer wall of fortified bastions already erected against it:
 * Multi-trillion-dollar asset managers and hedge funds controlling market plumbing.
-* Private AI and IP fortresses capturing the next century&rsquo;s cognitive production capacity (Part 9).
-* Petro-empires and megacorporations happy to cook the climate for eight more quarters of dividends (Part 10).
+* Private AI and IP fortresses capturing the next century&rsquo;s cognitive production capacity (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>).
+* Petro-empires and megacorporations happy to cook the climate for eight more quarters of dividends (<a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>).
 * Captured legislatures, captured courts, and captured media networks protecting every tollbooth.</p>
 <p>Do you honestly believe a class of people who shut off the Buy button over <em>one video-game retailer</em> are going to smile politely, read a nice blog post about human flourishing, and voluntarily hand over trillions in rent-extraction power?</p>
 <p><strong>Of course they fucking won&rsquo;t.</strong></p>
 <p>And here is the ice-cold historical receipt—not internet tough-guy fantasy, straight-up Stanford economic history. In <strong><em>The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century</em> (Princeton University Press, 2017)</strong>, historian <strong>Walter Scheidel</strong> surveyed ten thousand years of human civilization from ancient empires to the twenty-first century to ask one chilling question: <em>How have extreme, entrenched wealth concentrations actually been unwound in real history?</em><sup id="fnref:scheidel-2017"><a class="footnote-ref" href="#fn:scheidel-2017">10</a></sup></p>
 <p>Scheidel&rsquo;s verdict should terrify every billionaire on Earth—and wake up every comfortable liberal waiting for polite bipartisan committees to save us: <strong>extreme entrenched oligarchy almost <em>never</em> unwinds gently on its own.</strong> Across ten millennia, when ruling wealth bastions successfully blocked peaceful redistribution and hoarded the surplus while ordinary populations got squeezed to the bone, leveling arrived through what Scheidel calls <strong>the Four Horsemen</strong>: mass-mobilization war, transformative revolution, state collapse, or catastrophic plague.</p>
-<p>Let&rsquo;s be dead clear—zero ambiguity, zero glorifying bloodshed, keeping Part 12&rsquo;s <strong>Walter White guardrail</strong> bolted tight: <strong>nobody sane wants bloody collapse, civil war, or guillotines.</strong> Violence eats the innocent first, destroys hospitals and parks, and usually hands the wreckage to a brand-new set of psychopaths.</p>
+<p>Let&rsquo;s be dead clear—zero ambiguity, zero glorifying bloodshed, keeping the <strong>Walter White guardrail</strong> from <a href="12-ride-the-lightning.html"><em>Ride the Lightning</em></a> bolted tight: <strong>nobody sane wants bloody collapse, civil war, or guillotines.</strong> Violence eats the innocent first, destroys hospitals and parks, and usually hands the wreckage to a brand-new set of psychopaths.</p>
 <p><strong>Which is <em>precisely</em> why &ldquo;ugly solutions&rdquo; in the real, urgent sense means refusing to bring polite nerf bats to a knife fight against entrenched extraction—before history&rsquo;s ugliest horsemen take the wheel out of everybody&rsquo;s hands!</strong></p>
 <p>What does hard, unapologetic, genuinely disruptive—yet still democratic and non-catastrophic—counter-power actually look like if the money men keep slamming every gentle door shut?
 1. <strong>Merciless Antitrust &amp; Forced Structural Breakups:</strong> Not polite consent decrees—Teddy Roosevelt on rocket fuel. Break up banking/market-making conflicts of interest (zero vertically integrated broker/wholesaler/hedge-fund hybrids!), shatter media monopolies, bust private AI compute/IP monopolies, and ban Payment for Order Flow and opaque dark-pool retail routing cold.
 2. <strong>Real Criminal Accountability—Prison Cells, Not $7 Million Parking Tickets:</strong> End &ldquo;neither admit nor deny&rdquo; corporate settlements. When executives deliberately falsify safety projections, systematically mismark trades for years, or commit fraud at scale, revoke corporate charters, claw back personal executive fortunes, and put decision-makers in actual prison—just like an ordinary person gets for stealing $2,000 from a cash register.
 3. <strong>Confiscatory Anti-Oligarchy Taxation on Extreme Hoarding &amp; Windfall Extraction:</strong> Not mild marginal nibbles—structural wealth, inheritance, land-value, and automated-windfall taxes designed explicitly to make hoarding $100 billion while neighbors starve <em>mathematically impossible</em>.
-4. <strong>Coordinated Mass Economic Disruption (General Strikes, Rent/Debt Strikes, Open-Source Boycotts):</strong> Remember uBlock Origin from Part 5? Scale that exact nonviolent refusal across the entire economy. Every billionaire&rsquo;s paper empire collapses to zero the exact Tuesday morning that workers, engineers, truckers, nurses, teachers, and consumers stop feeding the extraction machine together.</p>
+4. <strong>Coordinated Mass Economic Disruption (General Strikes, Rent/Debt Strikes, Open-Source Boycotts):</strong> Remember uBlock Origin from <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>? Scale that exact nonviolent refusal across the entire economy. Every billionaire&rsquo;s paper empire collapses to zero the exact Tuesday morning that workers, engineers, truckers, nurses, teachers, and consumers stop feeding the extraction machine together.</p>
 <p>Are those measures &ldquo;ugly,&rdquo; loud, economically bruising, and guaranteed to make Wall Street anchors cry on live television? <strong>Yes.</strong> Will the money men scream bloody murder and threaten capital flight the second real teeth appear? <strong>Guaranteed.</strong></p>
 <p>And if they <em>still</em> use their bought politicians, captured media, and private fortresses to crush every peaceful strike, every antitrust breakup, and every democratic ballot measure while AI displaces half the workforce and the planet cooks past +2°C? Then <strong>Scheidel&rsquo;s law kicks in whether anyone approves of it or not</strong>—because you cannot trap eight billion human beings inside a burning room with the doors welded shut and expect them to sit quietly drinking lukewarm coffee forever.</p>
 <hr />
 <h2 id="4-closing-the-loop-the-ugly-side-of-the-everything-heuristic">4. Closing the Loop: The Ugly Side of <em>The Everything Heuristic</em></h2>
-<p>Come all the way back to <strong>Part 1 (<em>The Everything Heuristic</em>)</strong>—where this entire thirty-six-thousand-word audit began.</p>
-<p>In Part 1, we built the cleanest, brightest compass I know how to build:</p>
+<p>Come all the way back to <a href="01-the-everything-heuristic.html"><strong><em>The Everything Heuristic</em></strong></a>—the compass at the root of this entire audit.</p>
+<p>There, we built the cleanest, brightest compass I know how to build:</p>
 <blockquote>
 <p><strong>Maximize real human (and sentient) agency and choice space. Compress honestly. Label the loss. Inspect the win condition before blaming human nature.</strong></p>
 </blockquote>
-<p>For twelve installments, we looked at the <strong>bright side</strong> of that compass:
-* Joy, music, friendship, and ordinary Tuesdays (Part 2).
-* Washing your dishes and guarding your bandwidth—while staying honor-bound to help whenever you easily can (Parts 3–4).
-* Building a Socialist Floor beneath a Capitalist Ceiling, fixing government, turning YouTube and AI into public utilities, keeping culture alive, stabilizing the climate, and coming together to beat aging and disease (Parts 5–11).
-* Bringing high-voltage courage and radical, invitation-only humility (Parts 12–13).</p>
+<p>Across the constructive half of this collection, we looked at the <strong>bright side</strong> of that compass:
+* Joy, music, friendship, and ordinary Tuesdays (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>).
+* Washing your dishes and guarding your bandwidth—while staying honor-bound to help whenever you easily can (<a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a> and <a href="04-moral-imperative.html"><em>Moral Imperative</em></a>).
+* Building a Socialist Floor beneath a Capitalist Ceiling, fixing government, turning YouTube and AI into public utilities, keeping culture alive, stabilizing the climate, and coming together to beat aging and disease (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>, <a href="06-society-2-0.html"><em>Society 2.0</em></a>, <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>, <a href="08-yo-ho-yo-ho.html"><em>Yo-Ho, Yo-Ho</em></a>, <a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>, <a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>, and <a href="11-come-together.html"><em>Come Together</em></a>).
+* Bringing high-voltage courage and radical, invitation-only humility (<a href="12-ride-the-lightning.html"><em>Ride the Lightning</em></a> and <a href="13-politely-with-permission.html"><em>Politely, With Permission</em></a>).</p>
 <p>Now look straight at the <strong>ugly flip side</strong> of that <em>exact same heuristic</em>:</p>
 <p><strong>If your north star is expanding human agency and choice space across the planet, then any institutionalized machine that systematically <em>destroys</em> human agency, deletes truth, rigs markets, buys democracies, cooks the biosphere, and hoards survival behind paywalls so one abstract score can tick higher is not a &ldquo;competing political philosophy.&rdquo;</strong></p>
 <p><strong>It is an existential pathogen.</strong></p>
@@ -814,7 +958,7 @@
 <p>Inspect the win condition. Name the enemy without flinching. Stop letting a dumb, broken scoreboard decide whether humanity gets a future.</p>
 <p>Kill <strong>Number Go Up</strong>—so real people can finally get on with living.</p>
 <hr />
-<h3 id="references-notes-part-14">References &amp; Notes (Part 14)</h3>
+<h3 id="references-notes">References &amp; Notes</h3>
 <div class="footnote">
 <hr />
 <ol>
@@ -854,8 +998,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="13-politely-with-permission.html">&larr; Part 13: Politely, With Permission</a>
-      <a href="open-letter-to-the-001-percent.html">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? &rarr;</a>
+      <a href="11-come-together.html">&larr; Come Together</a>
+      <a href="12-ride-the-lightning.html">Ride the Lightning &rarr;</a>
     </div>
   </main>
 </div>

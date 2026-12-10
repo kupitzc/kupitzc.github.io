@@ -39,6 +39,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -596,6 +600,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -612,30 +753,34 @@
 </header>
 <div class="single-col">
   <div class="hero">
-    <div class="kicker">Separate Academic Section &middot; 10 Working Papers + 1 Architecture Stub &middot; ~68,620 Words</div>
+    <div class="kicker">Living Academic Repository &middot; Tier 3 (Adversarial Scientific Layer) &middot; ~83,155 Words</div>
     <h1>Enlightenment 2.0: Open Academic Working Papers</h1>
-    <p class="lead">Where <em>Honestly Auditing Modern Society</em> runs in punchy public essay register, <strong>Enlightenment 2.0</strong> is the formal academic track: full, reference-backed working papers and scoped policy stubs translating those ideas into falsifiable, peer-reviewable theory. Every piece is published openly with its exact current audit status—and updated transparently whenever adversarial review or reader critique narrows a claim.</p>
+    <p class="lead">Where <em>Honestly Auditing Modern Society</em> provides Tier 1 Quick Takes and Tier 2 Long Takes, <strong>Enlightenment 2.0</strong> is the continuously evolving <strong>Tier 3 scientific backbone</strong>: open, reference-backed working papers and policy proposals testing those ideas adversarially against the primary literature. This is a living repository—unnumbered on purpose, updated transparently as audits close or new topics enter.</p>
   </div>
 
   <div class="e20-banner">
     <strong>Gen AI Use &amp; Disclosure (Accountability Statement):</strong> Every working paper below was produced using Colin Kupitz&#x27;s co-cognitive LLM + adversarial scientific audit workflow (<code>Functionalism</code> + <code>Mira Bouncer</code>). Colin assumes 100% personal responsibility and accountability for every argument and claim. <a href="../genai-disclosure.html">Read the full verbatim, hand-typed Gen AI Use &amp; Disclosure &rarr;</a>
   </div>
 
-  <div class="act-label e20-section">Audited Academic Working Papers (Preprint Drafts &middot; v1.3&ndash;v1.6)</div>
-  <p class="section-intro">Complete academic working papers that have already passed multi-round adversarial audit closure ahead of journal submission.</p>
+  <div class="act-label e20-section">Audited Academic Working Papers (Revised Drafts &middot; v1.4&ndash;v1.6)</div>
+  <p class="section-intro">Complete academic working papers that have passed multi-round adversarial audit closure ahead of journal submission.</p>
   <div class="card-grid"><a class="post-card e20-card" href="e20-caps-moral-patienthood.html">
   <div class="meta"><span>CAPS &middot; ~8,057 words (~35 min)</span><span class="lt-pill">Working Paper · Submission Version v1.6</span></div>
   <h2>Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</h2>
   <p>Full ~9,180-word philosophical working paper (47 references): structured uncalibrated Complexity–Agency–Perspective–Stakes framework (situated relative to Warren, Schwitzgebel &amp; Garza, and Butlin et al.), conditional recoverability &amp; severe digital harms, precaution under uncertainty for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</p>
 </a><a class="post-card e20-card" href="e20-responsible-co-cognition.html">
-  <div class="meta"><span>COCOG &middot; ~7,939 words (~35 min)</span><span class="lt-pill">Working Paper · Preprint Draft v1.3</span></div>
+  <div class="meta"><span>COCOG &middot; ~7,855 words (~34 min)</span><span class="lt-pill">Working Paper · Revised Draft v1.4</span></div>
   <h2>Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</h2>
-  <p>Full ~7,700-word academic working paper (30 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, Human-Specific Context Management (graduated youth competence gating + vetted dual-use expert access), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</p>
+  <p>Full ~6,566-word main-text academic working paper (31 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</p>
 </a></div>
 
-  <div class="act-label e20-section">Open Pre-Audit Working Papers (Working Drafts &middot; v0.9)</div>
-  <p class="section-intro">Newly expanded ~5,400&ndash;7,800-word full Register 1 manuscripts with reference-list parity checked and claim/source audit in progress (R04 rectifications applied; retaining Open Pre-Audit v0.9 status pending re-verification and author line-by-line vetting before any submission).</p>
-  <div class="card-grid"><a class="post-card e20-card" href="e20-methods-compression.html">
+  <div class="act-label e20-section">Open Pre-Audit &amp; Living Working Papers (Working Drafts &middot; v0.9&ndash;v0.9.1)</div>
+  <p class="section-intro">Full Register 1 manuscripts (~5,400&ndash;9,300 words) with exact reference-list parity verified and multi-round adversarial audits (R04 &amp; R06-F11&ndash;F15) applied; retaining open working-draft status pending author line-by-line vetting before any submission.</p>
+  <div class="card-grid"><a class="post-card e20-card" href="e20-sane-information-transmission.html">
+  <div class="meta"><span>INFO-TIER &middot; ~9,275 words (~40 min)</span><span class="lt-pill">Working Draft v0.9.1 · R06-Rectified</span></div>
+  <h2>Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</h2>
+  <p>Full ~9,275-word working paper (20 references): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live v0.9→v0.9.1 worked cross-tier erratum.</p>
+</a><a class="post-card e20-card" href="e20-methods-compression.html">
   <div class="meta"><span>METHODS &middot; ~7,580 words (~33 min)</span><span class="lt-pill">Working Draft v0.9 · Open Pre-Audit</span></div>
   <h2>Process-Preserving Compression and Proportional Material-Loss Disclosure</h2>
   <p>Full ~7,700-word working paper (22 references): auditing Consequential Equivalence Masking via an exact continuous-time killed-diffusion Wiener DDM pair (identical 80.00% accuracy &amp; 550.0 ms mean RT hiding a 3× RT-SD and 20.2% vs. 5.9% deadline divergence, with explicit discrete-grid MC bias separation) and the Material Loss Disclosure Card.</p>
@@ -669,12 +814,12 @@
   <p>Full ~5,900-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</p>
 </a></div>
   
-  <div class="act-label e20-section">Policy &amp; Technical Architecture Stubs (Scope Drafts &middot; v0.2)</div>
-  <p class="section-intro">Focused, reference-backed architecture stubs scoping newly split companion policy standards prior to full-manuscript expansion.</p>
+  <div class="act-label e20-section">Policy &amp; Technical Architecture Proposals (Companion Specs &middot; v0.3)</div>
+  <p class="section-intro">Reference-backed policy and cryptographic-governance architecture proposals paired with the audited working papers above.</p>
   <div class="card-grid"><a class="post-card e20-card" href="e20-sane-internet-identity.html">
-  <div class="meta"><span>ID-GATE &middot; ~2,696 words (~12 min)</span><span class="lt-pill">Architecture Stub v0.2 · Policy Scope</span></div>
-  <h2>Sane Internet Identity and Knowledge-Gating Governance: Unlinkable Attribute Proofs, Zero-Profiling Defaults, and Federated Verification Infrastructure</h2>
-  <p>Focused ~2,500-word policy &amp; cryptographic architecture stub (12 references): rejecting both verification denialism and extractive ID surveillance via a globally federated Country–Corporation Verification Syndicate issuing unlinkable blind-signature attribute proofs, contextual verification (Discord Criterion), default ban on behavioral profiling (adult opt-in only), youth social-media gates &amp; banning algorithmic brain-rot casinos, and Tier 0–4 knowledge-gating standards.</p>
+  <div class="meta"><span>ID-GATE &middot; ~8,040 words (~35 min)</span><span class="lt-pill">Architecture Proposal v0.3 · R05-Rectified</span></div>
+  <h2>Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</h2>
+  <p>Full ~8,015-word policy &amp; technical architecture proposal (23 references): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), explicit Unknown / No-Credential baseline with 5-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, Moody/Paxton/Griffin/Fitch/EU DSA legal calibration, and 4-category harm governance.</p>
 </a></div>
 
   <div class="post-pager">

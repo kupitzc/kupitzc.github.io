@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier (The Long Take) — Honestly Auditing Modern Society</title>
-<meta name="description" content="The full quantitative engineering and policy dossier behind Part 10: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.">
+<meta name="description" content="The full quantitative engineering and policy dossier behind Don&#x27;t Look Up: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier (The Long Take) — Honestly Auditing Modern Society">
-<meta property="og:description" content="The full quantitative engineering and policy dossier behind Part 10: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.">
+<meta property="og:description" content="The full quantitative engineering and policy dossier behind Don&#x27;t Look Up: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/long-dont-look-up.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/long-dont-look-up.png">
@@ -19,7 +19,7 @@
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier (The Long Take) — Honestly Auditing Modern Society">
-<meta name="twitter:description" content="The full quantitative engineering and policy dossier behind Part 10: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.">
+<meta name="twitter:description" content="The full quantitative engineering and policy dossier behind Don&#x27;t Look Up: +1.5°C tipping points, 41.6 Gt carbon ledger, France&#x27;s Messmer Plan, Vogtle vs. Barakah nuclear buildout math, Sepulveda&#x27;s firm-power grid study, TMSR-LF1 thorium milestones &amp; caveats, and Just-Transition process repair.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-dont-look-up.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/long-dont-look-up.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -40,6 +40,10 @@
     --e20-accent: #1d4e89;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
     --rule: #e1ded6;
     --panel: #f2f1ec;
   }
@@ -597,6 +601,143 @@
   .disclosure-strip a:hover { text-decoration: underline; }
   nav.sidebar h3.e20-heading { color: var(--e20-accent); }
   .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: none;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button {
+    cursor: pointer;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; padding: 1.25rem; }
     nav.sidebar { position: static; max-height: none; }
@@ -640,8 +781,9 @@
 </div>
 
     <div class="series-nav-box">
-      <h3 class="long-heading">All 7 Long Takes</h3>
+      <h3 class="long-heading">All 8 Long Takes</h3>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
 <li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
 <li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
@@ -650,24 +792,25 @@
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
     </div>
     <div class="series-nav-box">
-      <h3>The Blog Series</h3>
-      <ul><li><a href="01-the-everything-heuristic.html" class="">1. The Everything Heuristic</a></li>
-<li><a href="02-the-golden-standard-of-living.html" class="">2. The Golden Standard of Living</a></li>
-<li><a href="03-save-the-world-dishes-first.html" class="">3. I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
-<li><a href="04-moral-imperative.html" class="">4. Moral Imperative</a></li>
-<li><a href="interlude-who-counts.html" class="">Interlude: Who Counts? (And How Much?)</a></li>
-<li><a href="05-lets-cut-the-crap.html" class="">5. Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="06-society-2-0.html" class="">6. Society 2.0</a></li>
-<li><a href="07-modern-enlightenment.html" class="">7. Modern Enlightenment</a></li>
-<li><a href="08-yo-ho-yo-ho.html" class="">8. Yo-Ho, Yo-Ho</a></li>
-<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">9. The World Is a Dumpster Fire: This Is Fine</a></li>
-<li><a href="10-seriously-though-guys-dont-look-up.html" class="">10. Seriously Though, Guys — Don&#x27;t Look Up</a></li>
-<li><a href="11-come-together.html" class="">11. Come Together</a></li>
-<li><a href="12-ride-the-lightning.html" class="">12. Ride the Lightning</a></li>
-<li><a href="13-politely-with-permission.html" class="">13. Politely, With Permission</a></li>
-<li><a href="14-the-one-true-enemy-number-go-up.html" class="">14. The One True Enemy: Number Go Up</a></li>
-<li><a href="open-letter-to-the-001-percent.html" class="">Open Letter: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
-<li><a href="epilogue-my-humble-request.html" class="">Epilogue: My Humble Request</a></li></ul>
+      <h3>Tier 1 · Quick Takes</h3>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
     </div>
     <div class="series-nav-box">
       <h3 class="e20-heading">Enlightenment 2.0</h3>
@@ -675,6 +818,7 @@
         <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
 <li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
 <li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
 <li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
@@ -683,7 +827,7 @@
 <li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
 <li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
-<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Knowledge-Gating Governance</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
     </div>
   </nav>
@@ -691,14 +835,15 @@
     <h1>Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier</h1>
     <h2 style="margin-top:0.2rem;font-weight:normal;color:var(--muted);font-size:1.22rem;">Tipping Points, Honest Damage Calibration, the Combined Nuclear/Thorium/Solar Physics Stack, and Breaking the Stranded-Asset Trap</h2>
     <div class="long-take-banner">
-  <div class="lt-badge">Long Take · Climate &amp; Energy Technical Dossier (7 Chapters)</div>
-  <div class="lt-meta">~6,685 words (~29 min) &middot; 16 verified notes/sources</div>
-  <p style="margin:0;"><strong>What this is:</strong> A deep quantitative physics, economics, and industrial-mobilization companion to <a href="10-seriously-though-guys-dont-look-up.html">Part 10</a> (16 verified primary sources)—including explicit scientific calibration on climate damage models, non-tribal grid physics, honest engineering caveats on thorium molten-salt reactors and carbon removal, and how a 10% mobilization pairs directly with Part 5's Socialist Floor.</p>
+  <div class="lt-badge">Tier 2 Long Take · Climate &amp; Energy Technical Dossier (7 Chapters)</div>
+  <div class="lt-meta">~6,702 words (~29 min) &middot; 16 verified notes/sources</div>
+  <p style="margin:0;"><strong>What this is:</strong> A deep quantitative physics, economics, and industrial-mobilization companion to <a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don't Look Up</em></a> (16 verified primary sources)—including explicit scientific calibration on climate damage models, non-tribal grid physics, honest engineering caveats on thorium molten-salt reactors and carbon removal, and how a 10% mobilization pairs directly with <a href="05-lets-cut-the-crap.html"><em>Let's Cut the Crap</em></a>'s Socialist Floor.</p>
   <div class="lt-actions">
-    <a class="lt-btn" href="10-seriously-though-guys-dont-look-up.html">&larr; Read the Punchy Blog Version (Part 10: Seriously Though, Guys — Don&#x27;t Look Up)</a>
-    <a class="lt-btn" href="downloads/dont-look-up-climate-dossier.epub">Download EPUB (149 KB)</a>
-    <a class="lt-btn" href="downloads/dont-look-up-climate-dossier.pdf">Download 6&times;9 PDF (462 KB &middot; 32 pp.)</a>
-    <a class="lt-btn" href="downloads.html">All Book Downloads</a>
+    <a class="lt-btn" href="10-seriously-though-guys-dont-look-up.html">&larr; Tier 1 Quick Take (Seriously Though, Guys — Don&#x27;t Look Up)</a>
+    <a class="lt-btn" href="e20-bayesian-global-allocation.html">Verify in Tier 3: Bayesian Adaptive Civic Budgeting &rarr;</a>
+    <a class="lt-btn" href="downloads/dont-look-up-climate-dossier.epub">Download EPUB (150 KB)</a>
+    <a class="lt-btn" href="downloads/dont-look-up-climate-dossier.pdf">Download 6&times;9 PDF (470 KB &middot; 32 pp.)</a>
+    <a class="lt-btn" href="downloads.html">All Offline Editions</a>
   </div>
 </div>
     <h2 id="prologue-the-atmosphere-became-the-audit-log">Prologue: The Atmosphere Became the Audit Log</h2>
@@ -709,7 +854,7 @@
 <p>Fossil fuels really were extraordinary. Coal, oil, and natural gas gave humanity heat on command, steel, fertilizer that prevented routine famines, antibiotics, electric grids, clean municipal water, airplanes, semiconductors, and the very computer screen you are reading this on right now. The energy was real. The benefits were real. <strong>And the invoice was also real.</strong></p>
 <p>In the original Greek sense of the word, <em>apocalypse</em> doesn&rsquo;t mean fiery cinematic destruction—it means <strong>unveiling</strong>. Revelation. And nothing in human history has unveiled the broken win conditions of modern civilization as rudely, or as accurately, as the Earth&rsquo;s atmosphere. We treated a finite chemical boundary layer as an unpriced garbage dump, exported disorder outward to manufacture short-term quarterly margins locally, and acted offended when physics sent the bill.</p>
 <p><strong>The atmosphere became the audit log. Rude. Accurate. And thermodynamics is not impressed by quarterly earnings.</strong></p>
-<p>In <strong>Part 10</strong> of the main blog series, I laid down the punchy 14-minute indictment: humanity needs a coordinated global reorganization putting <strong>loosely 10% of current global productive capacity</strong> onto climate stabilization, clean-energy buildout, and planetary repair right now—treated as the #1 non-negotiable priority of every nation on Earth. Oil isn&rsquo;t cartoon-evil, yet staying glued to it over vastly safer <strong>solar, batteries, modern nuclear, and next-generation thorium molten-salt stacks</strong> is pretty darn close—driven straight by society&rsquo;s #1 wrong metric, <em>Number Go Up</em>.</p>
+<p>In <a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>, I laid down the punchy 14-minute indictment: humanity needs a coordinated global reorganization putting <strong>loosely 10% of current global productive capacity</strong> onto climate stabilization, clean-energy buildout, and planetary repair right now—treated as the #1 non-negotiable priority of every nation on Earth. Oil isn&rsquo;t cartoon-evil, yet staying glued to it over vastly safer <strong>solar, batteries, modern nuclear, and next-generation thorium molten-salt stacks</strong> is pretty darn close—driven straight by society&rsquo;s #1 wrong metric, <em>Number Go Up</em>.</p>
 <p>This Long Take is the deeper physics, macroeconomics, engineering, and institutional dossier behind that argument. No partisan slogans. No tribal green-vs.-nuclear turf wars. No pretending carbon removal magic wands exist tomorrow morning. And <strong>zero hiding behind either of the two favorite cowardly exits:</strong>
 * <strong>Doom</strong> (<em>&ldquo;It was inevitable, we&rsquo;re cooked, nothing matters&rdquo;</em>) — which is just <strong>fatalism laundering exhaustion.</strong>
 * <strong>Denial</strong> (<em>&ldquo;It&rsquo;s normal, the market will magically handle it, technology will save us later&rdquo;</em>) — which is just <strong>doom with better lighting.</strong></p>
@@ -789,7 +934,7 @@
 <h1 id="part-ii-the-actual-physics-stack-end-the-tribal-wars">Part II · The Actual Physics Stack (End the Tribal Wars)</h1>
 <h2 id="5-solar-batteries-modern-nuclear-thorium-why-physics-demands-all-of-them">5. Solar + Batteries + Modern Nuclear + Thorium: Why Physics Demands <em>All</em> of Them</h2>
 <p>One of the most self-sabotaging subplots in modern climate politics is watching smart people fight bitter sectarian wars between <em>&ldquo;100% solar, wind, and batteries—nuclear is a dinosaur!&rdquo;</em> and <em>&ldquo;Nuclear only—solar is unreliable hippie junk!&rdquo;</em></p>
-<p>Cut the crap. <strong>Maxwell&rsquo;s equations and nuclear binding energy don&rsquo;t care which tribe you follow on social media.</strong> When you actually model a zero-carbon civilization capable of powering industry, winter heating, desalination, transit, and massive public AI compute (Part 7!), the peer-reviewed engineering math points decisively to <strong>a combined clean stack</strong> where each layer covers the others&rsquo; physical weaknesses.</p>
+<p>Cut the crap. <strong>Maxwell&rsquo;s equations and nuclear binding energy don&rsquo;t care which tribe you follow on social media.</strong> When you actually model a zero-carbon civilization capable of powering industry, winter heating, desalination, transit, and massive public AI compute (<a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a>!), the peer-reviewed engineering math points decisively to <strong>a combined clean stack</strong> where each layer covers the others&rsquo; physical weaknesses.</p>
 <h3 id="layer-1-dirt-cheap-solar-wind-batteries-and-continental-hvdc-grids">Layer 1: Dirt-Cheap Solar, Wind, Batteries, and Continental HVDC Grids</h3>
 <p>In a landmark 2022 paper in <strong><em>Joule</em></strong>, Oxford researchers <strong>Rupert Way, Matthew C. Ives, Penny Mealy, and J. Doyne Farmer</strong> showed why legacy economic energy models systematically <em>overestimated</em> the cost of going green: they assumed static costs and ignored <strong>Wright&rsquo;s Law</strong>—the empirically rock-solid law that modular manufactured technologies drop sharply in price every time cumulative production doubles.<sup id="fnref:way-2022"><a class="footnote-ref" href="#fn:way-2022">13</a></sup></p>
 <p>Solar PV costs have plunged by a factor of <strong>~5,000 since 1958</strong>, with onshore/offshore wind, lithium-ion/sodium-ion batteries, and electrolyzers riding comparable learning curves. Way et al. calculated that a rapid transition to a near-net-zero energy system by 2050 doesn&rsquo;t bankrupt humanity—<strong>it delivers at least $12 trillion in net global economic savings</strong> compared to staying on fossil fuels, <em>even before counting a single dollar of avoided climate destruction or saved hospital bills!</em></p>
@@ -831,8 +976,8 @@
 <p>Decarbonizing the electricity grid is huge—and it still leaves roughly <strong>30%–40% of global emissions</strong> hiding inside heavy industry, transport, agriculture, and land use. A serious 10% mobilization doesn&rsquo;t stop at power outlets; it attacks every major slice of the 41.6 Gt ledger:</p>
 <ul>
 <li><strong>Steel &amp; Cement (~15% of global emissions combined):</strong> Steelmaking traditionally blasts iron ore with coking coal; cement chemistry literally releases CO₂ when limestone calcines. Mobilization means scaling <strong>electric-arc scrap recycling</strong>, <strong>green-hydrogen direct reduced iron (H₂-DRI)</strong>, <strong>low-clinker supplementary cementitious materials</strong> (calcined clay / LC3), and industrial heat pumps/high-temp nuclear heat.</li>
-<li><strong>Transport &amp; Cities:</strong> Electrify passenger cars, buses, and short-haul trucks aggressively—<strong>and</strong> stop pretending replacing every 5,000-pound SUV with a 6,500-pound electric SUV is peak civil engineering! Electrified freight &amp; passenger rail, dense walkable neighborhoods, and clean public transit (Part 6!) slash steel, lithium, tire particulate, and grid load all at once. Reserve clean synthetic e-fuels and green ammonia strictly for long-haul aviation and ocean shipping where batteries physically cannot fly or cross the Pacific.</li>
-<li><strong>AI Without Energy Discipline Becomes Another Hungry Machine:</strong> Look straight at Part 7 and Part 9: hyperscale AI data centers are currently triggering a massive surge in electricity demand—with some tech giants literally delaying coal plant retirements or signing new gas-turbine deals just to win the quarterly AI arms race! Under a sane mobilization, <strong>new hyperscale compute clusters must bring 100% matched, additional 24/7 clean power (solar + storage + firm nuclear/geothermal) online with them—zero offloading extra fossil emissions onto the public sky to train proprietary chatbots.</strong></li>
+<li><strong>Transport &amp; Cities:</strong> Electrify passenger cars, buses, and short-haul trucks aggressively—<strong>and</strong> stop pretending replacing every 5,000-pound SUV with a 6,500-pound electric SUV is peak civil engineering! Electrified freight &amp; passenger rail, dense walkable neighborhoods, and clean public transit (<a href="06-society-2-0.html"><em>Society 2.0</em></a>!) slash steel, lithium, tire particulate, and grid load all at once. Reserve clean synthetic e-fuels and green ammonia strictly for long-haul aviation and ocean shipping where batteries physically cannot fly or cross the Pacific.</li>
+<li><strong>AI Without Energy Discipline Becomes Another Hungry Machine:</strong> Look straight at <a href="07-modern-enlightenment.html"><em>Modern Enlightenment</em></a> and <a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>: hyperscale AI data centers are currently triggering a massive surge in electricity demand—with some tech giants literally delaying coal plant retirements or signing new gas-turbine deals just to win the quarterly AI arms race! Under a sane mobilization, <strong>new hyperscale compute clusters must bring 100% matched, additional 24/7 clean power (solar + storage + firm nuclear/geothermal) online with them—zero offloading extra fossil emissions onto the public sky to train proprietary chatbots.</strong></li>
 <li><strong>Carbon Dioxide Removal (CDR) — Label the Thermodynamics:</strong> Even if humanity hits net-zero emissions fast, we already dumped centuries of legacy carbon into the sky. Scaling <strong>ecosystem restoration</strong> (wetlands, peatlands, mangrove coastlines, reforestation), <strong>enhanced rock weathering</strong>, and <strong>Direct Air Capture (DAC)</strong> belongs in the 10% portfolio—<strong>with one ironclad scientific guardrail:</strong> pulling CO₂ back out of ambient air (~425 parts per million—0.04%!) fights the Second Law of Thermodynamics and burns massive energy per ton. <strong>DAC is a vacuum cleaner for legacy carbon <em>after</em> we shut off the hose—NEVER a corporate excuse for oil majors to keep pumping fossil fuels today while promising magical future offsets!</strong></li>
 <li><strong>Solar Geoengineering Guardrail:</strong> Spraying reflective sulfates into the stratosphere to mask warming without cutting CO₂ doesn&rsquo;t stop ocean acidification, risks disrupting regional monsoons, carries catastrophic &ldquo;termination shock&rdquo; if stopped abruptly, and <strong>without ironclad global democratic governance becomes reckless atmospheric gambling.</strong> Research the physics transparently? Sure. Treat it as a shortcut to dodge decarbonization? Hell no.</li>
 </ul>
@@ -846,16 +991,16 @@
 <p>So why in the absolute hell are governments still passing toothless voluntary pledges while the temperature gauge climbs past red?</p>
 <p><strong>Because a process failure cannot be fixed by lecturing individuals while leaving the underlying win condition untouched.</strong> Four concrete institutional traps keep <em>Number Go Up</em> holding the steering wheel:</p>
 <ol>
-<li><strong>The Stranded-Asset Balance-Sheet Trap:</strong> Oil majors, petro-states, and Wall Street banks carry trillions of dollars of unburned subterranean carbon booked as collateralized &ldquo;assets&rdquo; on today&rsquo;s financial ledgers. Keeping Earth below +2°C requires leaving massive fractions of those booked reserves permanently in the ground—which instantly triggers <em>Number Go Down</em> for the exact oligarchic actors who bankroll campaigns, think tanks, and media networks (see Part 14!).</li>
+<li><strong>The Stranded-Asset Balance-Sheet Trap:</strong> Oil majors, petro-states, and Wall Street banks carry trillions of dollars of unburned subterranean carbon booked as collateralized &ldquo;assets&rdquo; on today&rsquo;s financial ledgers. Keeping Earth below +2°C requires leaving massive fractions of those booked reserves permanently in the ground—which instantly triggers <em>Number Go Down</em> for the exact oligarchic actors who bankroll campaigns, think tanks, and media networks (see <a href="14-the-one-true-enemy-number-go-up.html"><em>The One True Enemy: Number Go Up</em></a>!).</li>
 <li><strong>Delayed Consequence vs. Quarterly Discounting:</strong> Burn fuel now, collect bonus now, export flooded ports and dead harvests onto strangers twenty years from now. Delayed feedback breaks ordinary market accountability completely.</li>
 <li><strong>Asymmetric Permitting Paralysis:</strong> In much of the West, it is somehow legally easier to keep running an existing 50-year-old coal plant killing thousands quietly than to permit a new high-voltage transmission line, geothermal field, or standardized nuclear reactor—because local veto points block clean buildout for seven years while legacy pollution gets grandfathered in automatically!</li>
 <li><strong>Fear of the Transition Landing on Working Families:</strong> If politicians try to raise gas prices or shut down coal towns <em>without</em> putting a rock-solid <strong>Socialist Floor</strong> underneath displaced workers and rural communities, ordinary families understandably revolt! Nobody living paycheck-to-paycheck can afford to subsidize a green transition out of their grocery money while billionaires fly private jets to Davos climate summits.</li>
 </ol>
 <p><strong>Now look how cleanly <em>process repair</em> breaks all four traps simultaneously:</strong></p>
 <ul>
-<li><strong>Pair 10% Mobilization Directly With Part 5&rsquo;s Socialist Floor (Just Transition With Real Teeth):</strong> Guarantee every fossil-sector worker whose industry winds down full wage-bridged retraining, protected pensions, union-wage priority on clean grid/nuclear/geothermal/remediation builds, and direct public investment into former coal and oil towns. Remember Part 5: <strong>abundant dirt-cheap clean energy compresses the true cost of existence</strong>—making electricity, transit, and heating dramatically cheaper for <em>everyone</em>!</li>
+<li><strong>Pair 10% Mobilization Directly With the Socialist Floor from <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a> (Just Transition With Real Teeth):</strong> Guarantee every fossil-sector worker whose industry winds down full wage-bridged retraining, protected pensions, union-wage priority on clean grid/nuclear/geothermal/remediation builds, and direct public investment into former coal and oil towns. Remember <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>: <strong>abundant dirt-cheap clean energy compresses the true cost of existence</strong>—making electricity, transit, and heating dramatically cheaper for <em>everyone</em>!</li>
 <li><strong>End Fossil Subsidies + Enact Carbon Pricing With a Direct Citizen Dividend + Border Adjustments:</strong> Stop writing $7T/yr in implicit checks to arsonists. Price carbon honestly at the source, apply clean <strong>Carbon Border Adjustment Mechanisms</strong> (so polluters can&rsquo;t simply offshore dirty steel to dodge the rules!), and return the bulk of revenue directly as a <strong>progressive per-capita Citizen Climate Dividend</strong>—so working-class households come out <em>financially ahead</em> while mega-emitters pay the real invoice!</li>
-<li><strong>Build Clean Infrastructure Like We Mean It:</strong> Fast-track standardized nuclear licensing, continental HVDC transmission corridors, grid interconnection queues, and clean-tech manufacturing with binding decision deadlines—using <strong>Part 6&rsquo;s Society 2.0</strong> rule: genuine local community benefit-sharing and transparent environmental safety checks, <em>without</em> infinite procedural sabotage by fossil fronts or wealthy NIMBYs.</li>
+<li><strong>Build Clean Infrastructure Like We Mean It:</strong> Fast-track standardized nuclear licensing, continental HVDC transmission corridors, grid interconnection queues, and clean-tech manufacturing with binding decision deadlines—using the <a href="06-society-2-0.html"><em>Society 2.0</em></a> rule: genuine local community benefit-sharing and transparent environmental safety checks, <em>without</em> infinite procedural sabotage by fossil fronts or wealthy NIMBYs.</li>
 <li><strong>Treat Energy Abundance &amp; Planetary Repair as Public Infrastructure:</strong> Coordinate international clean-tech open patent pools, joint thorium MSR / fusion / grid-storage R&amp;D consortia, and sovereign green-industrial financing—especially financing clean leapfrogging across the Global South (which contributed the least historical emissions yet faces the earliest lethal heatwaves and deserves clean abundance, not lectures from rich countries that already burned their share of the carbon budget!).</li>
 <li><strong>Make the Low-Carbon Choice the Effortless Default (The uBlock Principle):</strong> Don&rsquo;t rely on shaming exhausted parents into calculating the carbon footprint of their grocery bags. Build heat pumps into building codes, make public transit fast and cheap, standardize home chargers, and make clean electricity cheaper than gas—so doing the right thing for the biosphere stops fighting gravity on Tuesday night.</li>
 </ul>
@@ -934,8 +1079,8 @@
   <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
 </aside>
     <div class="post-pager">
-      <a href="10-seriously-though-guys-dont-look-up.html">&larr; Back to Part 10: Seriously Though, Guys — Don&#x27;t Look Up</a>
-      <a href="index.html#long-takes">All Long Takes &amp; Series Index &uarr;</a>
+      <a href="10-seriously-though-guys-dont-look-up.html">&larr; Back to Seriously Though, Guys — Don&#x27;t Look Up</a>
+      <a href="index.html#long-takes">All Long Takes &amp; Living Index &uarr;</a>
     </div>
   </main>
 </div>
