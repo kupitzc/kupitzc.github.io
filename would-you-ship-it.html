@@ -828,10 +828,10 @@
                   <span class="control-val" id="s2-scaff-val">Legacy Harness</span>
                 </div>
                 <div class="seg-control">
-                  <button class="seg-btn active" id="s2-scaff-legacy" type="button">Legacy Harness (+0 pp)</button>
-                  <button class="seg-btn" id="s2-scaff-up" type="button">Upgraded Harness (+9.3 pp)</button>
+                  <button class="seg-btn active" id="s2-scaff-legacy" type="button">Legacy Harness (+0 logits)</button>
+                  <button class="seg-btn" id="s2-scaff-up" type="button">Upgraded Harness (+0.48 logits)</button>
                 </div>
-                <p class="control-help">Mirrors real cross-harness contrasts (e.g., <code>react</code> vs. <code>triframe</code> or <code>OpenHands</code> vs. <code>mini-v1</code>).</p>
+                <p class="control-help">Fixed simulator input: <code>+0.48 logits</code> raises B from <code>67.3%</code> to <code>76.9%</code> (<code>+9.6 pp</code>) and A from <code>72.1%</code> to <code>80.7%</code> (<code>+8.6 pp</code>)—mirroring real cross-harness contrasts.</p>
               </div>
 
               <div class="control-group">
@@ -898,7 +898,7 @@
                   <rect x="294" y="18" width="114" height="36" rx="7" fill="#f2f0ea" stroke="#6b7280" stroke-width="1.5" />
                   <text x="351" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#161b22">Legacy Harness</text>
                   <rect x="294" y="88" width="114" height="36" rx="7" fill="#f2f0ea" stroke="#6b7280" stroke-width="1.5" />
-                  <text x="351" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#161b22">Upgraded +9.3pp</text>
+                  <text x="351" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#161b22">Upgraded (+0.48)</text>
                   <!-- Status Pill inside SVG -->
                   <text id="s2-svg-note" x="210" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#166534">Connected: both models observed on Legacy Harness</text>
                 </svg>
@@ -913,25 +913,25 @@
 
           <div class="reveal-box" id="s2-reveal">
             <div class="reveal-head">
-              <h3>Reveal: Why 2,000 Uncrossed Trials Still Fail (Unidentifiable Design)</h3>
-              <span class="badge badge-block" id="s2-rev-badge">UNIDENTIFIED WITHOUT BRIDGE DATA</span>
+              <h3>Reveal: Why 2,000 Uncrossed Trials Still Fail (Known Simulation Inputs vs. Identifiability)</h3>
+              <span class="badge badge-pass" id="s2-rev-badge">MATCHED HARNESS (BASELINE)</span>
             </div>
             <div class="reveal-body">
               <div class="truth-grid">
                 <div class="truth-stat">
-                  <div class="k">True Model Difference</div>
+                  <div class="k">Known Simulation Inputs (Models)</div>
                   <div class="v">A: 72.1% · B: 67.3%</div>
-                  <div class="s">On any matched harness, B is weaker by −0.23 logits (≈ −4.8 pp legacy / −3.8 pp upgraded).</div>
+                  <div class="s">Hardcoded simulator rates (not a fitted backend): B is weaker by −0.23 logits (−4.8 pp on Legacy; −3.8 pp on Upgraded).</div>
                 </div>
                 <div class="truth-stat">
-                  <div class="k">True Harness Boost</div>
-                  <div class="v" style="color: var(--accent);">+9.3 pp (+0.48 logits)</div>
-                  <div class="s">Incumbent A on Upgraded Harness scores <strong>80.7%</strong> vs. B’s <strong>76.9%</strong>.</div>
+                  <div class="k">Known Simulation Input (Harness)</div>
+                  <div class="v" style="color: var(--accent);">+0.48 logits</div>
+                  <div class="s">Raises A from 72.1% to <strong>80.7% (+8.6 pp)</strong> and B from 67.3% to <strong>76.9% (+9.6 pp)</strong> under the toy logit shift.</div>
                 </div>
                 <div class="truth-stat">
-                  <div class="k">MIDAS Audit Verdict</div>
-                  <div class="v" id="s2-rev-midas">BLOCKED_INTEGRITY</div>
-                  <div class="s" id="s2-rev-midas-sub">Flags 0% scaffold overlap pre-fit and prescribes a 35-task crossed bridge manifest.</div>
+                  <div class="k">MIDAS Design Status</div>
+                  <div class="v" id="s2-rev-midas">MATCHED (LEGACY)</div>
+                  <div class="s" id="s2-rev-midas-sub">Both models share Legacy Harness; known simulation inputs show A 72.1% vs. B 67.3% (−4.8 pp) with no scaffold confound.</div>
                 </div>
               </div>
 
@@ -947,8 +947,8 @@
                     Collect more tasks for A on Legacy and B on Upgraded until p &lt; 0.001.
                   </button>
                   <button class="repair-btn" data-choice="right">
-                    <strong>C. Run a minimal crossed bridge manifest</strong>
-                    Evaluate Incumbent A on Upgraded Harness across ~35–40 shared tasks to connect the bipartite graph.
+                    <strong>C. Run a crossed bridge manifest</strong>
+                    Evaluate Incumbent A on Upgraded Harness on shared tasks (e.g., an illustrative ~35–40-task bridge here; real sizing depends on precision targets) to connect the bipartite graph.
                   </button>
                 </div>
                 <div class="repair-feedback" id="s2-fb"></div>
@@ -1351,9 +1351,9 @@
         document.getElementById("s2-bar-a").style.width = ((s2Upgraded && bridgeN > 0 ? S2_A_UP : S2_A_LEG) * 100).toFixed(1) + "%";
         document.getElementById("s2-bar-b").style.width = (appB * 100).toFixed(1) + "%";
         document.getElementById("s2-tag-a").textContent = (s2Upgraded && bridgeN > 0)
-          ? "Matched on Upgraded (" + bridgeN + " bridge tasks)"
-          : "Legacy Harness only";
-        document.getElementById("s2-tag-b").textContent = s2Upgraded ? "Upgraded Harness" : "Legacy Harness";
+          ? "Known sim input on Upgraded (" + bridgeN + " bridge tasks)"
+          : "Legacy Harness (known sim input)";
+        document.getElementById("s2-tag-b").textContent = s2Upgraded ? "Upgraded Harness (known sim input)" : "Legacy Harness (known sim input)";
 
         const badge = document.getElementById("s2-badge");
         const vBox = document.getElementById("s2-verdict-box");
@@ -1369,41 +1369,55 @@
 
         if (disconnected) {
           badge.className = "badge badge-warn";
-          badge.textContent = "RIGGED: CANDIDATE B WINS";
+          badge.textContent = "CONFOUNDED: B LEADS NAIVELY";
           vBox.className = "lb-verdict rigged";
-          vTxt.textContent = "Naive dashboard says SHIP B (" + fmtPp(naiveDelta) + " ± " + (seNaive * 100).toFixed(1) + " pp) — because B secretly got a +9.3 pp harness upgrade!";
+          vTxt.textContent = "Naive dashboard says SHIP B (" + fmtPp(naiveDelta) + " ± " + (seNaive * 100).toFixed(1) + " pp) — confounded by B's +0.48-logit harness boost (+9.6 pp on B)!";
           document.getElementById("s2-naive-delta").textContent = "Naive Delta (B − A): " + fmtPp(naiveDelta) + " (±" + (seNaive * 100).toFixed(1) + " pp)";
           graphStatus.textContent = "Graph: DISCONNECTED (2 components)";
           svgNote.textContent = "DISCONNECTED: 0% overlap between Legacy & Upgraded harnesses";
           svgNote.setAttribute("fill", "#991b1b");
           document.getElementById("s2-rev-badge").className = "badge badge-block";
           document.getElementById("s2-rev-badge").textContent = "UNIDENTIFIED WITHOUT BRIDGE DATA";
-          document.getElementById("s2-rev-midas").textContent = "BLOCKED_INTEGRITY";
-          document.getElementById("s2-rev-midas-sub").textContent = "Flags 0% scaffold overlap pre-fit and prescribes a 35-task crossed bridge manifest.";
+          document.getElementById("s2-rev-midas").textContent = "UNIDENTIFIED (0 BRIDGE)";
+          document.getElementById("s2-rev-midas-sub").textContent = "Flags 0% scaffold overlap pre-fit. A crossed bridge (e.g., an illustrative ~35–40 tasks, not a universal minimum) is needed to make the contrast identifiable.";
         } else if (s2Upgraded && bridgeN > 0) {
           const matchedDelta = S2_B_UP - S2_A_UP;
-          badge.className = "badge badge-pass";
-          badge.textContent = "BRIDGE RESTORES TRUTH";
+          const seBridge = 1.96 * Math.sqrt((S2_A_UP * (1 - S2_A_UP)) / bridgeN + (S2_B_UP * (1 - S2_B_UP)) / trialsN);
+          const underpowered = bridgeN < 25;
+          badge.className = underpowered ? "badge badge-warn" : "badge badge-pass";
+          badge.textContent = underpowered ? "CONNECTED · LOW BRIDGE PRECISION" : "CONNECTED (SIMULATOR INPUTS)";
           vBox.className = "lb-verdict";
-          vTxt.textContent = "Crossed bridge (" + bridgeN + " tasks) exposes the illusion: on the Upgraded Harness, A scores 80.7% vs. B’s 76.9% (" + fmtPp(matchedDelta) + ").";
-          document.getElementById("s2-naive-delta").textContent = "Matched-Harness Delta (B − A): " + fmtPp(matchedDelta);
+          vTxt.textContent = underpowered
+            ? "Graph connected (" + bridgeN + " bridge tasks): a matched comparison is now possible in principle, but " + bridgeN + " tasks carry wide sampling error (±" + (seBridge * 100).toFixed(1) + " pp rough SE) — not enough for a deployment decision. Bars display known simulator inputs (A 80.7% vs. B 76.9%), not a fitted estimate."
+            : "Graph connected (" + bridgeN + " bridge tasks; rough matched SE ±" + (seBridge * 100).toFixed(1) + " pp): matched comparison is identifiable in principle. Bars display known simulator inputs (A 80.7% vs. B 76.9%, " + fmtPp(matchedDelta) + "), not a live fitted posterior.";
+          document.getElementById("s2-naive-delta").textContent = "Known Sim Input Delta (B − A on Upgraded): " + fmtPp(matchedDelta) + " (rough SE ±" + (seBridge * 100).toFixed(1) + " pp)";
           graphStatus.textContent = "Graph: CONNECTED (" + bridgeN + " bridge tasks)";
-          svgNote.textContent = "CONNECTED: bridge edge identifies harness (+9.3 pp) vs. model (−3.8 pp)";
-          svgNote.setAttribute("fill", "#166534");
-          document.getElementById("s2-rev-badge").className = "badge badge-pass";
-          document.getElementById("s2-rev-badge").textContent = "IDENTIFIED VIA CROSSED BRIDGE";
-          document.getElementById("s2-rev-midas").textContent = fmtPp(matchedDelta) + " · BLOCK";
-          document.getElementById("s2-rev-midas-sub").textContent = "Connected bipartite graph separates harness gain (+9.3 pp) from B’s weaker base model.";
+          svgNote.textContent = underpowered
+            ? "CONNECTED (" + bridgeN + " tasks): identifiable in principle, noisy in practice"
+            : "CONNECTED (" + bridgeN + " tasks): matched comparison possible (illustrative sim inputs)";
+          svgNote.setAttribute("fill", underpowered ? "#92400e" : "#166534");
+          document.getElementById("s2-rev-badge").className = underpowered ? "badge badge-warn" : "badge badge-pass";
+          document.getElementById("s2-rev-badge").textContent = underpowered ? "IDENTIFIABLE IN PRINCIPLE · UNDERPOWERED" : "CONNECTED GRAPH · ILLUSTRATIVE SIM";
+          document.getElementById("s2-rev-midas").textContent = underpowered
+            ? "CONNECTED (N=" + bridgeN + ", WIDE SE)"
+            : "CONNECTED (SIM INPUT: " + fmtPp(matchedDelta) + ")";
+          document.getElementById("s2-rev-midas-sub").textContent = underpowered
+            ? "A " + bridgeN + "-task bridge connects the graph so a matched comparison is possible, but ±" + (seBridge * 100).toFixed(1) + " pp is far too noisy for a release decision. Rates above are known simulator inputs, not a fitted estimate."
+            : "Bridge connects the graph (rough SE ±" + (seBridge * 100).toFixed(1) + " pp). Rates shown are known simulator inputs (+0.48-logit harness shift: +8.6 pp on A, +9.6 pp on B), not a fitted model; real bridge size depends on variance and decision risk.";
         } else {
           const delta = S2_B_LEG - S2_A_LEG;
           badge.className = "badge badge-pass";
           badge.textContent = "INCUMBENT LEADS";
           vBox.className = "lb-verdict";
-          vTxt.textContent = "Both models on Legacy Harness: Incumbent A leads cleanly (72.1% vs 67.3%).";
-          document.getElementById("s2-naive-delta").textContent = "Matched Delta (B − A): " + fmtPp(delta) + " (±" + (seNaive * 100).toFixed(1) + " pp)";
+          vTxt.textContent = "Both models on Legacy Harness: known simulator inputs put Incumbent A at 72.1% vs. Candidate B at 67.3%.";
+          document.getElementById("s2-naive-delta").textContent = "Matched Sim Input Delta (B − A): " + fmtPp(delta) + " (±" + (seNaive * 100).toFixed(1) + " pp)";
           graphStatus.textContent = "Graph: CONNECTED (same harness)";
           svgNote.textContent = "Connected: both models observed on Legacy Harness";
           svgNote.setAttribute("fill", "#166534");
+          document.getElementById("s2-rev-badge").className = "badge badge-pass";
+          document.getElementById("s2-rev-badge").textContent = "MATCHED HARNESS (BASELINE)";
+          document.getElementById("s2-rev-midas").textContent = "MATCHED (LEGACY)";
+          document.getElementById("s2-rev-midas-sub").textContent = "Both models share Legacy Harness; known simulation inputs show A 72.1% vs. B 67.3% (−4.8 pp) with no scaffold confound.";
         }
       }
 
@@ -1556,7 +1570,7 @@
           wrong2: "Not quite—averaging raw suite percentages still lets dropped timeouts and imbalanced item difficulty inside a suite distort the winner."
         },
         s2: {
-          right: "Spot on. When model × scaffold is disconnected (0% overlap), no sampler or prior can create identification out of thin air. MIDAS flags the disconnect pre-fit and emits the minimal crossed bridge manifest (~35–40 shared tasks of A on Upgraded Harness) to connect the graph.",
+          right: "Spot on. When model × scaffold is disconnected (0% overlap), no sampler or prior can create identification out of thin air. MIDAS flags the disconnect pre-fit so you can add a crossed bridge manifest (an illustrative ~35–40 shared tasks in this toy example; actual bridge size depends on item variance and precision needs) to connect the graph.",
           wrong1: "Trap! Better MCMC cannot rescue a structurally unidentified parameter. With 0% overlap, posterior samples for (model vs. scaffold) simply trace your prior.",
           wrong2: "Trap! Try dragging the Trials slider to 2,000 above—more uncrossed data shrinks the naive confidence interval tightly around the WRONG winner."
         },

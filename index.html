@@ -126,12 +126,14 @@
 
           <article class="card">
             <div>
-              <div class="card-meta">SWE-bench Verified · 10,500 trials · 500 GitHub issues</div>
+              <div class="card-meta">SWE-bench Verified · 10,500 trials · 21 of 50 model–scaffold cells · 500 issues</div>
               <h3>Cross-Scaffold Standardization &amp; Hygiene</h3>
               <p>
-                Standardizing across connected agent scaffolds isolates a <code>+6.1 pp</code> scaffold gap
-                (<code>OpenHands</code> vs. <code>mini-v1</code>), reports direct pairwise ordering probabilities
-                instead of brittle rank tables, and caught a live corrupted <code>0/500</code> upstream submission file.
+                Across 21 observed model–scaffold combinations spanning 10 models and 5 scaffolds (500 shared issues),
+                an additive model estimates a common logit-scale shift (<code>+6.1 pp</code> for <code>OpenHands</code>
+                vs. <code>mini-v1</code>, evaluated at reference model <code>Claude Opus 4.5</code>; raw gains differ
+                across models, and a connected graph alone does not prove a common effect), reports direct ordering
+                probabilities, and caught a live corrupted <code>0/500</code> upstream submission file.
               </p>
             </div>
             <a class="card-thumb" href="assets/figures/fig6_swebench_cross_scaffold_midas.png">
