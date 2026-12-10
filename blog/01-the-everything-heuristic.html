@@ -60,33 +60,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -148,8 +425,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -739,21 +1016,49 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Post navigation">
+  <nav class="sidebar" aria-label="Page and tier navigation">
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
@@ -771,16 +1076,8 @@
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Corrections</a></li>
-      </ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Tier 1 · Quick Takes</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
       <ul><li><a href="01-the-everything-heuristic.html" class="active">The Everything Heuristic</a></li>
 <li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
@@ -799,9 +1096,9 @@
 <li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="long-heading">Tier 2 · Long Takes</h3>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
@@ -810,11 +1107,11 @@
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -828,21 +1125,104 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
   </nav>
   <main>
+    <div class="page-id-strip">
+  <div class="page-id-left"><span class="tier-badge">Tier 1 · Quick Take</span><span>~3,026w (~13 min) &middot; 6 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><span class="tier-chip here" aria-current="page">T1 &middot; Here</span><a class="tier-chip t2" href="long-the-everything-heuristic.html">T2 Long Take &rarr;</a><a class="tier-chip t3" href="e20-methods-compression.html">T3 Paper &rarr;</a></div>
+</div>
     <h1 id="the-everything-heuristic">The Everything Heuristic</h1>
-<h2 id="why-maximizing-human-agency-and-choice-space-is-the-smartest-overall-metric-weve-got">Why Maximizing Human Agency and Choice Space Is the Smartest Overall Metric We&rsquo;ve Got</h2>
-<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-the-everything-heuristic.html">Expand to Tier 2: Full Book</a> · <a href="e20-methods-compression.html">Verify in Tier 3: Process-Preserving Compression</a></em></p>
-<hr />
-<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
-  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
-  <p>This Quick Take distills the core operating system in ~12 minutes. If you want the full 22-chapter literary-analytical book behind these foundations—complete with recurring characters, deep institutional and economic arguments, 36 endnotes, and a full bibliography—you can expand into the Long Take here.</p>
-  <p><a class="lt-link" href="long-the-everything-heuristic.html">Tier 2 · Full Book: The Everything Heuristic (~72,700 words · 22 chapters) &rarr;</a></p>
-  <p><a class="lt-link" href="e20-methods-compression.html">Tier 3 · Process-Preserving Compression &amp; Material-Loss Disclosure (Enlightenment 2.0) &rarr;</a></p>
-</aside>
-
-<p>If you want to audit a civilization without losing your mind—or turning into the insufferable guy at the party yelling slogans nobody can test—you need one thing before you open your mouth: <strong>a halfway decent ruler.</strong></p>
+    <h2 id="why-maximizing-human-agency-and-choice-space-is-the-smartest-overall-metric-weve-got" class="article-subtitle">Why Maximizing Human Agency and Choice Space Is the Smartest Overall Metric We&rsquo;ve Got</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer">
+      <summary>In This Essay</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#the-everything-heuristic">The Everything Heuristic</a><ul>
+<li><a href="#why-maximizing-human-agency-and-choice-space-is-the-smartest-overall-metric-weve-got">Why Maximizing Human Agency and Choice Space Is the Smartest Overall Metric We&rsquo;ve Got</a></li>
+<li><a href="#1-why-agency-and-choice-space-beats-single-number-traps">1. Why &ldquo;Agency and Choice Space&rdquo; Beats Single-Number Traps</a></li>
+<li><a href="#2-process-preserving-compression-and-why-almost-every-disaster-looks-like-42">2. Process-Preserving Compression (And Why Almost Every Disaster Looks Like &ldquo;42&rdquo;)</a></li>
+<li><a href="#3-inspect-the-win-condition-the-baba-is-you-rule">3. Inspect the Win Condition (The Baba Is You Rule)</a></li>
+<li><a href="#4-the-nearest-possible-good-no-spending-the-same-land-twice">4. The Nearest Possible Good (No Spending the Same Land Twice)</a><ul>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="active">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+  <details class="hdr-drawer meta-drawer">
+    <summary>What This Is &middot; Deeper Tiers (Tier 2 / Tier 3)</summary>
+    <div class="drawer-body">
+      <p>This Quick Take distills the core operating system in ~12 minutes. If you want the full 22-chapter literary-analytical book behind these foundations—complete with recurring characters, deep institutional and economic arguments, 36 endnotes, and a full bibliography—you can expand into the Long Take here.</p>
+      <p><a href="long-the-everything-heuristic.html">Tier 2 · Full Book: The Everything Heuristic (~72,700 words · 22 chapters) &rarr;</a></p>
+      <p><a href="e20-methods-compression.html">Tier 3 · Process-Preserving Compression &amp; Material-Loss Disclosure (Enlightenment 2.0) &rarr;</a></p>
+    </div>
+  </details>
+</div>
+    <p>If you want to audit a civilization without losing your mind—or turning into the insufferable guy at the party yelling slogans nobody can test—you need one thing before you open your mouth: <strong>a halfway decent ruler.</strong></p>
 <p>Most public arguments fail before the second sentence because everybody in the room is secretly measuring a different universe with a broken tape measure. One person says society is thriving because the S&amp;P 500 hit a new record. Another says it&rsquo;s collapsing because housing takes half their paycheck. A third insists everything comes down to &ldquo;maximizing happiness,&rdquo; until someone points out you could technically maximize brain-chemistry happiness by strapping humanity into warm pods full of morphine. A fourth waves a constitution around as if ink on parchment magically feeds a kid whose town lost its bus line.</p>
 <p>So before we get to living well (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>), surviving Tuesday&rsquo;s dishes (<a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>), torching extractive capitalism (<a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>), redesigning government (<a href="06-society-2-0.html"><em>Society 2.0</em></a>), or panicking appropriately about AI money fortresses (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>), let&rsquo;s lay down the <strong>operating system</strong> underneath all of it.</p>
 <p>I call it <strong>The Everything Heuristic</strong>—which is a slightly cheeky title for a stubbornly practical idea:</p>
@@ -861,16 +1241,16 @@
 * <strong>Afternoon B:</strong> You spend three hours scrolling a hyper-optimized feed on your phone that quietly suppressed the text from your sister asking to hang out, because an engagement model calculated that users who leave the app come back less often tomorrow.</p>
 <p>Suppose a mood tracker scores both afternoons an 8 out of 10. Are they morally identical?</p>
 <p><strong>Not remotely.</strong> Afternoon A contained a real choice that belonged to you. Afternoon B was engineered to keep you from noticing you had one.</p>
-<p>That gap is why <strong>agency and choice space</strong> is the superior master metric. <em>Agency</em> is the effective, real-world room a person has to notice what is happening, learn, choose, create, refuse, leave a bad arrangement, recover from a mistake, and steer a life they actually recognize as theirs.</p>
+<p>That gap is why I bet on <strong>agency and choice space</strong> as the better master metric. <em>Agency</em> is the effective, real-world room a person has to notice what is happening, learn, choose, create, refuse, leave a bad arrangement, recover from a mistake, and steer a life they actually recognize as theirs.</p>
 <p>And put one non-negotiable guardrail right next to that definition: <strong>agency is a good to protect and expand, never an entrance exam for deserving care.</strong> A newborn baby, a person with severe dementia, or a neighbor hit by a drunk driver cannot negotiate a lease or optimize a career plan. Protecting them—and giving them whatever sliver of comfort, voice, and dignity remains reachable—doesn&rsquo;t wait for a productivity audit. (And if you&rsquo;re already asking the obvious follow-up—<em>&ldquo;Wait: which beings count as sentient perspectives, and how much moral weight do dogs, cows, mosquitoes, current LLMs, or future androids actually get?&rdquo;</em>—we dedicate all of <strong><a href="interlude-who-counts.html">Who Counts? (And How Much?)</a></strong> to laying down a functionalist four-axis ruler for exactly that.)</p>
-<p>Here is the kicker: I didn&rsquo;t just pull &ldquo;agency and choice space&rdquo; out of my ass on a long drive. Across psychology, welfare economics, and political philosophy, independent lines of serious research keep converging on this exact structure:</p>
+<p>Here is the kicker: I didn&rsquo;t just pull &ldquo;agency and choice space&rdquo; out of my ass on a long drive. Across psychology, welfare economics, political philosophy, and empirical well-being research, independent lines of serious work supply distinct, related pieces of this picture:</p>
 <ul>
-<li><strong>Self-Determination Theory (Psychology):</strong> In their landmark <em>American Psychologist</em> synthesis, <strong>Richard Ryan and Edward Deci (2000)</strong> demonstrated across cultures that sustained human motivation, mental health, and psychological well-being rest on three universal core needs: <strong>autonomy</strong> (feeling your actions are genuinely yours, not coerced or hijacked), <strong>competence</strong> (having real mastery and efficacy in your world), and <strong>relatedness</strong> (meaningful connection to other people).<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">1</a></sup> Strip away autonomy, and even well-fed humans wilt.</li>
-<li><strong>The Capabilities Approach (Welfare Economics):</strong> Nobel laureate <strong>Amartya Sen (1999)</strong> and philosopher <strong>Martha Nussbaum (2011)</strong> argued that judging a society solely by average income or raw utility misses the point entirely.<sup id="fnref:sen-nussbaum"><a class="footnote-ref" href="#fn:sen-nussbaum">2</a></sup> What actually matters is a person&rsquo;s <strong>capability set</strong>—their real, practical freedom to be and do the things they have reason to value (staying healthy, moving safely, learning, loving, participating in civic life, walking away from abuse). Literally <em>choice space</em>, formalized with Nobel-level rigor.</li>
-<li><strong>Freedom as Non-Domination (Political Philosophy):</strong> <strong>Philip Pettit (1997)</strong> nailed the difference between <em>not currently being interfered with</em> and <em>actually being free</em>.<sup id="fnref:pettit"><a class="footnote-ref" href="#fn:pettit">3</a></sup> Picture a hotel whose front door locks from the outside at 9:00 p.m., and only the desk clerk holds the key. Maybe tonight&rsquo;s clerk is an angel who opens it with a smile and a mint every time you knock. Are you free? <strong>No.</strong> You still laugh a little harder at her terrible jokes, hesitate before complaining about the leaky sink, and pray she doesn&rsquo;t hand the key to her cruel cousin next week. Real freedom isn&rsquo;t living well at a nice boss&rsquo;s whim—it&rsquo;s <strong>having a handle on the inside of the door.</strong></li>
-<li><strong>The Global Flourishing Study (Empirical Measurement):</strong> In 2025, <strong>Tyler VanderWeele, Byron Johnson, and colleagues</strong> published the flagship profile of the Global Flourishing Study in <em>Nature Mental Health</em>—tracking <strong>over 200,000 nationally representative participants across 22 countries</strong> (~64% of the world&rsquo;s population) across <strong>six concrete domains</strong>: happiness and life satisfaction, physical and mental health, meaning and purpose, character and virtue, close social relationships, and financial/material stability.<sup id="fnref:gfs-2025"><a class="footnote-ref" href="#fn:gfs-2025">4</a></sup> Notice what all six domains have in common: <strong>material stability, health, relationships, meaning, and virtue aren&rsquo;t competitors to agency—they are the physical and social soil that makes a wide human choice space possible.</strong></li>
+<li><strong>Self-Determination Theory (Psychology):</strong> In their influential <em>American Psychologist</em> synthesis, <strong>Richard Ryan and Edward Deci (2000)</strong> postulate three core psychological needs supporting sustained motivation, social development, and well-being: <strong>autonomy</strong> (feeling your actions are genuinely yours, not coerced or hijacked), <strong>competence</strong> (having real mastery and efficacy in your world), and <strong>relatedness</strong> (meaningful connection to other people).<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">1</a></sup> Notice how central autonomy sits right beside capability and connection.</li>
+<li><strong>The Capabilities Approach (Welfare Economics):</strong> Nobel laureate <strong>Amartya Sen (1999)</strong> and philosopher <strong>Martha Nussbaum (2011)</strong> offer a related argument: judging a society solely by average income or raw utility misses what people can actually be and do.<sup id="fnref:sen-nussbaum"><a class="footnote-ref" href="#fn:sen-nussbaum">2</a></sup> Their pluralistic <strong>capability set</strong> focuses on a person&rsquo;s real, practical freedom to pursue lives they have reason to value (staying healthy, moving safely, learning, loving, participating in civic life, walking away from abuse)—a closely related vision of real <em>choice space</em>.</li>
+<li><strong>Freedom as Non-Domination (Political Philosophy):</strong> <strong>Philip Pettit (1997)</strong> supplies another related argument, distinguishing <em>not currently being interfered with</em> from <em>actually being free</em>.<sup id="fnref:pettit"><a class="footnote-ref" href="#fn:pettit">3</a></sup> Picture—as my own everyday example—a hotel whose front door locks from the outside at 9:00 p.m., and only the desk clerk holds the key. Maybe tonight&rsquo;s clerk is an angel who opens it with a smile and a mint every time you knock. Are you free? <strong>No.</strong> You still laugh a little harder at her terrible jokes, hesitate before complaining about the leaky sink, and pray she doesn&rsquo;t hand the key to her cruel cousin next week. Real freedom isn&rsquo;t living well at a nice boss&rsquo;s whim—it&rsquo;s <strong>having a handle on the inside of the door.</strong></li>
+<li><strong>The Global Flourishing Study (Empirical Measurement):</strong> In 2025, <strong>Tyler VanderWeele, Byron Johnson, and colleagues</strong> published the initial profile of the Global Flourishing Study in <em>Nature Mental Health</em>—tracking <strong>over 200,000 nationally representative participants across 22 countries</strong> (covering nearly half the world&rsquo;s population, and approaching two-thirds with mainland China added in Wave 2).<sup id="fnref:gfs-2025"><a class="footnote-ref" href="#fn:gfs-2025">4</a></sup> The study itself analyzes a <strong>composite flourishing index</strong> spanning five core domains (happiness and life satisfaction, physical and mental health, meaning and purpose, character and virtue, and close social relationships) plus financial and material stability. My own synthesis of that picture is that material stability, health, relationships, meaning, and virtue aren&rsquo;t competitors to agency—they are the physical and social soil that makes a wide human choice space possible.</li>
 </ul>
-<p>When you zoom out and look at all four research programs side by side, they are pointing at the exact same target from four angles: <strong>a good society expands the real, non-dominated, flourishing choice space of the sentient beings living inside it.</strong></p>
+<p>None of those four research programs claims that a single agency metric rules them all—they are distinct traditions with their own frameworks. <strong>These are the ingredients. Making agency my compass is my bet:</strong> a good society expands the real, non-dominated, flourishing choice space of the sentient beings living inside it.</p>
 <hr />
 <h2 id="2-process-preserving-compression-and-why-almost-every-disaster-looks-like-42">2. Process-Preserving Compression (And Why Almost Every Disaster Looks Like &ldquo;42&rdquo;)</h2>
 <p>Okay—so we have a north star. Now comes the epistemic trap that wrecks almost every smart person who tries to fix anything: <strong>nobody gets the whole map.</strong></p>
@@ -878,22 +1258,22 @@
 <p>Real-world institutional failures rarely require mustache-twirling supervillains. Most of them look like <strong>42</strong>.</p>
 <p>Take the innocent word <em>available</em>. On Thursday, a neighbor tells a volunteer organizing a community art show that he <em>might</em> be able to lend his display stands. At the planning meeting, somebody writes <code>stands available</code> in the notes. Another volunteer sees <code>stands available</code>, formats forty gorgeous gallery labels, and checks the job off her list. On Saturday morning, forty immaculate labels collide with a Honda Civic into which the display stands physically do not fit—assuming anyone had called the neighbor to unlock his garage six miles away. The stands are still, technically, <em>available</em>.</p>
 <p>Nobody lied. A rich, messy reality got squeezed into two tidy words, and the exact detail that mattered for the next person&rsquo;s decision fell onto the floor.</p>
-<p>In my Ph.D. work in cognitive sciences, I built hierarchical Bayesian diffusion models of human decision-making—simple tasks where people view noisy signals and press one of two buttons. Even in a tiny two-button lab experiment, the computer records two crisp numbers: accuracy and response time. Suppose two people both score 80% accuracy. Identical headline number! Completely different realities underneath: Person A extracts evidence fast and fires impulsively; Person B extracts weaker signal slowly and waits until she&rsquo;s dead sure. If you collapse the process down to the single headline average, you literally cannot tell whether training made someone sharper or just more reckless.</p>
+<p>In my Ph.D. work in cognitive sciences, I built hierarchical Bayesian diffusion models of human decision-making—simple tasks where people view noisy signals and press one of two buttons. Even in a tiny two-button lab experiment, the computer records two crisp numbers: accuracy and response time. Suppose two people both score 80% accuracy. Identical headline number! Completely different realities underneath: Person A extracts evidence fast and fires impulsively; Person B extracts weaker signal slowly and waits until she&rsquo;s dead sure. If you collapse the process down to the single headline average, you literally cannot tell whether training made someone sharper or just more reckless. (I formalize that exact two-case equal-accuracy compression problem—and only that measurement problem, not the broader normative compass above—in <a href="e20-methods-compression.html"><em>Process-Preserving Compression</em></a>.)</p>
 <p>Good thinking isn&rsquo;t refusing to simplify—finite brains <em>have</em> to simplify an infinite world. A subway map lies cheerfully about street distances so you can tell which line crosses the river. Good thinking is <strong>process-preserving compression</strong>: shrinking reality into a map that preserves the actual causal levers you need to steer, paired with one four-word habit that saves civilizations and marriages alike:</p>
 <p><strong>Label the loss.</strong></p>
 <p>You don&rsquo;t need a forty-page transcript of the Thursday phone call. You need four extra words: <em>&ldquo;Loan offered; transport unresolved.&rdquo;</em></p>
 <p>Look at what happens in the real world when institutions refuse to label the loss:
 * <strong>The Average Mirage:</strong> A manager announces a software rollout &ldquo;saves the team two hours per week.&rdquo; Arithmetically true—four executives saved three hours each while one operations coordinator absorbed ten hours of brand-new administrative hell. The average got the trophy; a real human being got buried.
-* <strong>The Proxy Collapse:</strong> In a landmark 2019 <em>Science</em> study, <strong>Ziad Obermeyer and colleagues</strong> audited a widely deployed U.S. healthcare risk algorithm and found it systematically under-referred Black patients for extra medical care—not because anyone typed <code>race</code> into the model, but because the algorithm was trained to predict <em>healthcare spending</em> as a proxy for <em>illness</em>.<sup id="fnref:obermeyer"><a class="footnote-ref" href="#fn:obermeyer">5</a></sup> Because unequal healthcare access meant equally sick Black patients generated lower medical bills, an &ldquo;accurate&rdquo; spending model quietly misallocated life-saving care.</p>
+* <strong>The Proxy Collapse:</strong> In a landmark 2019 <em>Science</em> study, <strong>Ziad Obermeyer and colleagues</strong> audited a widely deployed U.S. healthcare risk algorithm and found it systematically under-referred Black patients for extra care-management programs—not because anyone typed <code>race</code> into the model, but because the algorithm was trained to predict <em>healthcare spending</em> as a proxy for <em>illness</em>.<sup id="fnref:obermeyer"><a class="footnote-ref" href="#fn:obermeyer">5</a></sup> Because unequal healthcare access meant equally sick Black patients generated lower medical bills, an &ldquo;accurate&rdquo; spending model quietly steered extra care referrals away from patients who needed them.</p>
 <p>Whenever someone hands you a tidy number, a KPI dashboard, or a sweeping ideological slogan, run the compression check immediately: <strong>What got thrown away to produce this headline, and who is paying for the missing piece?</strong></p>
 <hr />
 <h2 id="3-inspect-the-win-condition-the-baba-is-you-rule">3. Inspect the Win Condition (The <em>Baba Is You</em> Rule)</h2>
 <p>If you&rsquo;ve never played the indie puzzle game <strong><em>Baba Is You</em></strong>, stop reading for thirty seconds and appreciate the greatest civics lesson ever shipped on Steam.</p>
 <p>In <em>Baba Is You</em>, the laws of physics in every room are literally spelled out on movable word blocks lying on the floor: <code>WALL IS STOP</code>. <code>ROCK IS PUSH</code>. <code>FLAG IS WIN</code>. For the first five minutes, you play like a normal law-abiding citizen, bumping helplessly against brick walls. Then comes the electric second you realize you can walk around the block, shove the word <code>STOP</code> out of the sentence, and stroll calmly straight through the wall.</p>
-<p>Roughly 80% of adult rage comes from screaming at individuals inside a room where <strong>the blocks on the floor are spelling out a broken win condition.</strong></p>
+<p>Roughly 80% of adult rage—a number I just pulled out of thin air for comedic effect, though it feels uncomfortably accurate—comes from screaming at individuals inside a room where <strong>the blocks on the floor are spelling out a broken win condition.</strong></p>
 <p>Imagine a city hires a private contractor to maintain apartment elevators and writes a contract rewarding <strong>fast response time</strong>—measured by how quickly a technician acknowledges a call and opens a work ticket. Parts require separate reimbursement approval; keeping spare parts in stock costs the contractor money. Result? On the quarterly dashboard, &ldquo;response time&rdquo; is a blazing 99% green. Upstairs on the sixth floor, a resident using a walker has been trapped inside her apartment for four days.</p>
 <p>You don&rsquo;t need a single cartoon villain in that building! The procurement officer gets praised for a cheap bid. The contractor hits every SLA bonus. The technician clears ten tickets before lunch. Everyone with authority is winning the game printed on the floor—and the person upstairs has zero leverage to rewrite the blocks.</p>
-<p>This is <strong>Goodhart&rsquo;s Law</strong> (<em>&ldquo;When a measure becomes a target, it ceases to be a good measure&rdquo;</em>) operating in real life. It&rsquo;s why Wells Fargo employees opened millions of unauthorized fake accounts to hit branch sales quotas (CFPB Consent Order, 2016),<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">6</a></sup> and it&rsquo;s why—as we unpack with a flamethrower in <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>—running an entire economy on quarterly stock price systematically enshittifies everything it touches.</p>
+<p>This is <strong>Goodhart&rsquo;s Law</strong> (<em>&ldquo;When a measure becomes a target, it ceases to be a good measure&rdquo;</em>) operating in real life. It&rsquo;s why Wells Fargo employees secretly opened over two million potentially unauthorized deposit and credit-card accounts to hit branch sales quotas (CFPB Consent Order, 2016),<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">6</a></sup> and it&rsquo;s why—as we unpack with a flamethrower in <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>—running an entire economy on quarterly stock price systematically enshittifies everything it touches.</p>
 <p>Before you spend three hours debating whether everyone inside a failing institution is secretly evil, <strong>inspect the win condition</strong> with one two-part audit question:</p>
 <blockquote>
 <p><strong>If this metric went up while the actual human mission got worse, how would anyone know—and who has the power to pull the brake?</strong></p>
@@ -939,19 +1319,23 @@
 <p>Philip Pettit, <em>Republicanism: A Theory of Freedom and Government</em> (Oxford: Oxford University Press, 1997).&#160;<a class="footnote-backref" href="#fnref:pettit" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gfs-2025">
-<p>Tyler J. VanderWeele, Byron R. Johnson, et al., <em>&ldquo;The Global Flourishing Study: Study Profile and Initial Results on Flourishing,&rdquo;</em> <em>Nature Mental Health</em> 3 (2025): 636–653.&#160;<a class="footnote-backref" href="#fnref:gfs-2025" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Tyler J. VanderWeele, Byron R. Johnson, et al., <em>&ldquo;The Global Flourishing Study: Study Profile and Initial Results on Flourishing,&rdquo;</em> <em>Nature Mental Health</em> 3 (2025): 636–653 (tracking over 200,000 participants across 22 countries covering nearly half the world&rsquo;s population—approaching two-thirds with mainland China added in Wave 2—and analyzing a composite flourishing index across five core domains plus financial/material stability).&#160;<a class="footnote-backref" href="#fnref:gfs-2025" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:obermeyer">
 <p>Ziad Obermeyer, Brian Powers, Christine Vogeli, and Sendhil Mullainathan, <em>&ldquo;Dissecting racial bias in an algorithm used to manage the health of populations,&rdquo;</em> <em>Science</em> 366, no. 6464 (2019): 447–453.&#160;<a class="footnote-backref" href="#fnref:obermeyer" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:cfpb">
-<p>Consumer Financial Protection Bureau, <em>In the Matter of Wells Fargo Bank, N.A.</em>, Consent Order 2016-CFPB-0015 (September 8, 2016).&#160;<a class="footnote-backref" href="#fnref:cfpb" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p>Consumer Financial Protection Bureau, <em>In the Matter of Wells Fargo Bank, N.A.</em>, Consent Order 2016-CFPB-0015 (September 8, 2016), documenting over two million potentially unauthorized deposit and credit-card accounts opened to meet branch sales targets.&#160;<a class="footnote-backref" href="#fnref:cfpb" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer" style="margin:1.8rem 0 0;">
+  <summary>Essay Status, Provenance &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-the-everything-heuristic.html">Expand to Tier 2: Full Book</a> · <a href="e20-methods-compression.html">Related Tier 3 Note (Equal-Accuracy Compression): Process-Preserving Compression</a></em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="index.html">&larr; Living Index</a>
       <a href="sane-information-transmission.html">Sane Information Transmission &rarr;</a>

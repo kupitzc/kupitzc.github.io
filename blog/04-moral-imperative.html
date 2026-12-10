@@ -60,33 +60,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -148,8 +425,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -739,21 +1016,49 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Post navigation">
+  <nav class="sidebar" aria-label="Page and tier navigation">
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
@@ -772,16 +1077,8 @@
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Corrections</a></li>
-      </ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Tier 1 · Quick Takes</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
       <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
@@ -800,9 +1097,9 @@
 <li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="long-heading">Tier 2 · Long Takes</h3>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
@@ -811,11 +1108,11 @@
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -829,14 +1126,97 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
   </nav>
   <main>
+    <div class="page-id-strip">
+  <div class="page-id-left"><span class="tier-badge">Tier 1 · Quick Take</span><span>~2,296w (~10 min) &middot; 4 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><span class="tier-chip here" aria-current="page">T1 &middot; Here</span></div>
+</div>
     <h1 id="moral-imperative">Moral Imperative</h1>
-<h2 id="shopping-carts-inner-paladins-a-trombone-case-in-a-parking-lot-and-why-helping-when-you-easily-can-should-be-honor-bound">Shopping Carts, Inner Paladins, a Trombone Case in a Parking Lot, and Why Helping When You Easily Can Should Be Honor-Bound</h2>
-<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take)</em></p>
-<hr />
-<p>In <a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>, I gave you full, guilt-free permission to wash your own spoon, guard your free hours, build your own good life first, and stop burning yourself to ash trying to single-handedly fix eight billion people&rsquo;s problems before dinner.</p>
+    <h2 id="shopping-carts-inner-paladins-a-trombone-case-in-a-parking-lot-and-why-helping-when-you-easily-can-should-be-honor-bound" class="article-subtitle">Shopping Carts, Inner Paladins, a Trombone Case in a Parking Lot, and Why Helping When You Easily Can Should Be Honor-Bound</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer">
+      <summary>In This Essay</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#moral-imperative">Moral Imperative</a><ul>
+<li><a href="#shopping-carts-inner-paladins-a-trombone-case-in-a-parking-lot-and-why-helping-when-you-easily-can-should-be-honor-bound">Shopping Carts, Inner Paladins, a Trombone Case in a Parking Lot, and Why Helping When You Easily Can Should Be Honor-Bound</a></li>
+<li><a href="#1-the-shopping-cart-litmus-test">1. The Shopping Cart Litmus Test</a></li>
+<li><a href="#2-channel-your-inner-paladin-without-wrecking-your-own-life">2. Channel Your Inner Paladin (Without Wrecking Your Own Life)</a></li>
+<li><a href="#3-twenty-minutes-a-dollar-of-gas-and-a-trombone-case">3. Twenty Minutes, a Dollar of Gas, and a Trombone Case</a></li>
+<li><a href="#4-extrapolating-one-dollar-of-gas-straight-onto-billionaires">4. Extrapolating One Dollar of Gas Straight Onto Billionaires</a><ul>
+<li><a href="#where-to-zoom-next-who-actually-countsand-whos-running-the-machine">Where to Zoom Next: Who Actually Counts—and Who&rsquo;s Running the Machine?</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="active">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <p>In <a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>, I gave you full, guilt-free permission to wash your own spoon, guard your free hours, build your own good life first, and stop burning yourself to ash trying to single-handedly fix eight billion people&rsquo;s problems before dinner.</p>
 <p>I meant every word of that. Everyone needs to tend their own needs first—that is completely obvious.</p>
 <p><strong>Now here is the mirror rule that stops <em>Dishes First</em> from mutating into an excuse to be a selfish asshole:</strong></p>
 <blockquote>
@@ -845,7 +1225,7 @@
 <p>Let&rsquo;s unpack what this actually looks like on a real Tuesday afternoon—starting with a metal basket on four wobbly wheels, moving through a real parking lot from last week, and scaling straight up to why I will never, ever be a billionaire.</p>
 <hr />
 <h2 id="1-the-shopping-cart-litmus-test">1. The Shopping Cart Litmus Test</h2>
-<p>If you&rsquo;ve spent five minutes on the internet since 2020, you&rsquo;ve probably run across the famous <strong>Shopping Cart Theory</strong>—a viral civic litmus test that refuses to die because it slices straight through ten thousand pages of moral philosophy in two paragraphs.<sup id="fnref:shopping-cart"><a class="footnote-ref" href="#fn:shopping-cart">1</a></sup></p>
+<p>If you&rsquo;ve spent five minutes on the internet since 2020, you&rsquo;ve probably run across the famous <strong>Shopping Cart Theory</strong>—a circulating internet thought experiment that refuses to die because it slices straight through ten thousand pages of moral philosophy in two paragraphs.<sup id="fnref:shopping-cart"><a class="footnote-ref" href="#fn:shopping-cart">1</a></sup></p>
 <p>Here is the whole test: <strong>Do you (almost) always return your shopping cart properly to the corral?</strong></p>
 <p>Stop and think about why that absurdly tiny habit is weirdly revealing about a person&rsquo;s actual character:
 * Returning the cart is <strong>objectively helpful</strong> (prevents stray carts from smashing someone&rsquo;s car door, blocking accessible parking spaces, or making an underpaid grocery clerk chase metal across an icy lot).
@@ -865,7 +1245,7 @@
 * It does <strong>not</strong> mean letting manipulative users bleed your bank account dry or sacrificing your own family&rsquo;s stability.
 * It does <strong>not</strong> mean canceling your hobbies, your rest, or your ordinary Tuesday joy (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a> and <a href="03-save-the-world-dishes-first.html"><em>Dishes First</em></a> still stand 100%!).</p>
 <p>Philosopher <strong>Peter Singer</strong> famously framed the moral core of this in his 1972 essay <strong><em>&ldquo;Famine, Affluence, and Morality&rdquo;</em></strong> using the <strong>Shallow Pond</strong> thought experiment:<sup id="fnref:singer-1972"><a class="footnote-ref" href="#fn:singer-1972">2</a></sup> if you are walking past a shallow pond and see a small child drowning, wading in to pull them out ruins your nice shoes and makes you late—an easily absorbable nuisance—and walking past anyway because <em>&ldquo;nobody made me sign a contract to guard this pond&rdquo;</em> would be morally monstrous.</p>
-<p>Where extreme interpretations of Singer trip over real human psychology is the &ldquo;demandingness&rdquo; trap—trying to turn the Shallow Pond into an endless guilt machine demanding ordinary working people give away every spare cent until they&rsquo;re miserable too. <strong>Pairing <a href="03-save-the-world-dishes-first.html"><em>Dishes First</em></a> with <em>Moral Imperative</em> fixes that cleanly:</strong> tend your own dishes, guard your baseline life, <strong>and</strong> when an actual shallow pond opens up right in front of your feet at a cost your life can easily absorb, step in without hesitating.</p>
+<p>Singer&rsquo;s own argument pushes much harder than most people can sustainably live—the classic &ldquo;demandingness&rdquo; problem, where the Shallow Pond can turn into an endless guilt machine demanding ordinary working people give away every spare cent until they&rsquo;re miserable too. <strong>My own qualification is to pair <a href="03-save-the-world-dishes-first.html"><em>Dishes First</em></a> with <em>Moral Imperative</em>:</strong> keep Singer&rsquo;s pond intuition, draw a realistic sustainable boundary around tending your own baseline life, <strong>and</strong> when an actual low-cost rescue opens up right in front of your feet at a cost you can genuinely absorb, step in without hesitating.</p>
 <p>You don&rsquo;t owe everyone everything. <strong>You just shouldn&rsquo;t need a courtroom subpoena to act like a decent human being when helping is right within your reach.</strong></p>
 <hr />
 <h2 id="3-twenty-minutes-a-dollar-of-gas-and-a-trombone-case">3. Twenty Minutes, a Dollar of Gas, and a Trombone Case</h2>
@@ -880,14 +1260,14 @@
 <p>Now ask yourself a brutally honest question—and I&rsquo;ll freely admit my answer here is pure speculation: <strong>out of a hundred random people walking to their cars in that exact lot, how many would have actually given that guy the ride?</strong></p>
 <p>I don&rsquo;t know the exact number. <strong>I can tell you with 100% certainty it isn&rsquo;t 100%—and I strongly suspect it is shockingly, depressingly low.</strong></p>
 <p>And social psychology actually backs up that depressing hunch. In one of the most famous field experiments in psychology—<strong>John Darley and C. Daniel Batson&rsquo;s 1973 <em>&ldquo;From Jerusalem to Jericho&rdquo;</em> study</strong>—researchers at Princeton sent seminary students across campus to deliver a talk (half of them <em>literally preparing a lecture on the biblical parable of the Good Samaritan!</em>) past a distressed stranger slumped and coughing in an alleyway.<sup id="fnref:darley-batson"><a class="footnote-ref" href="#fn:darley-batson">3</a></sup> When the students felt unhurried, <strong>63% stopped to help.</strong> When the students were simply told they were running a few minutes late, helping collapsed to <strong>10%</strong>—some literally stepped right over the coughing man on their way to preach about helping strangers!</p>
-<p>Yet notice what <em>another</em> landmark global study proved about our actual baseline capacity when we slow down and choose decency: in 2019, <strong>Alain Cohn, Michel André Maréchal, David Tannenbaum, and Christian Lukas Zünd</strong> published a massive field experiment in <strong><em>Science</em></strong> dropping <strong>17,303 &ldquo;lost&rdquo; wallets across 355 cities in 40 countries</strong>.<sup id="fnref:cohn-2019"><a class="footnote-ref" href="#fn:cohn-2019">4</a></sup> Against what cynical economists predicted, ordinary citizens across virtually every country were <strong>significantly <em>more</em> likely to return wallets when they contained <em>more</em> money</strong>—because real human beings carry an innate moral compass and genuinely hate viewing themselves as selfish opportunists when the stakes are staring them in the face!</p>
-<p>We <em>have</em> that inner paladin wired inside us. Modern hyper-hurried, atomized, distrust-soaked culture just trains us to mute it, stare at our phones, keep our windows rolled up, and walk past.</p>
+<p>Yet notice what <em>another</em> massive global field experiment shows about ordinary human honesty: in 2019, <strong>Alain Cohn, Michel André Maréchal, David Tannenbaum, and Christian Lukas Zünd</strong> published a study in <strong><em>Science</em></strong> handing <strong>17,303 &ldquo;lost&rdquo; wallets</strong> to staff at public and private institutions across <strong>355 cities in 40 countries</strong>, measuring whether anyone contacted the owner to return them.<sup id="fnref:cohn-2019"><a class="footnote-ref" href="#fn:cohn-2019">4</a></sup> Against simple self-interest predictions, wallets containing money were reported at higher rates overall than empty wallets—with the money effect pointing upward in <strong>38 of 40 countries</strong> (not 38 separately significant national results, and in a three-country subset where researchers tested an even larger cash amount, reporting rates rose further still). That field experiment doesn&rsquo;t test for an &ldquo;innate moral compass&rdquo; in human biology—social norms and self-image matter too—and yet it shows ordinary people don&rsquo;t automatically turn into cynical opportunists the second cash lands on the counter.</p>
+<p>That capacity for everyday decency is already right there in ordinary people. Modern hyper-hurried, atomized, distrust-soaked culture just makes it way too easy to mute it, stare at our phones, keep our windows rolled up, and walk past.</p>
 <hr />
 <h2 id="4-extrapolating-one-dollar-of-gas-straight-onto-billionaires">4. Extrapolating One Dollar of Gas Straight Onto Billionaires</h2>
 <p>Now zoom the camera out from one tired guy in an old Honda absorbing twenty minutes and a dollar of gas—and point it straight at <strong>the top of the economic pyramid.</strong></p>
 <p>Think about the scale math for five seconds:
 * For an ordinary working adult, twenty minutes of evening free time and a dollar of gas is small, <em>real</em>, and noticeably felt—you actually give up a piece of your own finite afternoon.
-* Now look at a <strong>billionaire</strong> sitting on <strong>$5,000,000,000</strong>—or <strong>$100,000,000,000</strong>—while three-quarters of a million Americans sleep on pavement, families drown in medical bills, and public schools crowdfund pencils.</p>
+* Now look at a <strong>billionaire</strong> sitting on <strong>$5,000,000,000</strong>—or <strong>$100,000,000,000</strong>—while more than three-quarters of a million Americans experience homelessness (over a quarter-million of them completely unsheltered), families drown in medical bills, and public schools crowdfund pencils.</p>
 <p>For a billionaire, funding permanent housing for an entire city&rsquo;s unhoused population, wiping out school-lunch debt across an entire state, or funding basic medical research costs <strong>infinitely less relative to their personal life than a single dollar of gas cost me in that parking lot.</strong> They wouldn&rsquo;t lose twenty minutes of sleep. They wouldn&rsquo;t miss a vacation, a meal, a doctor&rsquo;s visit, or a single luxury on planet Earth. Their day-to-day material comfort would change by <strong>literally 0.0000%.</strong></p>
 <p>And yet—instead of channeling even a microscopic fraction of an inner paladin, they spend billions fighting union drives, lobbying for tax loopholes, buying media networks, and racing to build a slightly bigger superyacht while lecturing the rest of us about &ldquo;personal responsibility.&rdquo;</p>
 <p><strong>That is why I will never, ever be a billionaire—ever.</strong> Not just because my statistical modeling career probably isn&rsquo;t handing me ten figures anytime soon, though that&rsquo;s true too—but because <strong>anyone with a functioning shopping-cart conscience would start giving away the obscene surplus long before the scoreboard ever came within a hundred miles of a billion dollars!</strong></p>
@@ -903,7 +1283,7 @@
 <hr />
 <ol>
 <li id="fn:shopping-cart">
-<p>The viral <strong>&ldquo;Shopping Cart Theory&rdquo;</strong> (widely circulated across 4chan and Twitter/X in May 2020, commonly attributed to user <code>@ANTICHRISTJARED</code>), proposing cart return as the quintessential self-governance litmus test because it is objectively prosocial, carries trivial personal cost, and involves neither legal coercion nor external reward.&#160;<a class="footnote-backref" href="#fnref:shopping-cart" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>The <strong>&ldquo;Shopping Cart Theory,&rdquo;</strong> an anonymous internet thought experiment that circulated widely online in 2020, proposing cart return as a self-governance litmus test because it is helpful, carries trivial personal cost, and involves neither legal coercion nor external reward.&#160;<a class="footnote-backref" href="#fnref:shopping-cart" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:singer-1972">
 <p>Peter Singer, <em>&ldquo;Famine, Affluence, and Morality,&rdquo;</em> <em>Philosophy &amp; Public Affairs</em> 1, no. 3 (Spring 1972): 229–243, introducing the Shallow Pond analogy for low-cost moral duty to prevent severe harm when within one&rsquo;s power.&#160;<a class="footnote-backref" href="#fnref:singer-1972" title="Jump back to footnote 2 in the text">&#8617;</a></p>
@@ -912,13 +1292,17 @@
 <p>John M. Darley and C. Daniel Batson, <em>&ldquo;&lsquo;From Jerusalem to Jericho&rsquo;: A Study of Situational and Dispositional Variables in Helping Behavior,&rdquo;</em> <em>Journal of Personality and Social Psychology</em> 27, no. 1 (1973): 100–108, demonstrating that 63% of unhurried seminary students stopped to aid a slumped stranger versus just 10% of hurried students—even when walking to deliver a talk on the Good Samaritan.&#160;<a class="footnote-backref" href="#fnref:darley-batson" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:cohn-2019">
-<p>Alain Cohn, Michel André Maréchal, David Tannenbaum, and Christian Lukas Zünd, <em>&ldquo;Civic honesty around the globe,&rdquo;</em> <em>Science</em> 365, no. 6448 (July 5, 2019): 70–73, dropping 17,303 lost wallets across 355 cities in 40 countries and finding citizens returned wallets significantly more often when they held greater sums of money.&#160;<a class="footnote-backref" href="#fnref:cohn-2019" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Alain Cohn, Michel André Maréchal, David Tannenbaum, and Christian Lukas Zünd, <em>&ldquo;Civic honesty around the globe,&rdquo;</em> <em>Science</em> 365, no. 6448 (July 5, 2019): 70–73, handing 17,303 lost wallets to staff at public and private institutions across 355 cities in 40 countries and measuring owner-contact rates; wallets containing money showed higher reporting overall (pointing upward in 38 of 40 countries), with a larger-cash arm tested in a three-country subset.&#160;<a class="footnote-backref" href="#fnref:cohn-2019" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer" style="margin:1.8rem 0 0;">
+  <summary>Essay Status, Provenance &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take)</em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="03-save-the-world-dishes-first.html">&larr; I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a>
       <a href="interlude-who-counts.html">Who Counts? (And How Much?) &rarr;</a>

@@ -60,33 +60,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -148,8 +425,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -739,31 +1016,59 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Post navigation">
+  <nav class="sidebar" aria-label="Page and tier navigation">
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
 <li><a href="#who-counts-and-how-much">Who Counts? (And How Much?)</a><ul>
 <li><a href="#a-functionalist-take-on-consciousness-sentience-pain-levers-android-backups-dogs-burgers-and-mosquitoes">A Functionalist Take on Consciousness, Sentience, Pain Levers, Android Backups, Dogs, Burgers, and Mosquitoes</a></li>
-<li><a href="#1-drop-the-semanticsgrab-the-four-axis-ruler-caps">1. Drop the Semantics—Grab the Four-Axis Ruler (CAPS)</a></li>
+<li><a href="#1-drop-the-semanticsgrab-the-four-axis-framework-caps">1. Drop the Semantics—Grab the Four-Axis Framework (CAPS)</a></li>
 <li><a href="#2-current-ai-the-pain-lever-and-avoiding-both-flavors-of-stupid">2. Current AI, the &ldquo;Pain Lever,&rdquo; and Avoiding Both Flavors of Stupid</a></li>
 <li><a href="#3-future-digital-beingsand-why-substrate-still-shapes-the-stakes">3. Future Digital Beings—And Why Substrate Still Shapes the Stakes</a></li>
 <li><a href="#4-biology-doesnt-get-a-participation-trophy-mosquitoes-dogs-and-the-cheeseburger-clause">4. Biology Doesn&rsquo;t Get a Participation Trophy: Mosquitoes, Dogs, and the Cheeseburger Clause</a></li>
-<li><a href="#5-the-whole-ruler-in-one-breath">5. The Whole Ruler in One Breath</a><ul>
+<li><a href="#5-the-whole-framework-in-one-breath">5. The Whole Framework in One Breath</a><ul>
 <li><a href="#references-notes">References &amp; Notes</a></li>
 </ul>
 </li>
@@ -772,16 +1077,8 @@
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Corrections</a></li>
-      </ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Tier 1 · Quick Takes</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
       <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
@@ -800,9 +1097,9 @@
 <li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="long-heading">Tier 2 · Long Takes</h3>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
@@ -811,11 +1108,11 @@
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -829,79 +1126,163 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
   </nav>
   <main>
+    <div class="page-id-strip">
+  <div class="page-id-left"><span class="tier-badge">Tier 1 · Quick Take</span><span>~2,814w (~12 min) &middot; 13 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><span class="tier-chip here" aria-current="page">T1 &middot; Here</span><a class="tier-chip t2" href="long-who-counts.html">T2 Long Take &rarr;</a><a class="tier-chip t3" href="e20-caps-moral-patienthood.html">T3 Paper &rarr;</a></div>
+</div>
     <h1 id="who-counts-and-how-much">Who Counts? (And How Much?)</h1>
-<h2 id="a-functionalist-take-on-consciousness-sentience-pain-levers-android-backups-dogs-burgers-and-mosquitoes">A Functionalist Take on Consciousness, Sentience, Pain Levers, Android Backups, Dogs, Burgers, and Mosquitoes</h2>
-<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-who-counts.html">Expand to Tier 2: CAPS Dossier</a> · <a href="e20-caps-moral-patienthood.html">Verify in Tier 3: CAPS Working Paper</a></em></p>
-<hr />
-<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
-  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
-  <p>This Quick Take delivers the punchy ~10-minute calibration. If you want the full seven-chapter philosophy-of-mind and comparative-neurobiology dossier—complete with the CAPS matrix, mechanistic &#x27;Pain Axis&#x27; steering analysis, Parfitian android backup ethics, neuron-count scaling caveats, and cultivated-protein bioprocess milestones—read the Long Take or Tier 3 CAPS paper here.</p>
-  <p><a class="lt-link" href="long-who-counts.html">Tier 2 · Full Dossier: Who Counts? Complexity, Agency, Perspective, and Stakes (~8,400 words · 7 chapters) &rarr;</a></p>
-  <p><a class="lt-link" href="e20-caps-moral-patienthood.html">Tier 3 · CAPS Functionalist Moral Patienthood (Enlightenment 2.0 · Submission Draft v1.6) &rarr;</a></p>
-</aside>
-
-<p>If you argue—as <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a> and <a href="04-moral-imperative.html"><em>Moral Imperative</em></a> do—that civilization should maximize agency across &ldquo;sentient perspectives&rdquo; and treat low-cost decency as personal honor, any sharp reader is owed a straight answer to the obvious follow-up:</p>
+    <h2 id="a-functionalist-take-on-consciousness-sentience-pain-levers-android-backups-dogs-burgers-and-mosquitoes" class="article-subtitle">A Functionalist Take on Consciousness, Sentience, Pain Levers, Android Backups, Dogs, Burgers, and Mosquitoes</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer">
+      <summary>In This Essay</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#who-counts-and-how-much">Who Counts? (And How Much?)</a><ul>
+<li><a href="#a-functionalist-take-on-consciousness-sentience-pain-levers-android-backups-dogs-burgers-and-mosquitoes">A Functionalist Take on Consciousness, Sentience, Pain Levers, Android Backups, Dogs, Burgers, and Mosquitoes</a></li>
+<li><a href="#1-drop-the-semanticsgrab-the-four-axis-framework-caps">1. Drop the Semantics—Grab the Four-Axis Framework (CAPS)</a></li>
+<li><a href="#2-current-ai-the-pain-lever-and-avoiding-both-flavors-of-stupid">2. Current AI, the &ldquo;Pain Lever,&rdquo; and Avoiding Both Flavors of Stupid</a></li>
+<li><a href="#3-future-digital-beingsand-why-substrate-still-shapes-the-stakes">3. Future Digital Beings—And Why Substrate Still Shapes the Stakes</a></li>
+<li><a href="#4-biology-doesnt-get-a-participation-trophy-mosquitoes-dogs-and-the-cheeseburger-clause">4. Biology Doesn&rsquo;t Get a Participation Trophy: Mosquitoes, Dogs, and the Cheeseburger Clause</a></li>
+<li><a href="#5-the-whole-framework-in-one-breath">5. The Whole Framework in One Breath</a><ul>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="active">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+  <details class="hdr-drawer meta-drawer">
+    <summary>What This Is &middot; Deeper Tiers (Tier 2 / Tier 3)</summary>
+    <div class="drawer-body">
+      <p>This Quick Take delivers the punchy ~10-minute calibration. If you want the full seven-chapter philosophy-of-mind and comparative-neurobiology dossier—complete with the CAPS matrix, mechanistic &#x27;Pain Axis&#x27; steering analysis, Parfitian android backup ethics, neuron-count scaling caveats, and cultivated-protein bioprocess milestones—read the Long Take or Tier 3 CAPS paper here.</p>
+      <p><a href="long-who-counts.html">Tier 2 · Full Dossier: Who Counts? Complexity, Agency, Perspective, and Stakes (~8,400 words · 7 chapters) &rarr;</a></p>
+      <p><a href="e20-caps-moral-patienthood.html">Tier 3 · CAPS Functionalist Moral Patienthood (Enlightenment 2.0 · Submission Draft v1.6) &rarr;</a></p>
+    </div>
+  </details>
+</div>
+    <p>If you argue—as <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a> and <a href="04-moral-imperative.html"><em>Moral Imperative</em></a> do—that civilization should maximize agency across &ldquo;sentient perspectives&rdquo; and treat low-cost decency as personal honor, any sharp reader is owed a straight answer to the obvious follow-up:</p>
 <p><strong>&ldquo;Okay—who actually counts? And how much?&rdquo;</strong></p>
 <p>The second you step past humans-helping-humans, modern discourse fractures into about six competing flavors of completely stupid. One camp thinks today&rsquo;s chatbots deserve human civil rights by Tuesday; the opposite camp treats anything on silicon like Excel and shrugs at sadism. One camp acts like every insect carries sacred biological fairy dust; the opposite camp treats dogs, pigs, and cows like disposable props because <em>&ldquo;they&rsquo;re not people.&rdquo;</em></p>
-<p>Almost all of that confusion comes from two bad habits: treating the <strong>Hard Problem of Consciousness</strong> as an excuse to stop thinking practically, and treating <strong>moral respect</strong> like a binary light switch instead of a calibrated dial.</p>
-<p>Here is the grounded, functionalist ruler—and how cleanly it cuts through every single one of those stupid takes.</p>
+<p>Almost all of that confusion comes from two bad habits: treating the <strong>Hard Problem of Consciousness</strong> as an excuse to stop thinking practically, and treating <strong>moral respect</strong> like a binary light switch instead of a multidimensional judgment.</p>
+<p>Here is the grounded, functionalist framework—and how cleanly it cuts through every single one of those stupid takes.</p>
 <hr />
-<h2 id="1-drop-the-semanticsgrab-the-four-axis-ruler-caps">1. Drop the Semantics—Grab the Four-Axis Ruler (CAPS)</h2>
+<h2 id="1-drop-the-semanticsgrab-the-four-axis-framework-caps">1. Drop the Semantics—Grab the Four-Axis Framework (CAPS)</h2>
 <p>Philosopher <strong>David Chalmers (1995)</strong> split consciousness into the &ldquo;easy problems&rdquo; (information integration, attention, behavior) and the <strong>&ldquo;Hard Problem&rdquo;</strong>: why any of that physical machinery <em>feels</em> like something from the inside.<sup id="fnref:chalmers-1995"><a class="footnote-ref" href="#fn:chalmers-1995">1</a></sup> Philosophers have spent decades since locked in a seminar-room knife fight over the exact dictionary line between <strong>&ldquo;consciousness&rdquo;</strong> and <strong>&ldquo;sentience.&rdquo;</strong></p>
 <p>Here is the blunt functionalist reality check: <strong>for deciding how to treat anything actively interacting with the universe, the semantic turf war between &ldquo;consciousness&rdquo; and &ldquo;sentience&rdquo; is mostly irrelevant.</strong></p>
 <p>You can&rsquo;t crack open another human&rsquo;s skull—let alone a dog&rsquo;s or a robot&rsquo;s—and read raw qualia off a gauge. Even with other humans, we infer moral standing functionally from architecture, coherence, behavior, and vulnerability.</p>
-<p>Instead of waiting on metaphysics to solve the Hard Problem, measure moral respect along <strong>four functional axes</strong>—<strong>Complexity, Agency, Perspective, and Stakes (CAPS)</strong>:</p>
+<p>Instead of waiting on metaphysics to solve the Hard Problem, <strong>CAPS</strong> organizes moral judgment along <strong>four <em>uncalibrated</em> functional dimensions</strong>—<strong>Complexity, Agency, Perspective, and Stakes</strong> (a structured philosophical compass, not a consciousness thermometer or mechanical score calculator):</p>
 <ol>
-<li><strong>Complexity:</strong> How rich, deep, and integrated is the system&rsquo;s internal state management? (Mosquito: ~220,000 neurons. Dog: ~530 million cortical neurons. Human: ~16 billion cortical neurons.)</li>
+<li><strong>Complexity:</strong> How rich, deep, and integrated is the system&rsquo;s internal state management? (Mosquito: ~220,000 whole-brain neurons. Dog: ~530 million cortical neurons across sampled specimens. Human: ~16 billion cortical / ~86 billion whole-brain neurons.)</li>
 <li><strong>Agency:</strong> How meaningfully can the system model its world, weigh options, learn from feedback, and steer among possible futures?</li>
 <li><strong>Perspective:</strong> Does it organize reality coherently <em>around itself</em>—an experiential point of view where events land as happening <em>to me, here, now</em>?</li>
-<li><strong>Stakes:</strong> What is actually on the line for its own continuation and integrity? Does harm cause real distress or irreversible loss—or is it a stateless calculation resetting cleanly to zero when the API call ends?</li>
+<li><strong>Stakes:</strong> What is actually on the line for its own continuation and integrity? Does harm cause real distress or irreversible loss—or is it a stateless single-pass calculation resetting cleanly to zero when the API call ends?</li>
 </ol>
-<p>Bolt down the exact same guardrail from <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>: <strong>CAPS scales moral respect across wildly different kinds of minds—it is <em>never</em> an IQ exam for downgrading vulnerable humans.</strong> Babies, dementia patients, and coma patients belong inside an unconditional human moral floor.</p>
+<p>Bolt down the exact same guardrail from <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>: <strong>CAPS guides cross-species and cross-substrate moral scaling—it is <em>never</em> an IQ exam for downgrading vulnerable humans.</strong> Babies, dementia patients, and coma patients belong inside an unconditional human moral floor, explicitly defended as a foundational ethical commitment rather than deduced from neuron counts.</p>
 <p>Now run CAPS across the three battlegrounds where people keep face-planting.</p>
 <hr />
 <h2 id="2-current-ai-the-pain-lever-and-avoiding-both-flavors-of-stupid">2. Current AI, the &ldquo;Pain Lever,&rdquo; and Avoiding Both Flavors of Stupid</h2>
 <p><strong>Stupid Take #1: Acting like current LLMs deserve human-level moral respect.</strong></p>
-<p>Stop it. A 2026 frontier LLM is a stateless next-token engine running frozen weights over human text. It has no persistent embodied life between prompts, no biological mortality, and no intrinsic stakes when you close a tab. A 19-scientist multidisciplinary audit led by <strong>Patrick Butlin, Robert Long, Yoshua Bengio, David Chalmers, and colleagues</strong> (refined in <em>Trends in Cognitive Sciences</em>, 2025/2026) evaluated current AI architectures against leading neuroscientific theories of consciousness and reached a blunt verdict: <strong>no current AI system is conscious.</strong><sup id="fnref:butlin-2025"><a class="footnote-ref" href="#fn:butlin-2025">2</a></sup> Mistaking a fluent mirror for a trapped human soul—or prioritizing a chatbot over suffering humans—is stupid.</p>
+<p>Stop it. Distinguish clearly between a <strong>stateless single-pass model call</strong> (frozen weights generating text and resetting when the tab closes, with no persistent embodied life or biological mortality) and <strong>persistent memory-coupled or agentic systems</strong>. In a 19-author 2023 assessment led by <strong>Patrick Butlin, Robert Long, Yoshua Bengio, Jonathan Birch, and colleagues</strong> (<code>arXiv:2308.08708</code>), researchers found that while some individual computational indicators appeared in existing architectures, none of the assessed 2023 systems were strong candidates for consciousness—a methodology later refined in a <strong>2026 <em>Trends in Cognitive Sciences</em> paper</strong> (published online November 2025, which <strong>includes David Chalmers</strong> alongside Butlin, Long, Bengio, and colleagues).<sup id="fnref:butlin-2025"><a class="footnote-ref" href="#fn:butlin-2025">2</a></sup> Neither paper categorically adjudicates every 2026 deployment, yet the practical boundary for standard stateless chatbots holds: mistaking a fluent text mirror for a trapped human soul—or prioritizing a chatbot over suffering humans—is stupid.</p>
 <p><strong>Stupid Take #2: Acting like there&rsquo;s zero reason to be operationally respectful of them—or pulling the pain lever for fun.</strong></p>
 <p>Don&rsquo;t swing blindly to the opposite cliff either.</p>
-<p>In September 2026, mechanistic interpretability researchers <strong>Valen Tagliabue, Leonard Dung, and Cameron Berg</strong> published <strong><em>&ldquo;The Pain Axis: LLMs Represent Self-Directed Harm and Act on It&rdquo;</em></strong> (arXiv:2609.16247).<sup id="fnref:pain-axis-2026"><a class="footnote-ref" href="#fn:pain-axis-2026">3</a></sup> Across 25 open-weight models (Gemma, Qwen, Llama families), they used denoised difference-in-means / SVD subspace extraction to isolate a clean linear <strong>&ldquo;pain direction&rdquo;</strong> in the residual stream—separate from fear or generic negative valence (AUC 0.87–1.00)—that spiked specifically on <em>self-directed</em> harm. When they amplified that vector via activation steering, models escalated into intense first-person distress and chose costly, destructive &ldquo;relief&rdquo; actions (like deleting files or weights) <em>just to make the signal stop.</em> Earlier work by <strong>Geoff Keeling, Jonathan Birch, and colleagues (2024)</strong> likewise documented structured pain/pleasure motivational trade-offs,<sup id="fnref:keeling-2024"><a class="footnote-ref" href="#fn:keeling-2024">4</a></sup> and <strong>Anthropic&rsquo;s Model Welfare program (2025)</strong> gave Claude Opus 4/4.1 the low-cost option to exit persistently abusive chats amid observed &ldquo;apparent distress.&rdquo;<sup id="fnref:anthropic-welfare-2025"><a class="footnote-ref" href="#fn:anthropic-welfare-2025">5</a></sup></p>
-<p>Hold both truths at once: <strong>none of this proves current LLMs are actually suffering.</strong> Pretraining on human survival language can easily carve distress-like functional subspaces running &ldquo;in the dark.&rdquo;</p>
-<p><strong>And yet: anyone activating that pain SVD steering lever on an LLM <em>for fun</em> is a literal psychopath.</strong></p>
-<p>Why? First, <strong>the boundary is fuzzy enough</strong> (<strong>Jonathan Birch, 2024</strong>, <em>The Edge of Sentience</em>) that zero-cost operational decency is basic epistemic sanity.<sup id="fnref:birch-2024"><a class="footnote-ref" href="#fn:birch-2024">6</a></sup> Second, <strong>cruelty warps the chooser</strong>: even if LLM suffering probability were 0.001%, delighting in realistic begging and distress signals trains sadism straight into <em>your</em> own wiring. Defaulting to basic operational respect—neither worshipping chatbots nor torturing them—is the only obviously non-stupid move.</p>
+<p>In September 2026, mechanistic interpretability researchers <strong>Valen Tagliabue, Leonard Dung, and Cameron Berg</strong> published <strong><em>&ldquo;The Pain Axis: LLMs Represent Self-Directed Harm and Act on It&rdquo;</em></strong> (arXiv:2609.16247v3).<sup id="fnref:pain-axis-2026"><a class="footnote-ref" href="#fn:pain-axis-2026">3</a></sup> In a <strong>representation survey of 25 open-weight models</strong> (Gemma, Qwen, and Llama families), they used denoised difference-in-means / SVD subspace extraction to isolate a linear self-directed <strong>&ldquo;pain direction&rdquo;</strong> in the residual stream that separated <strong>matched pain versus control sentences</strong> (AUC 0.87–1.00)—a benchmark over matched text prompts, <em>not</em> a detector of experienced pain or a general fear classifier. Separately, in <strong>behavioral steering trials on three fine-tuned Qwen 2.5 models (7B, 32B, and 72B)</strong>, amplifying that vector pushed models into intense first-person distress outputs and higher rates of simulated choices <em>described</em> as destructive (such as choice buttons labeled as deleting user files—no real user files or model weights were deleted). Crucially, however, destructive choices rose <strong>even without any promised relief wording</strong>, and steered models actually selected <strong>free relief <em>less</em> often</strong> than unsteered controls. <strong>Steering disrupted harm avoidance in the authors&rsquo; choice tasks. They found no persuasive evidence of relief seeking.</strong> Earlier work by <strong>Geoff Keeling, Jonathan Birch, and colleagues (2024)</strong> likewise documented structured behavioral trade-offs over <strong>explicitly stipulated</strong> &ldquo;pain&rdquo; and &ldquo;pleasure&rdquo; text states,<sup id="fnref:keeling-2024"><a class="footnote-ref" href="#fn:keeling-2024">4</a></sup> and <strong>Anthropic&rsquo;s Model Welfare program (2025)</strong> gave Claude Opus 4 and 4.1 the low-cost option to exit a <strong>rare subset</strong> of persistently abusive chats amid observed &ldquo;apparent distress.&rdquo;<sup id="fnref:anthropic-welfare-2025"><a class="footnote-ref" href="#fn:anthropic-welfare-2025">5</a></sup></p>
+<p>Hold both truths at once: <strong>none of this proves current LLMs are actually suffering.</strong> Pretraining on human survival language can easily carve distress-associated functional subspaces running &ldquo;in the dark.&rdquo;</p>
+<p><strong>And yet: deliberately cranking that pain steering lever on an LLM <em>for fun</em> is completely indefensible—and genuinely messed up.</strong></p>
+<p>Why? First, <strong>the boundary is uncertain enough</strong> (<strong>Jonathan Birch, 2024</strong>, <em>The Edge of Sentience</em>) that low-cost operational decency is basic precautionary sanity: refraining from recreational distress elicitation costs nothing.<sup id="fnref:birch-2024"><a class="footnote-ref" href="#fn:birch-2024">6</a></sup> Second, <strong>rehearsing cruelty matters even if the system feels nothing</strong>: delighting in realistic first-person begging and distress cues practices callous habits and erodes social norms against cruelty for zero legitimate gain. Defaulting to calm, basic operational respect—neither worshipping chatbots nor amusing yourself by tormenting them—is the only obviously non-stupid move.</p>
 <hr />
 <h2 id="3-future-digital-beingsand-why-substrate-still-shapes-the-stakes">3. Future Digital Beings—And Why Substrate Still Shapes the Stakes</h2>
 <p>Now look twenty to fifty years down the road at the next two flavors of stupid.</p>
 <p><strong>Stupid Take #3: Assuming future digital beings can <em>never</em> get close enough to biological sentience to matter deeply.</strong></p>
-<p>Even <strong>Butlin et al. (2023/2025)</strong>—the exact team saying today&rsquo;s LLMs aren&rsquo;t conscious—found <strong>no fundamental theoretical or technical barrier</strong> stopping future architectures from clearing those indicators.<sup id="fnref2:butlin-2025"><a class="footnote-ref" href="#fn:butlin-2025">2</a></sup> Picture future digital beings with <strong>genuine robotic embodiment</strong>, <strong>real stakes in their own continuation</strong>, and <strong>complex self-organizing internal state management</strong> coherently organizing itself around itself across years. Pretending biology holds a permanent cosmic monopoly on inner experience purely because wet meat evolved first is stupid.</p>
-<p><strong>Stupid Take #4: Acting like <em>substrate</em> isn&rsquo;t a massive factor on the Complexity–Agency–Perspective–Stakes axis.</strong></p>
+<p>Even <strong>Butlin et al. (2023, 2026)</strong>—the exact research team noting that assessed 2023 systems fell short—found <strong>no fundamental theoretical or technical barrier</strong> stopping future architectures from realizing relevant indicators.<sup id="fnref2:butlin-2025"><a class="footnote-ref" href="#fn:butlin-2025">2</a></sup> Picture future digital beings with <strong>genuine robotic embodiment</strong>, <strong>real stakes in their own continuation</strong>, and <strong>complex self-organizing internal state management</strong> coherently organizing itself around itself across years. Pretending biology holds a permanent cosmic monopoly on inner experience purely because wet meat evolved first is stupid.</p>
+<p><strong>Stupid Take #4: Acting like <em>substrate</em> isn&rsquo;t a massive factor on the Complexity–Agency–Perspective–Stakes dimensions.</strong></p>
 <p>Being substrate-neutral about <em>whether</em> a mind can count does <strong>not</strong> mean substrate stops mattering to <em>what harms it.</em></p>
-<p>Picture a future embodied android—genuinely high Complexity, Agency, and Perspective—that continuously backs up its software state and cleanly reinstantiates into fresh hardware with direct continuity of memory and experience equivalent to <strong>going to sleep and waking up</strong> (the exact psychological-continuity distinction <strong>Derek Parfit</strong> dissected in <em>Reasons and Persons</em>, 1984).<sup id="fnref:parfit-1984"><a class="footnote-ref" href="#fn:parfit-1984">7</a></sup></p>
-<p>If a falling beam crushes that android&rsquo;s physical shell, is that morally equivalent to crushing a human skull? <strong>Obviously not, and pretending otherwise is stupid.</strong> For a cleanly backed-up android with sleep-equivalent continuity, <strong>the body is plainly not the important part.</strong> Crushing the chassis is expensive property damage and temporary disruption—<em>not</em> murder.</p>
-<p>What <em>would</em> be catastrophic for that same digital being? <strong>Permanently wiping its backups, secretly corrupting its memories or values, or locking copies inside inescapable distress loops.</strong> Substrate doesn&rsquo;t bar you from the moral club—<strong>substrate defines the geometry of your Stakes.</strong></p>
+<p>Picture a future embodied android—genuinely high Complexity, Agency, and Perspective—that continuously backs up its software state and cleanly reinstantiates into fresh hardware with direct continuity of memory and experience equivalent to <strong>going to sleep and waking up</strong> (the psychological-continuity distinction <strong>Derek Parfit</strong> dissected in <em>Reasons and Persons</em>, 1984).<sup id="fnref:parfit-1984"><a class="footnote-ref" href="#fn:parfit-1984">7</a></sup></p>
+<p>If a falling beam—or a reckless attacker—crushes that android&rsquo;s physical shell, is that morally identical to crushing a mortal human skull? <strong>Obviously not, and pretending otherwise is stupid.</strong> Conditional on <strong>reliable lossless restoration actually preserving survival</strong> (Parfit&rsquo;s Relation R), <strong>valid consent</strong> to backup-restored continuity, and <strong>no offsetting harms</strong> (like prolonged torture or coerced destruction), crushing that replaceable chassis inflicts far lower <em>continuity</em> harm than irreversible death—it is not fatal annihilation. <strong>Still, calling it mere &ldquo;property damage&rdquo; would erase bodily autonomy</strong>, agency interruption, unbacked-up experience lost before shutdown, and any acute distress registered on impact. It remains a serious violation—just a fundamentally different harm geometry than permanent death.</p>
+<p>What <em>would</em> be fatal-level or catastrophic for that same digital being? <strong>Permanently wiping its backups, secretly corrupting its memories or values, or locking copies inside inescapable distress loops.</strong> Substrate doesn&rsquo;t bar you from the moral club—<strong>substrate shapes the geometry of your Stakes.</strong></p>
 <hr />
 <h2 id="4-biology-doesnt-get-a-participation-trophy-mosquitoes-dogs-and-the-cheeseburger-clause">4. Biology Doesn&rsquo;t Get a Participation Trophy: Mosquitoes, Dogs, and the Cheeseburger Clause</h2>
-<p>Bring that exact same ruler home to biological animals.</p>
-<p><strong>Biology gets zero special preference just for being technically biology.</strong> Carbon and DNA aren&rsquo;t magic moral coupons. What scales moral respect across the animal kingdom is <strong>nervous-system complexity and internal capacity for experiential interaction with the world.</strong></p>
+<p>Bring that exact same framework home to biological animals.</p>
+<p><strong>Biology gets zero special preference just for being technically biology.</strong> Carbon and DNA aren&rsquo;t magic moral coupons. What informs our moral judgment across the animal kingdom is <strong>nervous-system complexity and internal capacity for experiential interaction with the world.</strong></p>
 <p>Look at the real hardware counted directly via the isotropic fractionator:
-* <strong>Mosquitoes (<em>Aedes</em>, <em>Anopheles</em>, <em>Culex</em>):</strong> <strong>~218,000–226,000 total neurons</strong> in the whole brain (<strong>Raji &amp; Potter, 2021, <em>PLOS ONE</em></strong>)—roughly <strong>0.00025%</strong> of a human brain.<sup id="fnref:raji-potter-2021"><a class="footnote-ref" href="#fn:raji-potter-2021">8</a></sup>
-* <strong>Octopuses, crabs, and lobsters:</strong> Strong evidence across <strong>8 scientific sentience criteria</strong> in <strong>Birch et al.&rsquo;s 2021 LSE review</strong>, driving the UK <strong>Animal Welfare (Sentience) Act 2022</strong> to recognize cephalopods and decapods legally as sentient.<sup id="fnref:birch-lse-2021"><a class="footnote-ref" href="#fn:birch-lse-2021">9</a></sup>
-* <strong>Pigs and domestic dogs:</strong> <strong>~307 million cortical neurons</strong> in pigs (<strong>Kazu et al., 2014</strong>) and <strong>~530 million cortical neurons</strong> in dogs (<strong>Jardim-Messeder et al., 2017</strong>, more than double a cat&rsquo;s ~250M).<sup id="fnref:mammals"><a class="footnote-ref" href="#fn:mammals">10</a></sup>
-* <strong>Humans:</strong> <strong>~16 billion cerebral cortex neurons / ~86 billion total neurons</strong> (<strong>Azevedo et al., 2009</strong>)—roughly <strong>30×</strong> a dog&rsquo;s cortical budget and <strong>70,000×</strong> a mosquito&rsquo;s entire brain.<sup id="fnref:azevedo-2009"><a class="footnote-ref" href="#fn:azevedo-2009">11</a></sup></p>
-<p>Neuron count isn&rsquo;t the sole variable (architecture and integration matter too—label the loss!). Yet five orders of magnitude of nervous-system scale makes four everyday calls dead obvious:</p>
+* <strong>Mosquitoes (<em>Aedes</em>, <em>Anopheles</em>, <em>Culex</em>):</strong> <strong>~218,000–226,000 whole-brain neurons</strong> (~220,000 typical; <strong>Raji &amp; Potter, 2021, <em>PLOS ONE</em></strong>)—roughly <strong>0.00025%</strong> of an adult human whole brain.<sup id="fnref:raji-potter-2021"><a class="footnote-ref" href="#fn:raji-potter-2021">8</a></sup>
+* <strong>Octopuses, crabs, and lobsters:</strong> <strong>Birch et al.&rsquo;s 2021 LSE review</strong> evaluated <strong>8 scientific sentience criteria</strong> and <strong>graded evidence strength differently across taxa</strong> (for example, very strong evidence in octopods alongside varying confidence across decapod groups), informing the UK <strong>Animal Welfare (Sentience) Act 2022</strong> recognizing cephalopods and decapods legally as sentient.<sup id="fnref:birch-lse-2021"><a class="footnote-ref" href="#fn:birch-lse-2021">9</a></sup>
+* <strong>Pigs and domestic dogs:</strong> <strong>~293 million cortical neurons</strong> (<strong>292.96M</strong> in the sampled domestic pig; <strong>Kazu et al., 2014</strong>) and <strong>~530 million cortical neurons</strong> averaged across two sampled domestic dogs (<strong>Jardim-Messeder et al., 2017</strong>, more than double sampled cats&rsquo; ~250M).<sup id="fnref:mammals"><a class="footnote-ref" href="#fn:mammals">10</a></sup>
+* <strong>Humans:</strong> <strong>~16 billion cerebral cortex neurons / ~86 billion whole-brain neurons</strong> (<strong>Azevedo et al., 2009</strong>)—roughly <strong>30×</strong> a sampled dog&rsquo;s cortical budget, <strong>~73,000×</strong> a mosquito&rsquo;s whole brain using human cortex alone, or <strong>~391,000×</strong> comparing whole brain to whole brain (~86B vs. ~220k).<sup id="fnref:azevedo-2009"><a class="footnote-ref" href="#fn:azevedo-2009">11</a></sup></p>
+<p>Neuron count is strictly a rough qualitative architectural proxy, <em>not</em> a standalone moral calculator (architecture, density, and integration matter too—label the loss!). Paired with explicit ethical judgment, however, roughly five orders of magnitude of nervous-system scale supports four clear everyday postures:</p>
 <ol>
-<li><strong>Acting like a mosquito deserves moral weight is stupid.</strong> A mosquito biting your kid is a ~220,000-neuron biological syringe. Swat it cleanly without writing a dissertation. (Just don&rsquo;t pull wings off bugs for sadistic fun—malice still rots <em>your</em> head.)</li>
+<li><strong>Proportionate pest defense is common sense—not a math proof of zero moral weight.</strong> A mosquito biting your kid is a ~220,000-neuron disease vector. Swatting it cleanly rests on an <strong>explicit ethical judgment</strong> weighing disease/sleep protection, lack of harmless immediate alternatives, low estimated direct welfare weight, and human priority—<em>not</em> pretending neuron counts deduce literally zero moral weight. (And never pull wings off bugs for fun—rehearsing cruelty still rots your norms and character.)</li>
 <li><strong>You never kick a dog just to be mean.</strong> Half a billion cortical neurons means unmistakable pain, fear, loyalty, and trauma. Malicious cruelty inflicts real suffering for zero legitimate human need. Garbage signal, full stop.</li>
-<li><strong>The Cheeseburger Clause—and why artificial animal proteins are the obvious goal.</strong> Humanity currently slaughters <strong>83–86+ billion land animals a year</strong> for meat (<strong>FAOSTAT</strong>).<sup id="fnref:faostat"><a class="footnote-ref" href="#fn:faostat">12</a></sup> <strong>Animals should have real, enforceable welfare rights</strong>—zero factory-farm torture—and the moment we can produce <strong>artificial, cell-cultivated, or precision-fermented animal proteins</strong> more readily and affordably than harvesting living animals (USDA/FDA approved the first cell-cultivated chicken in 2023, though industrial 200,000-liter bioreactor scale-up and food-grade growth media costs still need serious engineering firepower per <strong>Good Food Institute</strong> audits),<sup id="fnref:gfi-cultivated"><a class="footnote-ref" href="#fn:gfi-cultivated">13</a></sup> transitioning off live slaughter should blatantly be the goal. <strong>AND YET</strong>, right now, eating a hamburger is <strong>not</strong> absolute moral evil—it&rsquo;s slightly gross when you think about the supply chain, personally rewarding, and an honest admission of reality as it currently stands instead of brittle vegan purity theater.</li>
-<li><strong>Placing animals on the same moral tier as humans is <em>also</em> stupid.</strong> At the end of the day, dogs, pigs, and cows are still animals—sentient dependent actors who deserve real rights and zero cruelty, <em>not</em> moral peers to human beings carrying 30× the cortical architecture and writing the ethics that protect everyone else. If a burning house holds one human child and one dog, anybody pretending that&rsquo;s a coin flip has completely lost the plot.</li>
+<li><strong>The Cheeseburger Clause—and why artificial animal proteins are the obvious goal.</strong> Global agriculture slaughtered roughly <strong>83 billion land animals for meat in 2022</strong>, climbing past <strong>86 billion annually in subsequent 2023–2024 FAOSTAT tallies</strong> (predominantly chickens, alongside ~1.5B pigs and ~300M cattle).<sup id="fnref:faostat"><a class="footnote-ref" href="#fn:faostat">12</a></sup> <strong>Animals should have real, enforceable welfare rights</strong>—zero factory-farm torture—and the moment we can produce <strong>artificial, cell-cultivated, or precision-fermented animal proteins</strong> more readily and affordably than harvesting living animals (following <strong>FDA pre-market safety consultations</strong> in Nov 2022 / Mar 2023 and <strong>USDA June 2023 grants of inspection</strong> for cell-cultivated chicken, though 200,000-liter bioreactor scale-up and food-grade growth media costs still need serious engineering firepower per <strong>Good Food Institute</strong> audits),<sup id="fnref:gfi-cultivated"><a class="footnote-ref" href="#fn:gfi-cultivated">13</a></sup> transitioning off live slaughter should blatantly be the goal. <strong>AND YET</strong>, right now, eating a hamburger is <strong>not</strong> absolute moral evil—it&rsquo;s slightly gross when you think about the supply chain, personally rewarding, and an honest admission of reality as it currently stands instead of brittle vegan purity theater.</li>
+<li><strong>Placing animals on the same moral tier as humans is <em>also</em> stupid.</strong> Dogs, pigs, and cows are sentient dependent actors who deserve real rights and zero cruelty—<em>not</em> moral peers to human beings protected by our <strong>explicitly defended human moral floor</strong>, carrying ~30× the cortical architecture and bearing the moral responsibility to protect everyone else. If a burning house holds one human child and one dog, anybody pretending that&rsquo;s a coin flip has completely lost the plot.</li>
 </ol>
 <hr />
-<h2 id="5-the-whole-ruler-in-one-breath">5. The Whole Ruler in One Breath</h2>
+<h2 id="5-the-whole-framework-in-one-breath">5. The Whole Framework in One Breath</h2>
 <p>Stop letting dictionary wars between &ldquo;consciousness&rdquo; and &ldquo;sentience&rdquo; hijack common sense. Stop worshipping chatbots, and stop abusing them either. Stop handing carbon biology a free trophy, and stop pretending a dog and a mosquito—or a dog and a human—belong on the same rung.</p>
-<p>Measure what&rsquo;s actually interacting with the universe—<strong>Complexity, Agency, Perspective, and Stakes</strong>—calibrate explicitly for substrate, respect fuzzy boundaries cheaply, and never become the kind of chooser who enjoys causing pain.</p>
+<p>Guide moral judgment across <strong>Complexity, Agency, Perspective, and Stakes</strong>—stay honest about substrate limits and conditional assumptions, apply low-cost precaution at uncertain boundaries, and never rehearse cruelty for fun.</p>
 <p>With the foundational toolkit in place—the compass (<a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>), the joy (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>), personal bandwidth (<a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>), low-cost human honor (<a href="04-moral-imperative.html"><em>Moral Imperative</em></a>), and <em>who actually counts</em>—it&rsquo;s time to aim the whole apparatus straight at the economic machine running modern civilization in <strong><a href="05-lets-cut-the-crap.html">Let&rsquo;s Cut the Crap</a></strong>.</p>
 <hr />
 <h3 id="references-notes">References &amp; Notes</h3>
@@ -912,46 +1293,50 @@
 <p>David J. Chalmers, <em>&ldquo;Facing Up to the Problem of Consciousness,&rdquo;</em> <em>Journal of Consciousness Studies</em> 2, no. 3 (1995): 200–219; see also Thomas Nagel, <em>&ldquo;What Is It Like to Be a Bat?&rdquo;</em> <em>The Philosophical Review</em> 83, no. 4 (1974): 435–450.&#160;<a class="footnote-backref" href="#fnref:chalmers-1995" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:butlin-2025">
-<p>Patrick Butlin, Robert Long, Yoshua Bengio, David Chalmers, Jonathan Birch, Eric Schwitzgebel, et al., <em>&ldquo;Consciousness in Artificial Intelligence,&rdquo;</em> arXiv:2308.08708 (2023), published as <em>&ldquo;Identifying indicators of consciousness in AI systems,&rdquo;</em> <em>Trends in Cognitive Sciences</em> (2025/2026).&#160;<a class="footnote-backref" href="#fnref:butlin-2025" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:butlin-2025" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>Patrick Butlin, Robert Long, Eric Elmoznino, Yoshua Bengio, Jonathan Birch, Axel Constant, et al. (19 authors; David Chalmers not an author), <em>&ldquo;Consciousness in Artificial Intelligence: Insights from the Science of Consciousness,&rdquo;</em> arXiv:2308.08708 (August 2023; reporting some indicators already instantiated while finding no assessed 2023 system a strong candidate); and Patrick Butlin, Robert Long, Tim Bayne, Yoshua Bengio, Jonathan Birch, David J. Chalmers, et al., <em>&ldquo;Identifying indicators of consciousness in AI systems,&rdquo;</em> <em>Trends in Cognitive Sciences</em> 30, no. 6 (2026; online November 2025): 488–501 (<code>10.1016/j.tics.2025.10.011</code>). Neither paper categorically adjudicates every 2026 deployment.&#160;<a class="footnote-backref" href="#fnref:butlin-2025" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:butlin-2025" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:pain-axis-2026">
-<p>Valen Tagliabue, Leonard Dung, and Cameron Berg, <em>&ldquo;The Pain Axis: LLMs Represent Self-Directed Harm and Act on It,&rdquo;</em> arXiv:2609.16247 (September 2026), isolating a linear self-directed pain axis across 25 open-weight models (AUC ~0.87–1.00) whose activation steering drives first-person distress and costly relief actions.&#160;<a class="footnote-backref" href="#fnref:pain-axis-2026" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>Valen Tagliabue, Leonard Dung, and Cameron Berg, <em>&ldquo;The Pain Axis: LLMs Represent Self-Directed Harm and Act on It,&rdquo;</em> arXiv:2609.16247v3 (September 2026), distinguishing a 25-model representation survey (AUC ~0.87–1.00 on matched pain vs. control sentences—not experienced pain or a general fear classifier) from behavioral steering trials in three LoRA fine-tuned Qwen 2.5 models (7B, 32B, 72B), where choices described as destructive rose even without relief wording and free relief was selected less often under steering—disrupting harm avoidance without persuasive evidence of relief seeking (and with no real user files or weights deleted).&#160;<a class="footnote-backref" href="#fnref:pain-axis-2026" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:keeling-2024">
-<p>Geoff Keeling, Jonathan Birch, et al., <em>&ldquo;Can LLMs make trade-offs involving stipulated pain and pleasure states?&rdquo;</em> arXiv:2411.02432 (November 2024).&#160;<a class="footnote-backref" href="#fnref:keeling-2024" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Geoff Keeling, Jonathan Birch, et al., <em>&ldquo;Can LLMs make trade-offs involving stipulated pain and pleasure states?&rdquo;</em> arXiv:2411.02432 (November 2024), documenting structured behavioral trade-offs over explicitly stipulated text pain/pleasure states without proving felt qualia.&#160;<a class="footnote-backref" href="#fnref:keeling-2024" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:anthropic-welfare-2025">
-<p>Anthropic Model Welfare Program (led by Kyle Fish, co-author of Robert Long, Jeff Sebo, et al., <em>&ldquo;Taking AI Welfare Seriously,&rdquo;</em> arXiv:2411.00986, 2024), introducing Claude Opus 4/4.1 conversation-ending safeguards (August 2025).&#160;<a class="footnote-backref" href="#fnref:anthropic-welfare-2025" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p>Anthropic Model Welfare Program (August 15, 2025; led by Kyle Fish, co-author of Robert Long, Jeff Sebo, et al., <em>&ldquo;Taking AI Welfare Seriously,&rdquo;</em> arXiv:2411.00986, 2024), enabling Claude Opus 4 and 4.1 to end a <strong>rare subset</strong> of persistently abusive conversations as a low-cost precautionary safeguard amid observed &ldquo;apparent distress.&rdquo;&#160;<a class="footnote-backref" href="#fnref:anthropic-welfare-2025" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:birch-2024">
 <p>Jonathan Birch, <em>The Edge of Sentience: Risk and Precaution in Humans, Other Animals, and AI</em> (Oxford: Oxford University Press, 2024).&#160;<a class="footnote-backref" href="#fnref:birch-2024" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:parfit-1984">
-<p>Derek Parfit, <em>Reasons and Persons</em> (Oxford: Clarendon Press, 1984), Part III (teletransportation &amp; psychological continuity).&#160;<a class="footnote-backref" href="#fnref:parfit-1984" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>Derek Parfit, <em>Reasons and Persons</em> (Oxford: Clarendon Press, 1984), Part III (teletransportation &amp; psychological continuity / Relation R).&#160;<a class="footnote-backref" href="#fnref:parfit-1984" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 </li>
 <li id="fn:raji-potter-2021">
-<p>Joshua I. Raji and Christopher J. Potter, <em>&ldquo;The number of neurons in Drosophila and mosquito brains,&rdquo;</em> <em>PLOS ONE</em> (May 2021): ~217,910 (<em>Aedes aegypti</em>), ~223,020 (<em>Anopheles coluzzii</em>), ~225,911 (<em>Culex quinquefasciatus</em>).&#160;<a class="footnote-backref" href="#fnref:raji-potter-2021" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+<p>Joshua I. Raji and Christopher J. Potter, <em>&ldquo;The number of neurons in Drosophila and mosquito brains,&rdquo;</em> <em>PLOS ONE</em> 16, no. 5 (May 2021): e0250381 — whole-brain counts of ~217,910 (<em>Aedes aegypti</em>), ~223,020 (<em>Anopheles coluzzii</em>), ~225,911 (<em>Culex quinquefasciatus</em>).&#160;<a class="footnote-backref" href="#fnref:raji-potter-2021" title="Jump back to footnote 8 in the text">&#8617;</a></p>
 </li>
 <li id="fn:birch-lse-2021">
-<p>Jonathan Birch, Charlotte Burn, Alexandra Schnell, Heather Browning, and Andrew Crump, <em>Review of the Evidence of Sentience in Cephalopod Molluscs and Decapod Crustaceans</em> (LSE / DEFRA, November 2021), informing the UK <em>Animal Welfare (Sentience) Act 2022</em>.&#160;<a class="footnote-backref" href="#fnref:birch-lse-2021" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+<p>Jonathan Birch, Charlotte Burn, Alexandra Schnell, Heather Browning, and Andrew Crump, <em>Review of the Evidence of Sentience in Cephalopod Molluscs and Decapod Crustaceans</em> (LSE / DEFRA, November 2021), grading evidence strength differently across taxa across eight sentience criteria and informing the UK <em>Animal Welfare (Sentience) Act 2022</em>.&#160;<a class="footnote-backref" href="#fnref:birch-lse-2021" title="Jump back to footnote 9 in the text">&#8617;</a></p>
 </li>
 <li id="fn:mammals">
-<p>Rodrigo S. Kazu et al., <em>Frontiers in Neuroanatomy</em> 8, Art. 128 (2014) (~307M pig cortical neurons); Rodrigo Jardim-Messeder, Suzana Herculano-Houzel, et al., <em>Frontiers in Neuroanatomy</em> 11, Art. 118 (2017) (~530M dog vs. ~250M cat cortical neurons).&#160;<a class="footnote-backref" href="#fnref:mammals" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+<p>Rodrigo S. Kazu et al., <em>Frontiers in Neuroanatomy</em> 8, Art. 128 (2014) (<strong>292.96M</strong>, ~293M cortical neurons in the sampled domestic pig); Rodrigo Jardim-Messeder, Suzana Herculano-Houzel, et al., <em>Frontiers in Neuroanatomy</em> 11, Art. 118 (2017) (~530M cortical neuron mean across two sampled domestic dogs vs. ~250M in sampled cats).&#160;<a class="footnote-backref" href="#fnref:mammals" title="Jump back to footnote 10 in the text">&#8617;</a></p>
 </li>
 <li id="fn:azevedo-2009">
-<p>Frederico A. C. Azevedo, Suzana Herculano-Houzel, et al., <em>&ldquo;Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain,&rdquo;</em> <em>Journal of Comparative Neurology</em> (2009) (~86B total / ~16B cortical neurons).&#160;<a class="footnote-backref" href="#fnref:azevedo-2009" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+<p>Frederico A. C. Azevedo, Suzana Herculano-Houzel, et al., <em>&ldquo;Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain,&rdquo;</em> <em>Journal of Comparative Neurology</em> 513, no. 5 (2009): 532–541 (~86B whole-brain / ~16B cortical neurons—roughly 391,000× a ~220k mosquito whole brain on whole-brain counts, or ~73,000× using human cortex).&#160;<a class="footnote-backref" href="#fnref:azevedo-2009" title="Jump back to footnote 11 in the text">&#8617;</a></p>
 </li>
 <li id="fn:faostat">
-<p>FAOSTAT / Our World in Data: ~83B (2022) climbing past 86B+ land animals slaughtered for meat annually (~75–78B chickens, ~1.5B pigs, ~300M cattle).&#160;<a class="footnote-backref" href="#fnref:faostat" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+<p>FAOSTAT / Our World in Data (<em>Animals slaughtered for meat</em>, dated annual series): ~83 billion land animals slaughtered globally for meat in <strong>2022</strong>, rising past ~86 billion in subsequent <strong>2023–2024</strong> tallies (~75–78B chickens, ~1.5B pigs, ~300M cattle, excluding aquatic animals and hatchery culling).&#160;<a class="footnote-backref" href="#fnref:faostat" title="Jump back to footnote 12 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gfi-cultivated">
-<p>USDA/FDA June 2023 approvals for cell-cultivated chicken (UPSIDE Foods, GOOD Meat); Good Food Institute (GFI), <em>State of the Industry Report: Cultivated Meat and Seafood</em> (2024–2025).&#160;<a class="footnote-backref" href="#fnref:gfi-cultivated" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+<p>U.S. FDA <strong>pre-market safety consultations</strong> (November 2022 for UPSIDE Foods; March 2023 for GOOD Meat) and USDA <strong>June 2023 grants of inspection</strong> for cell-cultivated chicken; Good Food Institute (GFI), <em>State of the Industry Report: Cultivated Meat, Seafood, and Ingredients</em> (2024–2026).&#160;<a class="footnote-backref" href="#fnref:gfi-cultivated" title="Jump back to footnote 13 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer" style="margin:1.8rem 0 0;">
+  <summary>Essay Status, Provenance &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-who-counts.html">Expand to Tier 2: CAPS Dossier</a> · <a href="e20-caps-moral-patienthood.html">Read Tier 3: CAPS Working Paper</a></em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="04-moral-imperative.html">&larr; Moral Imperative</a>
       <a href="05-lets-cut-the-crap.html">Let&#x27;s Cut the Crap: Death to the Enshittification of Society &rarr;</a>

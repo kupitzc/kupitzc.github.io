@@ -60,33 +60,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -148,8 +425,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -739,31 +1016,59 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Post navigation">
+  <nav class="sidebar" aria-label="Page and tier navigation">
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
 <li><a href="#lets-cut-the-crap-death-to-the-enshittification-of-society">Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</a><ul>
-<li><a href="#extractionism-ublock-origin-billionaires-vs-homelessness-8-ubi-studies-and-the-socialist-floor-under-a-capitalist-ceiling">Extractionism, uBlock Origin, Billionaires vs. Homelessness, 8 UBI Studies, and the Socialist Floor Under a Capitalist Ceiling</a></li>
+<li><a href="#extractionism-ublock-origin-billionaires-vs-homelessness-eight-cash-transfer-studies-and-the-socialist-floor-under-a-capitalist-ceiling">Extractionism, uBlock Origin, Billionaires vs. Homelessness, Eight Cash-Transfer Studies, and the Socialist Floor Under a Capitalist Ceiling</a></li>
 <li><a href="#1-capitalism-vs-extractionism-dont-confuse-the-lemon-stand-with-the-tollbooth">1. Capitalism vs. Extractionism (Don&rsquo;t Confuse the Lemon Stand With the Tollbooth)</a></li>
 <li><a href="#2-number-go-up-is-a-societal-suicide-pact">2. Number Go Up Is a Societal Suicide Pact</a></li>
 <li><a href="#3-ublock-origin-the-greatest-boycott-in-human-history">3. uBlock Origin: The Greatest Boycott in Human History</a></li>
 <li><a href="#4-billionaires-while-homelessness-exists-is-morally-indefensible">4. Billionaires While Homelessness Exists Is Morally Indefensible</a></li>
-<li><a href="#5-audit-all-eight-ubi-studiesthen-patch-the-damn-hole-in-the-roof">5. Audit All Eight UBI Studies—Then Patch the Damn Hole in the Roof</a></li>
+<li><a href="#5-audit-eight-cash-transfer-studiesthen-patch-the-damn-hole-in-the-roof">5. Audit Eight Cash-Transfer Studies—Then Patch the Damn Hole in the Roof</a></li>
 <li><a href="#6-the-socialist-floor-the-capitalist-ceiling-and-four-real-tracks">6. The Socialist Floor, the Capitalist Ceiling, and Four Real Tracks</a><ul>
 <li><a href="#the-anti-enshittification-audit-card-six-questions-for-any-company-or-pitch">The Anti-Enshittification Audit Card (Six Questions for Any Company or Pitch)</a></li>
 <li><a href="#references-notes">References &amp; Notes</a></li>
@@ -774,16 +1079,8 @@
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Corrections</a></li>
-      </ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Tier 1 · Quick Takes</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
       <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
@@ -802,9 +1099,9 @@
 <li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="long-heading">Tier 2 · Long Takes</h3>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
@@ -813,11 +1110,11 @@
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -831,27 +1128,113 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
   </nav>
   <main>
+    <div class="page-id-strip">
+  <div class="page-id-left"><span class="tier-badge">Tier 1 · Quick Take</span><span>~5,042w (~22 min) &middot; 23 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><span class="tier-chip here" aria-current="page">T1 &middot; Here</span><a class="tier-chip t2" href="long-lets-cut-the-crap.html">T2 Long Take &rarr;</a><a class="tier-chip t3" href="e20-money-second-seat.html">T3 Paper &rarr;</a></div>
+</div>
     <h1 id="lets-cut-the-crap-death-to-the-enshittification-of-society">Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</h1>
-<h2 id="extractionism-ublock-origin-billionaires-vs-homelessness-8-ubi-studies-and-the-socialist-floor-under-a-capitalist-ceiling">Extractionism, uBlock Origin, Billionaires vs. Homelessness, 8 UBI Studies, and the Socialist Floor Under a Capitalist Ceiling</h2>
-<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-lets-cut-the-crap.html">Expand to Tier 2: Full Short Book</a> · <a href="e20-money-second-seat.html">Verify in Tier 3: Money as Coordination Instrument</a></em></p>
-<hr />
-<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
-  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
-  <p>This Quick Take gives you the punchy ~19-minute version keeping all 22 verified primary sources. If you want the full ten-chapter deep dive—unpacking every UBI trial, cost-compression pillar, billionaire counter-argument, and post-scarcity roadmap at full length—read the Long Take here.</p>
-  <p><a class="lt-link" href="long-lets-cut-the-crap.html">Tier 2 · Full Book: Let&#x27;s Cut the Crap (~13,300 words · 10 chapters) &rarr;</a></p>
-  <p><a class="lt-link" href="e20-money-second-seat.html">Tier 3 · Money as Coordination Instrument &amp; Executive Pay Ceilings (Enlightenment 2.0) &rarr;</a></p>
-</aside>
-
-<p>Across the foundational essays of this collection, we laid down the operating system (<a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>), remembered why being alive actually rules (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>), gave ordinary exhausted people permission to wash their own dishes first (<a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>), and bolted on the shopping-cart paladin rule comparing twenty minutes and a dollar of gas against ten-figure hoarding (<a href="04-moral-imperative.html"><em>Moral Imperative</em></a>).</p>
+    <h2 id="extractionism-ublock-origin-billionaires-vs-homelessness-eight-cash-transfer-studies-and-the-socialist-floor-under-a-capitalist-ceiling" class="article-subtitle">Extractionism, uBlock Origin, Billionaires vs. Homelessness, Eight Cash-Transfer Studies, and the Socialist Floor Under a Capitalist Ceiling</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer">
+      <summary>In This Essay</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#lets-cut-the-crap-death-to-the-enshittification-of-society">Let&rsquo;s Cut the Crap: Death to the Enshittification of Society</a><ul>
+<li><a href="#extractionism-ublock-origin-billionaires-vs-homelessness-eight-cash-transfer-studies-and-the-socialist-floor-under-a-capitalist-ceiling">Extractionism, uBlock Origin, Billionaires vs. Homelessness, Eight Cash-Transfer Studies, and the Socialist Floor Under a Capitalist Ceiling</a></li>
+<li><a href="#1-capitalism-vs-extractionism-dont-confuse-the-lemon-stand-with-the-tollbooth">1. Capitalism vs. Extractionism (Don&rsquo;t Confuse the Lemon Stand With the Tollbooth)</a></li>
+<li><a href="#2-number-go-up-is-a-societal-suicide-pact">2. Number Go Up Is a Societal Suicide Pact</a></li>
+<li><a href="#3-ublock-origin-the-greatest-boycott-in-human-history">3. uBlock Origin: The Greatest Boycott in Human History</a></li>
+<li><a href="#4-billionaires-while-homelessness-exists-is-morally-indefensible">4. Billionaires While Homelessness Exists Is Morally Indefensible</a></li>
+<li><a href="#5-audit-eight-cash-transfer-studiesthen-patch-the-damn-hole-in-the-roof">5. Audit Eight Cash-Transfer Studies—Then Patch the Damn Hole in the Roof</a></li>
+<li><a href="#6-the-socialist-floor-the-capitalist-ceiling-and-four-real-tracks">6. The Socialist Floor, the Capitalist Ceiling, and Four Real Tracks</a><ul>
+<li><a href="#the-anti-enshittification-audit-card-six-questions-for-any-company-or-pitch">The Anti-Enshittification Audit Card (Six Questions for Any Company or Pitch)</a></li>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="active">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+  <details class="hdr-drawer meta-drawer">
+    <summary>What This Is &middot; Deeper Tiers (Tier 2 / Tier 3)</summary>
+    <div class="drawer-body">
+      <p>This Quick Take gives you the punchy ~19-minute version keeping all 22 verified primary sources. If you want the full ten-chapter deep dive—unpacking every UBI trial, cost-compression pillar, billionaire counter-argument, and post-scarcity roadmap at full length—read the Long Take here.</p>
+      <p><a href="long-lets-cut-the-crap.html">Tier 2 · Full Book: Let&#x27;s Cut the Crap (~13,300 words · 10 chapters) &rarr;</a></p>
+      <p><a href="e20-money-second-seat.html">Tier 3 · Money as Coordination Instrument &amp; Executive Pay Ceilings (Enlightenment 2.0) &rarr;</a></p>
+    </div>
+  </details>
+</div>
+    <p>Across the foundational essays of this collection, we laid down the operating system (<a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>), remembered why being alive actually rules (<a href="02-the-golden-standard-of-living.html"><em>The Golden Standard of Living</em></a>), gave ordinary exhausted people permission to wash their own dishes first (<a href="03-save-the-world-dishes-first.html"><em>I Want to Save the World (&hellip;But I&rsquo;ve Got Dishes to Do First)</em></a>), and bolted on the shopping-cart paladin rule comparing twenty minutes and a dollar of gas against ten-figure hoarding (<a href="04-moral-imperative.html"><em>Moral Imperative</em></a>).</p>
 <p>Now we stop politely clearing our throats while somebody quietly strips the copper wiring out of the walls.</p>
 <p>Here is the unvarnished truth that polite economic language spends billions of dollars trying to obscure: <strong>a vast, dominant share of modern capitalism is no longer in the business of making life better. It is in the business of extraction.</strong></p>
 <p>Not every corner bakery, mechanic, nurse, or indie coder trying to solve a real problem for a neighbor. We are going to keep that line razor-sharp—because throwing away decentralized markets for lemons and orange cake along with private-equity nursing homes is how you trade one disaster for another. The enemy isn&rsquo;t trade, craft, or paying somebody extra because they worked harder, took a real risk, or built a quieter refrigerator.</p>
 <p>The enemy is an economic operating system whose highest-paid skill is finding something human beings already need or enjoy, wedging a tollbooth into the middle of it, degrading the service by 15% every quarter until everyone despises using it, calling the margin &ldquo;value creation,&rdquo; and handing the proceeds to people who already own enough claims on civilization to buy small countries.</p>
-<p>Cory Doctorow gave the digital version of this rot its proper technical name: <strong>enshittification</strong>.<sup id="fnref:doctorow"><a class="footnote-ref" href="#fn:doctorow">1</a></sup> First platforms are good to their users; then they abuse their users to please business customers; then they abuse their business customers to strip-mine every last scrap for shareholders; then they die. Look around in 2026 and watch that exact cycle eating the physical world too: grocery apps demanding your behavioral profile for non-insulting chicken prices, cars paywalling seat heaters already bolted into the chassis, corporate landlords using algorithmic rent pricing, healthcare chained to employers, and <strong>771,480 Americans sleeping without a home on a single winter night</strong><sup id="fnref:hud-2024"><a class="footnote-ref" href="#fn:hud-2024">2</a></sup> while roughly a thousand U.S. billionaires sit on <strong>$6.6 trillion to $8.1 trillion</strong> in net worth.<sup id="fnref:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">3</a></sup></p>
-<p>Let&rsquo;s cut the crap. Let&rsquo;s separate markets from extractionism, name <strong>Number Go Up</strong> for the societal suicide pact it is, honor the greatest boycott in human history, audit all eight real-world UBI studies without blinking, and lay out the engineering blueprint underneath everything that follows: <strong>a low-cost Socialist Floor beneath human dignity, topped by a real, bounded Capitalist Ceiling.</strong></p>
+<p>Cory Doctorow gave the digital version of this rot its proper technical name: <strong>enshittification</strong>.<sup id="fnref:doctorow"><a class="footnote-ref" href="#fn:doctorow">1</a></sup> First platforms are good to their users; then they abuse their users to please business customers; then they abuse their business customers to strip-mine every last scrap for shareholders; then they die. Look around in 2026 and watch that exact cycle eating the physical world too: grocery apps demanding your behavioral profile for non-insulting chicken prices, cars paywalling seat heaters already bolted into the chassis, corporate landlords using algorithmic rent pricing, healthcare chained to employers, and <strong>771,480 Americans experiencing homelessness on a single January 2024 night</strong> (497,256 sheltered and 274,224 unsheltered)<sup id="fnref:hud-2024"><a class="footnote-ref" href="#fn:hud-2024">2</a></sup> while the 2025 UBS report counted <strong>924 U.S. billionaires holding $6.9 trillion</strong> in combined wealth.<sup id="fnref:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">3</a></sup></p>
+<p>Let&rsquo;s cut the crap. Let&rsquo;s separate markets from extractionism, name <strong>Number Go Up</strong> for the societal suicide pact it is, honor the greatest boycott in human history, audit eight major cash-transfer studies without blinking, and lay out the engineering blueprint underneath everything that follows: <strong>a low-cost Socialist Floor beneath human dignity, topped by a real, bounded Capitalist Ceiling.</strong></p>
 <hr />
 <h2 id="1-capitalism-vs-extractionism-dont-confuse-the-lemon-stand-with-the-tollbooth">1. Capitalism vs. Extractionism (Don&rsquo;t Confuse the Lemon Stand With the Tollbooth)</h2>
 <p>Before we burn anything down, let&rsquo;s check which buildings actually have food inside them.</p>
@@ -866,64 +1249,64 @@
 <p>Compare two firms that both post a 20% profit jump: <strong>Company A</strong> builds a durable, repairable heat pump in a competitive market; <strong>Company B</strong> buys up three rivals, locks your files in a proprietary format, replaces human support with a looping refund-avoidance bot, and hikes subscriptions 40% because switching costs more than swallowing the abuse. On Wall Street&rsquo;s scoreboard, <strong>Company B often gets the higher valuation</strong>—because it built a <em>moat</em> (corporate English for a locked door with a toll collector outside).</p>
 <p>Watch that exact Doctorow extraction playbook across physical life:
 * <strong>Housing:</strong> Consolidated corporate landlords deploying algorithmic pricing, mandatory junk fees, and deferred maintenance while families burn 45% of their paychecks not sleeping in a Civic.
-* <strong>Healthcare:</strong> Private equity rolling up regional hospitals—remember <strong>Elena Prager and Matt Schmitt&rsquo;s (2021, <em>American Economic Review</em>)</strong> finding that local hospital mergers systematically slow wage growth for specialized healthcare workers<sup id="fnref:prager"><a class="footnote-ref" href="#fn:prager">6</a></sup>—stripping staffing to the bone, and deploying billing armies whose sole product is contesting claims.
+* <strong>Healthcare:</strong> Consolidated hospital systems, private-equity rollups, and billing armies whose sole product is contesting claims—and on the labor side, <strong>Elena Prager and Matt Schmitt (2021, <em>American Economic Review</em>)</strong> found that hospital mergers generating <em>large</em> increases in local employer concentration slow wage growth specifically for workers with industry-specific skills (such as nurses and pharmacy staff), though that merger study itself does not isolate a private-equity mechanism.<sup id="fnref:prager"><a class="footnote-ref" href="#fn:prager">6</a></sup>
 * <strong>Consumer goods &amp; labor:</strong> Ink-subscription printers, glued-shut appliances, and just-in-time retail scheduling that cancels a worker&rsquo;s shift two hours before it starts so the store saves $110 while stealing a free call option on her childcare and week—<strong>cost shifting disguised as efficiency.</strong></p>
 <p>You don&rsquo;t even need the executives running these machines to be comic-book psychopaths. They sit inside a financial win condition where failing to extract every legally extractable dollar gets you replaced by someone who will.</p>
 <hr />
 <h2 id="2-number-go-up-is-a-societal-suicide-pact">2. Number Go Up Is a Societal Suicide Pact</h2>
-<p>In <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>, we met <strong>Goodhart&rsquo;s Law</strong> (<em>when a measure becomes a target, it ceases to be a good measure</em>)—the exact bug behind Wells Fargo employees opening millions of unauthorized fake accounts to hit branch sales quotas (CFPB Consent Order, 2016).<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">7</a></sup></p>
+<p>In <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>, we met <strong>Goodhart&rsquo;s Law</strong> (<em>when a measure becomes a target, it ceases to be a good measure</em>)—the exact bug behind Wells Fargo employees secretly opening over two million potentially unauthorized deposit and credit-card accounts to hit branch sales quotas (CFPB Consent Order, 2016).<sup id="fnref:cfpb"><a class="footnote-ref" href="#fn:cfpb">7</a></sup></p>
 <p>At the level of an entire civilization, wiring our institutions straight into uncalibrated scalar metrics—<strong>GDP, quarterly earnings per share, stock-market cap, daily engagement</strong>—doesn&rsquo;t merely nudge us off course. It actively <em>rewards</em> destroying the things that make life worth living.</p>
-<p>In 2009, Nobel laureates <strong>Joseph Stiglitz</strong> and <strong>Amartya Sen</strong>, alongside <strong>Jean-Paul Fitoussi</strong>, published <em>Mismeasuring Our Lives: Why GDP Doesn&rsquo;t Add Up</em>.<sup id="fnref:ssf"><a class="footnote-ref" href="#fn:ssf">8</a></sup> Their diagnosis was blunt: <strong>GDP is not a measure of human well-being; it is a cash-register tally of monetized throughput.</strong>
-* A refinery poisons a river and society spends $400 million on cleanup crews, oncology wards, and lawyers? <strong>GDP goes up.</strong>
-* A neighborhood bulldozes a free public park for a $28-a-head indoor play facility? <strong>GDP goes up.</strong>
-* Two exhausted parents buy processed takeout, extra childcare, and anxiety meds just to stay afloat? <strong>GDP goes up three separate times.</strong>
-* You build a sealed washing machine that breaks in year four so families buy six instead of one? <strong>GDP throws a parade.</strong>
-* Reading to your kid, caring for an aging parent, a clean river, or four unmonetized Sunday hours? <strong>Priced at literally zero.</strong></p>
+<p>In their 2009 Commission report (published as the 2010 book <em>Mismeasuring Our Lives: Why GDP Doesn&rsquo;t Add Up</em>), Nobel laureates <strong>Joseph Stiglitz</strong> and <strong>Amartya Sen</strong>, alongside <strong>Jean-Paul Fitoussi</strong>, put the core limit bluntly: <strong>GDP measures production—including select statistical imputations like owner-occupied housing—not human well-being.</strong><sup id="fnref:ssf"><a class="footnote-ref" href="#fn:ssf">8</a></sup>
+* A refinery poisons a river and society spends $400 million on cleanup crews, oncology wards, and lawyers? <strong>That remediation enters measured output</strong>—it doesn&rsquo;t guarantee net GDP rises once lost production and displaced activity are counted, yet GDP never subtracts the ruined river itself.
+* A neighborhood bulldozes a free public park for a $28-a-head indoor play facility? <strong>New market spending enters the ledger while the lost free park had no price tag to deduct.</strong>
+* Two exhausted parents shift from home cooking and family care to processed takeout, paid childcare, and anxiety meds just to stay afloat? <strong>Each replacement transaction registers as production while the lost unpaid home life does not.</strong>
+* You build a sealed washing machine that breaks in year four so families buy six instead of one? <strong>Repeat replacement production keeps the meter spinning.</strong>
+* Reading to your kid, caring for an aging parent, a clean river, or four unmonetized Sunday hours? <strong>Outside GDP&rsquo;s production boundary altogether.</strong></p>
 <p>And averages lie violently when distributions skew: if Jeff Bezos walks into a diner with ten people, average net worth explodes by billions while nobody&rsquo;s rent gets cheaper. Ordinary people aren&rsquo;t confused about a &ldquo;booming economy&rdquo;—they live in the denominator while the numerator floats into orbit.</p>
-<p>Now slam that broken speedometer straight into accelerating AI. In a 2025 <em>Quarterly Journal of Economics</em> study, <strong>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond</strong> tracked over 5,000 customer-support agents adopting an early generative AI assistant and documented a ~15% jump in hourly issues resolved.<sup id="fnref:brynjolfsson"><a class="footnote-ref" href="#fn:brynjolfsson">9</a></sup> In a sane society, machines taking over tedious drudgery means shorter weeks and cheaper necessities. Inside a <strong>Number Go Up</strong> economy, ask the <em>Everything Heuristic</em> question: <strong>who keeps the saved hour?</strong> Under current rules, firms cut teams, eliminate junior training ladders, crank quotas on survivors, and pump margins into stock buybacks—while housing, food, and healthcare stay chained to having a W-2 paycheck. Keep flooring the gas while the bridge is out, and you don&rsquo;t get partial credit for a record speedometer reading right before going airborne.</p>
+<p>Now slam that broken speedometer straight into accelerating AI. In a 2025 <em>Quarterly Journal of Economics</em> study, <strong>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond</strong> tracked <strong>5,172 customer-support agents in one company deployment</strong> adopting a generative AI assistant and documented a <strong>15% average increase</strong> in issues resolved per hour.<sup id="fnref:brynjolfsson"><a class="footnote-ref" href="#fn:brynjolfsson">9</a></sup> That single-firm study measures assisted support throughput—not mass layoffs, profit capture, or political rupture—so what follows is <strong>my conditional downside scenario</strong>, not an outcome Brynjolfsson et al. proved. In a sane society, tools that cut tedious drudgery could mean shorter weeks and cheaper necessities. Inside a <strong>Number Go Up</strong> economy, ask the <em>Everything Heuristic</em> question: <strong>who keeps the saved hour?</strong> If current corporate incentives go unchecked, the pressure pushes firms to shrink teams, thin out junior training ladders, crank quotas on survivors, and funnel margins into stock buybacks—while housing, food, and healthcare stay chained to having a W-2 paycheck. Keep flooring the gas while the bridge is out, and you don&rsquo;t get partial credit for a record speedometer reading right before going airborne.</p>
 <hr />
 <h2 id="3-ublock-origin-the-greatest-boycott-in-human-history">3. uBlock Origin: The Greatest Boycott in Human History</h2>
 <p>If you want to see extractionism at its purest—and see living proof that ordinary people are not helpless—just open a modern webpage without an ad blocker.</p>
 <p>Within three seconds: a dark-pattern cookie banner, a newsletter ambush, an auto-playing video chasing you down the page like a rabid Chihuahua, sponsored traps impersonating journalism, and invisible scripts auctioning your attention in milliseconds to data brokers you never consented to meet. Even paid streaming tiers and smart TVs now shove ads into your living room so they can sell you a &ldquo;platinum ad-free ransom tier&rdquo; twice.</p>
-<p>No senator stopped it. No billionaire grew a conscience. Instead, independent developer <strong>Raymond Hill (<code>gorhill</code>)</strong> built <strong>uBlock Origin</strong>—free, blazingly fast, open-source, refusing VC money, refusing &ldquo;Acceptable Ads&rdquo; bribes, <strong>literally refusing donations</strong>.<sup id="fnref:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup> Before Google moved to cripple it on Chrome, uBlock Origin reached roughly <strong>30 to 40 million active users</strong> inside a global ad-blocking movement numbering in the hundreds of millions.<sup id="fnref2:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup></p>
+<p>No senator stopped it. No billionaire grew a conscience. Instead, independent developer <strong>Raymond Hill (<code>gorhill</code>)</strong> built <strong>uBlock Origin</strong>—free, blazingly fast, open-source, refusing VC money, refusing &ldquo;Acceptable Ads&rdquo; bribes, <strong>literally refusing donations</strong>.<sup id="fnref:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup> Prior to Chrome&rsquo;s Manifest V3 transition, uBlock Origin reached <strong>tens of millions of active users</strong> inside a broader global ad-blocking movement.<sup id="fnref2:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup></p>
 <p>I say this completely seriously: <strong>uBlock Origin is the most effective boycott in human history.</strong></p>
 <p>Ordinary boycotts fizzle because extraction engines rely on your Tuesday-night exhaustion. uBlock Origin flipped friction upside down:
 * <strong>Cost to join:</strong> Two clicks and five seconds.
 * <strong>Ongoing willpower required:</strong> Zero.
 * <strong>Immediate personal reward:</strong> Faster pages, longer battery, less malware, and a quiet nervous system.
 * <strong>Hit to the extraction engine:</strong> Direct, massive, and immune to PR spin.</p>
-<p>Want proof of how badly it terrified the ad empire? <strong>Google</strong> rolled out <strong>Manifest V3</strong>, killing Chrome&rsquo;s blocking <code>webRequest</code> API in favor of cap-limited <code>declarativeNetRequest</code>—like a casino welding the fire exits shut out of deep concern for safety—forcing <em>uBlock Origin Lite</em> on Chromium while <strong>Mozilla Firefox</strong> kept full blocking <code>webRequest</code> alive and millions of users promptly migrated.<sup id="fnref3:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup></p>
+<p>Then <strong>Google</strong> rolled out <strong>Manifest V3</strong>, restricting Chrome&rsquo;s blocking <code>webRequest</code> API for most extensions in favor of rule-capped <code>declarativeNetRequest</code>. Google framed the shift around security, privacy, and performance; I can&rsquo;t read executives&rsquo; minds, and I still think an ad-funded browser vendor narrowing the filtering rules looks a lot like a casino narrowing the fire exits out of concern for safety. Under those limits, Raymond Hill released a stripped-down <em>uBlock Origin Lite</em> for Chromium, while <strong>Mozilla Firefox</strong> kept full blocking <code>webRequest</code> available for standard uBlock Origin.<sup id="fnref3:ublock"><a class="footnote-ref" href="#fn:ublock">10</a></sup></p>
 <p>Tattoo the deeper engineering lesson onto your eyelids: <strong>you do not defeat enshittification by shaming individuals into heroic daily willpower. You defeat it by building refusal into low-friction defaults, tools, and public infrastructure.</strong></p>
 <hr />
 <h2 id="4-billionaires-while-homelessness-exists-is-morally-indefensible">4. Billionaires While Homelessness Exists Is Morally Indefensible</h2>
 <p>Zero hedging, zero euphemisms: <strong>being a billionaire in practice while homeless people exist is morally indefensible.</strong></p>
 <p>Look at the real U.S. ledger side by side:
-* <strong>771,480 human beings</strong> experienced homelessness on a single winter night in January 2024 (HUD 2024 AHAR)—an <strong>18% single-year jump</strong>, the highest since tracking began in 2007.<sup id="fnref2:hud-2024"><a class="footnote-ref" href="#fn:hud-2024">2</a></sup>
-* Roughly <strong>920 to 1,135 U.S. billionaires</strong> simultaneously controlled <strong>$6.6 trillion to $8.1 trillion</strong> in net worth—an ~18% surge of their own.<sup id="fnref2:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">3</a></sup></p>
+* <strong>771,480 human beings</strong> experienced homelessness on a single winter night in January 2024 (HUD 2024 AHAR)—<strong>497,256 sheltered and 274,224 unsheltered</strong>—an <strong>18% single-year jump</strong>, the highest since tracking began in 2007.<sup id="fnref2:hud-2024"><a class="footnote-ref" href="#fn:hud-2024">2</a></sup>
+* In the 2025 UBS <em>Billionaire Ambitions Report</em>, <strong>924 U.S. billionaires</strong> held <strong>$6.9 trillion</strong> in collective wealth.<sup id="fnref2:ubs-billionaires"><a class="footnote-ref" href="#fn:ubs-billionaires">3</a></sup></p>
 <p>Remember order-of-magnitude math: a million seconds is <strong>11.5 days</strong>; a billion seconds is <strong>31.7 years</strong>; a hundred billion seconds goes back to the <strong>Bronze Age</strong>. Past $10–$100 million, you have already cleared every conceivable personal luxury on earth. A billion dollars isn&rsquo;t comfort; it is <strong>unaccountable private power over other people&rsquo;s lives.</strong></p>
-<p>Even peer-reviewed happiness science proves the moral math overwhelmingly. In their landmark 2023 <strong><em>PNAS</em></strong> adversarial collaboration, <strong>Matthew Killingsworth, Daniel Kahneman, and Barbara Mellers</strong> resolved their decade-long debate: for the least happy 20% of people, emotional well-being rises with income to roughly ~$100,000 and then plateaus; for the remaining 80%, well-being continues rising—<strong>linearly with <code>log(income)</code>, NOT linear dollars.</strong><sup id="fnref:killingsworth-2023"><a class="footnote-ref" href="#fn:killingsworth-2023">11</a></sup>
-* Doubling a struggling family&rsquo;s income from <strong>$20,000 to $40,000</strong> costs <strong>$20,000</strong> and gets them out of a car and into housing.
-* Doubling a billionaire from <strong>$1,000,000,000 to $2,000,000,000</strong> buys a comparable log-step—at a cost of <strong>$1 billion</strong>, enough to double the income of <strong>50,000</strong> struggling households!</p>
+<p>Empirical well-being science doesn&rsquo;t spit out moral weights—and it studies household <strong>income</strong>, not billionaire wealth—but its curve sharpens the intuition anyway. In their 2023 <strong><em>PNAS</em></strong> adversarial collaboration, <strong>Matthew Killingsworth, Daniel Kahneman, and Barbara Mellers</strong> found that for the least happy 20% of people, emotional well-being rises with household income to roughly $100,000 and then flattens; for the remaining 80%, well-being continues rising with <strong><code>log(household income)</code></strong>—even accelerating among the happiest group—not linearly with raw dollars.<sup id="fnref:killingsworth-2023"><a class="footnote-ref" href="#fn:killingsworth-2023">11</a></sup> That logarithmic relationship is a descriptive finding about household income, not a conversion formula for billionaire net worth or a mathematical proof of interpersonal moral weights; the moral judgment here is mine. Still, look at the raw scale arithmetic:
+* Adding <strong>$20,000</strong> for a year to a struggling household at <strong>$20,000</strong> doubles their annual income and helps move a family out of crisis and into stability.
+* <strong>$1 billion</strong> is enough to fund <strong>one year</strong> of that <strong>$20,000</strong> boost for <strong>50,000</strong> households before administrative costs!</p>
 <p>And the three standard defenses crumble on contact:
 1. <strong><em>&ldquo;They created it solo!&rdquo;</em></strong> No billionaire ever built a fortune without taxpayer-funded internet, GPS, public university science, roads, courts, educated workers, and bailouts—plus Baumol monopoly rents and lock-in.
 2. <strong><em>&ldquo;It&rsquo;s just illiquid paper stock!&rdquo;</em></strong> Billionaires routinely monetize stock tax-free via <strong>buy-borrow-die</strong> credit lines, and equity represents legally enforceable claims diverting real steel, land, and skilled human labor toward backup support yachts instead of housing and clinics.
 3. <strong><em>&ldquo;What about billionaire charity?&rdquo;</em></strong> Remember <strong>Philip Pettit&rsquo;s</strong> locked hotel door from <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>: living decently at a benevolent patron&rsquo;s whim isn&rsquo;t freedom; it is feudalism with nicer PR, letting unelected individuals override democratic priorities while dodging the taxes that would fund ten hospitals without asking their permission.</p>
 <p>Worse, extreme wealth converts directly into <strong>private jurisdiction</strong>—buying newspapers, platforms, primaries, and think tanks until democracy becomes an oligarchy holding occasional opinion polls. Becoming a billionaire isn&rsquo;t proof of superhuman virtue; it is a red warning light proving our tax, antitrust, and bargaining rules failed simultaneously.</p>
-<p>And how do we measure society <em>instead</em> of GDP? Look at <strong>Tyler VanderWeele, Byron Johnson, and colleagues&rsquo; Global Flourishing Study (2025, <em>Nature Mental Health</em>)</strong>—tracking <strong>&gt;200,000 participants across 22 countries</strong> (~64% of humanity) across <strong>six disaggregated domains</strong>: happiness/life satisfaction, physical/mental health, meaning/purpose, character/virtue, close social relationships, and financial/material stability.<sup id="fnref:gfs-2025"><a class="footnote-ref" href="#fn:gfs-2025">12</a></sup> Paired with <strong>Sen and Nussbaum&rsquo;s Capabilities Approach</strong><sup id="fnref:sen-nussbaum"><a class="footnote-ref" href="#fn:sen-nussbaum">13</a></sup> and Stiglitz–Sen–Fitoussi&rsquo;s bottom-decile focus, the rule is simple: <strong>never collapse the six domains back into one Goodhartable scalar, and pair every metric with binding brake pedals and exit rights.</strong></p>
+<p>And how do we measure society <em>alongside</em> GDP? Start with <strong>Tyler VanderWeele, Byron Johnson, and colleagues&rsquo; Global Flourishing Study (2025, <em>Nature Mental Health</em>)</strong>—tracking <strong>over 200,000 participants across 22 countries</strong> (covering nearly half the world&rsquo;s population, and approaching two-thirds with mainland China added in Wave 2).<sup id="fnref:gfs-2025"><a class="footnote-ref" href="#fn:gfs-2025">12</a></sup> The flagship study actually analyzes a <strong>composite flourishing index</strong> built from five core domains (happiness/life satisfaction, physical/mental health, meaning/purpose, character/virtue, and close social relationships) plus financial/material stability. My own institutional rule—paired with <strong>Sen and Nussbaum&rsquo;s Capabilities Approach</strong><sup id="fnref:sen-nussbaum"><a class="footnote-ref" href="#fn:sen-nussbaum">13</a></sup> and Stiglitz–Sen–Fitoussi&rsquo;s distributional focus—is to <strong>keep those domains disaggregated on public dashboards rather than collapsing them back into one Goodhartable scalar, and pair every metric with binding brake pedals and exit rights.</strong></p>
 <hr />
-<h2 id="5-audit-all-eight-ubi-studiesthen-patch-the-damn-hole-in-the-roof">5. Audit All Eight UBI Studies—Then Patch the Damn Hole in the Roof</h2>
-<p>Mention guaranteeing every resident an income floor, and cable news immediately yells: <em>&ldquo;Nobody will work and everybody will buy booze!&rdquo;</em> Thankfully, social scientists have spent fifty years running randomized controlled trials and natural experiments. Let&rsquo;s audit <strong>all eight major studies</strong>—including the sobering counterweight:</p>
+<h2 id="5-audit-eight-cash-transfer-studiesthen-patch-the-damn-hole-in-the-roof">5. Audit Eight Cash-Transfer Studies—Then Patch the Damn Hole in the Roof</h2>
+<p>Mention guaranteeing every resident an income floor, and cable news immediately yells: <em>&ldquo;Nobody will work and everybody will buy booze!&rdquo;</em> Thankfully, social scientists have spent fifty years running randomized controlled trials and natural experiments across unconditional cash transfers and basic-income designs. Let&rsquo;s audit <strong>eight major cash-transfer studies</strong>—including the sobering counterweight and the real caveats:</p>
 <ol>
-<li><strong>Vancouver New Leaf Project (<em>PNAS</em>, 2023 — Dwyer et al.):</strong> Unhoused recipients given a one-time unconditional <strong>CAD $7,500</strong> spent fewer days homeless, moved into stable housing faster, increased savings, showed <strong>zero increase in alcohol/drug spending</strong>, and generated <strong>CAD $777 in net societal savings per person</strong> via reduced emergency shelter costs.<sup id="fnref:newleaf"><a class="footnote-ref" href="#fn:newleaf">14</a></sup></li>
-<li><strong>Dauphin, Manitoba MINCOME (<em>Canadian Public Policy</em>, 2011 — Evelyn Forget):</strong> Guaranteed annual income drove an <strong>8.5% drop in hospitalizations</strong> (especially accidents, injuries, and mental health) and <strong>higher high-school completion</strong> among teens no longer dropping out to save family rent.<sup id="fnref:mincome"><a class="footnote-ref" href="#fn:mincome">15</a></sup></li>
-<li><strong>Cherokee Casino Dividend (<em>AEJ: Applied Economics</em>, 2010 — Akee et al.):</strong> Unconditional ~$4,000/yr tribal dividend gave children in the poorest households <strong>~1 full extra year of education by age 21</strong> and sharply cut adolescent minor crime.<sup id="fnref:cherokee"><a class="footnote-ref" href="#fn:cherokee">16</a></sup></li>
-<li><strong>Stockton SEED (<em>Journal of Urban Health</em>, 2023 — West &amp; Castro):</strong> $500/month unconditional for two years lowered income volatility, reduced psychological distress, and improved physical functioning right through COVID-19.<sup id="fnref:stockton"><a class="footnote-ref" href="#fn:stockton">17</a></sup></li>
-<li><strong>Finland National Experiment (2020 — Kela / MSAH):</strong> Small employment effects alongside substantially better economic security and mental well-being.<sup id="fnref:finland"><a class="footnote-ref" href="#fn:finland">18</a></sup></li>
-<li><strong>Alaska Permanent Fund Dividend (<em>AEJ: Economic Policy</em>, 2022 — Jones &amp; Marinescu):</strong> Decades of universal regional payouts produced <strong>no detectable drop in aggregate employment</strong> (and slight part-time growth) because universal local spending boosts local demand.<sup id="fnref:alaska"><a class="footnote-ref" href="#fn:alaska">19</a></sup></li>
-<li><strong>GiveDirectly Rural Kenya (Banerjee, Faye, Krueger, Niehaus, &amp; Suri):</strong> 12-year UBI did <em>not</em> reduce overall labor supply—instead, people shifted out of precarious wage work into <strong>launching their own small enterprises</strong>, with less hunger and better mental health during COVID.<sup id="fnref:kenya-ubi"><a class="footnote-ref" href="#fn:kenya-ubi">20</a></sup></li>
-<li><strong>The Sobering Counterweight — OpenResearch U.S. Two-State RCT (<em>QJE</em>, 2026 — Vivalt et al.):</strong> Low-income U.S. adults given <strong>$1,000/month</strong> vs. $50/month for three years showed a <strong>modest drop in paid work hours and no measurable jump in job quality.</strong><sup id="fnref:vivalt"><a class="footnote-ref" href="#fn:vivalt">21</a></sup></li>
+<li><strong>Vancouver New Leaf Project (<em>PNAS</em>, 2023 — Dwyer et al.):</strong> In an exploratory trial enrolling <strong>115 of 732 screened</strong> unhoused adults (<strong>50 received</strong> a one-time unconditional <strong>CAD $7,500</strong> transfer, 65 controls), recipients spent fewer days homeless, moved into stable housing faster, increased savings, showed <strong>no detected increase in alcohol/drug temptation spending</strong>, and generated <strong>estimated emergency-shelter cost offsets yielding roughly CAD $777 net per recipient</strong>—encouraging exploratory math, though not a guarantee of automatic budget payback at scale.<sup id="fnref:newleaf"><a class="footnote-ref" href="#fn:newleaf">14</a></sup></li>
+<li><strong>Dauphin, Manitoba MINCOME (<em>Canadian Public Policy</em>, 2011 — Evelyn Forget):</strong> Analyzing Manitoba&rsquo;s 1974–1979 guaranteed annual income site, Forget reported an <strong>8.5% relative decline in hospital separations</strong> (especially accidents, injuries, and mental health)—an estimate later challenged on pre-trends by David Green (2022), with Forget replying in defense—alongside higher Grade 11–12 continuation (though administrative records don&rsquo;t identify whether teens stayed in school specifically to pay family rent).<sup id="fnref:mincome"><a class="footnote-ref" href="#fn:mincome">15</a></sup></li>
+<li><strong>Cherokee Casino Dividend (<em>AEJ: Applied Economics</em>, 2010 — Akee et al.):</strong> In a longitudinal quasi-experiment, an unconditional ~$4,000/yr tribal dividend was associated—specifically for <strong>children in the poorest households</strong>—with <strong>~1 full extra year of education by age 21</strong> and sharply lower adolescent minor crime.<sup id="fnref:cherokee"><a class="footnote-ref" href="#fn:cherokee">16</a></sup></li>
+<li><strong>Stockton SEED (<em>Journal of Urban Health</em>, 2023 — West &amp; Castro):</strong> $500/month unconditional for two years lowered income volatility and reduced psychological distress <strong>prior to COVID-19</strong> (a distress gap that was absent in the pandemic year), while <strong>physical functioning</strong> improved relative to controls during the pandemic year.<sup id="fnref:stockton"><a class="footnote-ref" href="#fn:stockton">17</a></sup></li>
+<li><strong>Finland National Experiment (2020 — Kela / MSAH):</strong> Studying <strong>unemployed recipients</strong>, evaluators found small employment effects (with year-two attribution complicated by a concurrent national activation policy) alongside better perceived economic security and mental well-being.<sup id="fnref:finland"><a class="footnote-ref" href="#fn:finland">18</a></sup></li>
+<li><strong>Alaska Permanent Fund Dividend (<em>AEJ: Economic Policy</em>, 2022 — Jones &amp; Marinescu):</strong> Synthetic-control estimates over decades of universal regional payouts found <strong>no detectable drop in aggregate employment</strong> (and slight part-time growth); the authors interpret boosted local demand as one plausible offset.<sup id="fnref:alaska"><a class="footnote-ref" href="#fn:alaska">19</a></sup></li>
+<li><strong>GiveDirectly Rural Kenya (Banerjee et al., 2023; pandemic follow-up, 2020):</strong> Early results from a planned 12-year UBI arm (alongside shorter transfer and lump-sum arms) did <em>not</em> reduce overall labor supply—instead, recipients shifted out of precarious wage work toward <strong>launching small non-agricultural enterprises</strong>;<sup id="fnref:kenya-ubi"><a class="footnote-ref" href="#fn:kenya-ubi">20</a></sup> a separate pandemic follow-up found reduced hunger and better mental health during COVID-19 (though transfers could not fully insulate households from the broader shock).<sup id="fnref:kenya-covid"><a class="footnote-ref" href="#fn:kenya-covid">21</a></sup></li>
+<li><strong>The Sobering Counterweight — OpenResearch U.S. Two-State RCT (<em>QJE</em>, 2026 — Vivalt et al.):</strong> Low-income U.S. adults given <strong>$1,000/month</strong> vs. $50/month for three years showed a <strong>modest drop in paid work</strong> (about 4.2 percentage points lower participation and 1–2 fewer hours per week) and <strong>no measurable jump in job quality.</strong><sup id="fnref:vivalt"><a class="footnote-ref" href="#fn:vivalt">22</a></sup></li>
 </ol>
-<p>Don&rsquo;t flinch at #8—read what it <em>actually</em> teaches! First, an exhausted parent dropping brutal overtime shifts to sleep and see her kids is a <em>flourishing win</em>, even if a GDP sheet weeps. <strong>Second—and this is the massive engineering insight—cash alone cannot fix a rigged market.</strong> Handing someone $1,000/month inside a city with housing scarcity, employer-chained healthcare, and car-mandatory sprawl doesn&rsquo;t build a single apartment or unchain insurance from payroll!</p>
+<p>Don&rsquo;t flinch at #8—read what it <em>actually</em> teaches! First—and to be clear, this is my own normative interpretation rather than a motive measured in the trial—if an exhausted parent uses breathing room to drop brutal shifts for rest or family care, fewer billed hours isn&rsquo;t automatically a failure, even if a GDP sheet weeps. <strong>Second—and this is my core engineering hypothesis—cash alone cannot fix a supply-constrained market.</strong> Handing someone $1,000/month inside a city with housing scarcity, employer-chained healthcare, and car-mandatory sprawl doesn&rsquo;t build a single apartment or unchain insurance from payroll!</p>
 <p>Imagine a house in January with a gaping hole in the roof. One faction yells <em>&ldquo;Turn off the heat!&rdquo;</em>; the other yells <em>&ldquo;Double the propane deliveries!&rdquo;</em> A sane engineer grabs a ladder and says: <strong><em>&ldquo;Hey—patch the damn hole too!&rdquo;</em></strong></p>
 <blockquote>
 <p><strong>Guarantee the floor of existence in society—AND aggressively compress the true required cost of that existence.</strong></p>
@@ -944,13 +1327,13 @@
 <ul>
 <li><strong>On the Floor:</strong> Housing security, universal healthcare, food security, utilities, transit, education, disability/care support, and an unconditional cash floor. Operational test: <em>Can any adult say &ldquo;No&rdquo; to an abusive boss, partner, or landlord without facing homelessness or medical ruin?</em></li>
 <li><strong>Under the Ceiling:</strong> Full permissionless freedom to work harder, specialize, launch shops, form co-ops, innovate, and earn genuine comfort and wealth—with <em>even better</em> markets than today, because working-class inventors can finally risk a failed prototype without losing their kids&rsquo; insulin!</li>
-<li><strong>Bolted at the Ceiling (So Vampires Can&rsquo;t Collapse the Roof):</strong> (1) Steeply progressive income, capital-gains, inheritance, and wealth taxation closing buy-borrow-die so billionaire hoards become structurally impossible; (2) ruthless antitrust, interoperability, and bans on labor-market monopsony; (3) strong unions, employee equity, and sector scheduling floors (remember <strong>Kesavan et al.&rsquo;s 2022 <em>Management Science</em> Gap randomized trial</strong>, proving predictable schedules actually <em>boosted</em> store sales and productivity!<sup id="fnref:gap-study"><a class="footnote-ref" href="#fn:gap-study">22</a></sup>); and (4) ironclad firewalls keeping private wealth out of elections, courts, and media.</li>
+<li><strong>Bolted at the Ceiling (So Vampires Can&rsquo;t Collapse the Roof):</strong> (1) Steeply progressive income, capital-gains, inheritance, and wealth taxation closing buy-borrow-die so billionaire hoards become structurally impossible; (2) ruthless antitrust, interoperability, and bans on labor-market monopsony; (3) strong unions, employee equity, and sector scheduling floors (remember <strong>Kesavan et al.&rsquo;s 2022 <em>Management Science</em> Gap randomized trial</strong>, where a multi-part responsible-scheduling package—consistency, predictability, advance notice, and adequate staffing—<em>boosted</em> store sales and productivity!<sup id="fnref:gap-study"><a class="footnote-ref" href="#fn:gap-study">23</a></sup>); and (4) ironclad firewalls keeping private wealth out of elections, courts, and media.</li>
 </ul>
 <p>And as AI automation drives the marginal cost of routine digital output toward electricity over the next decade, we build the landing pad <em>now</em>: automatic public payment rails, <strong>Social Wealth Fund</strong> equity/royalties on automation infrastructure trained on humanity&rsquo;s commons, repricing irreplaceable human care work upward, and celebrating shorter 30- or 24-hour workweeks instead of inventing fake urgency to keep everyone exhausted.</p>
 <p>How do we actually move from here without <em>South Park</em>&rsquo;s Underpants Gnomes? Four concrete tracks running simultaneously:
 1. <strong>Scale the uBlock Principle Now:</strong> Switch to Firefox + uBlock Origin (install it for your parents!), support open-source, local-first tools, credit unions, libraries, and repair shops. Credible exit weakens every moat.
 2. <strong>Organize Where Extraction Collects Rent:</strong> Labor unions, tenant unions, and pre-rollout AI shared-gain bargaining agreements.
-3. <strong>Municipal &amp; State Proof-of-Work:</strong> Upzoning, social housing, state Right to Repair, junk-fee bans, and local housing-first / guaranteed-income pilots backed by Vancouver and Dauphin&rsquo;s hard fiscal ROI.
+3. <strong>Municipal &amp; State Proof-of-Work:</strong> Upzoning, social housing, state Right to Repair, junk-fee bans, and local housing-first / guaranteed-income pilots paired with rigorous cost-offset tracking—drawing honestly on both the promising early signals and the real limits from Vancouver, Dauphin, and Stockton rather than promising automatic fiscal payback.
 4. <strong>Keep the Macro Blueprint Ready:</strong> Universal healthcare, national floor + Social Wealth Fund, antitrust against lock-in, and disaggregated flourishing accounting alongside GDP.</p>
 <h3 id="the-anti-enshittification-audit-card-six-questions-for-any-company-or-pitch">The Anti-Enshittification Audit Card (Six Questions for Any Company or Pitch)</h3>
 <ol>
@@ -958,7 +1341,7 @@
 <li><strong>Who Held the Bag? (Missing-Cost Test):</strong> Did real work disappear, or get dumped unpaid onto workers, families, or the commons?</li>
 <li><strong>Which Enshittification Stage? (Doctorow Test):</strong> Serving users, serving business clients, or strip-mining both for shareholders?</li>
 <li><strong>Can You Actually Say No? (uBlock Test):</strong> How cheaply and safely can an ordinary exhausted person walk away intact?</li>
-<li><strong>What Happened to the Bottom Decile? (Flourishing Test):</strong> Forget averages—how did housing, health, and free non-on-call hours move for the bottom 20%?</li>
+<li><strong>What Happened to the Bottom Quintile? (Flourishing Test):</strong> Forget averages—how did housing, health, and free non-on-call hours move for the bottom 20%?</li>
 <li><strong>Who Keeps the Saved Hour? (Post-Scarcity Test):</strong> Does automation compress the cost of living and free human time—or just feed Number Go Up?</li>
 </ol>
 <hr />
@@ -973,10 +1356,10 @@
 <p>Cory Doctorow, <em>&ldquo;The &lsquo;Enshittification&rsquo; of TikTok&rdquo;</em> (originally published January 2023, <em>Wired</em>), outlining the three-stage platform-decay cycle; expanded in Cory Doctorow, <em>Enshittification: Why Everything Suddenly Got Worse and What to Do About It</em> (MCD / Farrar, Straus and Giroux; UK: Verso Books, 2025).&#160;<a class="footnote-backref" href="#fnref:doctorow" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:hud-2024">
-<p>U.S. Department of Housing and Urban Development (HUD), <em>The 2024 Annual Homelessness Assessment Report (AHAR) to Congress, Part 1: Point-in-Time Estimates of Homelessness</em> (December 2024), recording <strong>771,480 people</strong> experiencing homelessness on a single night in January 2024—an 18% single-year increase and the highest total since PIT tracking began in 2007.&#160;<a class="footnote-backref" href="#fnref:hud-2024" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:hud-2024" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>U.S. Department of Housing and Urban Development (HUD), <em>The 2024 Annual Homelessness Assessment Report (AHAR) to Congress, Part 1: Point-in-Time Estimates of Homelessness</em> (December 2024), recording <strong>771,480 people</strong> experiencing homelessness on a single night in January 2024 (<strong>497,256 sheltered and 274,224 unsheltered</strong>)—an 18% single-year increase and the highest total since PIT tracking began in 2007.&#160;<a class="footnote-backref" href="#fnref:hud-2024" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:hud-2024" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ubs-billionaires">
-<p>U.S. billionaire wealth and population estimates spanning 2024–2025 across UBS Global Wealth Management (<em>Billionaire Ambitions Report</em>, ~924–1,009 U.S. billionaires, ~$6.9T), Altrata (~1,135 U.S. billionaires), and <em>Forbes</em> / Institute for Policy Studies ($6.6T to $8.1T cumulative U.S. billionaire net worth).&#160;<a class="footnote-backref" href="#fnref:ubs-billionaires" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ubs-billionaires" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>UBS Global Wealth Management, <em>Billionaire Ambitions Report 2025</em> (2025), reporting 924 U.S. billionaires holding $6.9 trillion in combined wealth (a dated wealth snapshot distinct in timing and methodology from HUD&rsquo;s January 2024 count).&#160;<a class="footnote-backref" href="#fnref:ubs-billionaires" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ubs-billionaires" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:hayek">
 <p>Friedrich A. Hayek, <em>&ldquo;The Use of Knowledge in Society,&rdquo;</em> <em>American Economic Review</em> 35, no. 4 (1945): 519–530.&#160;<a class="footnote-backref" href="#fnref:hayek" title="Jump back to footnote 4 in the text">&#8617;</a></p>
@@ -985,61 +1368,68 @@
 <p>William J. Baumol, <em>&ldquo;Entrepreneurship: Productive, Unproductive, and Destructive,&rdquo;</em> <em>Journal of Political Economy</em> 98, no. 5, Part 1 (October 1990): 893–921.&#160;<a class="footnote-backref" href="#fnref:baumol" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:prager">
-<p>Elena Prager and Matt Schmitt, <em>&ldquo;Employer Consolidation and Wages: Evidence from Hospitals,&rdquo;</em> <em>American Economic Review</em> 111, no. 2 (2021): 397–427.&#160;<a class="footnote-backref" href="#fnref:prager" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p>Elena Prager and Matt Schmitt, <em>&ldquo;Employer Consolidation and Wages: Evidence from Hospitals,&rdquo;</em> <em>American Economic Review</em> 111, no. 2 (2021): 397–427 (finding slower wage growth specifically after large increases in local employer concentration and among workers with industry-specific skills).&#160;<a class="footnote-backref" href="#fnref:prager" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:cfpb">
-<p>Consumer Financial Protection Bureau (CFPB), <em>In the Matter of Wells Fargo Bank, N.A.</em>, Consent Order 2016-CFPB-0015 (September 8, 2016).&#160;<a class="footnote-backref" href="#fnref:cfpb" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>Consumer Financial Protection Bureau (CFPB), <em>In the Matter of Wells Fargo Bank, N.A.</em>, Consent Order 2016-CFPB-0015 (September 8, 2016), documenting over two million potentially unauthorized deposit and credit-card accounts opened to meet branch sales targets.&#160;<a class="footnote-backref" href="#fnref:cfpb" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ssf">
-<p>Joseph E. Stiglitz, Amartya Sen, and Jean-Paul Fitoussi, <em>Mismeasuring Our Lives: Why GDP Doesn&rsquo;t Add Up</em> (Commission on the Measurement of Economic Performance and Social Progress, 2009; New Press, 2010).&#160;<a class="footnote-backref" href="#fnref:ssf" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+<p>Joseph E. Stiglitz, Amartya Sen, and Jean-Paul Fitoussi, <em>Report by the Commission on the Measurement of Economic Performance and Social Progress</em> (2009), published as <em>Mismeasuring Our Lives: Why GDP Doesn&rsquo;t Add Up</em> (New York: The New Press, 2010); on GDP production boundaries and disaster remediation, see U.S. Bureau of Economic Analysis (BEA) FAQ #488.&#160;<a class="footnote-backref" href="#fnref:ssf" title="Jump back to footnote 8 in the text">&#8617;</a></p>
 </li>
 <li id="fn:brynjolfsson">
-<p>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond, <em>&ldquo;Generative AI at Work,&rdquo;</em> <em>Quarterly Journal of Economics</em> 140, no. 2 (2025): 889–942.&#160;<a class="footnote-backref" href="#fnref:brynjolfsson" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+<p>Erik Brynjolfsson, Danielle Li, and Lindsey Raymond, <em>&ldquo;Generative AI at Work,&rdquo;</em> <em>Quarterly Journal of Economics</em> 140, no. 2 (2025): 889–942 (tracking 5,172 customer-support agents in one deployment; 15% average increase in issues resolved per hour).&#160;<a class="footnote-backref" href="#fnref:brynjolfsson" title="Jump back to footnote 9 in the text">&#8617;</a></p>
 </li>
 <li id="fn:ublock">
-<p>Raymond Hill (<code>gorhill</code>), <em>uBlock Origin</em> open-source content blocker (~30–40 million active users prior to Chrome Manifest V2 deprecation); Chrome&rsquo;s Manifest V3 replaced blocking <code>webRequest</code> with cap-limited <code>declarativeNetRequest</code>, while Mozilla Firefox retained full blocking <code>webRequest</code> support.&#160;<a class="footnote-backref" href="#fnref:ublock" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ublock" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:ublock" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+<p>Raymond Hill (<code>gorhill</code>), <em>uBlock Origin</em> open-source content blocker; Chrome&rsquo;s Manifest V3 transition restricts blocking <code>webRequest</code> for most extensions in favor of rule-capped <code>declarativeNetRequest</code>, prompting <em>uBlock Origin Lite</em> on Chromium while Mozilla Firefox retained blocking <code>webRequest</code> support for standard uBlock Origin.&#160;<a class="footnote-backref" href="#fnref:ublock" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ublock" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:ublock" title="Jump back to footnote 10 in the text">&#8617;</a></p>
 </li>
 <li id="fn:killingsworth-2023">
-<p>Matthew A. Killingsworth, Daniel Kahneman, and Barbara Mellers, <em>&ldquo;Income and emotional well-being: A conflict resolved,&rdquo;</em> <em>Proceedings of the National Academy of Sciences (PNAS)</em> 120, no. 10 (2023): e2208661120.&#160;<a class="footnote-backref" href="#fnref:killingsworth-2023" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+<p>Matthew A. Killingsworth, Daniel Kahneman, and Barbara Mellers, <em>&ldquo;Income and emotional well-being: A conflict resolved,&rdquo;</em> <em>Proceedings of the National Academy of Sciences (PNAS)</em> 120, no. 10 (2023): e2208661120 (finding emotional well-being rises with log household income across ~80% of respondents—accelerating in the happiest group—while flattening near ~$100,000 for the least happy 20%; studies household income, not wealth conversions or interpersonal moral weights).&#160;<a class="footnote-backref" href="#fnref:killingsworth-2023" title="Jump back to footnote 11 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gfs-2025">
-<p>Tyler J. VanderWeele, Byron R. Johnson, et al., <em>&ldquo;The Global Flourishing Study: Study Profile and Initial Results on Flourishing,&rdquo;</em> <em>Nature Mental Health</em> 3 (2025): 636–653 (&gt;200,000 participants across 22 countries, 6 domains).&#160;<a class="footnote-backref" href="#fnref:gfs-2025" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+<p>Tyler J. VanderWeele, Byron R. Johnson, et al., <em>&ldquo;The Global Flourishing Study: Study Profile and Initial Results on Flourishing,&rdquo;</em> <em>Nature Mental Health</em> 3 (2025): 636–653 (over 200,000 participants across 22 countries covering nearly half the world&rsquo;s population—approaching two-thirds with mainland China in Wave 2—analyzing a composite flourishing index across five core domains plus financial/material stability).&#160;<a class="footnote-backref" href="#fnref:gfs-2025" title="Jump back to footnote 12 in the text">&#8617;</a></p>
 </li>
 <li id="fn:sen-nussbaum">
 <p>Amartya Sen, <em>Development as Freedom</em> (New York: Alfred A. Knopf, 1999); Martha C. Nussbaum, <em>Creating Capabilities: The Human Development Approach</em> (Cambridge, MA: Belknap Press of Harvard University Press, 2011).&#160;<a class="footnote-backref" href="#fnref:sen-nussbaum" title="Jump back to footnote 13 in the text">&#8617;</a></p>
 </li>
 <li id="fn:newleaf">
-<p>Ryan Dwyer, Anita Palepu, Claire Williams, Daniel Daly-Grafstein, and Jiaying Zhao, <em>&ldquo;Unconditional cash transfers reduce homelessness,&rdquo;</em> <em>Proceedings of the National Academy of Sciences (PNAS)</em> 120, no. 36 (2023): e2222103120 (Vancouver New Leaf Project: CAD $7,500 transfer; fewer days homeless, zero rise in temptation goods, CAD $777 net societal savings per recipient).&#160;<a class="footnote-backref" href="#fnref:newleaf" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+<p>Ryan Dwyer, Anita Palepu, Claire Williams, Daniel Daly-Grafstein, and Jiaying Zhao, <em>&ldquo;Unconditional cash transfers reduce homelessness,&rdquo;</em> <em>Proceedings of the National Academy of Sciences (PNAS)</em> 120, no. 36 (2023): e2222103120 (Vancouver New Leaf Project: exploratory outcomes for 115 of 732 screened unhoused adults—50 receiving CAD $7,500 vs. 65 controls—showing fewer days homeless, no detected increase in temptation spending, and estimated emergency-shelter offsets yielding CAD $777 net per recipient).&#160;<a class="footnote-backref" href="#fnref:newleaf" title="Jump back to footnote 14 in the text">&#8617;</a></p>
 </li>
 <li id="fn:mincome">
-<p>Evelyn L. Forget, <em>&ldquo;The Town with No Poverty: The Health Effects of a Canadian Guaranteed Annual Income Field Experiment,&rdquo;</em> <em>Canadian Public Policy</em> 37, no. 3 (2011): 283–305 (Dauphin MINCOME: 8.5% hospitalization drop, higher high-school completion).&#160;<a class="footnote-backref" href="#fnref:mincome" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+<p>Evelyn L. Forget, <em>&ldquo;The Town with No Poverty: The Health Effects of a Canadian Guaranteed Annual Income Field Experiment,&rdquo;</em> <em>Canadian Public Policy</em> 37, no. 3 (2011): 283–305 (Dauphin MINCOME: 8.5% relative decline in hospital separations and higher Grade 11–12 continuation); challenged on pre-trends by David A. Green, <em>&ldquo;A Reanalysis of &lsquo;The Town with No Poverty: The Health Effects of a Canadian Guaranteed Annual Income Field Experiment,&rsquo;&rdquo;</em> <em>Canadian Public Policy</em> 48, no. 4 (2022): 539–548; see reply by Evelyn L. Forget, <em>Canadian Public Policy</em> 48, no. 4 (2022): 589–594.&#160;<a class="footnote-backref" href="#fnref:mincome" title="Jump back to footnote 15 in the text">&#8617;</a></p>
 </li>
 <li id="fn:cherokee">
-<p>Randall K. Q. Akee, William E. Copeland, Gordon Keeler, Adrian Angold, and E. Jane Costello, <em>&ldquo;Parents&rsquo; Incomes and Children&rsquo;s Outcomes: A Quasi-experiment Using Transfer Payments from Casino Profits,&rdquo;</em> <em>American Economic Journal: Applied Economics</em> 2, no. 1 (2010): 86–115.&#160;<a class="footnote-backref" href="#fnref:cherokee" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+<p>Randall K. Q. Akee, William E. Copeland, Gordon Keeler, Adrian Angold, and E. Jane Costello, <em>&ldquo;Parents&rsquo; Incomes and Children&rsquo;s Outcomes: A Quasi-experiment Using Transfer Payments from Casino Profits,&rdquo;</em> <em>American Economic Journal: Applied Economics</em> 2, no. 1 (2010): 86–115 (reporting educational and behavioral gains concentrated in the poorest households).&#160;<a class="footnote-backref" href="#fnref:cherokee" title="Jump back to footnote 16 in the text">&#8617;</a></p>
 </li>
 <li id="fn:stockton">
-<p>Stacia West and Amy Castro, <em>&ldquo;Impact of Guaranteed Income on Health, Finances, and Agency: Findings from the Stockton Randomized Controlled Trial,&rdquo;</em> <em>Journal of Urban Health</em> 100, no. 2 (2023): 227–244.&#160;<a class="footnote-backref" href="#fnref:stockton" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+<p>Stacia West and Amy Castro, <em>&ldquo;Impact of Guaranteed Income on Health, Finances, and Agency: Findings from the Stockton Randomized Controlled Trial,&rdquo;</em> <em>Journal of Urban Health</em> 100, no. 2 (2023): 227–244 (lower income volatility and pre-COVID psychological distress, absent in the pandemic year; improved physical functioning during the pandemic year).&#160;<a class="footnote-backref" href="#fnref:stockton" title="Jump back to footnote 17 in the text">&#8617;</a></p>
 </li>
 <li id="fn:finland">
-<p>Finland Ministry of Social Affairs and Health &amp; Kela, <em>&ldquo;Results of the Basic Income Experiment: Small Employment Effects, Better Perceived Economic Security and Mental Wellbeing&rdquo;</em> (May 2020).&#160;<a class="footnote-backref" href="#fnref:finland" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+<p>Finland Ministry of Social Affairs and Health &amp; Kela, <em>&ldquo;Results of the Basic Income Experiment: Small Employment Effects, Better Perceived Economic Security and Mental Wellbeing&rdquo;</em> (May 2020), studying unemployed recipients with year-two employment attribution complicated by a concurrent national activation policy.&#160;<a class="footnote-backref" href="#fnref:finland" title="Jump back to footnote 18 in the text">&#8617;</a></p>
 </li>
 <li id="fn:alaska">
-<p>Damon Jones and Ioana Marinescu, <em>&ldquo;The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund,&rdquo;</em> <em>American Economic Journal: Economic Policy</em> 14, no. 2 (2022): 315–340.&#160;<a class="footnote-backref" href="#fnref:alaska" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+<p>Damon Jones and Ioana Marinescu, <em>&ldquo;The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund,&rdquo;</em> <em>American Economic Journal: Economic Policy</em> 14, no. 2 (2022): 315–340 (synthetic-control study finding no detectable aggregate employment decline and slight part-time growth).&#160;<a class="footnote-backref" href="#fnref:alaska" title="Jump back to footnote 19 in the text">&#8617;</a></p>
 </li>
 <li id="fn:kenya-ubi">
-<p>Abhijit Banerjee, Michael Faye, Alan Krueger, Paul Niehaus, and Tavneet Suri, <em>&ldquo;Universal Basic Income: Short-Term Results from a Long-Term Experiment in Kenya&rdquo;</em> (GiveDirectly rural Kenya RCT); see also Banerjee, Niehaus, and Suri, <em>Annual Review of Economics</em> 11 (2019): 959–983.&#160;<a class="footnote-backref" href="#fnref:kenya-ubi" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+<p>Abhijit Banerjee, Michael Faye, Alan Krueger, Paul Niehaus, and Tavneet Suri, <em>&ldquo;Universal Basic Income: Short-Term Results from a Long-Term Experiment in Kenya&rdquo;</em> (2023 working paper, GiveDirectly rural Kenya RCT, reporting early effects of a planned 12-year UBI arm alongside shorter transfer and lump-sum arms).&#160;<a class="footnote-backref" href="#fnref:kenya-ubi" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kenya-covid">
+<p>Abhijit Banerjee, Michael Faye, Alan Krueger, Paul Niehaus, and Tavneet Suri, <em>&ldquo;Effects of a Universal Basic Income during the Pandemic&rdquo;</em> (2020 working paper, GiveDirectly rural Kenya COVID-19 follow-up).&#160;<a class="footnote-backref" href="#fnref:kenya-covid" title="Jump back to footnote 21 in the text">&#8617;</a></p>
 </li>
 <li id="fn:vivalt">
-<p>Eva Vivalt, Elizabeth Rhodes, Alexander W. Bartik, David Broockman, Patrick Krause, and Sarah Miller, <em>&ldquo;The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States,&rdquo;</em> <em>Quarterly Journal of Economics</em> 141, no. 4 (2026): 2675–2734.&#160;<a class="footnote-backref" href="#fnref:vivalt" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+<p>Eva Vivalt, Elizabeth Rhodes, Alexander W. Bartik, David Broockman, Patrick Krause, and Sarah Miller, <em>&ldquo;The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States,&rdquo;</em> <em>Quarterly Journal of Economics</em> 141, no. 4 (2026): 2675–2734 (finding roughly 4.2 percentage points lower labor-force participation, 1–2 fewer paid weekly hours, and no measurable improvement in job quality).&#160;<a class="footnote-backref" href="#fnref:vivalt" title="Jump back to footnote 22 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gap-study">
-<p>Saravanan Kesavan, Susan J. Lambert, Joan C. Williams, and Pradeep K. Pendem, <em>&ldquo;Doing Well by Doing Good: Improving Retail Store Performance with Responsible Scheduling Practices at the Gap, Inc.,&rdquo;</em> <em>Management Science</em> 68, no. 11 (2022): 7818–7836.&#160;<a class="footnote-backref" href="#fnref:gap-study" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+<p>Saravanan Kesavan, Susan J. Lambert, Joan C. Williams, and Pradeep K. Pendem, <em>&ldquo;Doing Well by Doing Good: Improving Retail Store Performance with Responsible Scheduling Practices at the Gap, Inc.,&rdquo;</em> <em>Management Science</em> 68, no. 11 (2022): 7818–7836 (evaluating a multi-part responsible-scheduling package across Gap stores).&#160;<a class="footnote-backref" href="#fnref:gap-study" title="Jump back to footnote 23 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer" style="margin:1.8rem 0 0;">
+  <summary>Essay Status, Provenance &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-lets-cut-the-crap.html">Expand to Tier 2: Full Short Book</a> · <a href="e20-money-second-seat.html">Companion Tier 3 Paper: Money as Coordination Instrument</a></em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="interlude-who-counts.html">&larr; Who Counts? (And How Much?)</a>
       <a href="06-society-2-0.html">Society 2.0 &rarr;</a>

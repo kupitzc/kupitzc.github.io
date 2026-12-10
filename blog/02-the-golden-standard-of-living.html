@@ -60,33 +60,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -148,8 +425,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -739,21 +1016,49 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Post navigation">
+  <nav class="sidebar" aria-label="Page and tier navigation">
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
@@ -772,16 +1077,8 @@
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Corrections</a></li>
-      </ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Tier 1 · Quick Takes</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
       <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="active">The Golden Standard of Living</a></li>
@@ -800,9 +1097,9 @@
 <li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="long-heading">Tier 2 · Long Takes</h3>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
@@ -811,11 +1108,11 @@
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -829,20 +1126,104 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
   </nav>
   <main>
+    <div class="page-id-strip">
+  <div class="page-id-left"><span class="tier-badge">Tier 1 · Quick Take</span><span>~2,573w (~11 min) &middot; 4 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><span class="tier-chip here" aria-current="page">T1 &middot; Here</span><a class="tier-chip t2" href="long-the-golden-standard.html">T2 Long Take &rarr;</a></div>
+</div>
     <h1 id="the-golden-standard-of-living">The Golden Standard of Living</h1>
-<h2 id="why-being-alive-rules-why-joy-needs-no-business-case-and-how-not-to-be-awful-to-live-with">Why Being Alive Rules, Why Joy Needs No Business Case, and How Not to Be Awful to Live With</h2>
-<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-the-golden-standard.html">Expand to Tier 2: Selected Essays</a></em></p>
-<hr />
-<aside class="long-take-callout" aria-label="Multi-resolution zoom companions">
-  <div class="lt-kicker">Three-Tier Living Architecture &middot; Zoom Deeper</div>
-  <p>This Quick Take hits the joyful essentials in 10 minutes. If you want the longer essays on what &#x27;Gold&#x27; actually means as a verb, virtues with their sleeves rolled up, joy without a business case, why Gold can have teeth, and civilization&#x27;s maintenance costs—curated with zero overlap against The Everything Heuristic—read the Long Take here.</p>
-  <p><a class="lt-link" href="long-the-golden-standard.html">Tier 2 · Selected Essays: The Golden Standard (~8,700 words · 6 essays) &rarr;</a></p>
-</aside>
-
-<p><a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a> is the operating system—maps, choice space, win conditions, cognitive science, and Nobel-winning capabilities theory. Very serious. Very sensible. Could wear a blazer to a faculty mixer without embarrassing anyone.</p>
+    <h2 id="why-being-alive-rules-why-joy-needs-no-business-case-and-how-not-to-be-awful-to-live-with" class="article-subtitle">Why Being Alive Rules, Why Joy Needs No Business Case, and How Not to Be Awful to Live With</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer">
+      <summary>In This Essay</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#the-golden-standard-of-living">The Golden Standard of Living</a><ul>
+<li><a href="#why-being-alive-rules-why-joy-needs-no-business-case-and-how-not-to-be-awful-to-live-with">Why Being Alive Rules, Why Joy Needs No Business Case, and How Not to Be Awful to Live With</a></li>
+<li><a href="#1-joy-needs-no-business-case-give-the-bastard-the-solo">1. Joy Needs No Business Case (Give the Bastard the Solo)</a></li>
+<li><a href="#2-taming-your-free-will-goblin">2. Taming Your Free Will Goblin</a></li>
+<li><a href="#3-everybody-gets-an-inside-other-people-are-not-npcs">3. Everybody Gets an Inside (Other People Are Not NPCs)</a></li>
+<li><a href="#4-gold-is-a-verband-how-to-apologize-like-a-helldivers-2-squadmate">4. &ldquo;Gold&rdquo; Is a Verb—And How to Apologize Like a Helldivers 2 Squadmate</a></li>
+<li><a href="#5-the-road-was-always-better-than-the-curtain">5. The Road Was Always Better Than the Curtain</a><ul>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="active">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+  <details class="hdr-drawer meta-drawer">
+    <summary>What This Is &middot; Deeper Tiers (Tier 2 / Tier 3)</summary>
+    <div class="drawer-body">
+      <p>This Quick Take hits the joyful essentials in 10 minutes. If you want the longer essays on what &#x27;Gold&#x27; actually means as a verb, virtues with their sleeves rolled up, joy without a business case, why Gold can have teeth, and civilization&#x27;s maintenance costs—curated with zero overlap against The Everything Heuristic—read the Long Take here.</p>
+      <p><a href="long-the-golden-standard.html">Tier 2 · Selected Essays: The Golden Standard (~8,700 words · 6 essays) &rarr;</a></p>
+    </div>
+  </details>
+</div>
+    <p><a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a> is the operating system—maps, choice space, win conditions, cognitive science, and Nobel-winning capabilities theory. Very serious. Very sensible. Could wear a blazer to a faculty mixer without embarrassing anyone.</p>
 <p>Now take the blazer off and throw it on the couch, because <strong>this essay is about why any of that serious machinery is worth building in the first place.</strong></p>
 <p>Here is a secret that roughly 90% of philosophy books and 99% of hustle-culture podcasts manage to smother to death under a pillow: <strong>being alive, when the room isn&rsquo;t actively on fire, fucking rules.</strong></p>
 <p>Think about the absurd statistical lottery you won just to occupy a working mammal body on a Tuesday evening. Hot water comes straight out of the wall on demand. The universe happens to contain ripe peaches, dogs who lose their minds when you pick up a leash, electric guitars, cold beer, weirdly specific inside jokes with your kids, and video games where you can accidentally drop a 500-kilogram orbital airstrike on your best friend&rsquo;s head.</p>
@@ -858,7 +1239,7 @@
 * Walking in the woods is marketed as <em>&ldquo;cortisol reduction to boost afternoon output.&rdquo;</em>
 * Two consenting adults having a genuinely great time in bed must apparently be executing some kind of <em>&ldquo;relational resilience protocol.&rdquo;</em></p>
 <p>Follow that logic to its finish line and you produce a nation of superbly regulated, hyper-optimized adults who spend eighty years maintaining themselves like museum pieces and never actually take the car out of the garage.</p>
-<p>Psychologists actually have a name for what happens when you turn intrinsic delight into an external scorecard: the <strong>overjustification effect</strong> (rooted directly in <strong>Ryan &amp; Deci&rsquo;s 2000</strong> Self-Determination Theory work).<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">1</a></sup> Take a kid who loves drawing ducks, start paying her points per duck and grading her output against a rubric, and watch her stop picking up crayons the minute the points stop. <strong>When you force joy to justify itself as productivity, you kill the joy.</strong></p>
+<p>Psychologists actually have a name for what can happen when you turn intrinsic delight into an external scorecard: the <strong>overjustification effect</strong>—tested in <strong>Mark Lepper, David Greene, and Richard Nisbett&rsquo;s classic 1973 field experiment</strong><sup id="fnref:lepper-1973"><a class="footnote-ref" href="#fn:lepper-1973">1</a></sup> and later incorporated into <strong>Ryan &amp; Deci&rsquo;s (2000)</strong> Self-Determination Theory synthesis.<sup id="fnref:ryan-deci"><a class="footnote-ref" href="#fn:ryan-deci">2</a></sup> In the 1973 experiment, promising preschoolers an <em>expected</em> external award for drawing—an activity they already enjoyed—reduced their subsequent free-choice interest once the reward stopped. That doesn&rsquo;t mean every rubric inevitably extinguishes joy forever, but it flags a real hazard: picture a kid who loves drawing ducks suddenly getting graded on points per duck, and how easily <strong>forcing joy to justify itself as productivity can drain the fun right out of it.</strong></p>
 <p>Think about <strong>Chappell Roan&rsquo;s <em>Pink Pony Club</em></strong>—a kid discovering who she can actually become under stage lights in a way she never could standing stiffly in her parents&rsquo; kitchen. Think about a Friday night of <strong>Jackbox party games</strong> where five articulate grown-ups lose the physical capacity to breathe laughing at a drawing of a duck that looks like a wet potato. Think about <strong><em>Everything Everywhere All at Once</em></strong>—a frantic, dazzling multiverse movie whose entire emotional climax collapses onto two silent rocks sitting side by side on a cliff, where Waymond&rsquo;s &ldquo;silly,&rdquo; unstrategic kindness turns out to be the only move in the universe that actually reaches anybody.</p>
 <p>So rule #1 of The Golden Standard of Living is dead simple: <strong>let the peach be delicious. Let the guitar solo run sixteen bars too long. Let the potato-duck be funny.</strong> If your grand theory of living well has no room for a dented saucepan and a stupid laugh on a Tuesday night, throw out the theory and keep the saucepan.</p>
 <hr />
@@ -876,10 +1257,9 @@
 <p>When you ask a tired clerk where the tahini is, from your side it&rsquo;s a fresh, moderately urgent personal quest. From the clerk&rsquo;s side, you are Mammal #7 emitting the condiment prompt since lunch. Both of you could easily suspect the other was lazily scripted. Both of you are walking home tonight into vivid, aching, funny, private evenings the other person will never see.</p>
 <p><strong>Everybody gets an inside.</strong></p>
 <p>And here is the quiet scientific punchline that backs this up across an entire human lifespan:</p>
-<p>Since 1938, the <strong>Harvard Study of Adult Development</strong>—the longest longitudinal study of human well-being in history, synthesized by psychiatrist <strong>Robert Waldinger</strong> and psychologist <strong>Marc Schulz</strong> in <em>The Good Life</em> (2023)—has tracked over 700 original participants and thousands of their descendants across more than eighty years.<sup id="fnref:harvard-study"><a class="footnote-ref" href="#fn:harvard-study">2</a></sup> Want to know the single strongest predictor at age 50 of who would still be healthy, sharp, and genuinely happy at age 80?</p>
-<p>Not cholesterol levels. Not net worth. Not fame. Not social class. <strong>The warmth and security of their close relationships.</strong> Loneliness acts on the human body like slow poison; real, reliable human connection acts as a literal biological stress regulator.</p>
-<p>Pair that with a crisp behavioral economics experiment published in <em>Science</em> by <strong>Elizabeth Dunn, Lara Aknin, and Michael Norton (2008)</strong>, <em>&ldquo;Spending Money on Others Promotes Happiness.&rdquo;</em><sup id="fnref:dunn-2008"><a class="footnote-ref" href="#fn:dunn-2008">3</a></sup> Across a national survey, a longitudinal study of employees receiving work bonuses, and a randomized experiment handing strangers $5 or $20 bills, people who spent money <em>prosocially</em> (buying a coffee for a friend, getting a thoughtful gift, helping someone out) consistently reported <strong>significantly higher happiness</strong> than people who spent the exact same money on themselves.</p>
-<p>Translation from <em>Science</em> into plain English: <strong>status hoarding makes you weirdly miserable; showing up for other real insiders makes your own brain light up like a Christmas tree.</strong></p>
+<p>Since 1938, the <strong>Harvard Study of Adult Development</strong>—one of the longest-running longitudinal studies of adult life, synthesized by psychiatrist <strong>Robert Waldinger</strong> and psychologist <strong>Marc Schulz</strong> in <em>The Good Life</em> (2023)—has tracked over 700 original participants and thousands of their descendants across more than eighty years.<sup id="fnref:harvard-study"><a class="footnote-ref" href="#fn:harvard-study">3</a></sup> One of the study&rsquo;s striking reported findings was that <strong>satisfaction with close relationships at age 50 was more strongly associated with physical health at age 80 than midlife cholesterol levels were.</strong> No single cohort study can rank every predictor across happiness, cognition, and health for everyone on earth—and yet the takeaway still hits home: chronic loneliness wears people down, while reliable, warm human connection buffers real stress across decades.</p>
+<p>Pair that with a crisp 2008 <em>Science</em> paper by <strong>Elizabeth Dunn, Lara Aknin, and Michael Norton</strong>, <em>&ldquo;Spending Money on Others Promotes Happiness,&rdquo;</em> combining observational studies with a randomized experiment.<sup id="fnref:dunn-2008"><a class="footnote-ref" href="#fn:dunn-2008">4</a></sup> In their national survey and a longitudinal study of employees receiving bonuses, spending more on others was positively associated with higher self-reported happiness; and in their randomized experiment handing participants $5 or $20 bills, people <em>assigned</em> to spend the money prosocially (on someone else or charity) reported higher end-of-day happiness than people assigned to spend the exact same amount on themselves.</p>
+<p>That paper measured self-reported happiness—not brain scans and not the effects of status hoarding—so I won&rsquo;t pretend <em>Science</em> hooked anyone up to an fMRI for greed. Still, my own plain-English takeaway matches what most of us feel in real life: <strong>hoarding everything behind your own fence feels weirdly hollow; showing up for other real insiders tends to feel a hell of a lot better.</strong></p>
 <p>Now apply one small firmware upgrade to the classic Golden Rule (<em>&ldquo;treat others how you want to be treated&rdquo;</em>). I might genuinely enjoy being introduced to twelve enthusiastic strangers at a loud house party; you might view that exact same favor as airtight legal grounds to climb out the bathroom window. Treating you well means paying attention long enough to figure out which one of us is currently sizing up the window latch.</p>
 <p>And watch your ego when you try to help somebody! Suppose a close friend needs housing. You&rsquo;ve got a spare room, clean sheets, and a genuinely clever plan involving a tension-rod curtain for privacy. You pitch the whole brilliant setup. She listens gratefully and says, <em>&ldquo;I really appreciate it—honestly, I need to stay closer to my kids&rsquo; school.&rdquo;</em></p>
 <p>For one hideous, microscopic second, <strong>you can feel that tension-rod curtain inside your chest demanding to be installed.</strong></p>
@@ -910,20 +1290,27 @@
 <div class="footnote">
 <hr />
 <ol>
+<li id="fn:lepper-1973">
+<p>Mark R. Lepper, David Greene, and Richard E. Nisbett, <em>&ldquo;Undermining children&rsquo;s intrinsic interest with extrinsic reward: A test of the &lsquo;overjustification&rsquo; hypothesis,&rdquo;</em> <em>Journal of Personality and Social Psychology</em> 28, no. 1 (1973): 129–137 (classic field experiment showing an expected external award could reduce preschoolers&rsquo; subsequent free-choice interest in an already enjoyable drawing activity).&#160;<a class="footnote-backref" href="#fnref:lepper-1973" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
 <li id="fn:ryan-deci">
-<p>Richard M. Ryan and Edward L. Deci, <em>&ldquo;Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being,&rdquo;</em> <em>American Psychologist</em> 55, no. 1 (2000): 68–78.&#160;<a class="footnote-backref" href="#fnref:ryan-deci" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Richard M. Ryan and Edward L. Deci, <em>&ldquo;Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being,&rdquo;</em> <em>American Psychologist</em> 55, no. 1 (2000): 68–78.&#160;<a class="footnote-backref" href="#fnref:ryan-deci" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:harvard-study">
-<p>Robert Waldinger and Marc Schulz, <em>The Good Life: Lessons from the World&rsquo;s Longest Scientific Study of Happiness</em> (New York: Simon &amp; Schuster, 2023), synthesizing over 80 years of the Harvard Study of Adult Development.&#160;<a class="footnote-backref" href="#fnref:harvard-study" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>Robert Waldinger and Marc Schulz, <em>The Good Life: Lessons from the World&rsquo;s Longest Scientific Study of Happiness</em> (New York: Simon &amp; Schuster, 2023), synthesizing over 80 years of the Harvard Study of Adult Development (including the reported association between relationship satisfaction at age 50 and physical health at age 80).&#160;<a class="footnote-backref" href="#fnref:harvard-study" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:dunn-2008">
-<p>Elizabeth W. Dunn, Lara B. Aknin, and Michael I. Norton, <em>&ldquo;Spending Money on Others Promotes Happiness,&rdquo;</em> <em>Science</em> 319, no. 5870 (March 21, 2008): 1687–1688.&#160;<a class="footnote-backref" href="#fnref:dunn-2008" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>Elizabeth W. Dunn, Lara B. Aknin, and Michael I. Norton, <em>&ldquo;Spending Money on Others Promotes Happiness,&rdquo;</em> <em>Science</em> 319, no. 5870 (March 21, 2008): 1687–1688 (combining a national survey and longitudinal bonus study with a randomized experiment contrasting assigned prosocial vs. personal spending on self-reported happiness).&#160;<a class="footnote-backref" href="#fnref:dunn-2008" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer" style="margin:1.8rem 0 0;">
+  <summary>Essay Status, Provenance &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take) · <a href="long-the-golden-standard.html">Expand to Tier 2: Selected Essays</a></em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="sane-information-transmission.html">&larr; Sane Information Transmission</a>
       <a href="03-save-the-world-dishes-first.html">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First) &rarr;</a>

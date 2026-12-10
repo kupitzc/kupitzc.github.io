@@ -60,33 +60,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -148,8 +425,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -739,21 +1016,49 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Book navigation">
+  <nav class="sidebar" aria-label="Page and tier navigation">
     <h3 class="long-heading">Chapters &amp; Sections</h3>
     <div class="toc">
 <ul>
@@ -770,25 +1075,14 @@
 <li><a href="#6-hard-democratic-counter-power-four-structural-pillars-with-real-teeth">6. Hard Democratic Counter-Power: Four Structural Pillars With Real Teeth</a></li>
 <li><a href="#epilogue-closing-the-loop-against-the-everything-heuristic">Epilogue: Closing the Loop Against The Everything Heuristic</a></li>
 <li><a href="#the-suspicion-plumbing-legitimacy-checklist-ten-rules-for-staying-sane-while-fighting-extraction">The Suspicion, Plumbing &amp; Legitimacy Checklist (Ten Rules for Staying Sane While Fighting Extraction)</a></li>
-<li><a href="#verified-references-empirical-notes">Verified References &amp; Empirical Notes</a></li>
+<li><a href="#references-empirical-notes">References &amp; Empirical Notes</a></li>
 </ul>
 </li>
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3 class="long-heading">All 8 Long Takes</h3>
-      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
-<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
-<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
-<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
-<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
-<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
-<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
-<li><a href="long-number-go-up.html" class="long-active">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Tier 1 · Quick Takes</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
       <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
@@ -807,11 +1101,22 @@
 <li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="long-active">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Articles &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -825,21 +1130,111 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
   </nav>
   <main>
+    <div class="page-id-strip tier2">
+  <div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>~6,956 words (~30 min) &middot; 14 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="14-the-one-true-enemy-number-go-up.html">&larr; T1 Quick Take</a><span class="tier-chip t2 here" aria-current="page">T2 &middot; Here</span></div>
+</div>
     <h1>The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier</h1>
-    <h2 style="margin-top:0.2rem;font-weight:normal;color:var(--muted);font-size:1.22rem;">Wall Street&#x27;s Hidden Machinery, Strict Bayesian Calibration on GameStop, Bipartisan Capture, and the Pecora Precedent</h2>
-    <div class="long-take-banner">
-  <div class="lt-badge">Tier 2 Long Take · Forensic Market-Plumbing &amp; Capture Dossier (6 Chapters)</div>
-  <div class="lt-meta">~6,285 words (~27 min) &middot; 14 verified notes/sources</div>
-  <p style="margin:0;"><strong>What this is:</strong> A rigorous forensic companion to <a href="14-the-one-true-enemy-number-go-up.html"><em>The One True Enemy: Number Go Up</em></a> (14 verified primary sources)—strictly partitioning official SEC/House/DOJ facts and documented market plumbing from unproven crowd theories, while mapping the 1933 Pecora Commission / Glass–Steagall precedent for breaking captured finance democratically before Scheidel's Four Horsemen arrive.</p>
-  <div class="lt-actions">
-    <a class="lt-btn" href="14-the-one-true-enemy-number-go-up.html">&larr; Tier 1 Quick Take (The One True Enemy: Number Go Up)</a>
-    <a class="lt-btn" href="downloads/number-go-up-forensic-dossier.epub">Download EPUB (144 KB)</a>
-    <a class="lt-btn" href="downloads/number-go-up-forensic-dossier.pdf">Download 6&times;9 PDF (465 KB &middot; 31 pp.)</a>
-    <a class="lt-btn" href="downloads.html">All Offline Editions</a>
+    <h2 class="article-subtitle">Wall Street&#x27;s Hidden Machinery, Strict Bayesian Calibration on GameStop, Bipartisan Capture, and the Pecora Precedent</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer t2">
+      <summary>In This Long Take (Chapters &amp; Sections)</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#prologue-wall-street-is-a-monument-to-sin-and-the-epistemic-gate">Prologue: Wall Street Is a Monument to Sin — And the Epistemic Gate</a></li>
+<li><a href="#part-i-january-2021-and-the-hidden-plumbing-of-us-equities">Part I · January 2021 and the Hidden Plumbing of U.S. Equities</a><ul>
+<li><a href="#1-exhibit-a-in-broad-daylight-what-actually-happened-to-gamestop">1. Exhibit A in Broad Daylight: What Actually Happened to GameStop</a></li>
+<li><a href="#2-show-us-the-plumbing-five-documented-structural-mechanisms">2. Show Us the Plumbing: Five Documented Structural Mechanisms</a></li>
+<li><a href="#3-bayesian-calibration-labeling-the-loss-on-rsuperstonk-dont-make-your-portfolio-carry-your-soul">3. Bayesian Calibration: Labeling the Loss on r/Superstonk (Don&rsquo;t Make Your Portfolio Carry Your Soul)</a></li>
+</ul>
+</li>
+<li><a href="#part-ii-captured-democracy-and-ten-thousand-years-of-reckoning">Part II · Captured Democracy and Ten Thousand Years of Reckoning</a><ul>
+<li><a href="#4-why-congress-isnt-rescuing-us-team-money-go-up-controls-both-parties-and-the-megaphones">4. Why Congress Isn&rsquo;t Rescuing Us: Team Money Go Up Controls Both Parties and the Megaphones</a></li>
+<li><a href="#5-scheidels-ten-thousand-year-warning-vs-the-pecora-precedent">5. Scheidel&rsquo;s Ten-Thousand-Year Warning vs. The Pecora Precedent</a></li>
+<li><a href="#6-hard-democratic-counter-power-four-structural-pillars-with-real-teeth">6. Hard Democratic Counter-Power: Four Structural Pillars With Real Teeth</a></li>
+<li><a href="#epilogue-closing-the-loop-against-the-everything-heuristic">Epilogue: Closing the Loop Against The Everything Heuristic</a></li>
+<li><a href="#the-suspicion-plumbing-legitimacy-checklist-ten-rules-for-staying-sane-while-fighting-extraction">The Suspicion, Plumbing &amp; Legitimacy Checklist (Ten Rules for Staying Sane While Fighting Extraction)</a></li>
+<li><a href="#references-empirical-notes">References &amp; Empirical Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="long-active">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
   </div>
+  <details class="hdr-drawer meta-drawer t2">
+    <summary>What This Is &amp; Offline Downloads (EPUB / PDF)</summary>
+    <div class="drawer-body">
+      <p><strong>What this is:</strong> A rigorous forensic companion to <a href="14-the-one-true-enemy-number-go-up.html"><em>The One True Enemy: Number Go Up</em></a> (14 verified primary sources)—strictly partitioning official SEC/House/DOJ facts and documented market plumbing from unproven crowd theories, while mapping the 1933 Pecora Commission / Glass–Steagall precedent for breaking captured finance democratically before Scheidel's Four Horsemen arrive.</p>
+      <div class="dl-actions">
+        <a class="btn-inline" href="14-the-one-true-enemy-number-go-up.html">&larr; Tier 1 (The One True Enemy: Number Go Up)</a>
+    <a class="lt-btn" href="downloads/number-go-up-forensic-dossier.epub">Download EPUB (146 KB)</a>
+    <a class="lt-btn" href="downloads/number-go-up-forensic-dossier.pdf">Download 6&times;9 PDF (490 KB &middot; 34 pp.)</a>
+        <a class="btn-inline" href="downloads.html">All Offline Editions</a>
+      </div>
+    </div>
+  </details>
 </div>
     <h2 id="prologue-wall-street-is-a-monument-to-sin-and-the-epistemic-gate">Prologue: Wall Street Is a Monument to Sin — And the Epistemic Gate</h2>
 <p>Wall Street is a monument to sin.</p>
@@ -867,65 +1262,67 @@
 <p>If you weren&rsquo;t paying attention in late January 2021, it was easy to swallow the neat cable-news bedtime story: <em>&ldquo;A quirky mob of bored millennials on Reddit pumped a dying video-game retailer, brokers briefly hit a routine technical speed bump, and everything returned to normal.&rdquo;</em></p>
 <p>Now compare that bedtime story against <strong>the official U.S. government record.</strong></p>
 <h3 id="fact-1-short-interest-exceeded-the-entire-pool-of-shares-outstanding">Fact 1: Short Interest Exceeded the Entire Pool of Shares Outstanding</h3>
-<p>In October 2021, the <strong>U.S. Securities and Exchange Commission (SEC)</strong> published its official <em>Staff Report on Equity and Options Market Structure Conditions in Early 2021</em>.<sup id="fnref:sec-2021"><a class="footnote-ref" href="#fn:sec-2021">1</a></sup> Right in black and white, SEC staff confirmed that GameStop (GME) short interest peaked at <strong>122.97% of public float</strong> (with widely cited market-data feeds reporting roughly <strong>140%</strong> of available float shorted)—making GME the <strong>only</strong> stock observed by SEC staff during the episode with short interest exceeding its entire pool of shares outstanding!</p>
-<p>Stop and translate that into plain English for anyone outside finance: <strong>institutional short sellers had sold more shares of the company than literally existed.</strong> When ordinary retail traders spotted that wildly over-leveraged, vulnerable short position, analyzed the fundamentals and options chain publicly, and started buying shares in mass waves, the short funds stared straight into an existential margin call.</p>
-<h3 id="fact-2-the-buy-button-vanishedwhile-clearinghouses-waived-97-billion-across-six-firms">Fact 2: The Buy Button Vanished—While Clearinghouses Waived $9.7 Billion Across Six Firms</h3>
-<p>What happened on the morning of <strong>January 28, 2021</strong>? Don&rsquo;t rely on rumors—read the June 24, 2022 majority staff report of the <strong>U.S. House Committee on Financial Services</strong> (<em>&ldquo;Game Stopped: How the Meme Stock Market Event Exposed Troubling Business Practices, Inadequate Risk Management, and the Need for Regulatory and Legislative Reform&rdquo;</em>), compiled from over <strong>95,000 pages</strong> of internal emails, Slack logs, and regulatory filings:<sup id="fnref:house-gamestopped"><a class="footnote-ref" href="#fn:house-gamestopped">2</a></sup></p>
+<p>In October 2021, the <strong>U.S. Securities and Exchange Commission (SEC)</strong> published its official <em>Staff Report on Equity and Options Market Structure Conditions in Early 2021</em>.<sup id="fnref:sec-2021"><a class="footnote-ref" href="#fn:sec-2021">1</a></sup> Right in black and white (footnote 61 and accompanying text), SEC staff confirmed that GameStop (GME) short interest peaked at <strong>122.97% of public float</strong> in January 2021 and <strong>separately exceeded 100% of total shares outstanding</strong> (with widely cited market-data feeds reporting roughly 140% of available float)—making GME the <strong>only</strong> stock observed by SEC staff during the episode with short interest above its entire pool of shares outstanding!</p>
+<p>Stop and translate that cleanly without tinfoil leaps: <strong>successive share re-lending</strong> (a share lent, sold short, bought, and lent again) makes &gt;100% short interest mechanically possible under current plumbing—and it meant institutional short sellers had built an astonishingly over-leveraged position relative to GME&rsquo;s actual share count. When ordinary retail traders spotted that vulnerable short stack, analyzed the fundamentals and options chain publicly, and bought shares in mass waves, short funds stared straight into an existential squeeze.</p>
+<h3 id="fact-2-brokers-locked-out-buying-before-the-belland-restrictions-persisted-after-nscc-waived-97-billion-across-six-firms">Fact 2: Brokers Locked Out Buying Before the Bell—and Restrictions Persisted After NSCC Waived $9.7 Billion Across Six Firms</h3>
+<p>What happened on the morning of <strong>January 28, 2021</strong>? Don&rsquo;t rely on rumors—read the June 24, 2022 majority staff report of the <strong>U.S. House Committee on Financial Services</strong> (<em>&ldquo;Game Stopped: How the Meme Stock Market Event Exposed Troubling Business Practices, Inadequate Risk Management, and the Need for Regulatory and Legislative Reform&rdquo;</em>), compiled from over <strong>95,000 pages</strong> of internal emails, Slack logs, and regulatory filings.<sup id="fnref:house-gamestopped"><a class="footnote-ref" href="#fn:house-gamestopped">2</a></sup> Keep the exact documented clock straight:</p>
 <ol>
 <li>Overnight, the central clearinghouse (<strong>NSCC</strong>, a subsidiary of the Depository Trust &amp; Clearing Corporation / <strong>DTCC</strong>) hit <strong>Robinhood Securities</strong> with a staggering collateral deposit demand near <strong>$3 billion</strong>—including a punitive <strong>~$2.2 billion Excess Capital Premium (ECP)</strong> charge designed to penalize undercapitalized brokers during extreme volatility.</li>
-<li>Before the opening bell, the NSCC <strong>waived</strong> Robinhood&rsquo;s ~$2.2 billion ECP charge—<strong>and across the market that exact same morning, the DTCC/NSCC waived a grand total of $9.7 billion in collateral deposit requirements across six clearing-broker member firms facing ECP charges</strong>, notably including <strong>Instinet, LLC</strong> (a major institutional broker subsidiary of Nomura Holdings) alongside Robinhood!<sup id="fnref2:house-gamestopped"><a class="footnote-ref" href="#fn:house-gamestopped">2</a></sup></li>
-<li>Meanwhile, even <em>after</em> receiving the ECP waiver, Robinhood (alongside multiple other retail-facing brokers clearing through Apex and others) flipped GameStop and other surging &ldquo;meme stocks&rdquo; to <strong>Position Closing Only (PCO)</strong>—<strong>locking retail investors completely out of clicking &ldquo;Buy&rdquo; while leaving &ldquo;Sell&rdquo; wide open!</strong></li>
+<li><strong>Between 06:30 and 07:30 EST</strong>—<em>before</em> any waiver arrived—Robinhood (alongside multiple other retail-facing brokers clearing through Apex and others) began placing GameStop and a specific list of volatile &ldquo;meme stock&rdquo; symbols into <strong>Position Closing Only (PCO)</strong>—locking retail customers out of clicking &ldquo;Buy&rdquo; while still allowing them to <strong>hold or sell</strong> existing positions!</li>
+<li><strong>At 09:11 EST</strong>, the NSCC sent Robinhood a revised notice <strong>waiving</strong> its ~$2.2 billion ECP charge—leaving roughly <strong>$734 million</strong> in collateral still due—as part of <strong>$9.7 billion in total collateral-requirement waivers across six clearing-broker member firms</strong> that morning (notably including <strong>Instinet, LLC</strong>, a major institutional broker subsidiary of Nomura Holdings, alongside Robinhood; note that clearinghouse collateral relief is risk-requirement relief, not a fiscal cash transfer).<sup id="fnref2:house-gamestopped"><a class="footnote-ref" href="#fn:house-gamestopped">2</a></sup></li>
+<li>Crucially: <strong>Robinhood&rsquo;s buying restrictions persisted after the waiver</strong>—even once the 09:11 notice cleared the ECP!</li>
 </ol>
-<p>Pause and appreciate the raw legitimacy catastrophe of what millions of ordinary people just watched in real time. The House Committee&rsquo;s own report criticized how clearinghouses routinely waived &ldquo;disincentive&rdquo; ECP penalties during volatility spikes—creating systemic moral hazard where insiders got emergency regulatory cushions while everyday retail customers suddenly lost the right to buy an asset on an open market.</p>
+<p>Pause and appreciate the raw legitimacy catastrophe of what millions of ordinary people just watched in real time. The House Committee&rsquo;s own report criticized how clearinghouses routinely waived &ldquo;disincentive&rdquo; ECP penalties during volatility spikes—creating systemic moral hazard where insiders received emergency collateral cushions while everyday retail customers stayed locked out of buying restricted tickers on an open market.</p>
 <p>From the ordinary citizen&rsquo;s perspective, the moral takeaway boiled down to two sentences:</p>
 <blockquote>
 <p><strong>When rich institutions were winning, the casino stayed open.</strong><br />
-<strong>The instant ordinary people caught the house offside, the Buy button disappeared.</strong></p>
+<strong>The instant ordinary people caught the house offside, the Buy button disappeared—and stayed gone even after the penalty waiver landed.</strong></p>
 </blockquote>
-<h3 id="fact-3-retail-buying-drove-the-surgeand-melvin-blew-up-anyway">Fact 3: Retail Buying Drove the Surge—and Melvin Blew Up Anyway</h3>
-<p>The SEC&rsquo;s October 2021 Staff Report dropped another quiet bombshell: late January&rsquo;s historic price spike was driven primarily by <strong>overwhelming retail buying, NOT short sellers covering their positions</strong> (<em>&ldquo;short covering accounted for a small fraction of overall buy volume&rdquo;</em>).<sup id="fnref2:sec-2021"><a class="footnote-ref" href="#fn:sec-2021">1</a></sup></p>
+<h3 id="fact-3-sentiment-short-covering-and-melvins-collapse">Fact 3: Sentiment, Short Covering, and Melvin&rsquo;s Collapse</h3>
+<p>Look accurately at the SEC&rsquo;s October 2021 Staff Report (Figs. 5–6 and fn. 75): SEC staff found that short covering accounted for only a small fraction of overall buy volume during late January&rsquo;s historic spike and attributed sustained price appreciation largely to <strong>positive market sentiment</strong>—without identifying retail investors as the sole or principal causal driver.<sup id="fnref2:sec-2021"><a class="footnote-ref" href="#fn:sec-2021">1</a></sup></p>
 <p>Meanwhile, <strong>Melvin Capital Management</strong>—one of the flagship short funds caught in the squeeze—suffered roughly a <strong>53% loss in January 2021</strong>, required an immediate <strong>$2.75 billion emergency cash lifeline</strong> from Citadel and Point72, still ended <strong>Q1 2021 down roughly 49%</strong>, finished 2021 down ~39%, and <strong>permanently shut down and liquidated in May 2022.</strong><sup id="fnref:melvin-collapse"><a class="footnote-ref" href="#fn:melvin-collapse">3</a></sup></p>
-<p>And remember the darkly comedic cherry on top that had me ranting to my friends in Discord on May 20, 2021: during the spring of 2021, financial media outlets literally ran <strong>paid promoted social-media ads</strong> loudly announcing that Melvin Capital had already closed out its GameStop short positions! As I wrote to my friends that afternoon: <em>&ldquo;Stock market 101 is never give away positions if you don&rsquo;t have to. If they really closed and thought retail was delusional, the profitable move is letting people pile in and profiting on the dump—not paying for promoted ads begging strangers to forget GameStop.&rdquo;</em></p>
-<p>Then I dropped the exact Bayesian summary I still stand behind today:</p>
+<p>And remember the media moment that set off my May 20, 2021 Discord rant: during January&rsquo;s frenzy, CNBC and financial outlets broadcast Melvin manager Gabe Plotkin&rsquo;s statement that the fund had already closed out its GameStop short positions (reporting what the manager said, without independent position verification). As I wrote to my friends that afternoon: <em>&ldquo;Stock market 101 is never give away positions if you don&rsquo;t have to. If they really closed and thought retail was delusional, the profitable move is letting people pile in and profiting on the dump—not broadcasting your closed book to strangers.&rdquo;</em></p>
+<p>In May 2021, staring at the whole mess in real time, I fired off this frustrated summary to friends:</p>
 <blockquote>
-<p><strong>&ldquo;Basically, there&rsquo;s no silver bullet. But considering the entire situation, no other model has any probability mass left.&rdquo;</strong></p>
+<p><em>&ldquo;Basically, there&rsquo;s no silver bullet. But considering the entire situation, no other model has any probability mass left.&rdquo;</em></p>
 </blockquote>
+<p>Hold that dated Discord quote right next to our sober 2026 epistemic ruler: <strong>neither a 2006 Cramer anecdote nor these separate public records supply a formal joint likelihood or prove coordinated cheating.</strong> What they <em>do</em> show is stark enough on its own: <strong>I think the rules favored the house. Here&rsquo;s the sequence we can document. Coordination remains unproved.</strong></p>
 <hr />
 <h2 id="2-show-us-the-plumbing-five-documented-structural-mechanisms">2. Show Us the Plumbing: Five Documented Structural Mechanisms</h2>
 <p>If GameStop had simply been one weird week in January 2021, it would be a colorful footnote. What turned it into an enduring <strong>epistemic wound</strong> is what millions of ordinary people discovered the instant they pulled back the curtain and inspected the actual legal and technical machinery running U.S. capital markets every single day.</p>
 <p>Every single mechanism below is <strong>not</strong> Reddit rumor—each one is backed directly by federal statutes, SEC orders, peer-reviewed finance journals, federal criminal trials, or corporate SEC filings:</p>
-<h3 id="mechanism-1-you-dont-actually-own-your-brokerage-shares-cede-co-street-name-custody">Mechanism 1: You Don&rsquo;t Actually Own Your Brokerage Shares (Cede &amp; Co. &amp; Street-Name Custody)</h3>
-<p>Ask ten smart Americans what happens when they buy 100 shares of a company in a standard brokerage app. Nine will tell you they legally own 100 shares in their name.</p>
-<p><strong>They don&rsquo;t.</strong> Under modern U.S. commercial law (Uniform Commercial Code Article 8) and the post-1970s immobilization system, the overwhelming majority of U.S. publicly traded equities sit in centralized legal title under one obscure New York partnership: <strong>Cede &amp; Co.</strong>, the nominee for the <strong>Depository Trust Company (DTC)</strong>.<sup id="fnref:superstonk-dd"><a class="footnote-ref" href="#fn:superstonk-dd">4</a></sup> Your brokerage holds a computerized <strong>&ldquo;security entitlement&rdquo;</strong>—essentially an IOU ledger entry pointing upward through a chain of intermediaries toward Cede &amp; Co.&rsquo;s master pool.</p>
+<h3 id="mechanism-1-street-name-custody-vs-direct-legal-title-cede-co">Mechanism 1: Street-Name Custody vs. Direct Legal Title (Cede &amp; Co.)</h3>
+<p>Ask ten smart Americans what happens when they buy 100 shares of a company in a standard brokerage app. Nine will tell you their name goes directly onto the company&rsquo;s legal shareholder register.</p>
+<p><strong>It doesn&rsquo;t.</strong> Under modern U.S. commercial law (Uniform Commercial Code Article 8) and the post-1970s <strong>street-name</strong> immobilization system, retail investors <strong>retain beneficial ownership</strong> (economic rights, dividends, and pass-through voting entitlements through their broker), while the overwhelming majority of U.S. publicly traded equities sit in centralized <strong>legal record title</strong> under one obscure New York partnership: <strong>Cede &amp; Co.</strong>, the nominee for the <strong>Depository Trust Company (DTC)</strong>.<sup id="fnref:superstonk-dd"><a class="footnote-ref" href="#fn:superstonk-dd">4</a></sup> Your brokerage holds a computerized <strong>&ldquo;security entitlement&rdquo;</strong> pointing upward through a chain of intermediaries toward Cede &amp; Co.&rsquo;s master pool.</p>
 <p>Why was that built? Originally to stop Wall Street clerks from physically wheeling handcarts full of paper stock certificates across Manhattan during the 1960s paperwork crisis—a genuinely practical fix at the time. What did that centralized black box <em>also</em> enable? An opaque, multi-layered pool of share lending, rehypothecation, netting, and settlement fails largely invisible to the public!</p>
-<p>When <code>r/Superstonk</code> community researcher <code>atobitt</code>&rsquo;s multi-part <em>House of Cards</em> series dragged Cede &amp; Co. into mainstream sunlight, tens of thousands of individual investors did something Wall Street had never seen before: they pulled tens of millions of shares <em>out</em> of street-name brokerage custody via the <strong>Direct Registration System (DRS)</strong> straight into their own legal names on GameStop&rsquo;s official transfer-agent ledger at <strong>Computershare</strong>—a wave so historically large that GameStop began printing the exact split between <strong>Cede &amp; Co.</strong> and <strong>registered Computershare holders</strong> directly inside its official SEC Form 10-K filings!<sup id="fnref2:superstonk-dd"><a class="footnote-ref" href="#fn:superstonk-dd">4</a></sup></p>
-<h3 id="mechanism-2-etf-operational-shorting-persistent-failures-to-deliver-ftds">Mechanism 2: ETF Operational Shorting &amp; Persistent Failures-to-Deliver (FTDs)</h3>
-<p>One of the earliest mysteries retail analysts noticed in spring 2021 was how headline reported short interest on GME dropped sharply after January while strange settlement spikes and sky-high short interest (regularly exceeding 100%–300% of shares outstanding!) kept flashing inside retail-sector Exchange-Traded Funds like <strong>XRT</strong> (SPDR S&amp;P Retail ETF).</p>
-<p>Was that tin-foil folklore? <strong>Not remotely.</strong> In a landmark peer-reviewed study formally published in the <strong><em>Journal of Financial Economics</em> (Vol. 180, 2026)</strong>—<em>&ldquo;Operational Shorting and ETF Liquidity Provision&rdquo;</em>—finance professors <strong>Richard B. Evans, Rabih Moussawi, Michael S. Pagano, and John Sedunov</strong> empirically documented how <strong>Authorized Participants (APs)</strong> exploit regulatory exemptions built for ETF market-making to sell ETF shares short <em>ahead</em> of actually creating them, generating persistent <strong>Failures-to-Deliver (FTDs)</strong> and transferring settlement risk across the underlying constituent stocks!<sup id="fnref:evans-etf"><a class="footnote-ref" href="#fn:evans-etf">5</a></sup> When I messaged my friends in May 2021 saying <em>&ldquo;Someone figured out the ETF short shell game,&rdquo;</em> academic finance was already verifying the exact mechanical pipe underneath it.</p>
+<p>When <code>r/Superstonk</code> community researcher <code>atobitt</code>&rsquo;s multi-part <em>House of Cards</em> series dragged Cede &amp; Co. into mainstream sunlight, tens of thousands of individual investors did something Wall Street had never seen before: they pulled tens of millions of shares <em>out</em> of street-name brokerage custody via the <strong>Direct Registration System (DRS)</strong> straight into their own legal names on GameStop&rsquo;s official transfer-agent ledger at <strong>Computershare</strong>—a wave so historically large that GameStop began printing <strong>approximate</strong> counts separating <strong>Cede &amp; Co.</strong> from <strong>registered Computershare holders</strong> inside its official SEC Form 10-K filings!<sup id="fnref2:superstonk-dd"><a class="footnote-ref" href="#fn:superstonk-dd">4</a></sup></p>
+<h3 id="mechanism-2-etf-operational-shorting-ftds-and-the-liquidity-buffering-trade-off">Mechanism 2: ETF Operational Shorting, FTDs, and the Liquidity-Buffering Trade-Off</h3>
+<p>One of the earliest mysteries retail analysts noticed in spring 2021 was how headline reported short interest on GME dropped sharply after January while strange settlement spikes and sky-high short interest kept flashing inside retail-sector Exchange-Traded Funds like <strong>XRT</strong> (SPDR S&amp;P Retail ETF).</p>
+<p>Was the ETF plumbing itself tin-foil folklore? <strong>Not remotely—and it comes with a crucial trade-off you have to report honestly!</strong> In a landmark peer-reviewed study formally published in the <strong><em>Journal of Financial Economics</em> (Vol. 180, 2026)</strong>—<em>&ldquo;Operational Shorting and ETF Liquidity Provision&rdquo;</em>—finance professors <strong>Richard B. Evans, Rabih Moussawi, Michael S. Pagano, and John Sedunov</strong> empirically documented how <strong>Authorized Participants (APs)</strong> use regulatory exemptions built for ETF market-making to sell ETF shares short <em>ahead</em> of actually creating them, generating persistent <strong>Failures-to-Deliver (FTDs)</strong>—while simultaneously finding that operational shorting is associated with <strong>narrower bid-ask spreads and lower volatility in underlying constituent stocks</strong>, consistent with a <strong>liquidity-buffering mechanism</strong>!<sup id="fnref:evans-etf"><a class="footnote-ref" href="#fn:evans-etf">5</a></sup> Label the exact boundary cleanly: Evans et al. verify real ETF settlement plumbing and a genuine liquidity-vs.-settlement trade-off—<strong>without establishing that XRT was used to manipulate GameStop.</strong></p>
 <h3 id="mechanism-3-off-exchange-dark-pools-payment-for-order-flow-pfof">Mechanism 3: Off-Exchange Dark Pools &amp; Payment for Order Flow (PFOF)</h3>
 <p>In a healthy transparent market, when a million ordinary people buy a stock, their orders hit a <strong>public lit exchange</strong> (like the NYSE or Nasdaq) where supply and demand visibly move the price.</p>
 <p>In modern U.S. equities—confirmed straight inside the SEC&rsquo;s 2021 Staff Report—a massive share of individual retail marketable orders never even touches a public lit exchange!<sup id="fnref3:sec-2021"><a class="footnote-ref" href="#fn:sec-2021">1</a></sup> Instead, &ldquo;commission-free&rdquo; retail brokers sell their customers&rsquo; order flow via <strong>Payment for Order Flow (PFOF)</strong> to giant off-exchange wholesale market makers (such as Citadel Securities and Virtu Financial), who internalize the trades off-exchange in private pools. Notice the glaring structural conflict of interest: <strong>the exact same financial conglomerates operating off-exchange retail wholesalers often sit under the same corporate umbrella or ecosystem as proprietary trading and hedge-fund arms!</strong> (Notably, the United Kingdom banned PFOF years ago and the European Union moved to restrict it precisely because of this blatant conflict—while U.S. Wall Street lobbies aggressively to keep it bolted in place!)</p>
 <h3 id="mechanism-4-hidden-leverage-via-total-return-swaps-the-archegos-federal-conviction">Mechanism 4: Hidden Leverage via Total Return Swaps (The Archegos Federal Conviction)</h3>
 <p>Whenever skeptics laugh and say <em>&ldquo;Nobody could possibly hide tens of billions of dollars in concentrated stock exposure off public SEC filings without regulators noticing!&rdquo;</em>, hand them the <strong>Archegos Capital Management</strong> court docket—which literally detonated in <strong>March 2021</strong>, eight weeks after GameStop!</p>
-<p>How did <strong>Bill Hwang</strong> quietly turn roughly $10B–$15B of capital into <strong>over $160 billion</strong> in massively concentrated stock exposure across companies like ViacomCBS, Baidu, and Farfetch without triggering standard public beneficial-ownership disclosures? <strong>Total Return Swaps (TRSs).</strong><sup id="fnref:archegos-2024"><a class="footnote-ref" href="#fn:archegos-2024">6</a></sup> Under a total return swap, prime banks hold the underlying shares on their own books while passing the price gains and losses synthetically to the fund—keeping the fund&rsquo;s true concentrated bet completely invisible to ordinary investors and even to the <em>other</em> prime banks lending to him!</p>
-<p>When Hwang&rsquo;s bets cracked in March 2021, Archegos imploded—inflicting tens of billions in global banking losses, including a devastating <strong>$5.5 billion hit to Credit Suisse</strong> that helped trigger the 167-year-old Swiss giant&rsquo;s collapse and forced absorption by UBS! In <strong>July 2024</strong>, a Manhattan federal jury convicted Bill Hwang on <strong>10 of 11 criminal counts</strong> (including racketeering conspiracy, securities fraud, and market manipulation), and in <strong>November 2024</strong> a federal judge sentenced him to <strong>18 years in prison.</strong><sup id="fnref2:archegos-2024"><a class="footnote-ref" href="#fn:archegos-2024">6</a></sup></p>
+<p>How did <strong>Bill Hwang</strong> quietly build massive concentrated stock exposure—with SEC enforcement allegations (Press Release 2022-70) citing peak portfolio capital growing past <strong>$36 billion</strong> leveraged into <strong>$160 billion</strong> in total exposure across companies like ViacomCBS, Baidu, and Farfetch—without triggering standard public beneficial-ownership disclosures? <strong>Total Return Swaps (TRSs).</strong><sup id="fnref:archegos-2024"><a class="footnote-ref" href="#fn:archegos-2024">6</a></sup> Under a total return swap, prime banks hold the underlying shares on their own books while passing the price gains and losses synthetically to the fund—keeping the fund&rsquo;s true concentrated bet completely invisible to ordinary investors and even to the <em>other</em> prime banks lending to him!</p>
+<p>When Hwang&rsquo;s bets cracked in March 2021, Archegos imploded—inflicting tens of billions in global banking losses, including a devastating <strong>$5.5 billion hit to Credit Suisse</strong> that helped trigger the 167-year-old Swiss giant&rsquo;s collapse and forced absorption by UBS! Separately from the SEC&rsquo;s civil allegations, in <strong>July 2024</strong> a Manhattan federal jury criminally convicted Bill Hwang on <strong>10 of 11 counts</strong> (including racketeering conspiracy, securities fraud, and market manipulation), and in <strong>November 2024</strong> a federal judge sentenced him to <strong>18 years in prison.</strong><sup id="fnref2:archegos-2024"><a class="footnote-ref" href="#fn:archegos-2024">6</a></sup></p>
 <p>Notice the devastating epistemic takeaway: <strong>you don&rsquo;t need to prove any unverified swap conspiracy on GameStop to recognize what Archegos proved in federal criminal court—that modern U.S. derivative plumbing literally allows massive, market-moving, system-threatening equity bets to stay completely dark until a major bank explodes!</strong></p>
-<h3 id="mechanism-5-the-parking-ticket-enforcement-regime-on-camera-media-confessions">Mechanism 5: The &ldquo;Parking-Ticket&rdquo; Enforcement Regime &amp; On-Camera Media Confessions</h3>
+<h3 id="mechanism-5-the-parking-ticket-enforcement-regime-on-camera-media-remarks">Mechanism 5: The &ldquo;Parking-Ticket&rdquo; Enforcement Regime &amp; On-Camera Media Remarks</h3>
 <p>Now ask what happens when giant market intermediaries <em>do</em> get caught violating core short-sale rules for years on end.</p>
-<p>On <strong>September 22, 2023</strong>, the <strong>SEC formally charged Citadel Securities LLC</strong> with violating <strong>Regulation SHO Rule 200(g)</strong> over a <strong>five-year period (September 2015–September 2020)</strong>—because a coding error caused the firm to <strong>mismark millions of short sales as long sales and long sales as short sales</strong>, while transmitting inaccurate electronic blue-sheet data to regulators.<sup id="fnref:sec-citadel-2023"><a class="footnote-ref" href="#fn:sec-citadel-2023">7</a></sup> The penalty? A <strong>$7 million civil fine</strong>, settled <em>&ldquo;without admitting or denying the findings.&rdquo;</em></p>
-<p>Do the basic proportionality math. At a multi-billion-dollar market-making empire, <strong>$7 million for five years of mismarking millions of trades is not law enforcement—it is a cover charge.</strong> If an ordinary working person steals $2,000 from a cash register, they face a felony record and a jail cell. If a Wall Street titan violates core market-integrity rules millions of times across half a decade, compliance cuts a $7M check out of petty cash without admitting guilt and eats lunch at noon.</p>
-<p>And whenever anyone insists financial television would never amplify hedge-fund narratives against ordinary investors, replay <strong>Jim Cramer&rsquo;s December 22, 2006 video interview on <em>TheStreet.com</em></strong> (the exact clip Jon Stewart confronted him with on <em>The Daily Show</em> in March 2009):<sup id="fnref:cramer-2006"><a class="footnote-ref" href="#fn:cramer-2006">8</a></sup> describing his own hedge-fund days, Cramer casually explained how funds <em>&ldquo;develop a fiction&rdquo;</em> and plant rumors with compliant reporters to push stocks down—<em>&ldquo;What&rsquo;s important when you are in that hedge-fund mode is to not do anything remotely truthful because the truth is so against your view&hellip;&rdquo;</em>—adding cheerfully that funds get away with it because <strong><em>&ldquo;the SEC doesn&rsquo;t understand it.&rdquo;</em></strong></p>
+<p>On <strong>September 22, 2023</strong>, the <strong>SEC formally charged Citadel Securities LLC</strong> (Administrative Proceeding <strong>File No. 3-21703</strong>) with violating <strong>Regulation SHO Rule 200(g)</strong> over a <strong>five-year period (September 2015–September 2020)</strong>—because a coding error caused the firm to <strong>mismark millions of short sales as long sales and long sales as short sales</strong>, while transmitting inaccurate electronic blue-sheet data to regulators.<sup id="fnref:sec-citadel-2023"><a class="footnote-ref" href="#fn:sec-citadel-2023">7</a></sup> Keep every factual detail of the order straight: the settlement imposed a <strong>$7 million civil penalty</strong> plus <strong>remedial obligations</strong> (written certification and coding remediation), explicitly stated in <strong>¶13 that Citadel Securities derived no trading benefit</strong> from the coding delay, and settled <em>&ldquo;without admitting or denying the findings.&rdquo;</em></p>
+<p>Even granting the coding-error cause and zero trading gain, look at the deterrence proportionality: at a multi-billion-dollar market-making empire, <strong>$7 million for five years of millions of mismarked trades</strong> reads less like feared enforcement and more like a petty-cash compliance cover charge. If an ordinary working person steals $2,000 from a cash register, they face a felony record and a jail cell. If a Wall Street titan violates core market-reporting rules millions of times across half a decade, compliance writes a $7M check without admitting guilt and eats lunch at noon.</p>
+<p>And whenever anyone insists financial television would never amplify hedge-fund narratives against ordinary investors, replay <strong>Jim Cramer&rsquo;s December 22, 2006 video interview on <em>TheStreet.com</em></strong> (the clip Jon Stewart confronted him with on <em>The Daily Show</em> in March 2009—strictly a dated 2006 anecdote, not proof of 2021 coordination):<sup id="fnref:cramer-2006"><a class="footnote-ref" href="#fn:cramer-2006">8</a></sup> describing his own hedge-fund days, Cramer casually explained how funds <em>&ldquo;develop a fiction&rdquo;</em> and plant rumors with compliant reporters to push stocks down—<em>&ldquo;What&rsquo;s important when you are in that hedge-fund mode is to not do anything remotely truthful because the truth is so against your view&hellip;&rdquo;</em>—adding cheerfully that funds get away with it because <strong><em>&ldquo;the SEC doesn&rsquo;t understand it.&rdquo;</em></strong></p>
 <hr />
 <h2 id="3-bayesian-calibration-labeling-the-loss-on-rsuperstonk-dont-make-your-portfolio-carry-your-soul">3. Bayesian Calibration: Labeling the Loss on <code>r/Superstonk</code> (Don&rsquo;t Make Your Portfolio Carry Your Soul)</h2>
 <p>Now apply the cardinal scientific discipline from <a href="01-the-everything-heuristic.html"><em>The Everything Heuristic</em></a>—<strong><em>Label the Loss</em></strong>—straight onto the retail community and onto my own 2021 predictions! Because if you refuse to audit your own side honestly, you&rsquo;re just running a mirror-image cult.</p>
 <p>Split everything around GameStop and <code>r/Superstonk</code> cleanly into <strong>three separate epistemic buckets</strong>:</p>
 <ol>
-<li><strong>Bucket 1 — 100% Officially Verified Facts:</strong> 122.97% short interest exceeding shares outstanding (SEC 2021); PCO Buy-button kill switch on Jan 28, 2021; $9.7B in DTCC/NSCC collateral waivers across 6 member firms including Robinhood and Instinet (House 2022); retail buying—not short covering—driving January&rsquo;s surge (SEC 2021); Melvin Capital&rsquo;s $2.75B bailout, -49% Q1 loss, and 2022 liquidation; Citadel Securities&rsquo; $7M five-year Reg SHO mismarking order (SEC 2023); Archegos&rsquo;s $160B swap blowup and Bill Hwang&rsquo;s 18-year prison sentence (DOJ/SDNY 2024).</li>
-<li><strong>Bucket 2 — Documented Structural Plumbing (Real &amp; Systemic):</strong> Centralized street-name custody at Cede &amp; Co. vs. DRS registered ownership; peer-reviewed ETF operational shorting &amp; FTDs (<em>Journal of Financial Economics</em>, 2026); off-exchange retail routing via PFOF; opaque swap reporting rules; parking-ticket regulatory fines.</li>
+<li><strong>Bucket 1 — Documented Public-Record Facts:</strong> 122.97% of float short interest and separately &gt;100% of shares outstanding in January 2021, possible via successive re-lending (SEC 2021); Robinhood initiating PCO buying restrictions on GME and selected volatile symbols between 06:30 and 07:30 EST (allowing holds/sales) that persisted after NSCC&rsquo;s 09:11 EST revised notice waiving the ~$2.2B ECP (leaving ~$734M due), amid $9.7B in DTCC/NSCC collateral-requirement waivers across 6 member firms including Robinhood and Instinet (House 2022); SEC staff finding short covering was a small fraction of overall buy volume and attributing sustained appreciation largely to positive sentiment without identifying retail as the principal causal buyer (SEC 2021); Melvin Capital&rsquo;s $2.75B emergency lifeline, -49% Q1 loss, and May 2022 liquidation; Citadel Securities&rsquo; $7M five-year (2015–2020) Reg SHO order (File No. 3-21703, SEC 2023—coding error, remedial obligations, ¶13 no trading benefit); Archegos&rsquo;s March 2021 swap collapse (alleged &gt;$36B peak capital / $160B exposure per SEC 2022-70) and Bill Hwang&rsquo;s July 2024 federal criminal conviction and 18-year prison sentence (DOJ/SDNY 2024).</li>
+<li><strong>Bucket 2 — Documented Structural Plumbing (Real &amp; Systemic):</strong> Street-name beneficial ownership under Cede &amp; Co. legal record title vs. DRS direct registration; peer-reviewed ETF operational shorting &amp; FTDs alongside liquidity buffering (<em>Journal of Financial Economics</em>, 2026—without proving XRT manipulation of GME); off-exchange retail routing via PFOF; opaque swap reporting rules; modest regulatory fines.</li>
 <li><strong>Bucket 3 — Unproven Claims &amp; Failed Crowd Predictions (Label the Loss!):</strong></li>
 <li><strong>Missed hype dates &amp; catalyst myths:</strong> Hundreds of breathless &ldquo;next Tuesday is the guaranteed catalyst!&rdquo; posts failed—including my own May 2021 hunch that a July 14 shareholder / T+35 cycle would blow the lid off!</li>
 <li><strong>&ldquo;Phone-number MOASS&rdquo; pricing models:</strong> Models assuming infinite mechanical price spikes ignored the real-world power of halts, regulatory intervention, derivative rollovers, and corporate governance itself.</li>
-<li><strong>Corporate share dilution changed the DRS math dramatically:</strong> Look straight at GameStop&rsquo;s own official <strong>SEC Form 10-K filings</strong>! Starting in <strong>May 2024</strong>, GameStop launched major <strong>At-The-Market (ATM) equity offerings</strong> (selling 45 million shares for ~$933.4M in May 2024, followed by additional massive issuances across 2024–2025). Those offerings transformed GameStop&rsquo;s balance sheet—swelling its cash and marketable securities war chest to roughly <strong>$9.0 billion</strong> by early 2026—<em>while simultaneously expanding total Class A shares outstanding to roughly <strong>448.4 million</strong>.</em> As disclosed in GameStop&rsquo;s early-2026 Form 10-K (figures as of March 18, 2026), <strong>Cede &amp; Co.</strong> held approximately <strong>382.4 million shares (~85%)</strong> while registered holders at <strong>Computershare</strong> held approximately <strong>66.2 million shares (~15%)</strong> (down in share-of-float terms from the ~25% DRS peak prior to dilution).<sup id="fnref:gme-10k-2026"><a class="footnote-ref" href="#fn:gme-10k-2026">9</a></sup></li>
+<li><strong>Corporate share dilution changed the DRS math dramatically:</strong> Look straight at GameStop&rsquo;s own official <strong>SEC Form 10-K filings</strong>! Starting in <strong>May 2024</strong>, GameStop launched major <strong>At-The-Market (ATM) equity offerings</strong> (selling 45 million shares for ~$933.4M in May 2024, followed by additional massive issuances across 2024–2025). Those offerings transformed GameStop&rsquo;s balance sheet—swelling its cash and marketable securities war chest to roughly <strong>$9.0 billion</strong> by early 2026—<em>while simultaneously expanding total Class A shares outstanding to roughly <strong>448.4 million</strong>.</em> As disclosed in GameStop&rsquo;s early-2026 Form 10-K (approximate figures as of March 18, 2026), <strong>Cede &amp; Co.</strong> held approximately <strong>382.4 million shares (~85%)</strong> while registered holders at <strong>Computershare</strong> held approximately <strong>66.2 million shares (~15%)</strong> (down in share-of-float terms from the ~25% DRS peak prior to dilution).<sup id="fnref:gme-10k-2026"><a class="footnote-ref" href="#fn:gme-10k-2026">9</a></sup></li>
 </ol>
 <p>Read that honest accounting twice. <strong>A righteous structural indictment can still ruin an individual person financially if treated like a religion.</strong> Never invest money you cannot afford to lose because of a moral story you desperately want to be true. <strong>Do not make your portfolio carry your soul.</strong></p>
 <p><strong>AND NOW LOOK AT THE DEVASTATING PUNCHLINE:</strong> Even after you toss <em>every single piece</em> of Bucket 3 straight into the trash—zero magic catalysts, zero unproven back-room phone calls, zero moonshot stock-price prophecies—<strong>Buckets 1 and 2 alone completely shatter the fairytale that U.S. capital markets are a clean, fair, neutral playing field!</strong></p>
@@ -940,14 +1337,14 @@
 <p>Because <strong>Team <em>Number Go Up</em> bought the political referee decades ago.</strong></p>
 <p>Again, skip partisan cable-news yelling and check the cold empirical political science:</p>
 <ul>
-<li><strong>Gilens &amp; Page (2014, <em>Perspectives on Politics</em>):</strong> Political scientists <strong>Martin Gilens</strong> (Princeton) and <strong>Benjamin I. Page</strong> (Northwestern) analyzed <strong>1,779 federal policy issues</strong> between 1981 and 2002 to measure whose preferences actually predict what Congress enacts into law.<sup id="fnref:gilens-page"><a class="footnote-ref" href="#fn:gilens-page">10</a></sup> Their devastating empirical result: <strong>economic elites and organized business interest groups hold massive, statistically decisive control over U.S. government policy, while average citizens and mass-based public groups exert near-zero independent influence</strong> whenever their preferences collide with elite interests!</li>
-<li><strong>OpenSecrets (2024 Cycle):</strong> Following <em>Citizens United v. FEC</em> (2010), federal election spending exploded to an all-time record of <strong>$15.9 billion in 2024 alone</strong>—dominated by Super PACs and a tiny tier of ultra-wealthy megadonors deciding who can afford to survive a primary in <em>both</em> major parties.<sup id="fnref2:opensecrets-2024"><a class="footnote-ref" href="#fn:opensecrets-2024">11</a></sup></li>
+<li><strong>Gilens &amp; Page (2014, <em>Perspectives on Politics</em>):</strong> Political scientists <strong>Martin Gilens</strong> (Princeton) and <strong>Benjamin I. Page</strong> (Northwestern) modeled independent statistical associations across <strong>1,779 federal policy issues</strong> between 1981 and 2002.<sup id="fnref:gilens-page"><a class="footnote-ref" href="#fn:gilens-page">10</a></sup> Their sobering empirical result: <strong>preferences of affluent respondents (their proxy for economic elites) and organized business interest groups showed strong independent associations with U.S. policy outcomes, while median-income citizens&rsquo; preferences showed little independent association</strong> once elite preferences were controlled for!</li>
+<li><strong>OpenSecrets (October 2024 Projection):</strong> Following <em>Citizens United v. FEC</em> (2010), OpenSecrets projected in <strong>October 2024</strong> an all-time record of <strong>$15.9 billion</strong> in 2024 federal election spending (excluding separate lobbying expenditures)—dominated by Super PACs and a tiny tier of ultra-wealthy megadonors shaping who can afford to survive a primary in <em>both</em> major parties.<sup id="fnref:opensecrets-2024"><a class="footnote-ref" href="#fn:opensecrets-2024">11</a></sup></li>
 </ul>
 <p>The operational result is visible from space: <strong>functionally, institutional leadership across both major U.S. political parties answers to Team Money Go Up.</strong> One party campaigns proudly on slashing corporate taxes, gutting consumer-protection agencies, and deregulating polluters and financial intermediaries; the other wears nicer lapel pins while harvesting Wall Street, pharma, and tech-billionaire checks, watering down antitrust bills behind closed doors, and letting three rotating corporate-backed senators kill every serious structural reform.</p>
 <p>Yes—there are real, visible exceptions! A tiny handful of outspoken economic populists—<strong>Bernie Sanders</strong>, <strong>Alexandria Ocasio-Cortez (AOC)</strong>, <strong>Elizabeth Warren</strong>, and a small scattering of genuine anti-monopoly reformers across the political map—actually call out billionaires by name, refuse corporate PAC checks, grill Wall Street CEOs in public hearings, and push universal healthcare and consumer protection. You don&rsquo;t have to agree with every bill they draft to see the stark structural difference between <em>fighting oligarchy</em> and <em>working for it</em>.</p>
 <p><strong>And notice why even they keep losing anyway:</strong> because Team <em>Number Go Up</em> doesn&rsquo;t just fund the campaigns—<strong>it owns the information distribution pipes!</strong>
-* Legacy broadcast and cable news consolidated under a handful of mega-conglomerates, while flagship newspapers like <em>The Washington Post</em> and <em>The Los Angeles Times</em> sit under direct billionaire private ownership—whose owners have openly intervened in editorial stances when political or corporate stakes spiked.<sup id="fnref:opensecrets-2024"><a class="footnote-ref" href="#fn:opensecrets-2024">11</a></sup>
-* Meanwhile, the modern digital town square (X, YouTube, Meta, TikTok) runs on engagement-casino feeds—empirically proved by <strong>Gauthier, Hodler, Widmer, &amp; Zhuravskaya (2026, <em>Nature</em>)</strong> to actively steer users&rsquo; political priorities simply by flipping an algorithmic ranking switch!<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">12</a></sup></p>
+* Legacy broadcast and cable news consolidated under a handful of mega-conglomerates, while flagship newspapers like <em>The Washington Post</em> and <em>The Los Angeles Times</em> sit under direct billionaire private ownership—raising sharp editorial-independence alarms whenever political or corporate stakes spike.
+* Meanwhile, the modern digital town square (X, YouTube, Meta, TikTok) runs on engagement-casino feeds—where <strong>Gauthier, Hodler, Widmer, &amp; Zhuravskaya (2026, <em>Nature</em>)</strong> ran a seven-week 2023 U.S. field experiment on X (4,965 endline respondents) and documented a striking asymmetry: switching algorithmic ranking <strong>on</strong> shifted selected political views toward conservative positions (with continued following of newly encountered accounts suggesting persistence), whereas switching it <strong>off</strong> produced <strong>no comparable reversal</strong>, and neither affective polarization nor self-reported partisanship changed significantly!<sup id="fnref:gauthier-2026"><a class="footnote-ref" href="#fn:gauthier-2026">12</a></sup></p>
 <p>When one financial-oligarchic class owns the clearinghouses, funds both political parties&rsquo; primary gatekeepers, <em>and</em> controls the megaphones reaching 100 million voters every evening, <strong>polite incrementalism doesn&rsquo;t bend the arc of history—it walks straight into a woodchipper.</strong></p>
 <hr />
 <h2 id="5-scheidels-ten-thousand-year-warning-vs-the-pecora-precedent">5. Scheidel&rsquo;s Ten-Thousand-Year Warning vs. The Pecora Precedent</h2>
@@ -957,10 +1354,10 @@
 * Private AI and IP money fortresses capturing the next century&rsquo;s cognitive production (<a href="09-world-is-a-dumpster-fire-this-is-fine.html"><em>The World Is a Dumpster Fire: This Is Fine</em></a>).
 * Petro-empires and fossil balance sheets willing to cook Earth past +2°C for eight more quarters of dividends (<a href="10-seriously-though-guys-dont-look-up.html"><em>Seriously Though, Guys — Don&rsquo;t Look Up</em></a>).
 * Captured legislatures, captured regulatory agencies, and captured media networks defending every tollbooth.</p>
-<p>Do you seriously imagine a ruling financial class that turned off the Buy button over <em>one brick-and-mortar video-game retailer</em> is going to smile warmly, read a thoughtful blog essay about human flourishing, and hand back trillions of dollars in extraction power voluntarily?</p>
+<p>Do you seriously imagine a financial system whose brokers locked retail out of buying volatile tickers over <em>one brick-and-mortar video-game retailer</em> is going to smile warmly, read a thoughtful blog essay about human flourishing, and hand back trillions of dollars in extraction power voluntarily?</p>
 <p><strong>Of course they fucking won&rsquo;t.</strong></p>
-<p>And that brings us straight to Stanford historian <strong>Walter Scheidel&rsquo;s</strong> ice-cold ten-thousand-year audit in <strong><em>The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century</em> (Princeton University Press, 2017).</strong><sup id="fnref:scheidel-2017"><a class="footnote-ref" href="#fn:scheidel-2017">13</a></sup> Surveying human civilization from ancient Mesopotamia and Rome to imperial China, feudal Europe, and the twentieth century, Scheidel asked one unforgiving empirical question: <em>When wealth and power become deeply entrenched inside an insulated oligarchy, how has extreme inequality historically unwound?</em></p>
-<p>His verdict should freeze the blood of every billionaire hoarding private jurisdiction—and wake up every comfortable liberal hoping polite bipartisan panels will gently persuade oligarchs to downsize: <strong>across ten millennia, deeply entrenched oligarchy has almost never yielded gently on its own.</strong> When ruling wealth bastions successfully blocked peaceful redistribution while ordinary populations got squeezed to the bone, great compressions historically arrived via <strong>the Four Horsemen</strong>: mass-mobilization warfare, transformative violent revolution, catastrophic state collapse, or lethal pandemic plague.<sup id="fnref2:scheidel-2017"><a class="footnote-ref" href="#fn:scheidel-2017">13</a></sup></p>
+<p>And that brings us straight to Stanford historian <strong>Walter Scheidel&rsquo;s</strong> ice-cold ten-thousand-year audit in <strong><em>The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century</em> (Princeton University Press, 2017).</strong><sup id="fnref:scheidel-2017"><a class="footnote-ref" href="#fn:scheidel-2017">13</a></sup> Surveying human civilization from ancient Mesopotamia and Rome to imperial China, feudal Europe, and the twentieth century, Scheidel asked one unforgiving empirical question: <em>What has historically preceded major compressions of extreme inequality?</em></p>
+<p>His historical findings should sober up every billionaire hoarding private jurisdiction—and wake up every comfortable liberal hoping polite bipartisan panels will gently persuade oligarchs to downsize: <strong>when major historical levelings actually occurred, they overwhelmingly arrived alongside what Scheidel calls the Four Horsemen</strong>—mass-mobilization warfare, transformative violent revolution, catastrophic state collapse, or lethal pandemic plague.<sup id="fnref2:scheidel-2017"><a class="footnote-ref" href="#fn:scheidel-2017">13</a></sup> Label the scope honestly: surveying what preceded past levelings <strong>does not establish a mechanical law or tell us how often concentrated wealth yields catastrophe</strong>—it delivers a sobering conditional warning about how rarely entrenched oligarchy has unwound painlessly without serious counter-power.</p>
 <p><strong>STOP RIGHT HERE and bolt the <em>Walter White Guardrail</em> from <a href="12-ride-the-lightning.html"><em>Ride the Lightning</em></a> directly onto Scheidel&rsquo;s warning!</strong></p>
 <p><strong>Anger is data—not command. Use it; do not let it drive drunk.</strong> Nobody sane—especially nobody raising kids—wants bloody collapse, civil war, or mobs in the streets. Violence eats the innocent first, destroys hospitals and supply chains, and usually installs a brand-new set of armed thugs wearing different uniforms.</p>
 <p><strong>AND THANK GOD HISTORY ALSO GIVES US A REAL, VERIFIED AMERICAN BLUEPRINT FOR BREAKING WALL STREET <em>WITHOUT</em> CIVIL WAR: THE PECORA COMMISSION (1932–1934)!</strong></p>
@@ -970,7 +1367,7 @@
 2. <strong>The Securities Act of 1933 (&ldquo;Truth in Securities&rdquo;):</strong> Forced public disclosure and strict liability against issuance fraud.
 3. <strong>The Securities Exchange Act of 1934:</strong> Policed secondary markets and created the <strong>SEC</strong>!</p>
 <p>And what happened over the next forty years <em>after</em> America brought real structural teeth to Wall Street? Capitalism didn&rsquo;t die—<strong>America built the largest, broadest, most prosperous middle class in human history!</strong> (Right up until Wall Street spent forty years lobbying to repeal Glass–Steagall in 1999, deregulate derivatives, flood politics with Super PAC money, and rebuild the exact rigged casino we&rsquo;re staring at today!)</p>
-<p><strong>That is the real choice staring humanity in the face:</strong> bring <strong>Pecora-grade, unapologetic, genuinely disruptive <em>democratic</em> teeth</strong> against <em>Number Go Up</em> right now—or keep bringing polite nerf bats to a knife fight until Scheidel&rsquo;s Four Horsemen eventually kick the door off its hinges!</p>
+<p><strong>That is the real choice staring humanity in the face:</strong> bring <strong>Pecora-grade, unapologetic, genuinely disruptive <em>democratic</em> teeth</strong> against <em>Number Go Up</em> right now—or keep bringing polite nerf bats to a knife fight and gamble that entrenched oligarchy won&rsquo;t eventually push us toward the kind of violent historical rupture Scheidel documented!</p>
 <hr />
 <h2 id="6-hard-democratic-counter-power-four-structural-pillars-with-real-teeth">6. Hard Democratic Counter-Power: Four Structural Pillars With Real Teeth</h2>
 <p>If we actually intend to dismantle <em>Number Go Up</em> before AI displacement and climate collapse push civilization past the breaking point, polite speeches aren&rsquo;t enough. Here are the <strong>four concrete, unapologetically fierce pillars of structural counter-power</strong> that actually match the scale of the opponent:</p>
@@ -978,7 +1375,7 @@
 <ul>
 <li><strong>Ban Payment for Order Flow (PFOF) Cold &amp; Mandate Lit-Exchange Execution:</strong> Follow the UK&rsquo;s lead—retail orders belong on transparent, public lit exchanges contributing directly to real price discovery, not auctioned off to conflicted wholesale middlemen!</li>
 <li><strong>Modern Structural Separation (Glass–Steagall for Market Structure):</strong> Legally forbid the same corporate conglomerate from simultaneously operating a retail brokerage, an off-exchange wholesale market maker, a dark pool, a clearing intermediary, and a proprietary hedge fund. Split them up cleanly!</li>
-<li><strong>Real-Time Sunlight on Shorts, Swaps, Lending &amp; FTDs:</strong> Require public, timely reporting of <em>all</em> short positions, securities-lending chains, and <strong>total return equity swaps</strong> (closing the Archegos dark hole permanently!). Enforce <strong>strict automatic forced buy-ins</strong> on Failures-to-Deliver (including ETF operational shorting via Authorized Participants!)—zero infinite rolling, zero regulatory winks!</li>
+<li><strong>Real-Time Sunlight on Shorts, Swaps, Lending &amp; FTDs (Balancing Liquidity Explicitly):</strong> Require public, timely reporting of <em>all</em> short positions, securities-lending chains, and <strong>total return equity swaps</strong> (closing the Archegos dark hole permanently!). Enforce <strong>calibrated automatic forced buy-ins</strong> on persistent Failures-to-Deliver—explicitly accounting for the <strong>liquidity-buffering trade-off</strong> documented by Evans et al. (2026) so legitimate short-window ETF market-making survives while infinite FTD rolling and regulatory winks end cold!</li>
 <li><strong>Direct, Verifiable Ownership Rails (T+0 / Instant Legal Title):</strong> Upgrade legacy 1970s Cede &amp; Co. street-name plumbing into modern, cryptographically auditable, instant-settlement direct ownership rails so every single investor holds clear, verifiable legal title to what they paid for—without needing to hunt down a transfer agent manually just to escape rehypothecation!</li>
 </ul>
 <h3 id="pillar-2-prison-cells-clawbacks-and-charter-revocation-kill-the-cover-charge-regime">Pillar 2: Prison Cells, Clawbacks, and Charter Revocation (Kill the &ldquo;Cover-Charge&rdquo; Regime)</h3>
@@ -1001,7 +1398,7 @@
 <h2 id="epilogue-closing-the-loop-against-the-everything-heuristic">Epilogue: Closing the Loop Against <em>The Everything Heuristic</em></h2>
 <p>Come all the way back to where this entire project began: a single ripe peach over a kitchen sink, a clean spoon, a loud guitar solo, and one simple north star—<strong>expand real, non-dominated human and sentient choice space across time, compress honestly, label the loss, and inspect the win condition before blaming human nature.</strong></p>
 <p>Every bright, joyful, constructive chapter in this blog lives on one side of that coin. <strong>Number Go Up</strong> is the monster printed on the flip side.</p>
-<p>Any institutional machine that systematically destroys agency, hides its own plumbing behind jargon, turns off the Buy button when regular people win, buys both parties, cooks the biosphere for quarterly dividends, starves anti-aging biology to preserve medical billing rents, and hoards trillions while 771,480 neighbors sleep on concrete is not a legitimate &ldquo;competing philosophy.&rdquo; <strong>It is an existential pathogen.</strong></p>
+<p>Any institutional machine that systematically destroys agency, hides its own plumbing behind jargon, locks retail out of buying when volatility threatens the house, buys both parties, cooks the biosphere for quarterly dividends, pours $5.3 trillion a year into last-place healthcare outcomes while basic aging biology gets a single $342M NIA line, and hoards trillions while 771,480 neighbors experience homelessness on a single night (including 274,224 unsheltered outside) is not a legitimate &ldquo;competing philosophy.&rdquo; <strong>It is an existential pathogen.</strong></p>
 <p>Every extractive hedge fund draining productive value while building nothing; every billionaire hoarding private jurisdiction; every fossil executive hiding forty years of warming physics; every private-equity strip-miner gutting a hospital or local paper; every bought official guarding the tollbooths—<strong>fuck them all. For real.</strong></p>
 <p>We still aim to fix civilization <strong>politely, with permission</strong>, through open science, clean tools, sharp humor, transparent ledgers, and fearless democratic courage. <strong>And we stop lying to ourselves about the cost of being weak when the other side refuses to stay inside the shared human game.</strong></p>
 <p>Open the books. Show us the plumbing. Break the tollbooths. Kill <strong>Number Go Up</strong>—so eight billion real human beings can finally get on with living.</p>
@@ -1009,7 +1406,7 @@
 <h2 id="the-suspicion-plumbing-legitimacy-checklist-ten-rules-for-staying-sane-while-fighting-extraction">The Suspicion, Plumbing &amp; Legitimacy Checklist (Ten Rules for Staying Sane While Fighting Extraction)</h2>
 <ol>
 <li><strong>Name suspicion as suspicion.</strong> Never confuse a strong Bayesian hunch with courtroom proof.</li>
-<li><strong>Separate the three buckets.</strong> Keep officially verified records, documented structural plumbing, and unproven crowd theories strictly partitioned.</li>
+<li><strong>Separate the three buckets.</strong> Keep documented public-record facts, documented structural plumbing, and unproven crowd theories strictly partitioned.</li>
 <li><strong>Actively hunt for disconfirming evidence.</strong> Update fast when new filings (like corporate share dilution) change the actual board state.</li>
 <li><strong>Refuse sacred certainty—on <em>both</em> sides.</strong> Blind faith in Wall Street suits and blind faith in meme-stock prophets are the exact same cognitive error.</li>
 <li><strong>Never make your portfolio carry your soul.</strong> Never risk money you cannot afford to lose on a moral narrative you want to be true.</li>
@@ -1020,57 +1417,61 @@
 <li><strong>Insist on real exits and real teeth.</strong> Sunlight plus structural separation (Pecora / Glass–Steagall) beats polite appeals to billionaire conscience every single century.</li>
 </ol>
 <hr />
-<h2 id="verified-references-empirical-notes">Verified References &amp; Empirical Notes</h2>
+<h2 id="references-empirical-notes">References &amp; Empirical Notes</h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:sec-2021">
-<p>U.S. Securities and Exchange Commission (SEC), <em>Staff Report on Equity and Options Market Structure Conditions in Early 2021</em> (October 14, 2021), confirming GameStop (GME) short interest peaked at <strong>122.97% of public float</strong> (exceeding total shares outstanding), concluding that late-January&rsquo;s surge was driven primarily by retail buying rather than short covering, and examining off-exchange routing, payment for order flow (PFOF), and settlement failures-to-deliver (FTDs).&#160;<a class="footnote-backref" href="#fnref:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>U.S. Securities and Exchange Commission (SEC), <em>Staff Report on Equity and Options Market Structure Conditions in Early 2021</em> (October 14, 2021; notes 61, 75, and Figs. 5–6), reporting GameStop (GME) short interest peaked at <strong>122.97% of public float</strong> and separately exceeded 100% of total shares outstanding in January 2021 (mechanically possible via successive share re-lending), finding short covering accounted for a small share of overall buy volume while attributing sustained price appreciation largely to positive sentiment without identifying retail as the principal causal buyer, and examining off-exchange routing, payment for order flow (PFOF), and settlement failures-to-deliver (FTDs).&#160;<a class="footnote-backref" href="#fnref:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:sec-2021" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:house-gamestopped">
-<p>U.S. House Committee on Financial Services (Majority Staff Report), <em>Game Stopped: How the Meme Stock Market Event Exposed Troubling Business Practices, Inadequate Risk Management, and the Need for Regulatory and Legislative Reform</em> (June 24, 2022), based on &gt;95,000 internal pages documenting Robinhood&rsquo;s ~$3B NSCC call, its ~$2.2B ECP waiver, <strong>total DTCC/NSCC waivers of $9.7 billion across six clearing-broker member firms</strong> on January 28, 2021 (including <strong>Instinet, LLC</strong> and Robinhood), and retail PCO buying restrictions.&#160;<a class="footnote-backref" href="#fnref:house-gamestopped" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:house-gamestopped" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>U.S. House Committee on Financial Services (Majority Staff Report), <em>Game Stopped: How the Meme Stock Market Event Exposed Troubling Business Practices, Inadequate Risk Management, and the Need for Regulatory and Legislative Reform</em> (June 24, 2022), based on &gt;95,000 internal pages documenting Robinhood&rsquo;s overnight ~$3B NSCC call (including ~$2.2B ECP), Robinhood initiating Position Closing Only (PCO) buying restrictions on GME and selected volatile tickers between <strong>06:30 and 07:30 EST</strong> (allowing customers to hold or sell), NSCC&rsquo;s <strong>09:11 EST</strong> revised notice waiving the ~$2.2B ECP with ~$734M still due (part of <strong>$9.7 billion</strong> in collateral-requirement waivers across six clearing-broker member firms, including <strong>Instinet, LLC</strong> and Robinhood), and the persistence of Robinhood&rsquo;s restrictions after the waiver.&#160;<a class="footnote-backref" href="#fnref:house-gamestopped" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:house-gamestopped" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:melvin-collapse">
-<p>Public investor disclosures and financial press records (2021–2022): Melvin Capital Management lost ~53% in January 2021, received a $2.75B emergency cash lifeline from Citadel and Point72, ended Q1 2021 down ~49%, finished 2021 down ~39%, and permanently liquidated in May 2022.&#160;<a class="footnote-backref" href="#fnref:melvin-collapse" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>Public investor disclosures and financial press records (2021–2022): Melvin Capital Management lost ~53% in January 2021, received a $2.75B emergency cash lifeline from Citadel and Point72, ended Q1 2021 down ~49%, finished 2021 down ~39%, and permanently liquidated in May 2022; CNBC&rsquo;s January 2021 broadcast relayed Melvin manager Gabe Plotkin&rsquo;s statement that the fund had closed out its GME short position without independent position verification.&#160;<a class="footnote-backref" href="#fnref:melvin-collapse" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:superstonk-dd">
-<p>Community-sourced market-structure research compiled on <code>r/Superstonk</code> (2021–2024)—notably <code>atobitt</code>&rsquo;s multi-part <em>House of Cards</em> highlighting <strong>Cede &amp; Co.</strong> / Depository Trust Company (DTC) centralized street-name custody under UCC Article 8—alongside GameStop Corp. annual Form 10-K SEC filings publishing exact Cede &amp; Co. vs. Computershare Direct Registration System (DRS) counts.&#160;<a class="footnote-backref" href="#fnref:superstonk-dd" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:superstonk-dd" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Community-sourced market-structure research compiled on <code>r/Superstonk</code> (2021–2024)—notably <code>atobitt</code>&rsquo;s multi-part <em>House of Cards</em> highlighting <strong>Cede &amp; Co.</strong> / Depository Trust Company (DTC) centralized street-name legal title under UCC Article 8 (under which brokerage customers retain <strong>beneficial ownership</strong> per SEC investor guidance)—alongside GameStop Corp. annual Form 10-K SEC filings reporting <strong>approximate</strong> Cede &amp; Co. vs. Computershare Direct Registration System (DRS) counts.&#160;<a class="footnote-backref" href="#fnref:superstonk-dd" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:superstonk-dd" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:evans-etf">
-<p>Richard B. Evans, Rabih Moussawi, Michael S. Pagano, and John Sedunov, <em>&ldquo;Operational Shorting and ETF Liquidity Provision,&rdquo;</em> <strong><em>Journal of Financial Economics</em> 180 (2026)</strong>, empirically demonstrating how Authorized Participants use ETF regulatory exemptions to operationally short ETF shares (such as retail baskets like XRT) ahead of creation and generate persistent fails-to-deliver.&#160;<a class="footnote-backref" href="#fnref:evans-etf" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p>Richard B. Evans, Rabih Moussawi, Michael S. Pagano, and John Sedunov, <em>&ldquo;Operational Shorting and ETF Liquidity Provision,&rdquo;</em> <strong><em>Journal of Financial Economics</em> 180 (2026)</strong> (<code>S0304405X26000127</code>), empirically documenting how Authorized Participants use ETF regulatory exemptions for operational shorting ahead of creation—generating persistent fails-to-deliver while also being associated with narrower constituent spreads and lower volatility (a liquidity-buffering mechanism), without establishing XRT manipulation of GME.&#160;<a class="footnote-backref" href="#fnref:evans-etf" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:archegos-2024">
-<p>U.S. Department of Justice (SDNY) &amp; SEC public court records (<em>United States v. Sung Kook &ldquo;Bill&rdquo; Hwang</em>, 2024): Archegos Capital Management used unreported <strong>total return swaps (TRSs)</strong> to turn ~$10B–$15B in capital into <strong>&gt;$160 billion</strong> in concealed, hyper-concentrated stock exposure before collapsing in March 2021 and inflicting a <strong>$5.5 billion loss on Credit Suisse</strong>; in July 2024 a Manhattan federal jury convicted Hwang on 10 of 11 criminal counts (racketeering conspiracy, securities fraud, market manipulation), and in November 2024 he was sentenced to <strong>18 years in prison</strong>.&#160;<a class="footnote-backref" href="#fnref:archegos-2024" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:archegos-2024" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p>U.S. Securities and Exchange Commission (Press Release No. 2022-70) &amp; U.S. Department of Justice (SDNY) public court records (<em>United States v. Sung Kook &ldquo;Bill&rdquo; Hwang</em>, 2024): SEC civil enforcement allegations cited Archegos Capital Management using unreported <strong>total return swaps (TRSs)</strong> to lever peak portfolio capital exceeding <strong>$36 billion</strong> into <strong>$160 billion</strong> in concentrated stock exposure before collapsing in March 2021 and inflicting a <strong>$5.5 billion loss on Credit Suisse</strong>; separately, in July 2024 a Manhattan federal jury criminally convicted Hwang on 10 of 11 counts (racketeering conspiracy, securities fraud, market manipulation), and in November 2024 he was sentenced to <strong>18 years in prison</strong>.&#160;<a class="footnote-backref" href="#fnref:archegos-2024" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:archegos-2024" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:sec-citadel-2023">
-<p>U.S. Securities and Exchange Commission (SEC), Press Release No. 2023-192 &amp; Administrative Cease-and-Desist Order, <em>&ldquo;SEC Charges Citadel Securities for Violating Order Marking Requirements of Short Sale Regulations&rdquo;</em> (September 22, 2023): <strong>$7 million</strong> civil penalty for five years (Sept 2015–Sept 2020) of Reg SHO Rule 200(g) mismarking millions of short/long sales and transmitting inaccurate blue-sheet data (settled without admitting or denying).&#160;<a class="footnote-backref" href="#fnref:sec-citadel-2023" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>U.S. Securities and Exchange Commission (SEC), Press Release No. 2023-192 &amp; Administrative Cease-and-Desist Order, <strong>File No. 3-21703</strong> (Release No. 34-98482, September 22, 2023): <strong>$7 million</strong> civil penalty and remedial obligations for five years (Sept 2015–Sept 2020) of Reg SHO Rule 200(g) mismarking millions of short/long sales and transmitting inaccurate blue-sheet data due to a coding error, while explicitly stating in <strong>¶13</strong> that Citadel Securities obtained <strong>no trading benefit</strong> from the coding delay (settled without admitting or denying).&#160;<a class="footnote-backref" href="#fnref:sec-citadel-2023" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 </li>
 <li id="fn:cramer-2006">
-<p>Jim Cramer, video interview on <em>TheStreet.com</em> (&ldquo;Wall Street Confidential,&rdquo; December 22, 2006)—aired and confronted by Jon Stewart on <em>The Daily Show</em> (March 12, 2009)—recounting past hedge-fund practices of <em>&ldquo;developing a fiction&rdquo;</em> for financial reporters while remarking <em>&ldquo;the SEC doesn&rsquo;t understand it.&rdquo;</em>&#160;<a class="footnote-backref" href="#fnref:cramer-2006" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+<p>Jim Cramer, video interview on <em>TheStreet.com</em> (&ldquo;Wall Street Confidential,&rdquo; December 22, 2006)—aired and confronted by Jon Stewart on <em>The Daily Show</em> (March 12, 2009)—recounting past hedge-fund practices of <em>&ldquo;developing a fiction&rdquo;</em> for financial reporters while remarking <em>&ldquo;the SEC doesn&rsquo;t understand it.&rdquo;</em> Cited strictly as a dated 2006 anecdote, not proof of 2021 coordination.&#160;<a class="footnote-backref" href="#fnref:cramer-2006" title="Jump back to footnote 8 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gme-10k-2026">
-<p>GameStop Corp. SEC Form 10-K &amp; equity offering filings (2024–early 2026): following multiple At-The-Market (ATM) equity offerings starting in May 2024 (45M shares raising ~$933.4M gross) and subsequent 2024–2025 issuances building ~$9.0B in cash and marketable securities, GameStop&rsquo;s early-2026 Form 10-K (as of March 18, 2026) reported ~<strong>448.4 million</strong> Class A shares outstanding, with ~<strong>382.4 million (~85%)</strong> held by Cede &amp; Co. and ~<strong>66.2 million (~15%)</strong> held directly by registered holders via Computershare.&#160;<a class="footnote-backref" href="#fnref:gme-10k-2026" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+<p>GameStop Corp. SEC Form 10-K &amp; equity offering filings (2024–early 2026): following multiple At-The-Market (ATM) equity offerings starting in May 2024 (45M shares raising ~$933.4M gross) and subsequent 2024–2025 issuances building ~$9.0B in cash and marketable securities, GameStop&rsquo;s early-2026 Form 10-K (as of March 18, 2026) reported <strong>approximate</strong> totals of ~<strong>448.4 million</strong> Class A shares outstanding, with ~<strong>382.4 million (~85%)</strong> held by Cede &amp; Co. and ~<strong>66.2 million (~15%)</strong> held directly by registered holders via Computershare.&#160;<a class="footnote-backref" href="#fnref:gme-10k-2026" title="Jump back to footnote 9 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gilens-page">
-<p>Martin Gilens and Benjamin I. Page, <em>&ldquo;Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens,&rdquo;</em> <em>Perspectives on Politics</em> 12, no. 3 (September 2014): 564–581, analyzing 1,779 U.S. federal policy issues (1981–2002) and finding economic elites and business groups dominate policy outcomes while average citizens exert near-zero independent impact when interests diverge.&#160;<a class="footnote-backref" href="#fnref:gilens-page" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+<p>Martin Gilens and Benjamin I. Page, <em>&ldquo;Testing Theories of American Politics: Elites, Interest Groups, and Average Citizens,&rdquo;</em> <em>Perspectives on Politics</em> 12, no. 3 (September 2014): 564–581, modeling independent statistical associations across 1,779 U.S. federal policy issues (1981–2002) and finding strong independent associations for affluent respondents (proxy for economic elites) and organized business groups versus little independent association for median-income citizens once elite preferences are held constant.&#160;<a class="footnote-backref" href="#fnref:gilens-page" title="Jump back to footnote 10 in the text">&#8617;</a></p>
 </li>
 <li id="fn:opensecrets-2024">
-<p>OpenSecrets, <em>2024 Election Cycle Federal Spending Analysis</em> (record <strong>$15.9 billion</strong> in federal election spending post-<em>Citizens United v. FEC</em>, 2010); alongside documented U.S. media concentration across conglomerate networks and billionaire-owned flagship newspapers (<em>The Washington Post</em>, <em>The Los Angeles Times</em>, etc.).&#160;<a class="footnote-backref" href="#fnref:opensecrets-2024" title="Jump back to footnote 11 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:opensecrets-2024" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+<p>OpenSecrets, <em>2024 Election Cycle Federal Spending Projection</em> (October 2024), projecting a record <strong>$15.9 billion</strong> in 2024 U.S. federal election spending post-<em>Citizens United v. FEC</em> (2010), separate from federal lobbying expenditures.&#160;<a class="footnote-backref" href="#fnref:opensecrets-2024" title="Jump back to footnote 11 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gauthier-2026">
-<p>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya, <em>&ldquo;The Political Effects of X&rsquo;s Feed Algorithm,&rdquo;</em> <em>Nature</em> 652 (2026): 416–423, demonstrating via a randomized field experiment that toggling users between algorithmic and chronological feeds measurably shifts political opinions and policy priorities.&#160;<a class="footnote-backref" href="#fnref:gauthier-2026" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+<p>Germain Gauthier, Roland Hodler, Philine Widmer, and Ekaterina Zhuravskaya, <em>&ldquo;The Political Effects of X&rsquo;s Feed Algorithm,&rdquo;</em> <em>Nature</em> 652 (2026): 416–423 (<code>doi:10.1038/s41586-026-10098-2</code>), reporting a seven-week 2023 U.S. field experiment on X (4,965 endline respondents) in which switching algorithmic ranking on shifted selected political views toward conservative positions (with continued following suggesting persistence), switching it off produced no comparable reversal, and affective polarization and self-reported partisanship did not change significantly.&#160;<a class="footnote-backref" href="#fnref:gauthier-2026" title="Jump back to footnote 12 in the text">&#8617;</a></p>
 </li>
 <li id="fn:scheidel-2017">
-<p>Walter Scheidel, <em>The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century</em> (Princeton, NJ: Princeton University Press, 2017), surveying 10,000 years of inequality history and documenting that entrenched oligarchy rarely levels gently, repeatedly terminating in catastrophic shocks (&ldquo;the Four Horsemen&rdquo;: mass-mobilization war, transformative revolution, state collapse, or plague).&#160;<a class="footnote-backref" href="#fnref:scheidel-2017" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:scheidel-2017" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+<p>Walter Scheidel, <em>The Great Leveler: Violence and the History of Inequality from the Stone Age to the Twenty-First Century</em> (Princeton, NJ: Princeton University Press, 2017), surveying 10,000 years of inequality history to examine what preceded major compressions and finding they repeatedly coincided with catastrophic shocks (&ldquo;the Four Horsemen&rdquo;: mass-mobilization war, transformative revolution, state collapse, or plague)—a conditional historical warning rather than a predictive law measuring how often concentrated wealth yields catastrophe.&#160;<a class="footnote-backref" href="#fnref:scheidel-2017" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:scheidel-2017" title="Jump back to footnote 13 in the text">&#8617;</a></p>
 </li>
 <li id="fn:pecora-1933">
 <p>U.S. Senate Committee on Banking and Currency Investigation of Stock Exchange Practices (<strong>Pecora Commission</strong>, 1932–1934, chief counsel Ferdinand Pecora), whose public hearings exposing Wall Street conflicts, insider pools, and tax evasion directly catalyzed the <strong>Banking Act of 1933 (Glass–Steagall)</strong> (separating commercial and investment banking and establishing the FDIC), the <strong>Securities Act of 1933</strong>, and the <strong>Securities Exchange Act of 1934</strong> (creating the SEC).&#160;<a class="footnote-backref" href="#fnref:pecora-1933" title="Jump back to footnote 14 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer t2" style="margin:1.8rem 0 0;">
+  <summary>Edition Status, Version Tracking &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Tier 2 Long Take · Forensic Market-Plumbing &amp; Capture Dossier (6 Chapters)</strong> &middot; ~6,956 words (~30 min) &middot; 14 reference notes.</p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="14-the-one-true-enemy-number-go-up.html">&larr; Back to The One True Enemy: Number Go Up</a>
       <a href="index.html#long-takes">All Long Takes &amp; Living Index &uarr;</a>

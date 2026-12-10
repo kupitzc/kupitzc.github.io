@@ -59,33 +59,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -147,8 +424,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -738,17 +1015,45 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html" class="nav-active">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="single-col">
@@ -774,45 +1079,41 @@
   <h2 id="genai-disclosure">3. Gen AI Use &amp; Disclosure</h2>
   <p>In the spirit of radical transparency: Colin Kupitz maintains a dedicated, <strong>100% hand-typed, verbatim <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure statement</a></strong> covering all prose, code, essays, and working papers across this site—detailing the exact co-cognitive LLM workflow, bespoke <code>AGENTS.md</code> skill-repos (<code>Functionalism</code> + <code>Mira Bouncer</code>), citation verification caveats, and personal vetting rules. Colin assumes <strong>100% personal responsibility and accountability</strong> for anything and everything produced and claimed that links to that statement.</p>
 
-  <h2 id="audit-versioning">4. Audit Versioning &amp; Coverage Standard</h2>
-  <p>To prevent internal AI-assisted review from ever being confused with external peer review—and to make clear which essays and papers have completed formal adversarial audits—this site uses a single four-band semantic ladder:</p>
+  <h2 id="audit-versioning">4. Audit Versioning &amp; Coverage Standard (Four Independent Axes)</h2>
+  <p>Twelve working papers are online. Internal review uses AI-assisted adversarial checks. Coverage, author-reported repairs, and independent re-check status vary by version. <code>ID-GATE</code> expanded substantially after its initial R05 concept review; R07 repairs have been applied by the author and are pending independent re-check. Journal status is reported separately for the exact version concerned (currently <strong>0 submitted, 0 externally peer reviewed, 0 accepted</strong>).</p>
+  <p>Short version labels (<code>v0.x</code>, <code>v1.0</code>, <code>v1.1</code> editorial maintenance, <code>v1.x</code>, <code>v2.0+</code>) are display shorthand paired with four independent state axes—so a desk rejection, an unreviewed edit, a post-publication review venue (such as F1000Research), or a publicly readable legacy personal essay never corrupts the record:</p>
   <table>
     <thead>
       <tr>
-        <th>Version</th>
-        <th>Meaning &amp; Gate</th>
-        <th>External Review State</th>
-        <th>Public Status</th>
+        <th>Axis</th>
+        <th>Tracked States (Derived Strictly From Evidence)</th>
+        <th>Boundary Rule</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><code>v0.x</code></td>
-        <td>Pre-audit draft or manuscript held with open P0 blockers.</td>
-        <td>Not submitted &middot; Not peer reviewed</td>
-        <td>Kept offline in private working storage until cleared.</td>
+        <td><strong>1. Manuscript Revision</strong></td>
+        <td><code>v0.x</code> (draft/held), <code>v1.0</code>, <code>v1.1</code> (editorial maintenance), <code>v1.x</code> (multi-round), plus immutable date &amp; content digest.</td>
+        <td>Consequential new prose resets prior audit clearance until re-reviewed.</td>
       </tr>
       <tr>
-        <td><code>v1.0</code></td>
-        <td>Completed 1 full-manuscript internal adversarial audit (<code>Mira Bouncer</code>) + full rectification &amp; 1-to-1 reference parity.</td>
-        <td><strong>Not submitted &middot; Not externally peer reviewed</strong></td>
-        <td>Live on <a href="enlightenment-2-0.html">Enlightenment 2.0</a> (10 live papers: <code>INFO-TIER</code>, <code>ID-GATE</code>, <code>METHODS</code>, <code>MACRO-ALLOC</code>, <code>ECON-*</code>, <code>DISCOURSE-*</code>, <code>POLITICS-TRIBALISM</code>).</td>
+        <td><strong>2. Internal Audit Coverage</strong></td>
+        <td>Separates <em>brief pass</em>, <em>full-manuscript pass</em>, <em>spot check</em>, <em>author-reported repair</em>, and <em>independently rechecked repair</em>.</td>
+        <td>A brief pass + one full pass counts as 1 full pass; a spot check adds 0 full passes; cross-tier links are lineage only.</td>
       </tr>
       <tr>
-        <td><code>v1.x</code> (<code>x &ge; 2</code>)</td>
-        <td>Completed 2+ full-manuscript adversarial audit &amp; rectification rounds (pre-submission final at <code>v1.6+</code>).</td>
-        <td><strong>Not submitted &middot; Not externally peer reviewed</strong></td>
-        <td>Live on <a href="enlightenment-2-0.html">Enlightenment 2.0</a> (<code>COCOG v1.4</code>, <code>CAPS v1.6</code>).</td>
+        <td><strong>3. External Journal History</strong></td>
+        <td>Per venue &amp; exact submitted object: <code>submitted</code> (receipt), <code>editorial screening</code>, <code>confirmed external review</code>, <code>revision</code>, <code>rejected</code>, <code>accepted</code>, <code>published</code>.</td>
+        <td>Desk rejection yields 0 inferred referee reports; accepted &ne; published; published on a post-publication review platform &ne; peer reviewed; a DOI alone proves none of these states.</td>
       </tr>
       <tr>
-        <td><code>v2.0+</code></td>
-        <td>External journal track: <code>v2.0-submitted</code>, <code>v2.1-revised</code> (post-referee), and <code>v2.2-accepted</code> / published kept strictly separate.</td>
-        <td>Declares exact external journal milestone</td>
-        <td>Synced with venue green-OA terms &amp; archival snapshot.</td>
+        <td><strong>4. Public Availability</strong></td>
+        <td>Live on <code>kupitzc.github.io</code> vs. held offline in private working storage (<code>--exclude-held</code>).</td>
+        <td>Legacy personal essays may be live with independent-essay caveats while held Tier 3 drafts with open P0 blockers stay offline.</td>
       </tr>
     </tbody>
   </table>
-  <p><strong>Honest Tier 1 &amp; Tier 2 Coverage Disclosure:</strong> All 12 live Tier 3 Enlightenment 2.0 papers are <code>v1.0</code>&ndash;<code>v1.6</code> (100% 1st-pass or multi-round audited). Among live blog essays, <em>Sane Information Transmission</em> (T1&ndash;T2), <em>Society 2.0</em>, <em>Modern Enlightenment</em>, and <em>An Open Letter to the 0.01%</em> are formally Mira-audited; the remaining citation-bearing Tier 1 essays are queued for our next audit pass (R07), while older personal essays and Long Take books carry local primary-source checks and explicit independent-essay caveats.</p>
+  <p><strong>Honest Tier 1 &amp; Tier 2 Coverage Disclosure (2026-12-10):</strong> Among the 18 live Tier 1 Quick Takes, <strong>16 of 18</strong> contain rendered reference notes (112 note definitions total; only <em>Politely, With Permission</em> and <em>My Humble Request</em> have 0). All 16 note-bearing Tier 1 pages have entered internal review at varying depth (4 prior R03/R05/R06 + 8 R07 claim sweep + 4 R07 note supplement), with R07 author-reported repairs applied across all affected Quick Takes and paired Long Takes (<em>Don&#x27;t Look Up</em>, <em>Number Go Up</em>, <em>Who Counts?</em>, <em>Let&#x27;s Cut the Crap</em>, <em>Sane Information Transmission</em>) pending independent re-check. Older book-length Long Takes remain personal essays/books without full-book Mira audits.</p>
 
   <h2>5. How to Report an Error or Send a Critique</h2>
   <p>Substantive pushback, sharper primary sources, and factual corrections are genuinely welcome:</p>
@@ -820,7 +1121,7 @@
     <li><strong>Direct Email:</strong> <a href="mailto:kupitzc@gmail.com?subject=Correction%20or%20Citation%20Note%20%E2%80%94%20Auditing%20Modern%20Society">kupitzc@gmail.com</a> (include the essay title, the specific claim or citation, and a pointer to the primary source or counter-evidence).</li>
     <li><strong>Public Issue Tracker:</strong> <a href="https://github.com/kupitzc/kupitzc.github.io/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub issue on <code>kupitzc/kupitzc.github.io</code></a> if you prefer your note and resolution to remain publicly linkable.</li>
   </ul>
-  <p><strong>Corrections Promise:</strong> Verified factual errors, misquoted figures, dead URLs, or retracted references are fixed promptly in both the web edition and downloadable EPUB/PDF editions—and logged transparently with a date in the public table below rather than quietly memory-holed. Minor typo or punctuation fixes may be made silently.</p>
+  <p><strong>Bidirectional Correction Rule:</strong> Any substantive change to a linked claim, formal bound, warning, heading, or citation entailment in <em>any</em> tier (including errors first found in a Quick Take) requires a visible dated stale-sync notice during any consequential lag <strong>and</strong> cross-tier propagation plus EPUB/PDF rebuild within 48 hours, logged below with old/new revisions, affected pages, and resolution date.</p>
 
   <h2>6. Public Corrections &amp; Errata Log</h2>
   <table>
@@ -835,9 +1136,15 @@
     <tbody>
       <tr>
         <td>2026-12-10</td>
+        <td>Live Blog (T1/T2 + EPUB/PDF), Enlightenment 2.0, ID-GATE, INFO-TIER &amp; COCOG</td>
+        <td>R07 Audit Repairs (Author-Reported; Independent Recheck Pending)</td>
+        <td><strong>Retracted blanket 12/12 clearance badge</strong> (<code>R07-F01</code>) and moved to four independent status axes; held <code>ID-GATE</code> at <code>v0.9</code> pending independent recheck of its repaired 6-row acceptance fixture, revocation rules, and legal updates (<code>R07-F25</code>&ndash;<code>F31</code>); removed phrasing implying external peer review is underway on <a href="sane-information-transmission.html">INFO-TIER</a> (all 3 tiers, <code>R07-F02</code>, <code>F32</code>); replaced &ldquo;verified sources&rdquo; counters with &ldquo;reference notes&rdquo; and fixed the 16/18 denominator (<code>R07-F03</code>); repaired all three live public P0s plus paired Long Takes and rebuilt EPUB/PDF editions: IMF 2022/2024 subsidy financing inference (<a href="10-seriously-though-guys-dont-look-up.html">Don&#x27;t Look Up</a> + <a href="long-dont-look-up.html">Long Take</a>, <code>F35</code>/<code>F43</code>), GameStop Jan 28 Robinhood 06:30&ndash;07:30 vs. 09:11 chronology &amp; Gauthier/Evans/Citadel bounds (<a href="14-the-one-true-enemy-number-go-up.html">Number Go Up</a> + <a href="long-number-go-up.html">Long Take</a>, <code>F19</code>/<code>F36</code>/<code>F45</code>), and <em>Pain Axis v3</em> disrupted harm-avoidance vs. relief-seeking (<a href="interlude-who-counts.html">Who Counts?</a> + <a href="long-who-counts.html">Long Take</a>, <code>F37</code>/<code>F46</code>); applied R07 P1 factual/citation repairs across Essays 01, 02, 03, 04, 05 (+ Long Take), 08, 09, 11, and 12 (<code>F38</code>&ndash;<code>F50</code>), and logged mobile/desktop layout polish.</td>
+      </tr>
+      <tr>
+        <td>2026-12-10</td>
         <td>Site-wide &amp; Enlightenment 2.0</td>
-        <td>Audit-Versioning Standard &amp; Roadmap (v2.0)</td>
-        <td>Adopted the unified semantic audit ladder (<code>v0.x</code> held/pre-audit &rarr; <code>v1.0</code> 1st-pass internally audited &rarr; <code>v1.x</code> multi-round audited &rarr; <code>v2.0+</code> external journal track keeping submitted, peer reviewed, and accepted strictly separate); standardized all 10 1st-pass audited live Tier 3 papers (<code>INFO-TIER</code> T1&ndash;T3, <code>ID-GATE</code>, <code>METHODS</code>, <code>MACRO-ALLOC</code>, <code>ECON-*</code>, <code>DISCOURSE-*</code>, <code>POLITICS-TRIBALISM</code>) onto <code>v1.0</code> alongside <code>COCOG v1.4</code> and <code>CAPS v1.6</code>, and published transparent Tier 1&ndash;3 audit coverage on <a href="enlightenment-2-0.html">Enlightenment 2.0</a> and this page.</td>
+        <td>Prior Versioning Note (Superseded by R07-F01 Above)</td>
+        <td>Initial adoption of unified semantic labels (later amended above per R07-F01 to retract the blanket 12/12 clearance claim and decouple revision, internal audit coverage, journal history, and public availability).</td>
       </tr>
       <tr>
         <td>2026-12-10</td>

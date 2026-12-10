@@ -60,33 +60,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -148,8 +425,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -739,28 +1016,56 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Post navigation">
+  <nav class="sidebar" aria-label="Page and tier navigation">
     <h3>In This Essay</h3>
     <div class="toc">
 <ul>
 <li><a href="#yo-ho-yo-ho">Yo-Ho, Yo-Ho</a><ul>
 <li><a href="#downloading-a-car-temporal-gating-and-cutting-the-crap-on-digital-piracy-and-human-culture">Downloading a Car, Temporal Gating, and Cutting the Crap on Digital Piracy and Human Culture</a></li>
 <li><a href="#1-rivalrous-atoms-vs-non-rivalrous-bits-and-what-the-data-actually-shows">1. Rivalrous Atoms vs. Non-Rivalrous Bits (And What the Data Actually Shows)</a><ul>
-<li><a href="#1-the-360000-eu-study-they-quietly-hid-in-a-drawer-ecorys-van-der-ende-et-al-20152017">1. The €360,000 EU Study They Quietly Hid in a Drawer (Ecorys / van der Ende et al., 2015/2017)</a></li>
+<li><a href="#1-the-360000-eu-displacement-study-ecorys-van-der-ende-et-al-20152017">1. The €360,000 EU Displacement Study (Ecorys / van der Ende et al., 2015/2017)</a></li>
 <li><a href="#2-earlier-empirical-work-gabe-newells-law">2. Earlier Empirical Work &amp; Gabe Newell&rsquo;s Law</a></li>
 </ul>
 </li>
@@ -775,16 +1080,8 @@
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Corrections</a></li>
-      </ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Tier 1 · Quick Takes</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
       <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
 <li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
@@ -803,9 +1100,9 @@
 <li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
 <li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
 <li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="long-heading">Tier 2 · Long Takes</h3>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
       <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
 <li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
 <li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
@@ -814,11 +1111,11 @@
 <li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
 <li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
 <li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
-    </div>
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Tier 3 · Enlightenment 2.0</h3>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>All Enlightenment 2.0 Papers &rarr;</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -832,14 +1129,100 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
   </nav>
   <main>
+    <div class="page-id-strip">
+  <div class="page-id-left"><span class="tier-badge">Tier 1 · Quick Take</span><span>~2,549w (~11 min) &middot; 5 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><span class="tier-chip here" aria-current="page">T1 &middot; Here</span></div>
+</div>
     <h1 id="yo-ho-yo-ho">Yo-Ho, Yo-Ho</h1>
-<h2 id="downloading-a-car-temporal-gating-and-cutting-the-crap-on-digital-piracy-and-human-culture">Downloading a Car, Temporal Gating, and Cutting the Crap on Digital Piracy and Human Culture</h2>
-<p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take)</em></p>
-<hr />
-<p>If you grew up anywhere near a DVD player in the mid-2000s, you remember the dramatic, bass-heavy anti-piracy commercial burned permanently onto the front of movies you <em>had already legally purchased</em>—unskippable, screaming at you in jagged horror-movie font:</p>
+    <h2 id="downloading-a-car-temporal-gating-and-cutting-the-crap-on-digital-piracy-and-human-culture" class="article-subtitle">Downloading a Car, Temporal Gating, and Cutting the Crap on Digital Piracy and Human Culture</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer">
+      <summary>In This Essay</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#yo-ho-yo-ho">Yo-Ho, Yo-Ho</a><ul>
+<li><a href="#downloading-a-car-temporal-gating-and-cutting-the-crap-on-digital-piracy-and-human-culture">Downloading a Car, Temporal Gating, and Cutting the Crap on Digital Piracy and Human Culture</a></li>
+<li><a href="#1-rivalrous-atoms-vs-non-rivalrous-bits-and-what-the-data-actually-shows">1. Rivalrous Atoms vs. Non-Rivalrous Bits (And What the Data Actually Shows)</a><ul>
+<li><a href="#1-the-360000-eu-displacement-study-ecorys-van-der-ende-et-al-20152017">1. The €360,000 EU Displacement Study (Ecorys / van der Ende et al., 2015/2017)</a></li>
+<li><a href="#2-earlier-empirical-work-gabe-newells-law">2. Earlier Empirical Work &amp; Gabe Newell&rsquo;s Law</a></li>
+</ul>
+</li>
+<li><a href="#2-how-long-should-temporal-gating-actually-last-spoiler-not-95-years">2. How Long Should Temporal Gating Actually Last? (Spoiler: Not 95 Years)</a></li>
+<li><a href="#3-put-the-real-money-weight-where-reality-lives">3. Put the Real Money Weight Where Reality Lives</a></li>
+<li><a href="#4-a-simple-sailors-code-for-2026">4. A Simple Sailor&rsquo;s Code for 2026</a><ul>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="active">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <p>If you grew up anywhere near a DVD player in the mid-2000s, you remember the dramatic, bass-heavy anti-piracy commercial burned permanently onto the front of movies you <em>had already legally purchased</em>—unskippable, screaming at you in jagged horror-movie font:</p>
 <blockquote>
 <p><strong>YOU WOULDN&rsquo;T STEAL A CAR.</strong><br />
 <strong>YOU WOULDN&rsquo;T STEAL A HANDBAG.</strong><br />
@@ -858,23 +1241,23 @@
 <h2 id="1-rivalrous-atoms-vs-non-rivalrous-bits-and-what-the-data-actually-shows">1. Rivalrous Atoms vs. Non-Rivalrous Bits (And What the Data Actually Shows)</h2>
 <p>Start with Economics 101:
 * A physical loaf of bread or a physical car is <strong>rivalrous</strong>. If I take yours, you don&rsquo;t have one anymore.
-* A digital file—an MP3, an EPUB, an MKV movie file—is <strong>non-rivalrous</strong>. Copying it costs approximately $0.00001 in electricity and leaves the original owner with 100% of their file intact.</p>
+* A digital file—an MP3, an EPUB, an MKV movie file—is <strong>non-rivalrous</strong>. Copying it carries a tiny marginal transfer cost (varying with file size, hardware, and network routing, not a fixed constant) and leaves the original owner with 100% of their file intact.</p>
 <p>Now, does that mean nobody should ever pay for digital media? <strong>Of course not!</strong> Writing a great novel, recording an album, coding an indie video game, or shooting a film takes immense human time, risk, gear, and craft. If creators have zero way to get paid—especially in a world that doesn&rsquo;t yet have the Socialist Floor laid out in <a href="05-lets-cut-the-crap.html"><em>Let&rsquo;s Cut the Crap</em></a>!—fewer awesome things get made. So granting creators a <strong>limited temporary window</strong> to recoup their investment and earn a great living is totally sensible institutional design.</p>
 <p>Where modern corporate capitalism drove straight off a cliff is confusing <strong>&ldquo;give creators a fair window to make money&rdquo;</strong> with <strong>&ldquo;treat every sequence of bits as eternal private real estate and squeeze every last human being on earth for a hundred years.&rdquo;</strong></p>
 <p>Want proof of how badly Hollywood and record labels have exaggerated the &ldquo;piracy destroys everything&rdquo; panic? Look at the <strong>empirical evidence</strong>:</p>
-<h3 id="1-the-360000-eu-study-they-quietly-hid-in-a-drawer-ecorys-van-der-ende-et-al-20152017">1. The €360,000 EU Study They Quietly Hid in a Drawer (Ecorys / van der Ende et al., 2015/2017)</h3>
+<h3 id="1-the-360000-eu-displacement-study-ecorys-van-der-ende-et-al-20152017">1. The €360,000 EU Displacement Study (Ecorys / van der Ende et al., 2015/2017)</h3>
 <p>In 2014–2015, the European Commission paid the Dutch research firm <strong>Ecorys</strong> and the Institute for Information Law roughly <strong>€360,000</strong> to produce a massive 304-page empirical study answering one question: <em>Does online piracy actually displace legal sales of music, books, video games, and movies?</em><sup id="fnref:eu-ecorys"><a class="footnote-ref" href="#fn:eu-ecorys">1</a></sup></p>
-<p>The study was finished in 2015—and then mysteriously vanished into a bureaucratic filing cabinet until September 2017, when Member of the European Parliament <strong>Julia Reda</strong> pried it loose with an EU freedom-of-information request! Why had officials sat on it for two years?</p>
-<p>Read the report&rsquo;s own bottom-line conclusion:
-* Across <strong>music, books, and video games</strong>, the researchers found <strong>no robust statistical evidence that online copyright infringement displaced legal sales.</strong>
-* In fact, for <strong>video games</strong>, the data suggested unauthorized downloads were linked to a slight <strong>increase</strong> in legal sales (try-before-you-buy sampling, word-of-mouth buzz, and network effects—players who loved a game went out and bought it legally!).
-* <strong>AND LOOK AT THE ONE CLEAR EXCEPTION:</strong> For <strong>brand-new blockbuster films during their fresh release window</strong>, the study found a real displacement rate of roughly <strong>40%</strong> (about four lost legal viewings per ten pirated views)—<strong>which dropped sharply for older titles.</strong><sup id="fnref2:eu-ecorys"><a class="footnote-ref" href="#fn:eu-ecorys">1</a></sup></p>
-<p>Pause and savor how completely that EU study validates common sense: <strong>pirating a brand-new movie during opening month actually eats real ticket sales; downloading a twelve-year-old blockbuster that already grossed $1.5 billion barely registers as a rounding error!</strong></p>
+<p>The study was finalized in 2015 and remained unpublished until September 2017, when Member of the European Parliament <strong>Julia Reda</strong> obtained and released it via an EU access-to-documents request. (Whether officials left it sitting on a shelf out of political embarrassment or routine bureaucratic inertia is public conjecture, not proved motive—what matters is what the numbers inside actually said.)</p>
+<p>Read the report&rsquo;s own bottom-line summary:
+* Across <strong>music, books, and video games</strong>, the researchers found <strong>no robust statistical evidence that online copyright infringement displaced legal sales.</strong> To be statistically honest: <strong>failing to establish displacement is not proof of zero displacement</strong>—it leaves substantial empirical uncertainty, not a moral blank check—yet it directly undermines lobbyists&rsquo; simple one-download-equals-one-lost-sale math.
+* For <strong>video games</strong>, the point estimate even pointed slightly <strong>positive</strong> (explanations like try-before-you-buy sampling or word-of-mouth buzz are plausible conjectures rather than mechanisms directly proven by the survey data).
+* <strong>AND LOOK AT THE ONE CLEAR EXCEPTION:</strong> For <strong>recent top films</strong>, the study&rsquo;s summary estimated roughly <strong>four fewer legal views per ten illegal first views</strong>—and roughly <strong>two fewer legal views per ten repeat views</strong>—while lower displacement for older titles was <strong>inferred</strong> rather than directly estimated at the same precision.<sup id="fnref2:eu-ecorys"><a class="footnote-ref" href="#fn:eu-ecorys">1</a></sup></p>
+<p>Pause and look at what that actually leaves on the table: the clearest displacement evidence in the study clusters around <strong>recent top films</strong>, while across older titles and other categories the estimates remain much looser and more uncertain—nowhere near the neat cartoon that every file copy equals a stolen theater ticket!</p>
 <h3 id="2-earlier-empirical-work-gabe-newells-law">2. Earlier Empirical Work &amp; Gabe Newell&rsquo;s Law</h3>
 <ul>
 <li>In 2007, economists <strong>Felix Oberholzer-Gee and Koleman Strumpf</strong> published a landmark (and fiercely debated) study in the <em>Journal of Political Economy</em> matching real peer-to-peer music download logs against U.S. album sales—concluding file sharing&rsquo;s effect on CD sales was statistically indistinguishable from zero.<sup id="fnref:oberholzer"><a class="footnote-ref" href="#fn:oberholzer">2</a></sup> Even critics who argued P2P <em>did</em> cut into overpriced $18 plastic CDs couldn&rsquo;t ignore what happened next: <strong>live concert revenues exploded</strong> as music spread wider than ever before!</li>
-<li>Then in 2011, Valve co-founder <strong>Gabe Newell</strong> dropped the single truest sentence ever spoken about digital economics (<em>The Cambridge Student</em>, Nov. 2011):<sup id="fnref:gabe-newell"><a class="footnote-ref" href="#fn:gabe-newell">3</a></sup><blockquote>
-<p><em>&ldquo;Piracy is almost always a service problem and not a pricing problem. If a pirate offers a product anywhere in the world, 24 x 7, purchasable from the convenience of your personal computer, and the legal provider says the product is region-locked, will come to your country 3 months after the US release&hellip; and is subject to a ton of DRM, then the pirate&rsquo;s product is more valuable.&rdquo;</em></p>
+<li>Then in 2011, Valve co-founder <strong>Gabe Newell</strong> dropped one of the truest lines ever spoken about digital economics (<em>The Cambridge Student</em>, Nov. 2011):<sup id="fnref:gabe-newell"><a class="footnote-ref" href="#fn:gabe-newell">3</a></sup><blockquote>
+<p><em>&ldquo;Piracy is almost always a service problem and not a pricing problem. If a pirate offers a product anywhere in the world, 24 x 7, purchasable from the convenience of your personal computer, and the legal provider says the product is region-locked, will come to your country 3 months after the US release, and can only be purchased at a brick and mortar store, then the pirate&rsquo;s service is more valuable.&rdquo;</em></p>
 </blockquote>
 </li>
 </ul>
@@ -884,15 +1267,15 @@
 <h2 id="2-how-long-should-temporal-gating-actually-last-spoiler-not-95-years">2. How Long Should Temporal Gating Actually Last? (Spoiler: Not 95 Years)</h2>
 <p>Let&rsquo;s check history and math on <strong>copyright length</strong>—because this is pure Baumol rent-seeking hiding in plain sight.</p>
 <p>In <strong>1790</strong>, the very first U.S. Copyright Act granted authors <strong>14 years</strong> of protection (renewable once for another 14 years if the author was still alive). That&rsquo;s it! Fourteen years to earn your return, then the work joined the shared human heritage so everybody else could read it, perform it, remix it, and build new art on top of it.</p>
-<p>Then Disney and corporate lobbyist Jack Valenti (who literally joked he wanted copyright to last <em>&ldquo;forever minus a day&rdquo;</em>) spent decades buying retroactive extensions from Congress—culminating in the 1998 Copyright Term Extension Act (&ldquo;Mickey Mouse Protection Act&rdquo;), stretching copyright to <strong>life of the author plus 70 years</strong>, or <strong>95 years</strong> for corporate works!</p>
+<p>Then Disney and corporate lobbyist Jack Valenti (who literally joked he wanted copyright to last <em>&ldquo;forever minus a day&rdquo;</em>) spent decades buying retroactive extensions from Congress—culminating in the 1998 Copyright Term Extension Act (&ldquo;Mickey Mouse Protection Act&rdquo;), stretching modern U.S. copyright to <strong>life of the author plus 70 years</strong>, or—for works made for hire—generally the <strong>earlier of 95 years from publication or 120 years from creation</strong>!</p>
 <p>Now look at the <strong>two landmark academic papers</strong> that demolished century-long copyright empirically:</p>
 <ol>
-<li><strong>Rufus Pollock (2009), <em>&ldquo;Forever Minus a Day? Calculating Optimal Copyright Term&rdquo;</em>:</strong> Using mathematical welfare modeling calibrated on historical book and recording revenue decay curves, Pollock calculated the <strong>socially optimal copyright term</strong> balancing creator incentives against public access loss. His answer? <strong>Roughly 15 years</strong> (virtually identical to 1790!).<sup id="fnref:pollock-2009"><a class="footnote-ref" href="#fn:pollock-2009">4</a></sup> Because almost all commercial revenue for 99% of books, movies, and albums arrives in the first few years, years 20 through 95 generate almost zero extra creative incentive on day one—while locking millions of works behind monopoly tollbooths for a century!</li>
+<li><strong>Rufus Pollock (2009), <em>&ldquo;Forever Minus a Day? Calculating Optimal Copyright Term&rdquo;</em>:</strong> Using mathematical welfare modeling calibrated on historical book and recording revenue decay curves, Pollock modeled a <strong>socially optimal copyright term</strong> balancing creator incentives against public access loss. His point estimate? <strong>Roughly 15 years</strong>—with substantial uncertainty, a 99% confidence interval reaching roughly <strong>38 years</strong> (still far shorter than today&rsquo;s life-plus-70 or 95/120-year statutory terms!).<sup id="fnref:pollock-2009"><a class="footnote-ref" href="#fn:pollock-2009">4</a></sup> Because commercial earnings decay sharply over time for most works, stretching exclusivity decades into the future adds very little present-value creative incentive on day one while locking vast catalogs behind monopoly tollbooths for generations!</li>
 <li><strong>Paul Heald (2014, <em>Journal of Empirical Legal Studies</em>), <em>&ldquo;How Copyright Keeps Works Disappeared&rdquo;</em>:</strong> Corporate lobbyists claimed long copyright keeps old works commercially available. Heald actually checked Amazon&rsquo;s catalog across decades—and discovered the exact opposite! <strong>A reader was literally <em>more</em> likely to find an affordable, newly printed copy of a book from the 1910s (in the public domain) than a book from the 1980s (trapped under copyright)!</strong><sup id="fnref:heald-2014"><a class="footnote-ref" href="#fn:heald-2014">5</a></sup> Why? Because publishers let most books go out of print after a few years, and copyright makes it illegal for anyone else to digitize, print, or share them for another eighty years!</li>
 </ol>
-<p>Here is the sane, human-scale rule for <strong>temporal gating</strong>:
-* <strong>Short, Clean Commercial Window:</strong> Let creators and studios gate brand-new releases temporally—say <strong>5 to 15 years</strong> (with an even cleaner argument for <strong>shorter public-domain graduation</strong> once a mega-hit becomes embedded in the shared global zeitgeist and has already cleared hundreds of millions in profit!).
-* <strong>Use It or Lose It:</strong> If a corporate rights-holder stops making a movie, album, or classic video game legally purchasable DRM-free for more than two consecutive years—or deletes it for a tax write-off—its exclusive digital monopoly immediately forfeits to the public archive. No corporation gets to erase shared human culture just to tweak its quarterly tax bill!</p>
+<p>Here is my <strong>copyright reform proposal</strong> for sane, human-scale <strong>temporal gating</strong> (explicitly a policy proposal for lawmakers, not current law):
+* <strong>Short, Clean Commercial Window (Proposed Reform):</strong> Let creators and studios gate brand-new releases temporally—say <strong>5 to 15 years</strong> as a proposed statutory window (with a case for shorter public-domain graduation once mega-hits are deeply embedded in shared culture and have already recouped massive returns).
+* <strong>Use It or Lose It (Proposed Reform):</strong> Under current law, <strong>commercial unavailability alone grants no blanket legal license to copy or distribute a work</strong>—that is precisely the statutory absurdity we should fix. Under a sane use-it-or-lose-it reform, if a corporate rights-holder stops making a movie, album, or classic video game legally purchasable DRM-free for more than two consecutive years—or shelves it for a tax write-off—its exclusive digital monopoly would forfeit to public preservation archives. No corporation should get to erase shared human culture just to tweak its quarterly tax bill!</p>
 <hr />
 <h2 id="3-put-the-real-money-weight-where-reality-lives">3. Put the Real Money Weight Where Reality Lives</h2>
 <p>Once you accept that infinite frictionless copying of old digital files is simply a physical property of the internet—and stop wasting billions of dollars on broken DRM that only punishes paying customers—look how obvious the healthier economic model for art and media becomes!</p>
@@ -905,10 +1288,10 @@
 </ol>
 <hr />
 <h2 id="4-a-simple-sailors-code-for-2026">4. A Simple Sailor&rsquo;s Code for 2026</h2>
-<p>Until copyright law catches up with basic math and stops acting like a century-long corporate vault:
+<p>Until copyright law catches up with basic math and stops acting like a century-long corporate vault—keeping crystal-clear that <strong>commercial unavailability grants no blanket legal license under current statutes</strong>, even when those statutes are overdue for reform:
 * <strong>Pay indie creators enthusiastically.</strong> Buy the indie game, buy the small band&rsquo;s vinyl and T-shirt at the merch table, buy the independent author&rsquo;s book, support working artists directly. That&rsquo;s where the money actually keeps art alive.
 * <strong>Respect fresh release windows</strong> when a service treats you like an adult (clean DRM-free buy, fair theater ticket, non-insulting price).
-* <strong>And if a mega-conglomerate wants to lock a thirty-year-old cultural classic behind a fifth $22 ad-stuffed subscription tier—or vault it out of existence entirely?</strong> Don&rsquo;t let a 2004 DVD commercial guilt-trip you into pretending copying ones and zeros is grand theft auto. Culture belongs to the human beings who live inside it.</p>
+* <strong>And if a mega-conglomerate wants to lock a thirty-year-old cultural classic behind a fifth $22 ad-stuffed subscription tier—or vault it out of existence entirely?</strong> Push for copyright reform and public preservation archives, and don&rsquo;t let a 2004 DVD commercial guilt-trip you into pretending copying non-rivalrous ones and zeros is morally identical to grand theft auto. Culture belongs to the human beings who live inside it.</p>
 <p>Yo-ho, yo-ho—support real artists, build better public archives, keep temporal gates short, and if somebody ever invents a way to download a reliable used Honda Civic, send me the magnet link.</p>
 <p>Alright—enough fun on the high seas. When you&rsquo;re ready to grab your coffee mug and walk straight into the burning room, continue into <a href="09-world-is-a-dumpster-fire-this-is-fine.html"><strong><em>The World Is a Dumpster Fire: This Is Fine</em></strong></a>, where we confront how fast the AI and money-fortress collision is actually coming.</p>
 <hr />
@@ -917,25 +1300,29 @@
 <hr />
 <ol>
 <li id="fn:eu-ecorys">
-<p>Martin van der Ende et al. (Ecorys &amp; IViR, commissioned by the European Commission), <em>Estimating Displacement Rates of Copyrighted Content in the EU</em> (finalized May 2015; released September 2017 via MEP Julia Reda FOIA request), finding no robust statistical evidence of sales displacement across music, books, or video games (with positive indications for games), alongside an estimated ~40% displacement rate specifically for recent top blockbuster films during initial release windows.&#160;<a class="footnote-backref" href="#fnref:eu-ecorys" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:eu-ecorys" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Martin van der Ende et al. (Ecorys &amp; IViR, commissioned by the European Commission), <em>Estimating Displacement Rates of Copyrighted Content in the EU</em> (finalized May 2015; released September 2017 via MEP Julia Reda access-to-documents request), finding no robust statistical evidence of sales displacement across music, books, or video games (while noting that lack of robust evidence leaves empirical uncertainty rather than proving zero displacement), alongside an estimated ~4 fewer legal views per 10 illegal first views of recent top films and ~2 per 10 repeat views (with lower older-title displacement inferred).&#160;<a class="footnote-backref" href="#fnref:eu-ecorys" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:eu-ecorys" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:oberholzer">
 <p>Felix Oberholzer-Gee and Koleman Strumpf, <em>&ldquo;The Effect of File Sharing on Record Sales: An Empirical Analysis,&rdquo;</em> <em>Journal of Political Economy</em> 115, no. 1 (2007): 1–42 (notably debated in subsequent literature, highlighting both the complexity of measuring P2P displacement and the parallel rise of live-music revenue).&#160;<a class="footnote-backref" href="#fnref:oberholzer" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:gabe-newell">
-<p>Gabe Newell, interview with <em>The Cambridge Student</em> (November 2011), observing that <em>&ldquo;piracy is almost always a service problem and not a pricing problem.&rdquo;</em>&#160;<a class="footnote-backref" href="#fnref:gabe-newell" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>Gabe Newell, interview with <em>The Cambridge Student</em> (November 2011), comparing 24/7 digital availability with region-locked, delayed, brick-and-mortar-only releases and observing that <em>&ldquo;piracy is almost always a service problem and not a pricing problem.&rdquo;</em>&#160;<a class="footnote-backref" href="#fnref:gabe-newell" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:pollock-2009">
-<p>Rufus Pollock, <em>&ldquo;Forever Minus a Day? Calculating Optimal Copyright Term,&rdquo;</em> <em>Review of Economic Research on Copyright Issues</em> / University of Cambridge working paper (2009), mathematically estimating the socially optimal copyright duration at approximately 15 years.&#160;<a class="footnote-backref" href="#fnref:pollock-2009" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Rufus Pollock, <em>&ldquo;Forever Minus a Day? Calculating Optimal Copyright Term,&rdquo;</em> <em>Review of Economic Research on Copyright Issues</em> / University of Cambridge working paper (2009), mathematically modeling a socially optimal copyright duration of approximately 15 years (with a 99% confidence interval reaching roughly 38 years).&#160;<a class="footnote-backref" href="#fnref:pollock-2009" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:heald-2014">
 <p>Paul J. Heald, <em>&ldquo;How Copyright Keeps Works Disappeared,&rdquo;</em> <em>Journal of Empirical Legal Studies</em> 11, no. 4 (December 2014): 829–866, empirically showing higher commercial print availability on Amazon for older public-domain books (1910s) than newer copyrighted books (1980s).&#160;<a class="footnote-backref" href="#fnref:heald-2014" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer" style="margin:1.8rem 0 0;">
+  <summary>Essay Status, Provenance &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><em>A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take)</em></p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="07-modern-enlightenment.html">&larr; Modern Enlightenment</a>
       <a href="09-world-is-a-dumpster-fire-this-is-fine.html">The World Is a Dumpster Fire: This Is Fine &rarr;</a>

@@ -178,7 +178,7 @@
     <link href="https://kupitzc.github.io/blog/e20-sane-information-transmission.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:53:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~9,275-word working paper (20 references): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live v0.9→v1.0 worked cross-tier erratum.</summary>
+    <summary type="text">Full ~9,300-word working paper (20 works): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live worked cross-tier erratum.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (METHODS): Process-Preserving Compression and Proportional Material-Loss Disclosure</title>
@@ -250,7 +250,7 @@
     <link href="https://kupitzc.github.io/blog/e20-sane-internet-identity.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:44:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~8,015-word policy &amp; technical architecture proposal (23 references): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), explicit Unknown / No-Credential baseline with 5-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, Moody/Paxton/Griffin/Fitch/EU DSA legal calibration, and 4-category harm governance.</summary>
+    <summary type="text">Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 6-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.</summary>
   </entry>
   <entry>
     <title>The Everything Heuristic (Long Take)</title>

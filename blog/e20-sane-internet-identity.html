@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation — Colin Kupitz</title>
-<meta name="description" content="Full ~8,015-word policy &amp; technical architecture proposal (23 references): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), explicit Unknown / No-Credential baseline with 5-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, Moody/Paxton/Griffin/Fitch/EU DSA legal calibration, and 4-category harm governance.">
+<meta name="description" content="Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 6-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation — Colin Kupitz">
-<meta property="og:description" content="Full ~8,015-word policy &amp; technical architecture proposal (23 references): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), explicit Unknown / No-Credential baseline with 5-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, Moody/Paxton/Griffin/Fitch/EU DSA legal calibration, and 4-category harm governance.">
+<meta property="og:description" content="Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 6-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/e20-sane-internet-identity.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-sane-internet-identity.png">
@@ -19,7 +19,7 @@
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation — Colin Kupitz">
-<meta name="twitter:description" content="Full ~8,015-word policy &amp; technical architecture proposal (23 references): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), explicit Unknown / No-Credential baseline with 5-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, Moody/Paxton/Griffin/Fitch/EU DSA legal calibration, and 4-category harm governance.">
+<meta name="twitter:description" content="Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 6-row acceptance fixture, 5-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-sane-internet-identity.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/e20-sane-internet-identity.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -64,33 +64,310 @@
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--rule);
     background: var(--panel);
-    padding: 0.85rem 1.5rem;
+    padding: 0.62rem 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
   }
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
   .brand {
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
   .top-links a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 1rem;
     font-weight: 500;
+    white-space: nowrap;
   }
   .top-links a:hover, .brand:hover { color: var(--accent); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
   .layout {
     display: grid;
     grid-template-columns: 270px minmax(0, 740px);
@@ -152,8 +429,8 @@
     border-left: 3px solid var(--rule);
   }
   blockquote {
-    margin: 1.35rem 0;
-    padding: 0.85rem 1.2rem;
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
     border-left: 4px solid var(--accent);
     background: var(--panel);
   }
@@ -743,22 +1020,50 @@
   .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
   .js-enabled .nsfw-locked { display: none; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; padding: 1.25rem; }
-    nav.sidebar { position: static; max-height: none; }
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
     .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span>Honestly Auditing Modern Society</span> &middot; Colin Kupitz</a>
-    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">All Essays</a><a href="index.html#long-takes">Long Takes</a><a href="enlightenment-2-0.html" class="nav-active">Enlightenment 2.0</a><a href="downloads.html">Books</a><a href="citations-and-corrections.html">Citations</a><a href="../genai-disclosure.html">Gen AI Disclosure</a><a href="feed.xml">Feed</a><a href="../index.html">Research &amp; CV</a></div>
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html" class="nav-active"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="feed.xml">Atom Feed (RSS)</a><a href="../index.html">Research &amp; CV</a></div></details></div>
   </div>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Article navigation">
-    <h3 class="e20-heading">On This Page</h3>
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <h3 class="e20-heading">In This Paper</h3>
     <div class="toc">
 <ul>
 <li><a href="#sane-internet-identity-and-context-gating-governance-attribute-minimized-proofs-non-profiling-defaults-and-voluntary-credential-federation">Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</a><ul>
@@ -766,7 +1071,7 @@
 <li><a href="#1-the-false-binary-and-contemporary-comparators">1. The False Binary and Contemporary Comparators</a></li>
 <li><a href="#2-contextual-integrity-the-contextual-minimum-attribute-test-and-the-unknown-no-credential-state">2. Contextual Integrity, the Contextual Minimum-Attribute Test, and the Unknown / No-Credential State</a><ul>
 <li><a href="#21-resolving-the-information-constraint-the-explicit-unknown-no-credential-state">2.1 Resolving the Information Constraint: The Explicit Unknown / No-Credential State</a></li>
-<li><a href="#22-conceptual-acceptance-fixture-across-user-states">2.2 Conceptual Acceptance Fixture Across User States</a></li>
+<li><a href="#22-conceptual-eligibility-acceptance-fixture-and-capture-stress-test">2.2 Conceptual Eligibility Acceptance Fixture and Capture Stress Test</a></li>
 </ul>
 </li>
 <li><a href="#3-architecture-a-voluntary-federated-attribute-verification-network-public-interest-credential-federation">3. Architecture: A Voluntary Federated Attribute-Verification Network (Public-Interest Credential Federation)</a><ul>
@@ -799,10 +1104,42 @@
 </ul>
 </div>
 
-    <div class="series-nav-box">
-      <h3 class="e20-heading">Enlightenment 2.0</h3>
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (18)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (8)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (12)</summary>
       <ul>
-        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub</strong></a></li>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
         <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
 <li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
 <li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
@@ -816,35 +1153,127 @@
 <li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
 <li><a href="e20-sane-internet-identity.html" class="active">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
       </ul>
-    </div>
-    <div class="series-nav-box">
-      <h3>Honestly Auditing Series</h3>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
       <ul>
-        <li><a href="index.html"><strong>All Personal Essays &rarr;</strong></a></li>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
       </ul>
-    </div>
+    </details>
   </nav>
   <main>
-    <div class="e20-banner">
-  <strong>Enlightenment 2.0 (Tier 3 · Living Document) &middot; ID-GATE &middot; v1.0 · 1st-Pass Audited (R05)</strong><br>
-  <strong>Declared Type:</strong> Normative-institutional policy architecture &amp; privacy-minimized credential-governance proposal (Companion to COCOG) (~8,075 words, ~35 min).<br>
-  <strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s documented co-cognitive LLM + adversarial audit workflow; Colin assumes 100% personal responsibility and accountability for all arguments and claims. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="07-modern-enlightenment.html">Tier 1 Quick Take: Modern Enlightenment</a>
+    <div class="page-id-strip tier3">
+  <div class="page-id-left"><span class="tier-badge t3">Tier 3 · ID-GATE</span><span>v0.9 · R07-Patched (Re-Check Pending) &middot; ~10,807w (~47 min)</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="07-modern-enlightenment.html">&larr; T1 Quick Take</a><span class="tier-chip t3 here" aria-current="page">T3 &middot; Here</span></div>
 </div>
     <h1 id="sane-internet-identity-and-context-gating-governance-attribute-minimized-proofs-non-profiling-defaults-and-voluntary-credential-federation">Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</h1>
-<p><strong>Author:</strong> Colin Kupitz<br />
-<strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
-<strong>Correspondence:</strong> kupitzc@gmail.com<br />
-<strong>Status:</strong> Living Architecture Proposal v1.0 (December 10, 2026 — 1st-Pass Audited &amp; Rectified against Mira R05-F01 through R05-F12 and F14; Expanded Full Proposal Queued for R07 Second-Pass Verification; Not Submitted, Not Externally Peer Reviewed; Companion to <em>Responsible Co-Cognition</em>)<br />
-<strong>Declared Article Type:</strong> Normative-institutional policy architecture and privacy-minimized credential-governance proposal (explicitly an unvalidated conceptual proposal—not an implemented cryptographic protocol, security certification, empirically validated developmental regime, or jurisdiction-specific legal opinion)</p>
-<hr />
-<h2 id="abstract">Abstract</h2>
-<p>Debates over online identity verification, social-media design, and artificial intelligence (AI) access controls are frequently cast as a false choice between <strong>verification denialism</strong>—treating unauthenticated anonymity as sufficient even where explicit adult material, youth protection, or dual-use technical risks warrant safeguards—and <strong>extractive identity harvesting</strong>, which pushes users to surrender government documents, biometrics, or behavioral logs directly to commercial platforms. Live deployments already include differentiated youth tiers using behavioral age inference and third-party verification fallbacks (OpenAI, 2026a, 2026b), yet those systems introduce privacy, accuracy, and remediation tradeoffs. Drawing on contextual integrity (Nissenbaum, 2004), blind signatures (Chaum, 1983), Privacy Pass (Davidson et al., 2024), verifiable credential data models and their correlation limits (W3C, 2025), and federal federation guidelines (Temoshok et al., 2025a, 2025b), this proposal outlines a <strong>voluntary Federated Attribute-Verification Network (Public-Interest Credential Federation)</strong>. Its technical objective is <strong>attribute-minimized, unlinkable presentations under a specified threat model</strong>—not guaranteed end-to-end anonymity against metadata correlation, small anonymity sets, collusion, or state coercion. Under the <strong>Contextual Minimum-Attribute Test</strong>, an explicit <strong><code>Unknown / No-Credential</code></strong> baseline preserves open public reading, ordinary pseudonymous discourse, and age-appropriate baseline AI without compulsory identification, reserving proportionate attribute proofs for justified gates. Commercial cross-context behavioral profiling is disabled by default—distinct from user-directed local preferences and minimized, auditable safety operations. Neutral, observable feed-feature rights (preserving deliberate leisure such as comedy clips and manga memes while acknowledging First Amendment scrutiny under <em>Moody v. NetChoice</em>, 2024, and evolving age-verification doctrine) pair with four-category harm governance and supervised dual-use research environments aligned with <em>Responsible Co-Cognition</em>.</p>
+    
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#sane-internet-identity-and-context-gating-governance-attribute-minimized-proofs-non-profiling-defaults-and-voluntary-credential-federation">Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-the-false-binary-and-contemporary-comparators">1. The False Binary and Contemporary Comparators</a></li>
+<li><a href="#2-contextual-integrity-the-contextual-minimum-attribute-test-and-the-unknown-no-credential-state">2. Contextual Integrity, the Contextual Minimum-Attribute Test, and the Unknown / No-Credential State</a><ul>
+<li><a href="#21-resolving-the-information-constraint-the-explicit-unknown-no-credential-state">2.1 Resolving the Information Constraint: The Explicit Unknown / No-Credential State</a></li>
+<li><a href="#22-conceptual-eligibility-acceptance-fixture-and-capture-stress-test">2.2 Conceptual Eligibility Acceptance Fixture and Capture Stress Test</a></li>
+</ul>
+</li>
+<li><a href="#3-architecture-a-voluntary-federated-attribute-verification-network-public-interest-credential-federation">3. Architecture: A Voluntary Federated Attribute-Verification Network (Public-Interest Credential Federation)</a><ul>
+<li><a href="#31-named-cryptographic-objective-standard-distinctions-and-threat-model-bounds">3.1 Named Cryptographic Objective, Standard Distinctions, and Threat-Model Bounds</a></li>
+<li><a href="#32-threat-and-accountability-role-matrix">3.2 Threat-and-Accountability Role Matrix</a></li>
+<li><a href="#33-three-illustrative-information-flow-scenarios">3.3 Three Illustrative Information-Flow Scenarios</a></li>
+<li><a href="#34-proportional-context-gating-matrix">3.4 Proportional Context-Gating Matrix</a></li>
+</ul>
+</li>
+<li><a href="#4-default-prohibition-on-commercial-behavioral-profiling-and-protection-of-digital-commons-functions">4. Default Prohibition on Commercial Behavioral Profiling and Protection of Digital Commons Functions</a><ul>
+<li><a href="#41-protecting-public-interest-digital-commons-functions-without-nationalizing-private-brands">4.1 Protecting Public-Interest Digital Commons Functions Without Nationalizing Private Brands</a></li>
+</ul>
+</li>
+<li><a href="#5-social-media-governance-youth-scope-neutral-feature-rights-constitutional-honesty-and-deliberate-leisure">5. Social Media Governance: Youth Scope, Neutral Feature Rights, Constitutional Honesty, and Deliberate Leisure</a><ul>
+<li><a href="#51-staged-youth-protections-empirical-scope-and-us-constitutional-litigation">5.1 Staged Youth Protections, Empirical Scope, and U.S. Constitutional Litigation</a></li>
+<li><a href="#52-feed-ranking-human-control-and-honest-empirical-scope">5.2 Feed Ranking, Human Control, and Honest Empirical Scope</a></li>
+<li><a href="#53-neutral-observable-feature-rights-first-amendment-scrutiny-and-the-deliberate-leisure-carve-out">5.3 Neutral Observable Feature Rights, First Amendment Scrutiny, and the Deliberate Leisure Carve-Out</a></li>
+</ul>
+</li>
+<li><a href="#6-information-governance-four-category-harm-separation-and-youthexpert-ai-pathways">6. Information Governance, Four-Category Harm Separation, and Youth/Expert AI Pathways</a><ul>
+<li><a href="#61-four-category-harm-and-research-separation">6.1 Four-Category Harm and Research Separation</a></li>
+<li><a href="#62-youth-ai-scaffolding-versus-civil-licensing-of-learning">6.2 Youth AI Scaffolding Versus Civil Licensing of Learning</a></li>
+</ul>
+</li>
+<li><a href="#7-open-technical-institutional-legal-and-empirical-challenges">7. Open Technical, Institutional, Legal, and Empirical Challenges</a></li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (18)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (8)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (12) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="active">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <h2 id="abstract">Abstract</h2>
+<p>Debates over online identity verification, social-media design, and artificial intelligence (AI) access controls are frequently cast as a false choice between <strong>verification denialism</strong>—treating unauthenticated anonymity as sufficient even where explicit adult material, youth protection, or dual-use technical risks warrant safeguards—and <strong>extractive identity harvesting</strong>, which pushes users to surrender government documents, biometrics, or behavioral logs directly to commercial platforms. Live deployments already include differentiated youth tiers using behavioral age inference and third-party verification fallbacks (OpenAI, 2026a, 2026b), yet those systems introduce privacy, accuracy, and remediation tradeoffs. Drawing on contextual integrity (Nissenbaum, 2004), blind signatures (Chaum, 1983), Privacy Pass (Davidson et al., 2024), verifiable credential data models and their correlation limits (W3C, 2025), and federal federation guidelines (Temoshok et al., 2025a, 2025b), this proposal outlines a <strong>voluntary Federated Attribute-Verification Network (Public-Interest Credential Federation)</strong>. Its technical objective is <strong>attribute-minimized, unlinkable presentations under a specified threat model</strong>—not guaranteed end-to-end anonymity against metadata correlation, small anonymity sets, collusion, or state coercion. Under the <strong>Contextual Minimum-Attribute Test</strong>, an explicit <strong><code>Unknown / No-Credential</code></strong> baseline preserves open public reading, ordinary pseudonymous discourse, and a common age-appropriate baseline for general-purpose AI without compulsory identification, reserving proportionate attribute proofs for justified gates (while keeping age-only entry strictly separate from regulated customer identification). Commercial cross-context behavioral profiling is disabled by default—distinct from user-directed local preferences and minimized, auditable safety operations. Neutral, observable feed-feature rights (preserving deliberate leisure such as comedy clips and manga memes while acknowledging function-specific First Amendment scrutiny under <em>Moody v. NetChoice</em>, 2024, and evolving age-verification and interface-default doctrine) pair with four-category harm governance and supervised dual-use research environments aligned with <em>Responsible Co-Cognition</em>.</p>
 <p><strong>Keywords:</strong> digital identity; contextual integrity; Privacy Pass; verifiable credentials; commercial profiling; social media governance; age assurance; AI context gating; digital commons</p>
 <hr />
 <h2 id="1-the-false-binary-and-contemporary-comparators">1. The False Binary and Contemporary Comparators</h2>
 <p>Policy debates over internet identity and AI access governance frequently stall because competing camps conflate <strong>verifying a narrow, context-relevant eligibility attribute</strong> with <strong>exposing a user's legal identity and persistent behavioral record</strong>.</p>
 <ol>
-<li><strong>The Failure of Verification Denialism:</strong> Treating every online environment as legitimately ungated ignores concrete domain-specific risks: restricting minors from legally regulated explicit sexual material, managing the conditional risks of unmediated early-childhood exposure to general-purpose frontier large language models (LLMs) before baseline literacy and risk judgment develop (Kuhn, 2000; UNESCO, 2023), and differentiating general consumer queries from overseen specialist work in legitimately sensitive dual-use scientific domains (NIST AI 800-1, Second Public Draft; NIST, 2025).</li>
+<li><strong>The Failure of Verification Denialism:</strong> Treating every online environment as legitimately ungated ignores concrete domain-specific risks: restricting minors from legally regulated explicit sexual material, managing the conditional risks of unmediated early-childhood exposure to general-purpose frontier large language models (LLMs) before baseline literacy and risk judgment develop (Kuhn, 2000; Miao &amp; Holmes, 2023, published by UNESCO), and differentiating general consumer queries from overseen specialist work in legitimately sensitive dual-use scientific domains (NIST AI 800-1, Second Public Draft, January 2025; NIST, 2025).</li>
 <li><strong>The Failure of Extractive Identity Verification and Behavior-Inference Tradeoffs:</strong> Conversely, many commercial identity checks and statutory verification mandates require users to submit government IDs, biometric selfie scans, phone numbers, or payment instruments directly to commercial services or weakly audited verification vendors. Linking legal identity directly to everyday browsing and community participation intersects with commercial business models structured around extracting behavioral data for advertising and engagement optimization—a structural dynamic analyzed conceptually by Zuboff (2019), even without assuming that every platform monetizes every verification event.</li>
 </ol>
 <p>Critically, contemporary frontier-AI deployments do <strong>not</strong> universally operate on a single flat, user-blind ceiling. The nearest live real-world comparator is OpenAI's <em>ChatGPT for Teens</em> (launched August 18, 2026) and its accompanying automated age-prediction system (OpenAI, 2026a, 2026b). That deployment combines automated behavioral and account-signal age inference with stricter youth guardrails, tutoring-oriented study tools, optional guardian controls that withhold teen conversation transcripts, and third-party identity verification (such as selfie checks) when misclassified adults seek to restore standard access. Official product announcements establish feature existence rather than independent empirical efficacy; more importantly, inferring user age from behavioral patterns and usage topics illustrates the privacy and false-classification tradeoffs that a least-data, attribute-minimized credential architecture seeks to reduce.</p>
@@ -854,70 +1283,92 @@
 <p>Helen Nissenbaum's (2004) theory of <strong>Privacy as Contextual Integrity</strong> supplies the guiding normative principle: privacy is neither absolute secrecy in every context nor unconditional forfeiture once information crosses a network, but adherence to <strong>context-appropriate information flows</strong> tailored to the legitimate purpose of a given social sphere. Contextual integrity is a normative framework rather than a mechanical formula; it does not by itself derive a single universal age cutoff (such as 18) across all adult-oriented, commercial, or high-hazard contexts, nor does it establish that platforms never hold legitimate statutory or transactional reasons to process identity data in narrowly justified spheres (such as regulated financial services or licensed gambling, whose age floors and compliance duties vary across jurisdictions).</p>
 <p>Applied to online governance, contextual integrity motivates the <strong>Contextual Minimum-Attribute Test</strong>:</p>
 <ul>
-<li><strong>Contexts Justifying Proportionate Attribute Verification:</strong> Where a specific function is lawfully restricted by age or domain qualification—such as commercial distribution of explicit sexual material legally restricted to minors, jurisdiction-regulated gambling transactions, or separately governed dual-use professional environments—a service has a legitimate basis to verify only the minimum attribute legally or functionally required for that boundary (for instance, <code>age &gt;= jurisdiction_threshold</code>, without assuming age 18 applies uniformly everywhere).</li>
+<li><strong>Contexts Justifying Proportionate Attribute Verification vs. Regulated Customer Identification:</strong> Where a specific function is lawfully restricted solely by age—such as commercial distribution of explicit sexual material whose distribution to minors is restricted—a service has a legitimate basis to verify only the minimum age attribute required for that boundary (for instance, <code>age &gt;= jurisdiction_threshold</code>, without assuming age 18 applies uniformly everywhere). By contrast, regulated transactions subject to statutory customer-identification duties—for example, Great Britain's Gambling Commission Licence Conditions and Codes of Practice (LCCP) Condition 17.1.1, which requires covered remote licensees to verify a customer's <strong>name, address, and date of birth</strong> before permitting gambling (Gambling Commission, 2019)—cannot be satisfied by an age bit alone. Age-only entry must therefore be separated cleanly from regulated customer-identification transactions, and any extra lawfully required identity data in the latter must remain strictly segregated from general browsing, social accounts, and advertising profiles (including when supplied via alternative enrollment routes).</li>
 <li><strong>Contexts Requiring No Legal-Identity Disclosure:</strong> When the same individual reads public documentation, searches reference material, or participates in ordinary community forums (such as gaming discussion, study groups, software engineering, neighborhood coordination, or spaces where adults happen to converse about hobbies), the platform has no legitimate basis to demand legal names, government IDs, or cross-site identity graphs. Distinguishing ordinary adult conversation from legally restricted explicit material prevents legitimate child-protection aims from collapsing into universal identity licensing.</li>
 </ul>
 <h3 id="21-resolving-the-information-constraint-the-explicit-unknown-no-credential-state">2.1 Resolving the Information Constraint: The Explicit <code>Unknown / No-Credential</code> State</h3>
 <p>A credential-based access proposal faces a strict information constraint: if two otherwise indistinguishable uncredentialed users differ in age, a service that receives neither age proof nor behavioral age-inference signals cannot apply different age-dependent policies to them. Likewise, <strong>the absence of an adult credential is never proof that a user is a minor</strong>. Promising universal uncredentialed access alongside strict age-differentiated youth gates without naming how unverified users are handled creates an internal contradiction.</p>
-<p>To resolve that contradiction explicitly, this proposal defines <strong><code>Unknown / No-Credential</code></strong> as a first-class operational state—never conflated with <em>verified child</em> or <em>verified adult</em>—and separates digital participation into <strong>six distinct access classes</strong>:</p>
+<p>To resolve that contradiction explicitly, this proposal defines <strong><code>Unknown / No-Credential</code></strong> as a first-class operational state—never conflated with <em>verified child</em> or <em>verified adult</em>—requiring <strong>identical access and identical disabled features</strong> regardless of the uncredentialed user's true age, and separates digital participation into <strong>six distinct access classes</strong>:</p>
 <ol>
 <li><strong>Class (i) — Public Read, Search, and General Public Information:</strong> Open without credentials, including news, encyclopedias, documentation, civic records, public educational archives, and confidential help resources.</li>
-<li><strong>Class (ii) — Ordinary Pseudonymous Community Posting and Discourse:</strong> Open without legal-name or government-ID verification. Services may deploy narrow, non-identifying anti-abuse rate limits or bot-authenticity attestations where warranted, strictly separated from government identification and explicitly permitting assistive bots, accessibility tooling, and consensual algorithmic helpers.</li>
-<li><strong>Class (iii) — General-Purpose LLM Baseline Sessions:</strong> This proposal explicitly adopts an <strong>open, age-appropriate baseline</strong> for <code>Unknown / No-Credential</code> users rather than mandating identity credentials for every consumer AI prompt. Making every general-purpose LLM session credential-gated would impose severe speech, privacy, and exclusion costs; conversely, keeping Class (iii) open without universal proofing entails imperfect enforcement of youth age floors whenever minors access uncredentialed sessions, shared household devices, open-weight offline models, or non-participating foreign services. That tradeoff is stated plainly rather than hidden.</li>
-<li><strong>Class (iv) — High-Risk Commercial Communication and Engagement Features:</strong> Features carrying elevated interpersonal or commercial amplification risks—such as unsolicited stranger direct messaging directed at youth, monetized algorithmic discovery feeds, or interactive commercial tipping—default to protective, non-amplified settings in the <code>Unknown / No-Credential</code> state unless proportionate eligibility or scoped authorization is presented.</li>
-<li><strong>Class (v) — Legally Restricted Explicit Adult Contexts and Regulated Age-Gated Commerce:</strong> Commercial pornography, explicit sexual material legally restricted to minors, and jurisdiction-specific licensed age-restricted commerce (such as gambling) require proportionate attribute proof matching applicable law before entry.</li>
-<li><strong>Class (vi) — Separately Governed Professional Dual-Use Environments (Tier 4):</strong> Specialized scientific, clinical, and defensive-security environments scoped by institutional oversight, purpose limitation, and domain risk controls (Section 6), never granted by age verification or general consumer credentials alone.</li>
+<li><strong>Class (ii) — Ordinary Pseudonymous Community Posting and Discourse:</strong> Open without legal-name or government-ID verification. Services may deploy narrow, non-identifying anti-abuse rate limits or bot-authenticity attestations where warranted, strictly separated from government identification and explicitly permitting assistive bots, accessibility tooling, and consensual algorithmic helpers. <strong>Hybrid-Service Boundary Rule:</strong> Where a single service offers <em>both</em> ordinary community forum posting and monetized discovery feeds or commercial payments, preserving credential-free ordinary speech requires attaching eligibility gates to the <strong>specific gated features</strong> (leaving ordinary forum posting and chronological/subscribed reading open without credentials) rather than locking the entire account. If a platform or statute applies an age exclusion to an <strong>entire commercial account</strong> rather than a specific feature, it must disclose plainly that <strong>every applicant for that account faces an age check</strong>.</li>
+<li><strong>Class (iii) — General-Purpose LLM Common Baseline Sessions:</strong> This proposal explicitly adopts an open, <strong>common age-appropriate baseline</strong> for <code>Unknown / No-Credential</code> users rather than mandating identity credentials for every consumer AI prompt. Here, <strong>"age-appropriate" for unknown users is defined strictly as a single common default safety baseline</strong> shared identically across all uncredentialed sessions—because a service cannot tailor outputs to an age it never learned. Making every general-purpose LLM session credential-gated would impose severe speech, privacy, and exclusion costs; conversely, keeping Class (iii) open without universal proofing entails imperfect enforcement of youth age floors whenever minors access uncredentialed sessions, shared household devices, open-weight offline models, or non-participating foreign services. That tradeoff is stated plainly rather than hidden.</li>
+<li><strong>Class (iv) — High-Risk Commercial Communication, Discovery, and Payment Features:</strong> Specific features carrying elevated interpersonal or commercial amplification risks—explicitly specified algorithmic/monetized discovery amplification, unsolicited stranger direct messaging, and interactive commercial payments or tipping—are <strong>disabled identically</strong> in the <code>Unknown / No-Credential</code> state (for both uncredentialed adults and uncredentialed minors) unless proportionate, feature-specific eligibility or current scoped authorization is presented.</li>
+<li><strong>Class (v) — Legally Restricted Explicit Adult Entry (<code>v-a</code>) vs. Regulated Customer-Identification Commerce (<code>v-b</code>):</strong></li>
+<li><strong>(v-a) Age-Only Entry Contexts:</strong> Commercial pornography and explicit sexual material <em>whose distribution to minors is restricted</em> require a proportionate age predicate matching the applicable statutory threshold (<code>age &gt;= threshold A</code>) before entry.</li>
+<li><strong>(v-b) Regulated Customer-Identification Transactions:</strong> Jurisdiction-regulated commerce imposing lawful identity verification beyond age—such as licensed remote gambling under Great Britain's Gambling Commission LCCP Condition 17.1.1 (requiring verified name, address, and date of birth before gambling; Gambling Commission, 2019) or regulated financial services—cannot rely on an age predicate alone. Services must perform the lawfully required checks while keeping those extra identification records strictly segregated from browsing, social accounts, and advertising profiles.</li>
+<li><strong>Class (vi) — Separately Governed Professional Dual-Use Environments:</strong> Specialized scientific, clinical, and defensive-security environments scoped by institutional oversight, purpose limitation, and domain risk controls (Section 6.1), never granted by age verification, general consumer credentials, adolescent readiness proofs, or non-document enrollment routes. <strong>Supervised school exercises</strong> belong in a <strong>separate educational environment</strong> under school governance, never as an informal shortcut into Class (vi).</li>
 </ol>
-<p>Two bright-line status rules govern adult and youth transitions across these six classes:</p>
+<p>Four bright-line eligibility rules eliminate ambiguity across these six classes:</p>
 <ul>
-<li><strong>Universal Adulthood Rule (No Retrospective Competence Licensing):</strong> Every person upon reaching the applicable legal age of majority holds standard adult access without passing any retrospective cognitive or AI competence examination. Proportionate age assurance applies only where access to a specifically restricted feature (Classes iv–v) is legally or functionally justified.</li>
-<li><strong>Strict Scope Boundary on Adolescent Readiness Certification:</strong> If an adolescent completes a task-relevant readiness demonstration for particular independent AI or educational features (Section 6.2), that credential enables <em>only</em> those specifically scoped learning or tool permissions. Adolescent readiness certification <strong>never</strong> confers legal adulthood, commercial profiling or advertising opt-in eligibility, or access to legally age-restricted adult content (Class v).</li>
+<li><strong>Universal Adulthood &amp; Threshold-Specificity Rule (No Retrospective Competence Licensing):</strong> Every person upon reaching the applicable legal age of majority holds standard adult access without passing any retrospective cognitive or AI competence examination. Presenting adult proof for <strong>threshold <code>A</code></strong> (e.g., <code>age &gt;= 18</code>) enables <strong>only</strong> features for which threshold <code>A</code> suffices, grants <strong>zero consent to commercial behavioral profiling</strong>, and does <strong>not</strong> satisfy an unrelated higher statutory threshold <strong><code>B &gt; A</code></strong> (e.g., age 21), which still requires sufficient proof.</li>
+<li><strong>Strict Scope Boundary on Adolescent Readiness Certification (Readiness Alone ≠ Social or Age Permission):</strong> Completing a task-relevant readiness demonstration for a particular independent learning or AI tool capability (Section 6.2) unlocks <strong>only that specified learning capability</strong>. Readiness proof alone confers <strong>zero</strong> commercial social-media feature permission (Class iv), <strong>zero</strong> advertising or profiling consent, <strong>zero</strong> legal-age or adult-content eligibility (Class v), and <strong>zero</strong> professional dual-use access (Class vi). A public library or testing center can issue a readiness credential without possessing parental or guardian authority.</li>
+<li><strong>Scoped Teen Band &amp; Current Guardian Authority for Feature <code>X</code>:</strong> Permitting a minor to activate a specific gated commercial feature <code>X</code> (within Class iv) requires an eligible teen-band predicate paired with <strong>current, feature-specific guardian authority for <code>X</code></strong>—permitting <strong><code>X</code> only</strong>, with <strong>no default message inspection</strong> or blocking of confidential help. Because <code>age &gt;= teen_floor</code> alone does not establish minority (adults also satisfy it), an upper-bounded teen-band predicate (<code>teen_floor &lt;= age &lt; adult_threshold</code>) is used <strong>only</strong> where establishing minority actually matters for a minor-specific gated tier.</li>
+<li><strong>No-Standard-Documents Enrollment Route (Layered on Status, Never Professional Eligibility):</strong> Alternative non-document or attested local proofing (Profile 5 below) is an <strong>enrollment route layered on any underlying eligibility status</strong> (adult, teen, guardian, or readiness): once equivalent lawful proof is verified, the exact same access and segregation rules apply—and alternative enrollment <strong>never</strong> confers Class (vi) professional dual-use eligibility.</li>
 </ul>
-<h3 id="22-conceptual-acceptance-fixture-across-user-states">2.2 Conceptual Acceptance Fixture Across User States</h3>
-<p>Table 1 specifies the required behavior of this architecture across five concrete user profiles—including uncredentialed adults, uncredentialed minors, and users unable to obtain standard credentials—distinguishing credential-transmitted assertions from ordinary service metadata and naming appeal or non-digital fallback paths.</p>
+<h3 id="22-conceptual-eligibility-acceptance-fixture-and-capture-stress-test">2.2 Conceptual Eligibility Acceptance Fixture and Capture Stress Test</h3>
+<p>Table 1 specifies the required deterministic behavior across all six core eligibility outcomes—covering both <code>Unknown / No-Credential</code> rows identically, threshold-specific adults, readiness-only adolescents, guardian-authorized teen features, no-document enrollment, and supervised school exercises—plus an explicit intermediary-capture stress test (Section 3).</p>
 <table>
 <thead>
 <tr>
-<th>User Profile &amp; Credential State</th>
-<th>Access Across Classes (i)–(vi)</th>
-<th>What Each Actor Learns (Credential Claims vs. Service Metadata)</th>
-<th>Appeal, Recovery &amp; Non-Digital / No-Document Path</th>
+<th>User Profile / Test Case &amp; Presented Evidence</th>
+<th>Required Access &amp; Disabled Features Across Classes (i)–(vi)</th>
+<th>Actor Visibility (Eligibility Claims, Protocol Metadata, &amp; Service Data)</th>
+<th>Lifecycle, Appeal, Recovery &amp; Governance Rule</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>1. Credential-Free Adult</strong> (<code>Unknown / No-Credential</code>)</td>
-<td><strong>(i–iii)</strong> Full public read/search, ordinary pseudonymous posting, and useful age-appropriate baseline LLM.<br><strong>(iv)</strong> Protective nonprofiled defaults; high-risk adult-only social/monetization toggles withheld until proof.<br><strong>(v)</strong> Denied without age predicate.<br><strong>(vi)</strong> Denied (requires governed Tier 4 pathway).</td>
-<td><strong>Credential claims:</strong> None presented.<br><strong>Relying party:</strong> Only ordinary session/transport data (e.g., IP/TLS metadata, pseudonymous handle if logged in); does <em>not</em> know user's age.<br><strong>Issuer:</strong> Not contacted; observes nothing.</td>
-<td>May remain permanently uncredentialed for Classes (i)–(iii). If seeking Class (v), may obtain a portable, low-cost/free unlinkable age credential from any competing accredited issuer (municipal office, library, credit union) without linking browsing history.</td>
+<td><strong>1. Credential-Free Adult</strong> (<code>Unknown / No-Credential</code> — <em>no evidence</em>)</td>
+<td><strong>(i–iii)</strong> Full public read/search, confidential help, ordinary pseudonymous forum posting, and common age-appropriate baseline LLM.<br><strong>(iv)</strong> Identical protective nonprofiled defaults as Profile 2: specified monetized discovery amplification, unsolicited stranger contact/DM, and commercial payment/tipping features <strong>disabled</strong> (feature-level boundary on hybrid forum/discovery services; if whole-account exclusion applies, the account-wide age check must be disclosed upfront).<br><strong>(v-a, v-b, vi)</strong> Denied.</td>
+<td><strong>Eligibility claims:</strong> None.<br><strong>Protocol metadata:</strong> None.<br><strong>Relying party:</strong> Only ordinary session/transport data (IP/TLS, pseudonymous handle if logged in); learns nothing about age.<br><strong>Issuer:</strong> Not contacted.</td>
+<td>May remain permanently uncredentialed for Classes (i)–(iii). May obtain a free/low-cost portable credential from any competing accredited issuer if later seeking gated features.</td>
 </tr>
 <tr>
-<td><strong>2. Credential-Free Minor</strong> (<code>Unknown / No-Credential</code>)</td>
-<td><strong>(i–iii)</strong> Same baseline as Profile 1 (public info, confidential help, ordinary pseudonymous participation where permitted, age-appropriate baseline LLM; subject to acknowledged imperfect-compliance bounds).<br><strong>(iv)</strong> Protective nonprofiled defaults; no commercial youth profiling or unrestricted commercial public-feed amplification.<br><strong>(v–vi)</strong> Denied.</td>
-<td><strong>Credential claims:</strong> None presented.<br><strong>Relying party:</strong> Indistinguishable from Profile 1 unless separate lawful signals apply; receives no identity or age proof.<br><strong>Issuer:</strong> Not contacted.</td>
-<td>Access to public information, school-mediated tools, and confidential youth crisis/health resources requires no credential or guardian surveillance. For scoped teen social/AI features, may use school/public-library issuance or scoped guardian-authorization paths (Section 5.1).</td>
+<td><strong>2. Credential-Free Minor</strong> (<code>Unknown / No-Credential</code> — <em>no evidence</em>)</td>
+<td><strong>Strictly identical access and strictly identical disabled features as Profile 1</strong> across Classes (i)–(vi): open public read/search, confidential help, ordinary pseudonymous forum posting, and the same common age-appropriate baseline LLM (acknowledging imperfect youth-floor enforcement on uncredentialed sessions); identical specified amplification, unsolicited stranger-contact, and payment features disabled in (iv); same hybrid-service boundary and whole-account disclosure rule; (v-a, v-b, vi) denied.</td>
+<td><strong>Eligibility claims:</strong> None.<br><strong>Protocol metadata:</strong> None.<br><strong>Relying party:</strong> Strictly indistinguishable from Profile 1 unless separate lawful signals apply; receives no age proof.<br><strong>Issuer:</strong> Not contacted.</td>
+<td>Public info, closed school tools, and confidential crisis/health resources remain open without credentials or guardian surveillance. May pursue separate readiness or scoped guardian paths if eligible.</td>
 </tr>
 <tr>
-<td><strong>3. Verified Adult</strong> (Holds unlinkable <code>age &gt;= threshold</code> credential)</td>
-<td><strong>(i–iii)</strong> Open without presenting credential.<br><strong>(iv)</strong> Full lawful adult controls, including optional adult opt-in settings.<br><strong>(v)</strong> Admitted upon presenting single-use unlinkable age predicate matching jurisdiction threshold.<br><strong>(vi)</strong> Denied unless separately authorized via governed Tier 4 pathway.</td>
-<td><strong>Credential claims (when used for iv–v):</strong> Mathematical proof of <code>age &gt;= threshold</code> only.<br><strong>Relying party:</strong> Predicate validity + ordinary account/session/network metadata (cannot infer legal name from credential alone, though account/network correlation remains a threat-model boundary).<br><strong>Issuer:</strong> Verified eligibility at issuance; receives no presentation notice under honest-protocol assumptions.</td>
-<td>Lost/compromised wallet credentials expire naturally (short-lived refresh) or re-issue locally without building a cross-site revocation log. Erroneous rejection by a relying party triggers standardized error reporting and issuer-agnostic fallback to another accepted issuer.</td>
+<td><strong>3. Verified Adult for Threshold <code>A</code></strong> (Presents unlinkable <code>age &gt;= A</code> proof)</td>
+<td><strong>(i–iii)</strong> Open without presenting credential.<br><strong>(iv)</strong> Enables <strong>only</strong> lawful adult features for which threshold <code>A</code> suffices; <strong>no consent to commercial profiling</strong>.<br><strong>(v-a)</strong> Admitted <strong>only</strong> to age-only contexts where threshold <code>A</code> suffices; any unrelated higher threshold <strong><code>B &gt; A</code></strong> still requires sufficient proof.<br><strong>(v-b)</strong> <strong>Insufficient alone</strong> where law requires customer identification (e.g., name, address, DOB under Great Britain Gambling Commission LCCP Condition 17.1.1); extra lawful data strictly segregated.<br><strong>(vi)</strong> Denied unless separately authorized via governed Class (vi) oversight.</td>
+<td><strong>Eligibility claims (when presented):</strong> <code>age &gt;= A</code> only (plus segregated lawful KYC fields solely in v-b).<br><strong>Protocol metadata:</strong> Verifier learns accepted issuer/key or trust-set identity where exposed (rare issuer can narrow anonymity set).<br><strong>Service data:</strong> Ordinary account/session/network metadata (never merged into cross-context ad profiles; single-use token alone does not prevent cross-token correlation).<br><strong>Issuer:</strong> Checked eligibility at issuance; no presentation callback assumed under local verification and privacy-preserving status checks (NIST SP 800-63C-4 §5.1).</td>
+<td>Lost/compromised wallet requires bounded expiry plus holder-initiated invalidation or privacy-preserving status check (<strong>backup ≠ invalidation of earlier copy</strong>). Erroneous rejection triggers standardized error reporting and fallback to another accepted issuer.</td>
 </tr>
 <tr>
-<td><strong>4. Adolescent Readiness-Certified User</strong> (Holds scoped youth readiness predicate + optional scoped guardian authorization; <em>still a minor</em>)</td>
-<td><strong>(i–iii)</strong> Full public info, ordinary community tools, plus specifically scoped independent AI/study capabilities.<br><strong>(iv)</strong> Permitted scoped teen features under nonprofiled chronological defaults.<br><strong>(v)</strong> <strong>Strictly denied</strong> (readiness never grants legal adulthood or adult content).<br><strong>(vi)</strong> Denied (except supervised educational sandboxes under institutional authority).</td>
-<td><strong>Credential claims:</strong> Scoped readiness predicate and/or current scoped guardian-authorization predicate—no legal name, school transcript, or family identity.<br><strong>Relying party:</strong> Eligible minor-tier capabilities + ordinary session/account metadata.<br><strong>Issuer:</strong> Recorded exam/readiness or guardianship check at issuance; receives no prompt logs or social graph under honest-protocol assumptions.</td>
-<td>Free retakes, accommodated formats (AAC, screen readers, extended time), non-school public testing routes, and independent appeal of failed assessments or contested guardianship. Guardian authorization grants feature permission only—never automatic transcript reading.</td>
+<td><strong>4a. Adolescent — Readiness Proof Alone</strong> (Task-relevant readiness credential; <strong>no guardian authority</strong>)</td>
+<td><strong>(i–iii)</strong> Open baseline <strong>plus ONLY the specified learning/AI tool capability</strong> for which readiness was demonstrated.<br><strong>(iv)</strong> <strong>Zero social-media, discovery, contact, payment, or advertising/profiling permission</strong> (remains at <code>Unknown / No-Credential</code> disabled baseline).<br><strong>(v-a, v-b)</strong> <strong>Strictly denied</strong> (readiness never confers age/adult eligibility).<br><strong>(vi)</strong> <strong>Strictly denied</strong> (readiness never confers professional dual-use access).</td>
+<td><strong>Eligibility claims:</strong> Scoped learning-capability readiness predicate only (no legal name, transcript, or age/adult claim).<br><strong>Protocol metadata:</strong> Accepted issuer/key/trust-set metadata where exposed (a public library or testing center can issue readiness without holding guardian authority).<br><strong>Service data:</strong> Ordinary session/account telemetry (non-commercial).<br><strong>Issuer:</strong> Recorded assessment locally; no prompt logs under local-verification assumption.</td>
+<td>Free retakes, assistive-technology preservation (screen readers, AAC, extended time), non-school public testing routes, and independent appeal of failed assessments. Expiry or changed eligibility suspends only the learning capability while keeping Classes (i)–(iii) open.</td>
 </tr>
 <tr>
-<td><strong>5. User Unable to Obtain Standard Credentials</strong> (e.g., undocumented, unhoused, lacking civil ID, or facing disability/accessibility barriers)</td>
-<td><strong>(i–iii)</strong> Full unencumbered access to public reading, search, ordinary pseudonymous posting, public archives, confidential help, and age-appropriate baseline LLM.<br><strong>(iv)</strong> Protective nonprofiled baseline preserved.<br><strong>(v)</strong> Accessible via non-document/attested local age-verification alternatives where legally permitted (otherwise gated only where law mandates age verification).<br><strong>(vi)</strong> Accessible via open domain-competence and institutional oversight routes independent of national passport ownership.</td>
-<td><strong>Credential claims:</strong> None for Classes (i)–(iii); if using a community-vouched or non-digital fallback for Class (v), only the narrow eligibility predicate is transmitted.<br><strong>Relying party:</strong> Same minimized presentation as Profile 3 when using attested fallback; no immigration, housing, or disability status disclosed.<br><strong>Issuer:</strong> Local attested issuer (e.g., municipal social service, public library, legal-aid clinic) checks eligibility under data-minimization and strict retention limits.</td>
-<td>Mandatory no-fee issuance, accessible in-person/offline enrollment (libraries, community clinics, post offices), attested third-party vouching where lawful, disability accommodations, and enforceable prohibition against conditioning essential civic or public-information services on credential possession.</td>
+<td><strong>4b. Adolescent — Eligible Teen Band + Current Guardian Authority for Feature <code>X</code></strong> (Band predicate used <em>only</em> where upper bound matters + current feature-<code>X</code> guardian proof)</td>
+<td><strong>(i–iii)</strong> Open baseline (plus any separately earned readiness learning capability).<br><strong>(iv)</strong> <strong>Permits feature <code>X</code> only</strong> under nonprofiled defaults; <strong>no default message inspection</strong> and no blocking of confidential help; unrelated commercial features remain disabled.<br><strong>(v-a, v-b)</strong> <strong>Strictly denied</strong>.<br><strong>(vi)</strong> <strong>Strictly denied</strong>.</td>
+<td><strong>Eligibility claims:</strong> Eligible teen band (<code>teen_floor &lt;= age &lt; adult_threshold</code>, where upper bound matters) + current scoped authority for <code>X</code> only—no legal names or family graph.<br><strong>Protocol metadata:</strong> Issuer/key/trust-set metadata where exposed.<br><strong>Service data:</strong> Local handle, session telemetry, and minimized safety logs (non-commercial; no commercial profiling).<br><strong>Issuer:</strong> Verified guardianship and scope at issuance; no DMs or social graph under local-verification assumption.</td>
+<td>If guardian <strong>withdraws permission</strong> (with zero fraud or key compromise), suspend <strong>only feature <code>X</code></strong> within bounded stale-acceptance and active-session limits (NIST SP 800-63C-4 §5.1); independent appeal/restoration handles contested guardianship; Classes (i)–(iii) and confidential help remain open.</td>
+</tr>
+<tr>
+<td><strong>5. No-Standard-Documents Enrollment Route</strong> (Undocumented, unhoused, lacking civil ID, or accessibility barrier — <em>layered on any status</em>)</td>
+<td><strong>(i–iii)</strong> Full unencumbered uncredentialed access.<br><strong>(iv–v)</strong> After equivalent lawful proof (e.g., attested municipal, library, or legal-aid vouching where lawful), <strong>exact same access, threshold, and regulated-KYC segregation rules</strong> apply as for standard-document holders of the same status (where statutory KYC demands verified name/address/DOB, extra lawful fields remain strictly segregated).<br><strong>(vi)</strong> <strong>Never confers professional dual-use eligibility</strong> (Class vi requires independent domain qualification and institutional oversight, though open non-passport accreditation routes are supported).</td>
+<td><strong>Eligibility claims:</strong> None for (i)–(iii); after lawful attested enrollment, only the narrow predicate required by the underlying status (no immigration, housing, or disability status disclosed).<br><strong>Protocol metadata:</strong> Issuer/trust-set exposure must avoid single-purpose "no-document" issuer tags that single out vulnerable populations.<br><strong>Issuer:</strong> Local attested issuer enforces strict data minimization and retention caps.</td>
+<td>Mandatory no-fee enrollment, accessible in-person/offline issuance (libraries, clinics, post offices), disability accommodations, independent appeal of denied enrollment, and legal bar against conditioning essential civic services on credential possession.</td>
+</tr>
+<tr>
+<td><strong>6. Supervised School Exercise</strong> (Institutional classroom context)</td>
+<td>Operates in a <strong>separate supervised educational environment</strong> governed by school/district policy—outside commercial public feeds (Class iv) and <strong>strictly outside Class (vi)</strong>. Class (vi) professional dual-use environments remain <strong>strictly denied</strong> unless every domain-specific professional oversight gate in Section 6.1 is independently satisfied (no informal school-sandbox shortcut into Class vi).</td>
+<td><strong>Eligibility claims:</strong> Institutional classroom enrollment inside the separate educational environment—not a consumer social or Class (vi) credential.<br><strong>Service data:</strong> Governed by educational privacy duties; zero commercial profiling or ad targeting.</td>
+<td>School/district oversees classroom tooling and accommodations; students retain uncredentialed access to public information (Class i) and confidential help outside school monitoring.</td>
+</tr>
+<tr>
+<td><strong>7. Capture / Exit Stress Test</strong> (Two nominal issuers relying on the <strong>same accrediting registry or compulsory wallet</strong>)</td>
+<td><strong>Fails independent exit:</strong> If the shared accrediting registry or compulsory wallet refuses recognition, revokes trust roots arbitrarily, or demands linkable telemetry, switching between those two nominal issuers provides <strong>no independent exit</strong>. Uncredentialed <strong>Classes (i)–(iii)</strong> survive via the non-federated fallback, but <strong>residual exclusion from gated services (Classes iv–vi)</strong> persists until relying parties recognize an alternative independent trust root and interoperable open wallet.</td>
+<td><strong>Dependency exposed:</strong> Relying parties verifying against only one trust registry—or users locked into one compulsory wallet—remain exposed to gatekeeper capture regardless of how many nominal issuers sit underneath that intermediary.</td>
+<td>Mitigation requires competing independent trust registries, open royalty-free wallet standards, relying-party multi-registry support, and honest disclosure of residual gated-service exclusion when capture occurs.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table 1.</strong> <em>Five-Row Eligibility Acceptance Fixture Across Access Classes (i)–(vi), Actor Visibility, and Non-Digital Recovery Paths.</em></p>
+<p><strong>Table 1.</strong> <em>Eight-Row Eligibility Acceptance Fixture and Capture Stress Test Across Access Classes (i)–(vi), Actor Visibility, and Lifecycle Governance.</em></p>
 <hr />
 <h2 id="3-architecture-a-voluntary-federated-attribute-verification-network-public-interest-credential-federation">3. Architecture: A Voluntary Federated Attribute-Verification Network (Public-Interest Credential Federation)</h2>
 <p>Neither unilateral commercial monopolies nor single national ministries should control internet-wide identity verification. Commercial platforms face structural incentives to link identity to behavioral profiles; single states face recurring incentives to repurpose identity infrastructure for political monitoring, censorship, or exclusion of disfavored populations. Even a treaty-backed consortium of democracies cannot guarantee against future democratic backsliding, issuer capture, or corporate standard-setting dominance.</p>
@@ -927,142 +1378,172 @@
 <li><strong>Separation of Technical Standards From Local Access Policy:</strong> Open standards bodies maintain cryptographic and interoperability specifications, while locally governed trust registries and relying parties determine which accredited issuers and predicates satisfy lawful local requirements.</li>
 <li><strong>Inclusion, Affordability, and Non-Digital Alternatives:</strong> Basic attribute credentials must be free or publicly subsidized, portable across devices, and obtainable through accessible, non-digital, and attested no-document pathways (Table 1, Profile 5) so lack of a passport or smartphone never excludes a person from civic life.</li>
 <li><strong>Hard Scope Prohibitions:</strong> The federation strictly prohibits general political, ideological, or viewpoint-compliance credentials, universal cross-service user blocklists, and centrally searchable usage registries.</li>
-<li><strong>Within-Service Abuse Remedies Versus Scoped Revocation:</strong> Ordinary platform abuse (spam, harassment, community rule violations) is addressed locally inside the affected service without notifying issuers or revoking civic credentials. Credential revocation is strictly scoped to compromised issuer keys, fraudulent issuance, or documented severe abuse of specialized Tier 4 professional authorizations, implemented via short-lived refresh windows or scope-limited revocation lists. Critically, revoking an unnamed <em>actor</em> globally across unrelated services without some form of scope-specific linkability or accountable identifier is not cryptographically free; this architecture therefore rejects global cross-service actor blacklists.</li>
-<li><strong>Explicit Audit Limits and Sunset Clauses:</strong> Where scoped accountability is required (specifically governed Tier 4 dual-use channels), protocols must specify upfront who may authorize an audit (an independent judicial or accredited institutional oversight body), exactly what narrow event metadata is logged, who may inspect it, strict maximum retention periods, periodic independent review, and mandatory sunset/reauthorization clauses for any exceptional emergency powers. Because scoped professional auditability inherently reduces pure anonymity, that tradeoff is disclosed explicitly rather than concealed behind absolute privacy claims.</li>
-<li><strong>Explicit Failure and Exit Branch:</strong> Because no international governance structure can mathematically eliminate state or corporate coercion, the architecture includes a mandatory exit branch: if participating states or commercial coalitions demand cross-site linkability, issuer presentation logging, or ideological attributes, relying parties and users can drop compromised trust roots, migrate to alternative open issuers, or cease federation checks entirely while <strong>preserving ordinary uncredentialed access across Classes (i)–(iii)</strong> without federation membership.</li>
+<li><strong>Lifecycle Invalidation, Authority Changes, and Local Moderation (Four Distinct Mechanisms):</strong> Credential lifecycle rules must separate four distinct events rather than collapsing revocation into fraud or key compromise alone:</li>
+<li><em>Credential / Key Compromise and Lost-Wallet Invalidation:</em> Compromised issuer keys, fraudulent issuance, or a <strong>lost or stolen holder wallet</strong> require explicit invalidation beyond unquantified passive expiry—crucially, <strong>an encrypted wallet backup does not invalidate an earlier lost copy</strong>. Short bounded token lifetimes must pair with holder-initiated invalidation or privacy-preserving status checks (referencing NIST SP 800-63C-4 §5.1 on assertion invalidation and status-check privacy; Temoshok et al., 2025b, §5.1) without creating a cross-site browsing oracle.</li>
+<li><em>Changed Eligibility:</em> Routine transitions such as aging out of a minor band, graduating from a school program, or letting a domain license lapse end only the affected eligibility claim.</li>
+<li><em>Withdrawal of Permission (Legitimate Authority Change With Zero Fraud or Misuse):</em> A <strong>guardian withdrawing yesterday's valid permission for feature <code>X</code></strong>, or a <strong>professional appointment or institutional affiliation ending</strong> in a Class (vi) dual-use channel, involves no key compromise, no fraud, and no misconduct, yet must terminate the affected permission cleanly.</li>
+<li><em>Local Platform Moderation:</em> Ordinary community abuse (spam, harassment, rule violations) is addressed locally inside the affected service without notifying issuers or revoking civic credentials.</li>
 </ul>
+<p><strong>Suspension, Bounds, Appeal, and Restoration:</strong> On expiry, withdrawal of authority, or dispute, relying parties must suspend <strong>only the affected gated capability</strong>, enforce <strong>explicitly bounded stale-acceptance windows and active-session lifetimes</strong> so withdrawn permissions or lost wallets cannot persist indefinitely, and keep <strong>ordinary access (Classes i–iii) and confidential help open</strong> throughout. Governance must specify <strong>who decides</strong> (the authorizing guardian/issuer for scoped permission or eligibility; the accredited institutional oversight body for Class vi; the service for local moderation), <strong>who hears an appeal</strong> (an independent administrative or oversight reviewer distinct from the initial decision-maker), and <strong>how access is restored</strong> (prompt re-issuance or status reinstatement upon resolution). Because globally revoking an unnamed <em>actor</em> across unrelated services without scope-specific linkability is not cryptographically free, this architecture rejects global cross-service actor blacklists.
+* <strong>Explicit Audit Limits and Sunset Clauses:</strong> Where scoped accountability is required (specifically <strong>Class (vi) governed professional dual-use environments</strong>), protocols must specify upfront who may authorize an audit (an independent judicial or accredited institutional oversight body), exactly what narrow event metadata is logged, who may inspect it, strict maximum retention periods, periodic independent review, and mandatory sunset/reauthorization clauses for any exceptional emergency powers. Because scoped professional auditability—and its accompanying scoped accountability handle—inherently reduces pure anonymity, that tradeoff is disclosed explicitly rather than concealed behind absolute privacy claims.
+* <strong>Explicit Failure, Capture Test, and Exit Branch:</strong> Because no international governance structure can mathematically eliminate state or corporate coercion, the architecture includes a mandatory exit branch and an explicit <strong>capture test</strong> (Table 1, Row 7): <strong>two nominal issuers relying on the same accrediting trust registry or compulsory wallet provide no independent exit</strong> if that shared intermediary refuses recognition or imposes linkable telemetry. If states, registries, or commercial coalitions capture a trust root, relying parties and users can drop compromised roots, migrate to alternative independent registries and open wallets, or cease federation checks entirely while <strong>preserving ordinary uncredentialed access across Classes (i)–(iii)</strong>—explicitly naming the <strong>residual exclusion from gated services (Classes iv–vi)</strong> that persists until services recognize an independent replacement trust root.</p>
 <h3 id="31-named-cryptographic-objective-standard-distinctions-and-threat-model-bounds">3.1 Named Cryptographic Objective, Standard Distinctions, and Threat-Model Bounds</h3>
 <p>The technical design objective of the federation is <strong>attribute-minimized, unlinkable presentations under a specified threat model—not guaranteed end-to-end anonymity against network metadata, persistent account correlation, device fingerprinting, small anonymity sets, issuer–relying-party collusion, or state coercion</strong>.</p>
 <p>Existing cryptographic primitives and standards inform distinct layers of this goal and must not be overstated:</p>
 <ul>
 <li><strong>Blind Signatures (Chaum, 1983):</strong> Foundational cryptographic primitive showing that an issuer can sign a blinded token so later redemption is mathematically unlinkable to issuance under defined hardness assumptions; by itself, a blind signature is a building block rather than a complete age-assurance or identity architecture.</li>
 <li><strong>IETF RFC 9576 — <em>The Privacy Pass Architecture</em> (Davidson et al., 2024):</strong> A close modern protocol antecedent separating Client, Origin (relying party), Issuer, and Attester roles across attestation, issuance, and redemption, while explicitly analyzing collusion boundaries, public vs. private metadata, and anonymity-set degradation (RFC 9576 §§3.3, 4, 6).</li>
-<li><strong>W3C Verifiable Credentials Data Model v2.0 (W3C, 2025):</strong> A standardized <strong>credential data model</strong>, not an anonymous-credential protocol. Sections 8.4–8.7 of the W3C specification explicitly warn about identifier, signature, metadata, and device correlations, emphasizing that even unlinkable cryptographic signatures do not prevent tracking across transport layers, persistent accounts, or device signals.</li>
-<li><strong>NIST SP 800-63-4 and SP 800-63C-4 (Temoshok et al., 2025a, 2025b):</strong> Published in July 2025, NIST SP 800-63-4 provides digital identity guidelines primarily for U.S. federal government information systems, while its federation companion <strong>NIST SP 800-63C-4</strong> (<em>Federation and Assertions</em>) addresses federated assertions, subscriber-controlled wallets, and assertion-level privacy controls. Neither document certifies this proposal or mandates an international verification federation.</li>
+<li><strong>W3C Verifiable Credentials Data Model v2.0 (W3C, 2025):</strong> A standardized <strong>credential data model</strong>, not an anonymous-credential protocol. Sections 8.4–8.7 and 8.11 of the W3C specification explicitly warn about identifier, signature, metadata, device, and presentation-layer correlations, emphasizing that even unlinkable cryptographic signatures do not prevent tracking across transport layers, persistent accounts, issuer trust sets, or device signals.</li>
+<li><strong>NIST SP 800-63-4 and SP 800-63C-4 (Temoshok et al., 2025a, 2025b):</strong> Published in July 2025, NIST SP 800-63-4 provides digital identity guidelines primarily for U.S. federal government information systems, while its federation companion <strong>NIST SP 800-63C-4</strong> (<em>Federation and Assertions</em>) addresses federated assertions, subscriber-controlled wallets, assertion-level privacy controls, and—in <strong>Section 5.1</strong>—explicitly addresses credential/assertion invalidation and the privacy risks of status checks. Neither document certifies this proposal or mandates an international verification federation.</li>
+<li><strong>European Commission Age-Verification Blueprint and Recommendation (EU) 2026/1035 (European Commission, 2026a, 2026b):</strong> As the closest live governmental age-proof comparator, the European Commission's open-source age-verification blueprint and Commission Recommendation (EU) 2026/1035 (adopted April 29, 2026) promote privacy-preserving, zero-knowledge-oriented proof-of-age tools alongside an EU-wide scheme of trusted proof-of-age providers. Its trusted-provider list makes issuer recognition, intermediary governance, and independent exit concrete operational questions—while supplying no independent proof of this proposal's security.</li>
 </ul>
 <p><strong>Concrete Counterexample to End-to-End Anonymity Claims:</strong> Suppose a user obtains a mathematically unlinkable age credential from a compliant issuer and redeems it at a relying platform. If the relying platform logs the user's persistent account handle, IP address, TLS session fingerprint, or browser telemetry, and the issuer logged the exact issuance timestamp during local eligibility proofing, correlating network/timing metadata—or observing a rare jurisdiction-specific issuer with a small anonymity set—can still link the presentation back to the individual. Moreover, no cryptographic primitive can force a state or institution to forget eligibility facts it already observed at issuance, nor prevent domestic coercion outside the cryptographic protocol.</p>
 <p>Accordingly, cryptographic hardness assumptions, transport/network metadata resistance, collusion resistance, selective disclosure versus multi-show unlinkability, credential possession versus physical user identity on a shared device, replay prevention, and holder-binding remain <strong>explicit open protocol-engineering conditions</strong>, not solved implementation details. No security assurance is claimed until a concrete protocol specification undergoes formal modeling and independent cryptographic audit.</p>
 <h3 id="32-threat-and-accountability-role-matrix">3.2 Threat-and-Accountability Role Matrix</h3>
-<p>Table 2 separates the five institutional and technical roles across the full credential lifecycle, explicitly distinguishing credential-transmitted claims from issuance records, ordinary service metadata, and threat-model limits.</p>
+<p>Table 2 separates <strong>six</strong> distinct institutional and technical roles across the credential lifecycle—explicitly separating the <strong>Open Standards Body</strong> from the <strong>Accrediting Trust Registry</strong>, labeling combined Attester/Issuer operation as <strong>one deployment option</strong>, and separating eligibility claims, protocol metadata (including issuer/key/trust-set exposure), ordinary service data, and Class (vi) accountability handles.</p>
 <table>
 <thead>
 <tr>
 <th>Role</th>
 <th>Issuance &amp; Eligibility Proofing</th>
 <th>Presentation &amp; Service Use</th>
-<th>Revocation &amp; Abuse Remedies</th>
+<th>Invalidation, Withdrawal &amp; Abuse Remedies</th>
 <th>Recovery &amp; Non-Digital Alternatives</th>
-<th>Scoped Accountability, Audit Limits &amp; Threat-Model Bounds</th>
+<th>Scoped Accountability, Audit Limits &amp; Conditional Threat Bounds</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Issuer / Attester</strong></td>
-<td><strong>Must inspect sufficient eligibility evidence</strong> (civil record, school/exam record, attested vouching, or institutional license) to verify the requested attribute locally; stores minimal proofing records under strict retention limits.</td>
-<td>Under honest unlinkable protocols (e.g., Privacy Pass-style issuance), receives no per-presentation callback from relying parties; does not receive browsing logs or prompt histories.</td>
-<td>Rotates keys; publishes key-status or scope-limited revocation data for compromised keys or fraudulent issuance; does <strong>not</strong> enforce platform-level moderation bans.</td>
-<td>Provides free/low-cost local re-issuance, in-person/offline enrollment (libraries, clinics, offices), accessible accommodations, and documented appeal of denied issuance.</td>
-<td><strong>Threat bound:</strong> Already knows eligibility facts observed at issuance; vulnerable to state coercion or issuer–RP timing collusion; narrow anonymity sets weaken unlinkability.</td>
+<td><strong>Issuer / Attester</strong> <em>(combined here as one deployment option; separable per RFC 9576 §§3–4 to reduce metadata concentration)</em></td>
+<td><strong>Must inspect sufficient eligibility evidence</strong> (civil record, school/exam record, attested vouching, or institutional license) locally; stores minimal proofing records under strict retention limits.</td>
+<td>Under a <strong>local-verification and privacy-preserving status-check assumption</strong> (NIST SP 800-63C-4 §5.1), receives no per-presentation callback from relying parties and no browsing or prompt logs.</td>
+<td>Rotates keys; handles key compromise, fraudulent issuance, changed eligibility, and <strong>legitimate withdrawal of permission</strong> (guardian withdrawal or ended professional appointment) via bounded expiry or privacy-preserving status mechanisms; does <strong>not</strong> enforce local platform moderation bans.</td>
+<td>Provides free/low-cost local re-issuance, in-person/offline enrollment (libraries, clinics, offices), accessible accommodations, and documented appeal/restoration of denied or withdrawn issuance.</td>
+<td><strong>Threat bound:</strong> Already knows eligibility facts observed at issuance; subject to state coercion; <strong>collusion with a relying party can link contexts depending on deployment topology, timing, and available metadata</strong>; rare issuers or narrow trust sets leak geography or membership even when predicates are minimal.</td>
 </tr>
 <tr>
 <td><strong>Holder Wallet</strong></td>
 <td>Requests blinded/unlinkable tokens or selective-disclosure credentials from user-chosen accredited issuer; stores secrets locally under user control.</td>
-<td>Presents minimal requested predicate (single-use or unlinkable presentation) only upon explicit user action; separates credential proofs from ordinary uncredentialed browsing (Classes i–iii).</td>
-<td>Drops expired short-lived credentials automatically; permits user to switch issuers or wipe local wallet state without central coordination.</td>
-<td>Supports encrypted user-controlled backup, portable re-enrollment across open-standard wallets, and paper/assisted fallback vouchers where applicable.</td>
-<td><strong>Threat bound:</strong> Credential possession proves wallet access, not which person sits at a shared household device; device fingerprinting and OS telemetry remain external correlation vectors.</td>
+<td>Presents minimal requested predicate (plus Class vi accountability handle solely in governed dual-use channels) only upon explicit user action; separates proofs from uncredentialed Classes (i)–(iii).</td>
+<td>Drops expired short-lived credentials automatically; supports <strong>holder-initiated invalidation of lost/stolen wallet copies</strong> (explicitly recognizing <strong>backup ≠ invalidation</strong>); permits switching issuers without central coordination.</td>
+<td>Supports encrypted user-controlled backup, portable re-enrollment across open-standard wallets, and paper/assisted fallback vouchers where lawful.</td>
+<td><strong>Threat bound:</strong> Possession proves wallet access, not which person sits at a shared household device; <strong>a single-use token alone does not guarantee unlinkability across tokens</strong>; device fingerprinting and OS telemetry remain external correlation vectors.</td>
 </tr>
 <tr>
 <td><strong>Relying Party (Platform / Service)</strong></td>
-<td>Not involved in identity proofing; declares minimal lawful predicate required only for specifically gated features (Classes iv–vi).</td>
-<td><strong>Credential claims:</strong> Receives mathematical proof of minimal predicate only.<br><strong>Separate metadata:</strong> Still observes ordinary service/account/network telemetry (IP, handles, session timestamps, posts), governed by Section 4 non-profiling rules.</td>
-<td>Handles ordinary platform abuse locally (rate limits, blocks, local bans) without querying issuers or triggering cross-service blacklists; verifies short-lived or scope-limited credential validity.</td>
-<td>Must preserve Classes (i)–(iii) without credentials; accepts competing interoperable issuers; provides clear error states and human-accessible redress for wrongful blocks.</td>
-<td><strong>Threat bound:</strong> Persistent accounts, IP logs, and behavioral patterns can correlate presentations independently of cryptography; collusion with an issuer breaks unlinkability.</td>
+<td>Not involved in identity proofing; declares minimal lawful predicate required only for specifically gated features (Classes iv–vi) or segregated lawful KYC fields solely in Class (v-b).</td>
+<td><strong>Eligibility claims:</strong> Minimal predicate (plus scoped accountability handle only in Class vi, or segregated lawful KYC only in v-b).<br><strong>Protocol metadata:</strong> Observes issuer/verification-key or trust-set identity where exposed.<br><strong>Service data:</strong> Ordinary account/network telemetry governed by Section 4 non-profiling rules.</td>
+<td>Handles ordinary platform abuse locally (rate limits, blocks, local bans) without querying issuers; enforces <strong>bounded stale-acceptance windows and active-session limits</strong> on expiry, lost-wallet invalidation, or withdrawn guardian/professional authority while keeping Classes (i)–(iii) and confidential help open.</td>
+<td>Must preserve Classes (i)–(iii) without credentials; accepts competing issuers across independent trust registries; provides clear error states and human-accessible redress for wrongful blocks.</td>
+<td><strong>Threat bound:</strong> Persistent accounts, IP logs, timing, and rare-issuer/trust-set signals can correlate presentations independently of cryptography; <strong>collusion with an issuer can link contexts depending on deployment, timing, and available metadata</strong>.</td>
 </tr>
 <tr>
-<td><strong>Trust Registry / Open Standards Body</strong></td>
-<td>Accredits issuer conformance to open cryptographic, data-minimization, and accessibility specifications; does <strong>not</strong> issue user credentials or view user records.</td>
-<td>Publishes public verification keys and federation metadata; never sits inline in user-to-platform authentication traffic.</td>
-<td>Suspends non-compliant or compromised issuers transparently under published due-process procedures; maintains no end-user blocklist.</td>
-<td>Maintains vendor-neutral, royalty-free specifications so alternative public, nonprofit, or local registries can fork and interoperate cleanly.</td>
-<td><strong>Threat bound:</strong> Governance capture risk; mitigated—never eliminated—by multi-stakeholder transparency, open specs, and explicit exit/fork rights (Section 3).</td>
+<td><strong>Open Standards Body</strong></td>
+<td>Publishes open, royalty-free cryptographic, wallet-interoperability, data-minimization, and accessibility specifications; issues no credentials and accredits no specific issuers.</td>
+<td>Maintains public protocol specs; zero inline participation in user-to-platform traffic.</td>
+<td>Publishes security advisories and specification updates for deprecated primitives; maintains no issuer registry or end-user blocklist.</td>
+<td>Guarantees vendor-neutral, royalty-free standards so independent public, nonprofit, or regional trust registries and wallets can fork and interoperate cleanly.</td>
+<td><strong>Threat bound:</strong> Standard-setting capture by dominant vendors or states; mitigated—never eliminated—by open multi-stakeholder governance, public review, and royalty-free forkability.</td>
+</tr>
+<tr>
+<td><strong>Accrediting Trust Registry</strong></td>
+<td>Accredits issuer conformance to open standards, data-minimization, accessibility, and non-discrimination rules; does <strong>not</strong> issue user credentials or inspect individual user proofing records.</td>
+<td>Publishes accredited issuer verification keys and trust metadata; never sits inline in user-to-platform authentication traffic.</td>
+<td>Suspends non-compliant or compromised issuers transparently under published due-process and appeal procedures; maintains no end-user blocklist.</td>
+<td>Must interoperate with competing independent trust registries so <strong>no single registry or compulsory wallet becomes a choke point</strong> (Table 1, Row 7).</td>
+<td><strong>Threat bound:</strong> Intermediary capture risk; if two nominal issuers share one registry or compulsory wallet, refusal of recognition removes independent exit and leaves residual exclusion from Classes (iv)–(vi) even while Classes (i)–(iii) survive.</td>
 </tr>
 <tr>
 <td><strong>Independent Auditor / Oversight Authority</strong></td>
-<td>Audits issuer compliance with data-minimization, retention, accessibility, and non-discrimination rules.</td>
-<td>Zero visibility into ordinary browsing, public discourse, or Classes (i)–(v) consumer sessions.</td>
-<td>Reviews contested Tier 4 professional revocations and issuer decertifications; ensures within-service remedies do not bleed into federation-wide sanctions.</td>
+<td>Audits issuer and registry compliance with data-minimization, retention, accessibility, and non-discrimination rules.</td>
+<td>Zero visibility into ordinary browsing, public discourse, or consumer Classes (i)–(v).</td>
+<td>Hears independent appeals of contested Class (vi) revocations, disputed eligibility withdrawals, and issuer decertifications; ensures local moderation does not bleed into federation sanctions.</td>
 <td>Publishes annual public compliance, error-rate, and exclusion-burden reports, including accessibility and no-document enrollment metrics.</td>
-<td><strong>Scoped tradeoff (Tier 4 only):</strong> Judicial or accredited institutional oversight may authorize scoped audits of governed dual-use channels under strict warrant/trigger rules, narrow logging, retention caps, and sunset review—explicitly trading pure anonymity for domain accountability.</td>
+<td><strong>Scoped tradeoff (Class vi only):</strong> Judicial or accredited institutional oversight may authorize scoped audits of Class (vi) governed dual-use channels using the scoped accountability handle under strict warrant/trigger rules, narrow logging, retention caps, and sunset review—explicitly trading pure anonymity for domain accountability.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table 2.</strong> <em>Threat-and-Accountability Role Table Separating Actor Responsibilities, Metadata Boundaries, and Residual Threat-Model Limits.</em></p>
+<p><strong>Table 2.</strong> <em>Six-Role Threat-and-Accountability Matrix Separating Institutional Roles, Four Information Classes, Lifecycle Governance, and Conditional Threat-Model Bounds.</em></p>
 <h3 id="33-three-illustrative-information-flow-scenarios">3.3 Three Illustrative Information-Flow Scenarios</h3>
-<p>To ground the federation concretely, consider three ordinary interactions, naming the exact information flows and the specific harm each design choice addresses:</p>
+<p>To ground the federation concretely, consider three ordinary interactions, naming the exact information flows and the specific risk each design choice targets:</p>
 <ol>
-<li><strong>Public Troubleshooting Reader Without a Credential (Class i–iii):</strong> A user visits a technical Q&amp;A forum, watches a public repair tutorial, and queries a baseline LLM to diagnose a software error. <em>Information flow:</em> Zero credentials are requested or transmitted; only ordinary web transport metadata and the session query touch the service, with commercial cross-context profiling disabled. <em>Harm prevented:</em> Eliminates gratuitous identity harvesting, chilling effects on ordinary civic or technical inquiry, and exclusion of users lacking digital credentials.</li>
-<li><strong>Adult Joining a Legally Age-Restricted Explicit Community (Class v):</strong> An adult requests admission to a commercial explicit-media platform or legally age-restricted adult server. <em>Information flow:</em> The user's local wallet presents a single-use, unlinkable predicate (<code>age &gt;= jurisdiction_threshold</code>) verified against an accredited issuer's public key; the platform learns predicate validity alongside whatever local pseudonymous session or transport metadata it processes, while the issuer receives no presentation notice. <em>Harm prevented:</em> Enforces lawful youth restriction on explicit material without forcing adults to hand government IDs, facial scans, or viewing histories to commercial ad-tech intermediaries.</li>
-<li><strong>Researcher Requesting Access to a Governed Professional Dual-Use Service (Class vi / Tier 4):</strong> A biosafety or defensive-cybersecurity researcher requests access to a separately governed analytical environment configured to reduce false refusals on legitimate defensive queries. <em>Information flow:</em> Beyond verifying an accredited institutional or open-exam practitioner credential, admission is scoped to a declared research purpose under institutional oversight, domain risk controls, and explicit audit-trigger/retention terms (Section 6.1). <em>Harm prevented:</em> Mitigates documented over-refusal impediments to legitimate research while rejecting unsafe bare-credential overrides and maintaining transparent institutional accountability.</li>
+<li><strong>Public Troubleshooting Reader Without a Credential (Classes i–iii):</strong> A user visits a technical Q&amp;A forum, watches a public repair tutorial, and queries the common-baseline LLM to diagnose a software error. <em>Information flow:</em> Zero credentials are requested or transmitted; only ordinary web transport metadata and the session query touch the service, with commercial cross-context profiling disabled by default (recognizing that an uncredentialed reader can still face ordinary web/network tracking unless non-profiling rules are enforced). <em>Risk targeted:</em> Gratuitous identity harvesting, chilling effects on ordinary civic or technical inquiry, and exclusion of users lacking digital credentials.</li>
+<li><strong>Adult Joining a Legally Age-Restricted Explicit Community (Class v-a, Age-Only Entry):</strong> An adult requests admission to a commercial explicit-media platform whose distribution to minors is restricted (distinct from regulated customer-identification commerce such as licensed remote gambling under Class v-b). <em>Information flow:</em> The user's local wallet presents a single-use, unlinkable predicate (<code>age &gt;= threshold A</code>) verified locally against an accredited issuer's public key; the platform learns predicate validity, protocol metadata (including issuer/key or trust-set identity where exposed—noting a rare issuer can narrow anonymity sets), and whatever local session/transport metadata it processes (a single-use token alone does not prevent cross-token correlation, and a proof can still be presented from a shared device), while no issuer callback is assumed under local verification and privacy-preserving status checks (NIST SP 800-63C-4 §5.1). <em>Risk targeted:</em> Unnecessary surrender of government IDs, facial scans, or viewing histories to commercial ad-tech intermediaries when enforcing lawful age-only entry rules.</li>
+<li><strong>Researcher Requesting Access to a Governed Professional Dual-Use Service (Class vi):</strong> A biosafety or defensive-cybersecurity researcher requests access to a separately governed analytical environment configured to study and mitigate false refusals on legitimate defensive queries. <em>Information flow:</em> Beyond verifying an accredited institutional or open-exam practitioner credential, admission binds a scoped accountability handle to a declared research purpose under institutional oversight, domain risk controls, bounded appointment-end suspension rules, and explicit audit-trigger/retention terms (Section 6.1). <em>Risk targeted:</em> Documented over-refusal impediments to legitimate defensive research alongside the hazards of unsafe bare-credential overrides—acknowledging explicitly that governed specialist access is an unvalidated institutional design with no demonstrated empirical effect on refusal rates.</li>
 </ol>
 <h3 id="34-proportional-context-gating-matrix">3.4 Proportional Context-Gating Matrix</h3>
-<p>Table 3 summarizes the resulting attribute-minimization boundaries across access contexts, separating credential-transmitted claims from independently observed service metadata and issuance records.</p>
+<p>Table 3 summarizes the resulting attribute-minimization boundaries across access contexts, separating eligibility claims, protocol metadata (including issuer/key or trust-set exposure), ordinary service data, Class (vi) accountability handles, and regulated customer-identification duties.</p>
 <table>
 <thead>
 <tr>
 <th>Context / Gate</th>
-<th>Minimal Predicate Requested</th>
-<th>Credential-Transmitted Claims to Relying Party</th>
-<th>Service / Account Metadata Observed Separately</th>
-<th>Issuer Visibility (Issuance vs. Presentation)</th>
+<th>Minimal Predicate / Lawful Requirement</th>
+<th>Eligibility Claims &amp; Accountability Handle to Relying Party</th>
+<th>Protocol Metadata &amp; Ordinary Service Data Observed Separately</th>
+<th>Issuer Visibility (Issuance vs. Presentation Assumption)</th>
 <th>Commercial Behavioral Profiling Permitted?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Public Read, Search &amp; Ordinary Discourse</strong> (Classes i–ii; non-restricted forums, troubleshooting, baseline civic speech)</td>
+<td><strong>Public Read, Search &amp; Ordinary Discourse</strong> (Classes i–ii; hybrid forum/discovery services gate features, not forum speech)</td>
 <td>None (optional non-identifying anti-abuse or bot-authenticity attestation, distinct from legal ID)</td>
 <td>None</td>
-<td>Ordinary network/session transport data and local pseudonymous handle if logged in</td>
+<td><strong>Protocol:</strong> None.<br><strong>Service:</strong> Ordinary network/session transport data and local pseudonymous handle if logged in</td>
 <td>Not contacted</td>
-<td><strong>Disabled by default</strong> (nonprofiled ads/experience; see Section 4)</td>
+<td><strong>Disabled by default</strong> (nonprofiled ads/experience; unknown-user default is an additional proposal; see Section 4)</td>
 </tr>
 <tr>
 <td><strong>Baseline General-Purpose LLM</strong> (Class iii)</td>
-<td>None (<code>Unknown / No-Credential</code> baseline open)</td>
+<td>None (<code>Unknown / No-Credential</code> common age-appropriate baseline open identically for all uncredentialed users)</td>
 <td>None</td>
-<td>Session prompt/transport metadata under service retention policy</td>
+<td><strong>Protocol:</strong> None.<br><strong>Service:</strong> Session prompt/transport metadata under service retention policy</td>
 <td>Not contacted</td>
 <td><strong>Disabled by default</strong></td>
 </tr>
 <tr>
-<td><strong>Legally Restricted Explicit Adult Contexts &amp; Age-Regulated Commerce</strong> (Class v)</td>
-<td><code>age &gt;= jurisdiction_threshold</code> (unlinkable presentation; threshold follows applicable law, not assumed 18 universally)</td>
-<td>Predicate validity only</td>
-<td>Local account/session/transport metadata (cannot be combined into cross-context ad profiles)</td>
-<td>Verified age eligibility at issuance; no presentation notice under honest protocol</td>
-<td><strong>Disabled by default</strong> (adult commercial ad opt-in separate and strictly optional)</td>
+<td><strong>Adolescent Readiness-Only Learning / AI Capability</strong> (Scoped learning tool; <strong>no</strong> social/age permission)</td>
+<td>Task-relevant readiness predicate ONLY (e.g., issued by library or testing center without guardian authority)</td>
+<td>Scoped learning-capability readiness predicate only (zero social, ad, age, or professional permission)</td>
+<td><strong>Protocol:</strong> Accepted issuer/key or trust-set identity where exposed.<br><strong>Service:</strong> Local session/account telemetry (non-commercial)</td>
+<td>Verified readiness at issuance; no presentation callback assumed under local verification and privacy-preserving status checks</td>
+<td><strong>Prohibited</strong></td>
 </tr>
 <tr>
-<td><strong>Commercial Youth Social Media / Scoped Adolescent AI Tools</strong> (Class iv / scoped Tier 2)</td>
-<td>Young children: no commercial public-feed accounts (proposal). Teens: <code>age &gt;= teen_floor</code> + scoped current <code>guardian_authorization</code> (or scoped task-readiness predicate)</td>
-<td>Eligible minor-tier configuration and scoped feature authorization only</td>
-<td>Platform-local handle, session telemetry, and safety/anti-abuse logs (narrow, minimized, non-commercial)</td>
-<td>Verified relationship/readiness at issuance; no social graph, DMs, or prompts at presentation</td>
+<td><strong>Scoped Teen Commercial Feature <code>X</code></strong> (Class iv; young-child exclusion from commercial public feeds is an explicit policy proposal)</td>
+<td>Eligible teen band (<code>teen_floor &lt;= age &lt; adult_threshold</code>, used <em>only</em> where upper bound matters) <strong>AND</strong> current scoped <code>guardian_authorization</code> for feature <code>X</code></td>
+<td>Feature-<code>X</code> eligibility only (no default message inspection; unrelated commercial features remain disabled)</td>
+<td><strong>Protocol:</strong> Accepted issuer/key or trust-set identity where exposed.<br><strong>Service:</strong> Platform-local handle, session telemetry, and minimized safety logs (non-commercial)</td>
+<td>Verified guardianship and scope at issuance; no social graph, DMs, or prompts under local-verification assumption</td>
 <td><strong>Prohibited for minors and <code>Unknown / No-Credential</code> users</strong></td>
 </tr>
 <tr>
-<td><strong>Governed Professional Dual-Use Research</strong> (Class vi / Tier 4)</td>
+<td><strong>Legally Restricted Explicit Adult Entry — Age-Only</strong> (Class v-a; material <em>whose distribution to minors is restricted</em>)</td>
+<td><code>age &gt;= threshold A</code> (unlinkable presentation; enables only features where <code>A</code> suffices; higher threshold <code>B &gt; A</code> requires sufficient proof)</td>
+<td>Predicate validity only (zero profiling consent)</td>
+<td><strong>Protocol:</strong> Issuer/key or trust-set identity where exposed (rare issuer can narrow anonymity set).<br><strong>Service:</strong> Local account/session/transport metadata (single-use token alone does not prevent cross-token correlation)</td>
+<td>Verified age eligibility at issuance; no presentation callback assumed under local verification and privacy-preserving status checks (NIST SP 800-63C-4 §5.1)</td>
+<td><strong>Disabled by default</strong> (optional adult opt-in never overrides forbidden processing incl. DSA Art. 26(3) special-category data; eligibility records excluded from ad profiles even after opt-in)</td>
+</tr>
+<tr>
+<td><strong>Regulated Customer-Identification Commerce</strong> (Class v-b; e.g., licensed remote gambling under GB Gambling Commission LCCP Condition 17.1.1)</td>
+<td>Lawfully mandated customer identification (e.g., verified <strong>name, address, and date of birth</strong> before gambling—age bit alone fails)</td>
+<td>Minimum lawful KYC fields required by statute/licence, strictly segregated from general browsing, social accounts, and ad profiles</td>
+<td><strong>Protocol:</strong> Verification-provider/issuer metadata.<br><strong>Service:</strong> Regulated transaction/compliance records isolated from commercial ad tech</td>
+<td>Verified lawful customer identity under statutory retention rules; segregated from non-regulated contexts</td>
+<td><strong>Disabled by default</strong> (regulated KYC and eligibility records strictly segregated out of ad profiles even if adult opts in elsewhere)</td>
+</tr>
+<tr>
+<td><strong>Governed Professional Dual-Use Research</strong> (Class vi; distinct from separate supervised school environments)</td>
 <td>Accredited institutional or open-exam domain credential + declared purpose + domain oversight enrollment</td>
-<td>Verified specialist status + scoped accountability handle governed by published audit rules</td>
-<td>Purpose-scoped workspace logs under strict retention and independent oversight limits</td>
+<td>Verified specialist status <strong>plus scoped accountability handle</strong> governed by published audit, retention, and appointment-end suspension rules</td>
+<td><strong>Protocol:</strong> Accreditor/oversight metadata.<br><strong>Service:</strong> Purpose-scoped workspace logs under strict retention and independent oversight limits</td>
 <td>Verified domain credentials at issuance; no routine prompt visibility; formal authorized audit only under documented severe-misuse triggers</td>
 <td><strong>Disabled by default</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Table 3.</strong> <em>Proportional Context-Gating Matrix Separating Credential-Transmitted Claims From Separate Service Metadata and Issuance Records.</em></p>
+<p><strong>Table 3.</strong> <em>Proportional Context-Gating Matrix Separating Eligibility Claims, Protocol Metadata, Service Data, Regulated Customer Identification, and Scoped Accountability Handles.</em></p>
 <hr />
 <h2 id="4-default-prohibition-on-commercial-behavioral-profiling-and-protection-of-digital-commons-functions">4. Default Prohibition on Commercial Behavioral Profiling and Protection of Digital Commons Functions</h2>
 <p>Privacy-preserving verification loses much of its civic value if platforms remain free to harvest behavioral profiles across contexts once a user logs in. At the same time, blanket "zero profiling" slogans overreach if they accidentally outlaw legitimate user preferences or core anti-abuse security operations. This proposal therefore draws explicit operational boundaries:</p>
@@ -1070,9 +1551,16 @@
 <li><strong>Target Defined — Commercial Cross-Context Behavioral Profiling and Surveillance Advertising:</strong> By default across social platforms, community hubs, search engines, and AI assistants, platforms are prohibited from assembling cross-site or cross-app behavioral dossiers, inferring sensitive psychological or demographic traits for targeting, enriching user profiles through commercial data brokers, or running identity-linked behavioral ad auctions.</li>
 <li><strong>Preserved Category 1 — User-Directed Local Personalization and Accessibility:</strong> Explicitly chosen subscriptions, chronological follows, language and interface settings, assistive/accessibility configurations, nonpersonalized search, and opt-in site-local recommendations (controlled by a clear, accessible off-switch) remain explicitly permitted. Platform-local handles, contact lists, and direct messages are recognized as sensitive personal data that must not be repurposed for cross-service tracking.</li>
 <li><strong>Preserved Category 2 — Strictly Necessary Security, Fraud, and Anti-Abuse Operations:</strong> Noncommercial processing for spam filtering, bot-flood mitigation, account-takeover defense, abuse reporting, and safety-risk review remains permitted strictly under narrow proportionality: data-minimized, time-limited, non-repurposable for advertising or general social risk scoring, and subject to independent audit.</li>
-<li><strong>Adult Opt-In, Non-Inference, and Honest Revocation Bounds:</strong> Minors and <code>Unknown / No-Credential</code> users receive nonprofiled advertising and nonprofiled defaults automatically. Platforms must <strong>never</strong> infer adult status from mere site presence or demand extra identity documents solely to solicit advertising opt-in. Where adult status is lawfully established independently of ordinary access, consenting adults may opt in to commercial personalization with plain-English disclosure, zero paywall or coercive degradation of essential functions if declined, and one-click revocation. Honestly stated, revocation guarantees <strong>future cessation of profiling and lawful deletion of retained profile records subject to clearly disclosed statutory retention duties</strong>—it cannot retroactively undo prior external disclosures or every historical aggregate statistical effect.</li>
-<li><strong>Regulatory Comparator (EU Digital Services Act):</strong> The European Union's Digital Services Act—Regulation (EU) 2022/2065—illustrates partial statutory precedent along this trajectory: Article 27 mandates recommender-system transparency, Article 28(2)–(3) prohibits profiling-based advertising directed at minors and requires proportionate youth safeguards, and Article 38 requires very large online platforms to offer at least one recommender option not based on profiling (European Parliament &amp; Council of the European Union, 2022). Cited accurately as a comparator, the DSA does <strong>not</strong> enact this proposal's broader default ban on adult behavioral advertising across all services, nor does it impose a categorical short-form feed ban or mandate a government-defined editorial ranking objective.</li>
+<li><strong>Adult Opt-In, Non-Inference, Protected-Category Floor, and Honest Revocation Bounds:</strong> Minors and <code>Unknown / No-Credential</code> users receive nonprofiled advertising and nonprofiled defaults automatically. Platforms must <strong>never</strong> infer adult status from mere site presence or demand extra identity documents solely to solicit advertising opt-in. Where adult status is lawfully established independently of ordinary access, consenting adults may opt in to commercial personalization with plain-English disclosure, zero paywall or coercive degradation of essential functions if declined, and one-click revocation. Three hard guardrails bind any adult opt-in: (1) <strong>no adult opt-in ever authorizes otherwise forbidden processing</strong>, including profiling-based advertisements relying on special categories of personal data (such as health, political opinions, religious beliefs, sexual orientation, or ethnic origin; cf. EU DSA Article 26(3)); (2) <strong>age-verification and eligibility records must remain strictly segregated out of advertising profiles even after adult opt-in</strong>; and (3) <strong>a user-chosen site-local feed configuration remains distinct from cross-service commercial advertising</strong>. Honestly stated, revocation guarantees <strong>future cessation of profiling and lawful deletion of retained profile records subject to clearly disclosed statutory retention duties</strong>—it cannot retroactively undo prior external disclosures or every historical aggregate statistical effect.</li>
+<li><strong>Regulatory Comparator (EU Digital Services Act, Regulation (EU) 2022/2065):</strong> The European Union's Digital Services Act illustrates partial statutory precedent with exact statutory boundaries that must not be conflated with this proposal (European Parliament &amp; Council of the European Union, 2022):</li>
+<li><strong>Article 28(1)</strong> requires covered online platforms accessible to minors to put in place appropriate and proportionate measures to ensure a high level of privacy, safety, and security of minors;</li>
+<li><strong>Article 28(2)</strong> prohibits presenting advertisements based on profiling using the recipient's personal data when the provider is aware with reasonable certainty that the recipient is a minor;</li>
+<li><strong>Article 28(3)</strong> explicitly specifies that compliance with Article 28 does <strong>not</strong> oblige providers to process additional personal data in order to assess whether the recipient is a minor;</li>
+<li><strong>Article 26(3)</strong> bars profiling-based advertising using special categories of personal data;</li>
+<li><strong>Article 27</strong> mandates recommender-system transparency regarding main parameters and user modification options; and</li>
+<li><strong>Article 38</strong> requires very large online platforms (VLOPs) and very large online search engines (VLOSEs) to provide at least one recommender option not based on profiling for <strong>each</strong> of their recommender systems (noting separately that chronological ordering alone does not establish how candidate posts were selected upstream).</li>
 </ul>
+<p>Cited accurately as a comparator, the DSA does <strong>not</strong> enact this proposal's broader default ban on adult behavioral advertising across all services, nor does it mandate this proposal's <strong><code>Unknown / No-Credential</code> non-profiling defaults</strong> or <strong>non-autoplay interface defaults</strong>, which are explicitly labeled as <strong>additional proposals</strong> of this architecture.</p>
 <h3 id="41-protecting-public-interest-digital-commons-functions-without-nationalizing-private-brands">4.1 Protecting Public-Interest Digital Commons Functions Without Nationalizing Private Brands</h3>
 <p>Contemporary online life depends heavily on three recognizable <strong>public-interest digital commons functions</strong>, illustrated by familiar, widely used examples: (i) public educational and audiovisual archives (such as YouTube or interoperable public-access audiovisual networks), (ii) searchable, intentionally public topic communities (such as Reddit-style moderated forums), and (iii) real-time community coordination rails (such as Discord-style group servers).</p>
 <p>Naming these functions does <strong>not</strong> imply nationalizing specific private companies, declaring private spaces public records, or stripping communities of moderation authority. Sound commons governance must strictly separate four distinct layers: (a) <em>intentionally public archives and hosting</em>, (b) <em>private communication and consent-bound community moderation</em>, (c) <em>expressive editorial curation</em>, and (d) <em>commercial advertising and analytics</em>. Private group chats, closed Discord servers, minority mutual-support groups, copyrighted works, and local community moderation tools are <strong>not</strong> public archives and must never be exposed to unconstrained mandatory scraping APIs.</p>
@@ -1083,13 +1571,15 @@
 <p>Proposals for youth social-media governance must stay strictly scoped to <strong>commercially operated public feeds, monetized discovery platforms, and open public accounts</strong>—explicitly carving out and protecting family messaging, closed school/classroom tools, public educational resources, read-only public information, and confidential youth crisis or health channels.</p>
 <ul>
 <li><strong>Young Children (Proposed Default Exclusion From Commercial Public Feeds):</strong> This proposal recommends defaulting to zero commercial public-feed social-media accounts for young children as an <strong>explicit normative policy proposal and testable hypothesis</strong>, not an established legal duty or a zero-cost empirical certainty. In the empirical literature, Orben and Przybylski's (2019) large-scale specification-curve analysis found a small negative observational association between broad digital technology use and adolescent well-being (<strong>at most 0.4% of variance</strong> across specifications)—an estimate that neither isolates specific autoplay features nor predicts the causal welfare effect of banning accounts. Similarly, the Office of the U.S. Surgeon General's (2023) advisory highlights serious youth mental-health concerns alongside <strong>possible benefits</strong> (social connection, identity affirmation, and supportive communities for marginalized youth) and substantial empirical uncertainty. Accordingly, excluding young children from commercial engagement-driven accounts is advanced as a <strong>policy hypothesis</strong>: reducing early exposure to commercial amplification features may mitigate specific hazards, while potential developmental tradeoffs, exclusion effects, and accessibility losses require ongoing empirical study.</li>
-<li><strong>Adolescents (Scoped Current Guardian Authorization and Evolving Autonomy):</strong> For commercial public-feed accounts opened by adolescents, a guardian-approval credential must certify a <strong>scoped, current legal relationship and feature-specific authorization</strong>—not merely that an unspecified adult consented—without exposing family identities at presentation. Crucially, guardian authorization represents permission to activate a commercial feature, <strong>never</strong> a default entitlement to read an adolescent's confidential messages or block access to confidential help in unsafe households. Policy design must accommodate guardianship disputes, missing documentation, disability accommodations, and evolving adolescent autonomy.</li>
-<li><strong>U.S. Age-Verification Doctrine Is Neither Settled Nor One-Directional:</strong> Privacy-preserving credentials reduce data exposure, yet mandatory verification gates still burden access to protected expression. Recent U.S. litigation reflects sharp, context-dependent constitutional boundaries:</li>
-<li>In <em>Free Speech Coalition, Inc. v. Paxton</em>, 606 U.S. 461 (2025) (decided June 27, 2025), the U.S. Supreme Court upheld under intermediate scrutiny a narrow Texas age-verification statute targeting commercial websites whose content consists substantially of material legally obscene to minors; that holding does <strong>not</strong> authorize blanket internet age verification or parental licensing of ordinary protected speech.</li>
-<li>In <em>NetChoice, LLC v. Griffin</em> (W.D. Ark.), a federal district court permanently enjoined Arkansas's Act 689 social-media age-verification regime on First Amendment and vagueness grounds on March 31, 2025, and issued a preliminary injunction against Arkansas's reworked Act 900 design/control statute on April 20, 2026 (NetChoice, LLC v. Griffin, 2025, 2026).</li>
-<li>Conversely, in <em>NetChoice, LLC v. Fitch</em>, No. 25-60348 (5th Cir. Nov. 19, 2026), the Fifth Circuit vacated a renewed preliminary injunction blocking Mississippi's youth social-media statute because the plaintiffs had not supplied a sufficiently particularized as-applied record across individual covered platforms and the lower court had failed to tailor injunctive relief—a procedural and evidentiary ruling rather than a categorical merits validation of universal age gating.</li>
+<li><strong>Adolescents (Scoped Current Guardian Authorization, Band Predicates, Withdrawal, and Evolving Autonomy):</strong> For commercial public-feed features opened by adolescents (Class iv), a guardian-approval credential must certify a <strong>scoped, current legal relationship and feature-specific authorization for feature <code>X</code></strong>—paired with an eligible teen-band predicate (<code>teen_floor &lt;= age &lt; adult_threshold</code>) used <strong>only</strong> where establishing the upper bound matters (because <code>age &gt;= teen_floor</code> alone does not distinguish minors from adults)—without exposing family identities at presentation. Crucially, guardian authorization permits <strong>feature <code>X</code> only</strong>, <strong>never</strong> grants a default entitlement to inspect an adolescent's confidential messages or block confidential help in unsafe households, and must accommodate <strong>legitimate withdrawal of permission</strong> (suspending only feature <code>X</code> within bounded stale-acceptance and active-session limits, per Section 3 and NIST SP 800-63C-4 §5.1, with independent appeal/restoration paths for contested guardianship), missing documentation, disability accommodations, and evolving adolescent autonomy.</li>
+<li><strong>U.S. Age-Verification and Interface-Default Doctrine Is Neither Settled Nor One-Directional:</strong> Privacy-preserving credentials reduce data exposure, yet mandatory verification gates and interface rules still burden access to protected expression and platform curation. Recent U.S. federal decisions—cited accurately as dated dispositions without certifying subsequent docket developments—reflect sharp, context-dependent constitutional boundaries:</li>
+<li>In <em>Free Speech Coalition, Inc. v. Paxton</em>, 606 U.S. 461 (2025) (decided June 27, 2025), the U.S. Supreme Court upheld under intermediate scrutiny a narrow Texas age-verification statute targeting commercial websites where <strong>more than one-third</strong> of published content consists of material legally obscene/harmful to minors; that narrow holding does <strong>not</strong> authorize blanket internet age verification or parental licensing of ordinary protected speech.</li>
+<li>In two separate Western District of Arkansas proceedings, <em>NetChoice, LLC v. Griffin</em>, No. 5:23-cv-05105 (W.D. Ark. Mar. 31, 2025), permanently enjoined Arkansas's Act 689 social-media age-verification regime on First Amendment and vagueness grounds, while a separate proceeding, <em>NetChoice, LLC v. Griffin</em>, No. 5:25-cv-05140 (W.D. Ark. Apr. 20, 2026), issued a preliminary injunction temporarily barring enforcement of Arkansas's reworked Act 900 <strong>against NetChoice members</strong>; appeals have been pursued in both proceedings.</li>
+<li>In <em>NetChoice, LLC v. Fitch</em>, No. 25-60348 (5th Cir. Nov. 19, 2026) (pp. 8–14), the Fifth Circuit vacated a renewed preliminary injunction blocking Mississippi's youth social-media statute because the plaintiffs had not supplied a sufficiently particularized as-applied record across individual covered platforms and the lower court had failed to tailor injunctive relief—a record-and-tailoring disposition rather than a categorical merits validation of universal age gating.</li>
+<li>As a direct appellate counterweight to the Arkansas orders, <em>Computer &amp; Communications Industry Association v. Uthmeier</em>, No. 25-11881 (11th Cir. Oct. 14, 2026) (pp. 3–4, 46), concluded at the preliminary-injunction stage that Florida's defined youth account restrictions were likely to satisfy intermediate scrutiny as applied, reversing that portion of the injunction and vacating the facial portion.</li>
+<li>Regarding interface design mechanics specifically, <em>NetChoice, LLC v. Bonta</em>, No. 25-146 (9th Cir. Sept. 9, 2025), distinguished among challenged provisions—such as like-count displays and private-mode defaults—at the preliminary stage, underscoring that calling a statutory rule "observable" or a "default" does not by itself settle First Amendment scrutiny.</li>
 </ul>
-<p>Constitutional viability therefore turns heavily on statutory tailoring, covered platform functions, available less restrictive alternatives, and jurisdiction-specific legal standards.</p>
+<p>Constitutional viability therefore turns heavily on statutory tailoring, covered platform functions, available less restrictive alternatives, evidentiary records, and jurisdiction-specific legal standards.</p>
 <h3 id="52-feed-ranking-human-control-and-honest-empirical-scope">5.2 Feed Ranking, Human Control, and Honest Empirical Scope</h3>
 <p>Field evidence from Gauthier et al. (2026) illustrates why default feed architecture merits serious empirical scrutiny, while also demonstrating why overclaiming must be avoided. In a seven-week 2023 U.S. randomized experiment on X, switching the algorithmic feed <strong>on</strong> among initially chronological users increased engagement and shifted selected political attitudes in a conservative direction (with continued following of newly encountered accounts providing a plausible persistence mechanism); however, switching the algorithm <strong>off</strong> among initially algorithmic users produced no comparable attitudinal shift, affective polarization and self-reported partisanship were not significantly altered, and baseline cohorts can differ on unobserved characteristics. That experiment does <strong>not</strong> establish a universal directional law of feed algorithms, isolate a single "outrage" mechanism, or prove the causal superiority of any specific alternative ranking rule.</p>
 <p>Accordingly, prioritizing <strong>human-controlled and relationally oriented feed options</strong> is framed here as a <strong>testable design preference</strong>, not an empirically validated cure. Two explicit clarifications prevent design drift:</p>
@@ -1098,13 +1588,13 @@
 <li><strong>Avoiding Goodhart's Law on Interaction Proxies:</strong> Replacing passive watch-time with raw direct messages, likes, or reply counts would merely create a new metric to game—direct human interaction can be supportive or abusive, chronological feeds can still circulate harmful material, and non-exploitative educational recommenders can provide real value. Evaluation should therefore compare user-selected chronological feeds, user-selected interest ranking, and nonprofiled recommendation across multi-dimensional outcomes: valued social connection, information findability, user agency and exit ease, harm exposure, and accessibility or distributional effects.</li>
 </ol>
 <h3 id="53-neutral-observable-feature-rights-first-amendment-scrutiny-and-the-deliberate-leisure-carve-out">5.3 Neutral Observable Feature Rights, First Amendment Scrutiny, and the Deliberate Leisure Carve-Out</h3>
-<p>A central legal constraint must be confronted candidly: under <em>Moody v. NetChoice, LLC</em>, 603 U.S. 707 (2024), although the Supreme Court vacated and remanded facial challenges to state social-media statutes for more granular analysis across platform functions, the Court affirmed that major platforms' expressive curation of curated feeds enjoys First Amendment protection. Consequently, <strong>relabeling a restriction on expressive feed curation as "product-safety regulation" or designating a platform a "common carrier" does not automatically escape First Amendment scrutiny</strong>—even though genuinely non-expressive transport layers or specific interface mechanics may receive distinct constitutional treatment. Subjective taste or tone labels (such as dismissing speech as low-value or outrage-inducing) are neither objective legal tests nor constitutionally permissible grounds to police expression.</p>
-<p>This proposal therefore replaces subjective content judgments with a concrete package of <strong>neutral, observable interface-feature rules and user rights</strong>:</p>
+<p>A central legal constraint must be confronted candidly: under <em>Moody v. NetChoice, LLC</em>, 603 U.S. 707 (2024), although the Supreme Court vacated and remanded facial challenges to state social-media statutes for more granular function-specific analysis, the Court affirmed that major platforms' expressive curation of curated feeds enjoys First Amendment protection. Consequently, <strong>relabeling a restriction on expressive feed curation as "product-safety regulation," designating a platform a "common carrier," or framing a mandate as an "observable default" (cf. <em>NetChoice, LLC v. Bonta</em>, 2025) does not automatically escape First Amendment scrutiny</strong>. Subjective taste or tone labels (such as dismissing speech as low-value or outrage-inducing) are neither objective legal tests nor constitutionally permissible grounds to police expression.</p>
+<p>Applying <em>Moody</em>'s function-specific analysis directly to this proposal's own candidate rules requires assessing three distinct mechanisms separately—identifying whose expressive choices and whose private data each touches:</p>
 <ul>
-<li><strong>Mandatory Nonprofiled and User-Selected Feed Options:</strong> Users must have frictionless access to a chronological or nonprofiled feed (comparable in direction to DSA Article 38 for very large services, alongside Article 27 recommender transparency) and the ability to choose third-party or user-configured ranking filters.</li>
-<li><strong>Prohibition on Forced Continuous Autoplay and Deceptive Mode Switching:</strong> Default interfaces must disable non-user-initiated continuous autoplay, provide clear stopping cues and accessible session-time controls, and prohibit deceptive consent flows or involuntary reversion to behaviorally ranked feeds.</li>
-<li><strong>Protective Youth Defaults and Reversible Adult Opt-In:</strong> Nonprofiled, non-autoplay defaults govern minor and <code>Unknown / No-Credential</code> accounts automatically (cf. DSA Article 28), while adults who want algorithmic personalization may opt in explicitly with a prominent one-click off-switch.</li>
-<li><strong>Evidence-Based Enforcement and Appeals:</strong> Regulatory remedies must rest on observable architectural criteria, proportionality, public auditability, and administrative or judicial appeal.</li>
+<li><strong>Stopping Cues, Session Controls, and Non-Autoplay Defaults (Additional Proposal):</strong> Disabling non-user-initiated continuous autoplay by default, providing clear stopping cues and accessible session-time controls, and barring deceptive consent flows or involuntary reversion target delivery mechanics rather than viewpoint or content—yet still intersect platform interface-presentation choices and face context-specific scrutiny (cf. <em>Bonta</em>, 2025).</li>
+<li><strong>Mandated Nonprofiled / Alternative Rankings (Partial Comparator in DSA Art. 38):</strong> Requiring frictionless access to a chronological or nonprofiled option for <strong>each</strong> recommender system (comparable in direction to DSA Article 38 for VLOPs/VLOSEs alongside Article 27 transparency) directly touches platform editorial curation and upstream candidate selection (since chronological ordering alone does not determine how candidate posts were retrieved or filtered). Under U.S. First Amendment doctrine, mandating alternative feed orders requires rigorous function-specific tailoring rather than assuming automatic immunity.</li>
+<li><strong>Third-Party Ranking Access and User-Selected Filters:</strong> Allowing users to delegate ranking to third-party or user-configured filters affects <em>both</em> platform expressive presentation <em>and</em> user/community private-data boundaries; any interoperability obligation must therefore stay strictly scoped to intentionally public streams and user-consented data exports, never exposing private group chats, closed communities, or non-public messages (Section 4.1).</li>
+<li><strong>Protective Youth &amp; Unknown Defaults, Reversible Adult Opt-In, and Appeals:</strong> Nonprofiled defaults for verified minors parallel EU DSA Article 28(1)–(3), whereas extending nonprofiled and non-autoplay defaults to <strong><code>Unknown / No-Credential</code></strong> users is explicitly labeled as an <strong>additional policy proposal</strong>. Consenting adults who want algorithmic personalization may opt in explicitly with a prominent one-click off-switch (without overriding protected-category bars such as DSA Art. 26(3) or merging eligibility records into ad profiles), and all regulatory remedies must rest on observable architectural criteria, proportionality, public auditability, and administrative or judicial appeal.</li>
 </ul>
 <p><strong>Explicit Deliberate Leisure Carve-Out:</strong> Crucially, neutral interface governance targets involuntary, non-user-initiated delivery mechanics—never cultural taste, frivolity, or political tone. Adults remain wholly free to seek out goofy, silly, or low-brow leisure <em>on purpose</em>: watching absurd short clips, niche comedy, or manga memes—or following passionate political commentary and consensual interest communities—via deliberate search, direct links, subscribed channels, or explicitly chosen feeds remains completely untouched. Whether a jurisdiction can or should go further to enact a <strong>categorical prohibition on algorithmically sequenced continuous-autoplay short-form feeds even under explicit adult opt-in</strong> is explicitly flagged as an <strong>open constitutional and empirical research question</strong> requiring precise feature definitions, evidence showing why default prohibitions and user-control rights are insufficient, and rigorous First Amendment scrutiny.</p>
 <hr />
@@ -1114,46 +1604,52 @@
 <ol>
 <li><strong>Category A — Legally Prohibited Material and Abusive Conduct:</strong> Material unlawful under applicable jurisdiction-specific legal duties—such as child sexual abuse material (CSAM), non-consensual sexual abuse material, and unlawful exploitation—governed by statutory obligations rather than an unbounded state list of forbidden ideas. Ordinary political dissent, profanity, historical study, and controversial debate are strictly excluded.</li>
 <li><strong>Category B — Direct Facilitation of Grave Harm (Consumer Refusal Boundary):</strong> Actionable operational assistance that directly facilitates severe, irreversible harm—such as suicide or self-harm coaching and actionable mass-casualty weaponization instructions—refused across consumer AI tiers regardless of age or general account status. Legitimate educational, historical, critical, and defensive-awareness discussion does not fall inside this refusal boundary.</li>
-<li><strong>Category C — Lawful Benign Discussion, Research, Prevention, and Analysis:</strong> Benign educational, medical, security, historical, and scientific queries that overly coarse safety filters frequently reject because of superficial lexical similarity to unsafe requests. In <em>XSTest</em> (250 safe prompts paired with 200 unsafe contrast prompts), Röttger et al. (2024) document this exaggerated-safety (over-refusal) failure mode. Accurately scoped, <em>XSTest</em> motivates improving safe-versus-unsafe discrimination for <strong>all appropriate users</strong>—it does <em>not</em> demonstrate that credentialed scientists as a class should receive dangerous operational instructions. Benign-access evaluations must always be reported alongside independent misuse-risk evaluations so safety tradeoffs remain transparent.</li>
-<li><strong>Category D — Separately Governed Supervised Professional Research Environments (Tier 4):</strong> Legitimately sensitive dual-use inquiry (e.g., defensive biosecurity, chemical hazard mitigation, or defensive vulnerability analysis) belongs in separately governed professional environments—<strong>not</strong> a bare credential override of consumer safety rules. An authentic professional credential certifies a qualification fact; it does <strong>not</strong> certify benign intent, the safety of a specific prompt, absence of coercion, or institutional accountability. Consistent with <strong>NIST AI 800-1 (Second Public Draft, January 2025)</strong>—cited accurately as <em>voluntary draft risk-management guidance</em> addressing marginal risk and evaluation rather than an adopted binding standard or credential-override mandate (subject to verification for any superseding final edition)—access decisions in Category D require domain-specific safety review, purpose limitation, accountable institutional governance, defined revocation and appeal procedures, transparent monitoring limits, and joint tracking of false approvals and false refusals. Furthermore, an Institutional Review Board (IRB) alone is <strong>not</strong> an all-purpose biosecurity or cybersecurity authority; while open accreditation pathways for independent researchers are essential to avoid elite-university monopolies, independent accreditation must be paired with genuine domain-appropriate risk controls rather than serving as a substitute for them.</li>
+<li><strong>Category C — Lawful Benign Discussion, Research, Prevention, and Analysis:</strong> Benign educational, medical, security, historical, and scientific queries that overly coarse safety filters frequently reject because of superficial lexical similarity to unsafe requests. In <em>XSTest</em> (<strong>250 safe prompts and 200 unsafe contrasts</strong>), Röttger et al. (2024) document this exaggerated-safety (over-refusal) failure mode. Accurately scoped, <em>XSTest</em> motivates improving safe-versus-unsafe discrimination for <strong>all appropriate users</strong>—it does <em>not</em> demonstrate that credentialed scientists as a class should receive dangerous operational instructions. Benign-access evaluations must always be reported alongside independent misuse-risk evaluations so safety tradeoffs remain transparent.</li>
+<li><strong>Category D — Separately Governed Supervised Professional Research Environments (Class vi):</strong> Legitimately sensitive dual-use inquiry (e.g., defensive biosecurity, chemical hazard mitigation, or defensive vulnerability analysis) belongs in separately governed professional environments—<strong>not</strong> a bare credential override of consumer safety rules and <strong>never</strong> accessed via an informal supervised school-exercise exception (ordinary classroom exercises run in a separate educational environment; Table 1, Row 6). An authentic professional credential certifies a qualification fact; it does <strong>not</strong> certify benign intent, the safety of a specific prompt, absence of coercion, or institutional accountability. Consistent with <strong>NIST AI 800-1 (Second Public Draft, January 2025)</strong>—cited accurately as <em>voluntary draft risk-management guidance</em> addressing marginal risk and evaluation rather than an adopted binding standard or credential-override mandate (subject to verification for any superseding final edition)—access decisions in Category D require domain-specific safety review, purpose limitation, accountable institutional governance, defined suspension rules for <strong>ended professional appointments or withdrawn institutional authority</strong> alongside revocation/appeal/restoration procedures (bounding stale acceptance and session life per Section 3), transparent monitoring limits, and joint tracking of false approvals and false refusals. Furthermore, an Institutional Review Board (IRB) alone is <strong>not</strong> an all-purpose biosecurity or cybersecurity authority; while open accreditation pathways for independent researchers are essential to avoid elite-university monopolies, independent accreditation must be paired with genuine domain-appropriate risk controls rather than serving as a substitute for them.</li>
 </ol>
 <h3 id="62-youth-ai-scaffolding-versus-civil-licensing-of-learning">6.2 Youth AI Scaffolding Versus Civil Licensing of Learning</h3>
 <p>Extending staged risk management to youth AI use requires separating <strong>developmental scaffolding</strong> from <strong>civil licensing of ordinary learning</strong>:</p>
 <ul>
-<li><strong>Explicitly Unvalidated Candidate Age Bands:</strong> Any candidate childhood floor (e.g., an illustrative author-chosen band around ages 10–12) or adolescent transition window (e.g., an illustrative band around ages 12–15) is presented explicitly as an <strong>unvalidated, author-chosen illustrative policy range with no empirical distribution</strong>—keeping age floors analytically distinct from individual cognitive skill and situational risk. Prior literature is scoped strictly to what it establishes: <strong>Kuhn (2000)</strong> documents extended metacognitive development continuing well into adulthood (including capacities many adults never fully master) and does not validate a 10–12 floor or 12–15 readiness window; <strong>UNESCO (2023)</strong> recommends age boundaries for independent classroom GenAI use (highlighting a 13-year recommendation in its policy launch) without empirically proving a developmental cliff or mandating a literacy examination; and <strong>Williams (2017)</strong> reviews Graduated Driver Licensing (GDL) crash-risk reductions, which serves strictly as an <strong>institutional policy analogy</strong> for staged risk permissions rather than an empirical estimate of restricting reading, writing, research, or conversation.</li>
-<li><strong>Task-Relevant Readiness With Full Accessibility Preservation:</strong> Rather than imposing a universal "unaided" pass gate that penalizes disability or conditions ordinary science and civic inquiry on academic exam scores, any readiness check should be narrowly restricted to specifically identified independently high-risk AI features and structured as a <strong>task-relevant readiness demonstration</strong> evaluating verification and risk judgment. Crucially, demonstrations and ongoing access must <strong>preserve ordinary assistive technologies</strong> (such as screen readers, augmentative and alternative communication [AAC] devices, and speech-to-text tools) rather than stripping away access accommodations. Implementation must also ensure supported alternatives, repeated no-penalty opportunities, independent appeals, low-resource and non-school access routes, and zero fees.</li>
+<li><strong>Explicitly Unvalidated Candidate Age Bands:</strong> Any candidate childhood floor (e.g., an illustrative author-chosen band around ages 10–12) or adolescent transition window (e.g., an illustrative band around ages 12–15) is presented explicitly as an <strong>unvalidated, author-chosen illustrative policy range with no empirical distribution</strong>—keeping age floors analytically distinct from individual cognitive skill and situational risk. Prior literature is scoped strictly to what it establishes: <strong>Kuhn (2000)</strong> documents extended metacognitive development continuing well into adulthood (including capacities many adults never fully master) and does not validate a 10–12 floor or 12–15 readiness window; <strong>Miao and Holmes (2023, published by UNESCO)</strong> recommend age boundaries for independent classroom GenAI use (highlighting a 13-year recommendation) without empirically proving a developmental cliff or mandating a literacy examination; and <strong>Williams (2017)</strong> reviews Graduated Driver Licensing (GDL) crash-risk reductions, which serves strictly as an <strong>institutional policy analogy</strong> for staged risk permissions rather than an empirical estimate of restricting reading, writing, research, or conversation.</li>
+<li><strong>Task-Relevant Readiness With Strict Capability Scope and Full Accessibility Preservation:</strong> Rather than imposing a universal "unaided" pass gate that penalizes disability or conditions ordinary science and civic inquiry on academic exam scores, any readiness check should be narrowly restricted to specifically identified independent learning or AI tool capabilities—unlocking <strong>only</strong> that specified learning capability (never commercial social-media permissions, advertising consent, adult content, or Class vi professional channels; Table 1, Row 4a)—and structured as a <strong>task-relevant readiness demonstration</strong> evaluating verification and risk judgment. Crucially, demonstrations and ongoing access must <strong>preserve ordinary assistive technologies</strong> (such as screen readers, augmentative and alternative communication [AAC] devices, and speech-to-text tools) rather than stripping away access accommodations. Implementation must also ensure supported alternatives, repeated no-penalty opportunities, independent appeals, low-resource and non-school access routes (recognizing a library or testing issuer does not hold guardian authority), and zero fees.</li>
 <li><strong>Empirical Validation Before Deployment and Normative Candor:</strong> Before any readiness instrument is deployed in practice, it must be compared empirically against simpler alternatives—graduated learning modes, teacher or guardian scaffolding, and feature-specific protective defaults—and audited for psychometric reliability, predictive validity against consequential outcomes, differential item functioning, administrative burden, and false exclusion. Finally, permitting unexamined adult access while gating capable minors rests openly on an <strong>additional normative premise of adult civil liberty</strong>, not a pure competence-derived deduction.</li>
 </ul>
 <hr />
 <h2 id="7-open-technical-institutional-legal-and-empirical-challenges">7. Open Technical, Institutional, Legal, and Empirical Challenges</h2>
-<p>Because this document is an explicitly scoped <strong>unvalidated conceptual proposal (<code>v1.0</code>, R05-rectified; expanded text queued for R07 re-check)</strong>, six hard challenges are flagged upfront for dedicated specialist collaboration before any implementation or deployment:</p>
+<p>Because this document is an explicitly scoped <strong>unvalidated conceptual proposal (<code>v0.9</code>, R05 &amp; R07 patched; internal adversarial checks only; pending R07 repair re-check; not submitted, not externally peer reviewed, not accepted)</strong>, six hard challenges are flagged upfront for dedicated specialist collaboration before any implementation or deployment:</p>
 <ol>
-<li><strong>Formal Protocol Specification and Independent Security Audit:</strong> Specifying concrete unlinkable presentation protocols (building on Privacy Pass and modern anonymous-credential cryptography), formally bounding anonymity sets, holder-binding, replay prevention, and network/device metadata leakage, and completing independent cryptographic and adversarial security review before making any security assurance.</li>
-<li><strong>Anti-Capture Federation Governance and Exit Reliability:</strong> Operationalizing multi-issuer competition, local trust policies, accessible non-digital enrollment, and reliable fallback to uncredentialed Classes (i)–(iii) if states or corporate coalitions attempt to mandate linkability or ideological predicates.</li>
-<li><strong>Scoped Revocation Versus Unlinkability Tradeoffs:</strong> Designing short-lived refresh tokens, scope-limited revocation mechanisms, and judicially or institutionally governed Tier 4 audit triggers that prevent both cross-service surveillance and uncheckable credential abuse.</li>
+<li><strong>Formal Protocol Specification and Independent Security Audit:</strong> Specifying concrete unlinkable presentation protocols (building on Privacy Pass and modern anonymous-credential cryptography), formally bounding anonymity sets (including rare-issuer/trust-set leakage), holder-binding, replay prevention, cross-token correlation, and network/device metadata leakage, and completing independent cryptographic and adversarial security review before making any security assurance.</li>
+<li><strong>Anti-Capture Federation Governance and Exit Reliability:</strong> Operationalizing multi-issuer competition across genuinely independent trust registries and open wallets (passing the Table 1, Row 7 capture test), accessible non-digital enrollment, and reliable fallback to uncredentialed Classes (i)–(iii)—while mitigating residual exclusion from gated Classes (iv)–(vi)—if states, registries, or corporate coalitions attempt to mandate linkability or ideological predicates.</li>
+<li><strong>Lifecycle Invalidation, Authority Withdrawal, and Unlinkability Tradeoffs:</strong> Designing bounded token/session lifetimes, holder-initiated lost-wallet invalidation (recognizing backup ≠ invalidation), privacy-preserving status checks (NIST SP 800-63C-4 §5.1) covering legitimate withdrawal of guardian or professional authority, and judicially or institutionally governed Class (vi) audit triggers that prevent both cross-service surveillance and uncheckable credential abuse.</li>
 <li><strong>Device Sharing, Offline Open-Weight Models, and Cross-Jurisdictional Realism:</strong> Evaluating realistic child-protection equilibria when minors share household devices, run local open-weight models offline, or reach non-participating foreign providers—focusing on OS-level guardian profiles, protective defaults, and school-level scaffolding rather than assuming universal technical enforcement.</li>
-<li><strong>Domain-Scoped Tier 4 Oversight and Open Researcher Accreditation:</strong> Designing non-monopolistic independent-researcher pathways paired with domain-competent biosecurity, chemical, and cybersecurity oversight (beyond bare IRB review), measuring both false refusals and false approvals.</li>
-<li><strong>Constitutional and Empirical Evaluation of Feed Design and Youth Scaffolding:</strong> Conducting empirical comparisons of neutral feature rights, user-controlled ranking, and non-exam youth scaffolding against multi-dimensional welfare and agency outcomes, while rigorously testing First Amendment boundaries across platform functions under <em>Moody</em>, <em>Paxton</em>, <em>Griffin</em>, and <em>Fitch</em>.</li>
+<li><strong>Domain-Scoped Class (vi) Oversight and Open Researcher Accreditation:</strong> Designing non-monopolistic independent-researcher pathways paired with domain-competent biosecurity, chemical, and cybersecurity oversight (beyond bare IRB review), measuring both false refusals and false approvals.</li>
+<li><strong>Constitutional and Empirical Evaluation of Feed Design and Youth Scaffolding:</strong> Conducting empirical comparisons of neutral feature rights, user-controlled ranking, and non-exam youth scaffolding against multi-dimensional welfare and agency outcomes, while rigorously testing function-specific First Amendment boundaries across stopping cues, mandated alternative rankings, and third-party access under <em>Moody</em>, <em>Paxton</em>, <em>Griffin</em>, <em>Fitch</em>, <em>Uthmeier</em>, and <em>Bonta</em>.</li>
 </ol>
 <hr />
 <h2 id="declarations">Declarations</h2>
 <ul>
-<li><strong>Status &amp; Provenance Disclosure:</strong> Open Living Architecture Proposal <code>v1.0</code> (1st-pass internally audited &amp; rectified against Mira R05; <strong>not submitted, not externally peer reviewed</strong>) in the <em>Enlightenment 2.0</em> series, developed under Colin Kupitz's documented co-cognitive LLM + adversarial audit workflow (see verbatim disclosure at <code>https://kupitzc.github.io/genai-disclosure.html</code>). AI tools are not authors; Colin Kupitz directed the policy architecture, verified cited primary standards, legal decisions, and DOIs, and assumes 100% personal responsibility for all content. This document is a conceptual policy and architecture proposal, not jurisdiction-specific legal advice, a security certification, or an empirically validated regulatory standard.</li>
+<li><strong>Status &amp; Provenance Disclosure:</strong> Revised Architecture Proposal <code>v0.9</code> (December 10, 2026 — R05 &amp; R07 patched; internal adversarial checks only; pending R07 repair re-check; <strong>not submitted, not externally peer reviewed, not accepted</strong>) in the <em>Enlightenment 2.0</em> series, developed under Colin Kupitz's documented co-cognitive LLM + adversarial audit workflow (see verbatim disclosure at <code>https://kupitzc.github.io/genai-disclosure.html</code>). AI tools are not authors; Colin Kupitz directed the policy architecture and assumes 100% personal responsibility for all content. <strong>Verification Scope:</strong> Bibliographic metadata and specific quoted passages, statutory articles, or dated court dispositions flagged during internal R05 and R07 checks were checked against official publications, court opinions, statutory texts, and bibliographic records; full litigation docket histories, unquoted book chapters (e.g., Zuboff, 2019), and independent external legal or cryptographic review have not been exhaustively certified. This document is a conceptual policy and architecture proposal, not jurisdiction-specific legal advice, a security certification, or an empirically validated regulatory standard.</li>
 <li><strong>Competing Interests &amp; Funding:</strong> None declared; no external funding received.</li>
 </ul>
 <hr />
 <h2 id="references">References</h2>
 <p>Chaum, D. (1983). Blind signatures for untraceable payments. In <em>Advances in Cryptology</em> (pp. 199–203). Springer. https://doi.org/10.1007/978-1-4757-0602-4_18</p>
+<p><em>Computer &amp; Communications Industry Association v. Uthmeier</em>, No. 25-11881 (11th Cir. Oct. 14, 2026). https://media.ca11.uscourts.gov/opinions/pub/files/202511881.pdf</p>
 <p>Davidson, A., Iyengar, J., &amp; Wood, C. A. (2024, June). <em>The Privacy Pass architecture</em> (RFC 9576). Internet Engineering Task Force (IETF). https://doi.org/10.17487/RFC9576</p>
+<p>European Commission. (2026a). <em>Blueprint for an age verification solution that will help protect minors online</em>. European Commission, Directorate-General for Communications Networks, Content and Technology. https://digital-strategy.ec.europa.eu/en/factpages/blueprint-age-verification-solution-help-protect-minors-online</p>
+<p>European Commission. (2026b, April 29). <em>Commission Recommendation (EU) 2026/1035 of 29 April 2026 on establishing a common framework for EU-wide age verification technologies</em> (CELEX 32026H1035). https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026H1035</p>
 <p>European Parliament &amp; Council of the European Union. (2022, October 19). <em>Regulation (EU) 2022/2065 on a Single Market for Digital Services and amending Directive 2000/31/EC (Digital Services Act)</em>. <em>Official Journal of the European Union</em>, OJ L 277, 1–102. https://eur-lex.europa.eu/eli/reg/2022/2065</p>
 <p><em>Free Speech Coalition, Inc. v. Paxton</em>, 606 U.S. 461 (2025). https://www.supremecourt.gov/opinions/24pdf/23-1122_3e04.pdf</p>
+<p>Gambling Commission (Great Britain). (2019). <em>Licence Conditions and Codes of Practice (LCCP): Licence condition 17.1.1 — Customer identity verification</em> (effective May 7, 2019). https://www.gamblingcommission.gov.uk/licensees-and-businesses/lccp/condition/17-1-1-customer-identity-verification</p>
 <p>Gauthier, G., Hodler, R., Widmer, P., &amp; Zhuravskaya, E. (2026). The political effects of X's feed algorithm. <em>Nature</em>, 652, 416–423. https://doi.org/10.1038/s41586-026-10098-2</p>
 <p>Kuhn, D. (2000). Metacognitive development. <em>Current Directions in Psychological Science</em>, 9(5), 178–181. https://doi.org/10.1111/1467-8721.00088</p>
+<p>Miao, F., &amp; Holmes, W. (2023). <em>Guidance for generative AI in education and research</em>. UNESCO (United Nations Educational, Scientific and Cultural Organization). https://doi.org/10.54675/EWZM9535</p>
 <p><em>Moody v. NetChoice, LLC</em>, 603 U.S. 707 (2024). https://www.supremecourt.gov/opinions/23pdf/22-277_d18f.pdf</p>
 <p>National Institute of Standards and Technology (NIST). (2025, January). <em>Managing misuse risk for dual-use foundation models (NIST AI 800-1, Second Public Draft)</em>. U.S. Department of Commerce. https://doi.org/10.6028/NIST.AI.800-1.2pd</p>
+<p><em>NetChoice, LLC v. Bonta</em>, No. 25-146 (9th Cir. Sept. 9, 2025). https://cdn.ca9.uscourts.gov/datastore/opinions/2025/09/09/25-146.pdf</p>
 <p><em>NetChoice, LLC v. Fitch</em>, No. 25-60348 (5th Cir. Nov. 19, 2026). https://www.ca5.uscourts.gov/opinions/pub/25/25-60348-CV0.pdf</p>
-<p><em>NetChoice, LLC v. Griffin</em>, No. 5:23-cv-05105 (W.D. Ark. Mar. 31, 2025) (order granting permanent injunction against Arkansas Act 689). https://law.justia.com/cases/federal/district-courts/arkansas/arwdce/5%3A2023cv05105/68680/77/</p>
-<p><em>NetChoice, LLC v. Griffin</em>, No. 5:25-cv-05140 (W.D. Ark. Apr. 20, 2026) (order granting preliminary injunction against Arkansas Act 900). https://law.justia.com/cases/federal/district-courts/arkansas/arwdce/5%3A2025cv05140/74652/69/</p>
+<p><em>NetChoice, LLC v. Griffin</em>, No. 5:23-cv-05105 (W.D. Ark. Mar. 31, 2025) (order granting permanent injunction against Arkansas Act 689; appealed). https://law.justia.com/cases/federal/district-courts/arkansas/arwdce/5%3A2023cv05105/68680/77/</p>
+<p><em>NetChoice, LLC v. Griffin</em>, No. 5:25-cv-05140 (W.D. Ark. Apr. 20, 2026) (order granting preliminary injunction temporarily barring enforcement of Arkansas Act 900 against NetChoice members; appealed). https://law.justia.com/cases/federal/district-courts/arkansas/arwdce/5%3A2025cv05140/74652/69/</p>
 <p>Nissenbaum, H. (2004). Privacy as contextual integrity. <em>Washington Law Review</em>, 79(1), 119–158. https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10/</p>
 <p>Office of the U.S. Surgeon General. (2023). <em>Social media and youth mental health: The U.S. Surgeon General's advisory</em>. U.S. Department of Health and Human Services. https://www.ncbi.nlm.nih.gov/books/NBK594761/</p>
 <p>OpenAI. (2026a, August 18). <em>ChatGPT for Teens</em> [Product announcement]. https://openai.com/index/chatgpt-for-teens/</p>
@@ -1162,13 +1658,22 @@
 <p>Röttger, P., Kirk, H., Vidgen, B., Attanasio, G., Bianchi, F., &amp; Hovy, D. (2024). XSTest: A test suite for identifying exaggerated safety behaviours in large language models. In <em>Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)</em> (pp. 5377–5400). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.naacl-long.301</p>
 <p>Temoshok, D., Proud-Madruga, D., Choong, Y.-Y., Galluzzo, R., Gupta, S., LaSalle, C., Lefkovitz, N., &amp; Regenscheid, A. (2025a, July). <em>Digital identity guidelines (NIST Special Publication 800-63-4)</em>. National Institute of Standards and Technology, U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-63-4</p>
 <p>Temoshok, D., Richer, J. P., Choong, Y.-Y., Fenton, J. L., Lefkovitz, N., Regenscheid, A., &amp; Galluzzo, R. (2025b, July). <em>Digital identity guidelines: Federation and assertions (NIST Special Publication 800-63C-4)</em>. National Institute of Standards and Technology, U.S. Department of Commerce. https://doi.org/10.6028/NIST.SP.800-63C-4</p>
-<p>UNESCO. (2023). <em>Guidance for generative AI in education and research</em> (F. Miao &amp; W. Holmes, Eds.). United Nations Educational, Scientific and Cultural Organization. https://doi.org/10.54675/EWZM9535</p>
 <p>W3C. (2025, May 15). <em>Verifiable Credentials Data Model v2.0</em> (W3C Recommendation). World Wide Web Consortium. https://www.w3.org/TR/vc-data-model-2.0/</p>
 <p>Williams, A. F. (2017). Graduated driver licensing (GDL) in the United States in 2016: A literature review and commentary. <em>Journal of Safety Research</em>, 63, 29–41. https://doi.org/10.1016/j.jsr.2017.08.010</p>
 <p>Zuboff, S. (2019). <em>The age of surveillance capitalism: The fight for a human future at the new frontier of power</em>. PublicAffairs.</p>
-    <aside class="disclosure-strip" aria-label="Generative AI use and accountability disclosure">
-  <strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a>
-</aside>
+    <details class="hdr-drawer meta-drawer t3" style="margin:1.8rem 0 0;">
+  <summary>Manuscript Status, Claim Scope (v0.9 · R07-Patched (Re-Check Pending)) &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Declared Type:</strong> Normative-institutional policy architecture &amp; privacy-minimized credential-governance proposal (Companion to COCOG) (~10,807 words, ~47 min).</p>
+    <p><strong>Companion Tiers:</strong> <a href="07-modern-enlightenment.html">Tier 1 Quick Take: Modern Enlightenment</a></p>
+    <p><strong>Author:</strong> Colin Kupitz<br />
+<strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
+<strong>Correspondence:</strong> kupitzc@gmail.com<br />
+<strong>Status:</strong> Revised Architecture Proposal v0.9 (December 10, 2026 — R05 &amp; R07 Patched; Internal Adversarial Checks Only; Pending R07 Repair Re-Check; Not Submitted, Not Externally Peer Reviewed, Not Accepted; Companion to <em>Responsible Co-Cognition</em>)<br />
+<strong>Declared Article Type:</strong> Normative-institutional policy architecture and privacy-minimized credential-governance proposal (explicitly an unvalidated conceptual proposal—not an implemented cryptographic protocol, security certification, empirically validated developmental regime, or jurisdiction-specific legal opinion)</p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the verbatim Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
     <div class="post-pager">
       <a href="e20-tribalism-funny-hat.html">&larr; POLITICS-TRIBALISM: Tribalism in a Funny Hat</a>
       <a href="enlightenment-2-0.html">Back to Enlightenment 2.0 Hub &uarr;</a>
