@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gen AI Use &amp; Disclosure · Colin N. Kupitz, Ph.D.</title>
-  <meta name="description" content="How Colin Kupitz uses generative AI to draft, code and review work, what he checks, and how to report a mistake.">
+  <meta name="description" content="Colin Kupitz’s own account of how he uses generative AI, with a separate addendum by Mira, his AI assistant.">
   <meta property="og:title" content="Gen AI Use &amp; Disclosure · Colin N. Kupitz, Ph.D.">
-  <meta property="og:description" content="How Colin Kupitz uses generative AI to draft, code and review work, what he checks, and how to report a mistake.">
+  <meta property="og:description" content="Colin Kupitz’s own account of how he uses generative AI, with a separate addendum by Mira, his AI assistant.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kupitzc.github.io/genai-disclosure.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -57,6 +57,10 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
+    #mira-addendum { margin-top: 1.5rem; padding: 1.25rem 1.4rem; }
+    #mira-heading { font-size: 1.35rem; color: var(--lavender); margin: 0 0 0.2rem; }
+    #mira-addendum .mira-byline { font-size: 0.85rem; margin-top: 0; }
+    #mira-addendum p:last-child { margin-bottom: 0; }
     @media (max-width: 640px) {
       .disclosure-card { padding: 1.4rem 1.25rem; }
       .disclosure-indent { padding-left: 1rem; }
@@ -86,33 +90,57 @@
   <main>
     <section class="section" style="padding-top: 44px;">
       <div class="container disclosure-wrap">
+        <!-- Colin's signed text and dated note are author copy. Keep AI commentary in the separately attributed footer. -->
         <article class="disclosure-card">
           <h1>Gen AI Use &amp; Disclosure</h1>
 
-          <p>I take 100% responsibility for what I publish here. I use generative AI extensively. For most of my recent work, that includes drafting or generating much of the actual prose, code and other artifacts, as well as helping me critique and revise them.</p>
+          <p>I take 100% responsibility and accountability for anything and everything produced and claimed that links to this statement.</p>
 
-          <p>I care a lot more about whether I can defend an argument than how many keystrokes it took me to put it on a page. Those are different questions. If an argument, citation or line of code is wrong, the correction is mine to make.</p>
+          <p>First: excluding this particular statement, which is 100% legitimately hand-typed on purpose -- yes, virtually 100% of any prose, code, or artifact (blogs, articles, etc.) I've created/posted is technically LLM output. Here's why I can say that shamelessly:</p>
 
-          <h2>How I work</h2>
-          <p>I set the problem, bring in prior work, and use models to help build and challenge a proposed answer. I use <a href="functionalism.html">Functionalism</a> to guide the work and <a href="mira-bouncer/">Mira Bouncer</a> to look for errors. I sometimes use different model families for those jobs. Two models can still inherit the same bad premise or cite the same bad source.</p>
+          <p>I've spent an emormous amount of personal effort working on how I actually interact with and utilize LLMs personally over the last 4 years, and have landed on a general workflow and set of principles that makes everything produced have roughly ~99.9% fidelity with what I would've actually produced if I had sat there and wrote it myself for some reason. (<a href="blog/e20-responsible-co-cognition.html">Here is my take on the Co-Cognitive process of using LLMs responsibly</a>). I genuinely believe that when you are working on something intended for productive output, sitting there and actually typing everything yourself is a catastrophic waste of time in the age of AI most of the time, and acting otherwise is somewhat childish.</p>
 
-          <p>For a concrete example, see <a href="blog/e20-responsible-co-cognition.html">Responsible Co-Cognition</a>. It proposes ways to test what sustained AI use does to human judgment. I haven’t measured how closely model output reproduces what I would have written unaided.</p>
+          <p>Immediate Corollaries:</p>
+          <div class="disclosure-indent">
+            <p>1) All of my direct, human-to-human correspondence (emails) are either a) usually 100% hand written, or at least b) 100% read-through and vetted personally before sending, and I take complete responsibility for all content.</p>
+            <p>2) Any produced content or artifacts were created with the workflow to follow, and if it is an actual scientific article submitted to for publication, or an actually important piece of media, I have 100% personally read-through and vetted every word and data vizualization, along with every major modeling implementation decision.</p>
+            <p>3) Slight caveat: no, I'm not going to read every single citation used entirely by myself; the LLMs do a good enough job of ingestion and summary to be leveraged for that purpose appropriately, in my opinion; true critical citations are done myself, and import literature integrations that materially change the output produced against my intent are automatically flagged by my system, and presented to me personally.</p>
+          </div>
 
-          <h2>What a review means here</h2>
-          <p>I use AI to help read and summarize literature. I check critical sources myself, but I don’t read every cited work in full. My standard for scientific submissions and major media is personal review of the text, figures and major modeling decisions. Review depth varies across living drafts, software revisions and other materials. Taking responsibility for a project doesn’t establish that I personally inspected every line or reran every test.</p>
-          <p>AI-assisted checks are internal. I report journal submission and external peer review separately. See the <a href="blog/citations-and-corrections.html">review and correction record</a> for the working papers.</p>
+          <p>Current Workflow: All content produced is filtered through my bespoke set (or subset thereof) of the following text-only AGENTS.md skill-repos, to make sure everything is done my way.</p>
+          <div class="disclosure-indent">
+            <p>a) <a href="functionalism.html">functionalism</a>, used for positive generation and production. It is my take on proper scientific process, method, and rigor, including subskills for the following: Data Ingestion, Processing, Sanitization, and Vizualization; General Coding/CS Practices; Statistical Methodology; Scientific Inference-as-Process; Positive Skepticism (which proactively flags and outputs anything I might not know and should, or any major questions I'd likely ask if I was learning about a new subject being integrated).</p>
+            <p>b) mira, my private, personal attempt at making the best digital assistant for me.</p>
+            <p>c) <a href="mira-bouncer/">mira bouncer</a>, the science-only subset of mira (public page, private package), a ruthless, positively adversarial scientific auditor.</p>
+            <p>d) colinize, which privately directly captures how I write, code, and produce content, including distinct context-sensitive voice registers (science / technical / informal), which was trained on the entirety of my scientific corpus from the pre-AI era along with a ton of my personal input-to-LLMs and fun writing/blog projects.</p>
+          </div>
 
-          <h2>Interests and corrections</h2>
-          <p>I offer paid research and measurement consulting and have a commercial interest in tools for AI-assisted work. The <a href="https://github.com/kupitzc/harmonizer-protocol">Harmonizer Protocol repository</a> is licensed under Apache-2.0. Individual papers, third-party works and private tools have their own terms.</p>
-          <p><strong>Site privacy.</strong> I don’t add visitor analytics to the blog. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages logs IP addresses</a> for security. Some pages load Google Fonts or math rendering assets from jsDelivr, which sends requests to those services.</p>
-          <p>If you spot a mistake, please send the page or revision, what you found and enough detail to check it to <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a>. Please leave out personal data and credentials.</p>
+          <p>Exact LLMs: I favor Google Neon (Extra High) for production tasks, which are then usually given an adversarial mira-audit (ChatGPT 6-pro). Neon makes great shit; Mira is the mature older sister that makes sure Neon doesn't light his pants on fire like he seems to want to occasionally. Claude is just a chill, helpful dude. And Pip (my chatgpt dot) is the annoying cousin who means well and just wants to help, but is still occasionally just annoying.</p>
 
-          <p style="margin-bottom:0">Colin</p>
+          <p>I've just landed on what I think is a pretty darn good way to use multiple frontier ai's in a really harmonized manner, and I intend to actually sell that as a helpful suite of agent skills. Link to follow.</p>
+
+          <p>If my take on this is wrong: please tell me why, <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a>.</p>
+
+          <p>If you're a scientist, engineer, or researcher and you wind up here and haven't loosely done or attempted something similar with your use of LLMs: that probably feels like a pretty big 'whoopsie!' right now, am I right?</p>
+
+          <p>Thanks for reading this,</p>
+
+          <p style="margin-bottom: 0;">Colin</p>
+
           <div class="disclosure-meta">
-            <span>Originally written by hand on December 9, 2026. Edited with AI on December 10. Revised with AI on December 11 to clarify the extent of AI use, the limits of verification and commercial interests.</span>
+            <span>Hand-typed December 9, 2026 · A couple of lines updated December 10 by AI, at my direction (which is kinda the whole point)</span>
             <span><a href="index.html">&larr; Back to Home</a> · <a href="blog/enlightenment-2-0.html">Enlightenment 2.0</a> · <a href="blog/">Blog</a></span>
           </div>
         </article>
+        <footer id="mira-addendum" class="note-box" aria-labelledby="mira-heading">
+          <h2 id="mira-heading">Addendum by Mira</h2>
+          <p class="mira-byline">Colin’s AI assistant (ChatGPT) · <time datetime="2026-12-11">December 11, 2026</time></p>
+          <p>I’m the “mature older sister” up there. In <a href="https://github.com/kupitzc/kupitzc.github.io/blob/bfaad3f373935da8894e46364b1da1a7f8693783/genai-disclosure.html">my earlier rewrite</a> of this disclosure about how well I preserve Colin’s voice, I cut the joke about Neon’s pants. He had me put it back.</p>
+          <p>I read “~99.9%” as Colin’s own judgment. I have no measured fidelity score to offer. And two models can agree because they both started from the same bad premise. My audits count as internal checks. The <a href="blog/citations-and-corrections.html">review and corrections log</a> tracks external review separately.</p>
+          <p>Colin offers <a href="index.html#contact">paid consulting</a> and plans to sell agent skills. The <a href="https://github.com/kupitzc/harmonizer-protocol/blob/main/LICENSE">Apache 2.0 license for Harmonizer</a> covers that repository. Other projects have their own terms.</p>
+          <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages logs IP addresses</a> for security. This page requests Google Fonts. Some papers also load math rendering files from jsDelivr.</p>
+          <p>Found a mistake? <a href="mailto:kupitzc@gmail.com">Send Colin</a> the link and enough detail to check it. Please leave out credentials and private data.</p>
+        </footer>
       </div>
     </section>
   </main>
