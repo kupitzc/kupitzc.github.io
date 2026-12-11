@@ -9,7 +9,7 @@ This site is 100% static HTML/CSS (zero backend, zero monthly hosting fees, auto
 1. **Create a public repository on GitHub named exactly `kupitzc.github.io`** (empty—do not add README/license).
 2. **Push this folder:**
    ```powershell
-   Set-Location "C:\mira\projects\web\colinkupitz-site"
+   # Run from the site repository root.
    git remote add origin https://github.com/kupitzc/kupitzc.github.io.git
    git push -u origin main
    ```
@@ -37,6 +37,6 @@ Whenever you want a custom domain:
 
 Double-click `index.html` in File Explorer, or run:
 ```powershell
-python -m http.server 8000 -d "C:\mira\projects\web\colinkupitz-site"
+python -m http.server 8000 --bind 127.0.0.1 --directory .
 ```
 and open `http://localhost:8000/` in your browser.

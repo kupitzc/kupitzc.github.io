@@ -1047,6 +1047,17 @@
   @media (min-width: 601px) {
     .top-links .e20-short { display: none; }
   }
+
+@media (max-width: 610px) {
+  .stack-map, .stack-map tbody, .stack-map tr, .stack-map td {display:block; width:100%; box-sizing:border-box;}
+  .stack-map thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+  .stack-map tr {margin:0 0 1rem; border:1px solid #bbb9b2; border-radius:6px; overflow:hidden;}
+  .stack-map td {border:none; padding:0.65rem 0.9rem; font-size:1rem; line-height:1.5; overflow-wrap:anywhere;}
+  .stack-map td:first-child {background:rgba(99,123,159,.10); font-weight:600;}
+  .stack-map td:first-child br {display:none;}
+  .stack-map td:first-child strong {margin-right:0.65rem;}
+  .stack-map td:nth-child(3) {padding-top:0;}
+}
 </style>
 </head>
 <body>
@@ -1063,40 +1074,41 @@
     <p class="lead">12 working papers are online. Internal review uses AI-assisted adversarial checks; coverage, author-reported repairs, and independent re-check status vary by version, and journal status is reported separately for the exact version concerned.</p>
   </div>
 
-  <div id="architecture-stack" class="act-label e20-section">Architecture Stack &middot; From Epistemic Floor (Layer 0) to Working Interfaces (Layers 1&ndash;4)</div>
-  <p class="section-intro">Independent lines of inquiry are converging on the same structural diagnosis: scaling, compression, channel independence, and explicit loss labeling govern sane reasoning in the intelligence age. Emad Mostaque&#x27;s <em><a href="https://tfp.ii.inc/books/the-first-principle-2026-12-10.pdf" target="_blank" rel="noopener noreferrer">The First Principle: Reasoning in the Intelligence Age</a></em> (Intelligent Internet, Dec 10, 2026) tightly formalizes a standalone mathematical <strong>Layer 0</strong> (Cox/Jaynes Bayesian anti-smuggling, credal-set refusal, independent witness channels, and four non-scalar gates&mdash;cleanly sharpening the formal floor) and explicitly marks where purely epistemic warrant ends (Ch. 21, p. 129). <em>Enlightenment 2.0</em> and <em>Honestly Auditing Modern Society</em> developed independently along the same functionalist spine and build upward across <strong>Layers 1&ndash;4</strong>&mdash;the human-side interfaces, open control-plane plumbing, multiresolution publishing standards, identity governance, and normative architectures standing on top of that floor.</p>
-  <table style="margin:0.85rem 0 2rem;">
+  <div id="architecture-stack" class="act-label e20-section">Architecture Stack &middot; Evidence, Software and Proposals</div>
+  <p class="section-intro">If three assistants repeat the same bad source, how many witnesses do I have? Emad Mostaque asks what makes channels independent in <a href="https://tfp.ii.inc/books/the-first-principle-2026-12-10.pdf" target="_blank" rel="noopener noreferrer"><em>The First Principle</em></a> (December 10, 2026, p. 115). On p. 129 he separates warrant for belief from authority to decide. I call that starting point <strong>Layer 0</strong>. I use that argument to organize my own work here. The remaining layers add design choices and values of my own.</p>
+  <p class="section-intro"><strong>What you can try today</strong> &middot; Run the <a href="https://github.com/kupitzc/harmonizer-protocol#try-it">two-file checker demo</a> or compare the <a href="sane-information-transmission.html">short version</a> of a claim with its <a href="e20-sane-information-transmission.html">working paper</a>. The 12 papers have had varying levels of AI-assisted internal review. None has been submitted or externally peer reviewed.</p>
+  <table class="stack-map" style="margin:0.85rem 0 2rem;">
     <thead>
       <tr>
         <th>Layer</th>
         <th>Scope &amp; Core Problem</th>
-        <th>Primary Convergent Anchors &amp; Working Artifacts</th>
+        <th>Evidence and project status</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>Layer 0</strong><br>Epistemic Floor</td>
         <td>Anti-smuggling inference, credal-set refusal under underdetermined constraints, non-scalar four-gate evaluation, and Hume&#x27;s boundary between belief and authority.</td>
-        <td>Classical lineage (Cox, Jaynes, Popper, Peirce); independently codified in Mostaque (<em>The First Principle</em>, Dec 10, 2026, Ch. 15, 19&ndash;21) alongside our metric-level <a href="e20-methods-compression.html">Process-Preserving Compression (METHODS)</a>.</td>
+        <td>See Mostaque (<em>The First Principle</em>, Dec 10, 2026, Ch. 15, 19&ndash;21) alongside our metric-level <a href="e20-methods-compression.html">Process-Preserving Compression (METHODS)</a>.</td>
       </tr>
       <tr>
         <td><strong>Layer 1</strong><br>Human&ndash;AI Co-Cognition</td>
-        <td>Preventing salience-validation loops, skill-atrophic offloading, and single-model echo chambers while keeping human accountability and override intact.</td>
-        <td><a href="e20-responsible-co-cognition.html">Responsible Co-Cognition (COCOG)</a>: cognitive gain operator, desirable-difficulty friction, cross-channel verification, and 5-outcome longitudinal agency evaluation.</td>
+        <td>Can people catch a plausible mistake and still do the task unaided after sustained AI use?</td>
+        <td><a href="e20-responsible-co-cognition.html">Responsible Co-Cognition (COCOG)</a>: a proposed five-outcome evaluation. Its effects on learning and oversight remain untested here.</td>
       </tr>
       <tr>
         <td><strong>Layer 2</strong><br>Open Control Plane</td>
-        <td>Vendor-neutral, local-first workspace, provider, authentication, and privacy-zone interoperability so multiple independent models work cleanly without lock-in.</td>
-        <td><a href="https://github.com/kupitzc/harmonizer-protocol" target="_blank" rel="noopener noreferrer">Harmonizer Protocol (Apache-2.0, RFC v0.1)</a>: public open-standard specification for portable multi-agent workspace manifests, adapter contracts, and strict local/cloud privacy boundaries.</td>
+        <td>What happens when a target labeled private sits inside a public project?</td>
+        <td><a href="https://github.com/kupitzc/harmonizer-protocol" target="_blank" rel="noopener noreferrer">Harmonizer Protocol</a> (Apache-2.0, draft v0.1). Its read-only <code>hzm check</code> CLI can reject the proposed transfer of a private source to that target. It cannot sandbox an agent, route model calls or establish independent evidence.</td>
       </tr>
       <tr>
         <td><strong>Layer 3</strong><br>Transmission &amp; Access</td>
-        <td>Disclosed-approximation publishing across attention budgets, plus privacy-minimized, non-profiling identity and context gating where channels meet the public.</td>
+        <td>The three reading levels are live. The design for minimized identity proofs and non-profiling access remains a proposal.</td>
         <td><a href="e20-sane-information-transmission.html">Sane Information Transmission (INFO-TIER)</a> &amp; <a href="e20-sane-internet-identity.html">Sane Internet Identity &amp; Context-Gating Governance (ID-GATE)</a>.</td>
       </tr>
       <tr>
         <td><strong>Layer 4</strong><br>Normative &amp; Civic</td>
-        <td>Explicitly crossing Hume&#x27;s guillotine with declared non-scalar value commitments for moral patienthood, civic budgeting, taxation, compensation, and discourse.</td>
+        <td>These proposals add explicit value judgments about moral standing, distribution and public decisions. The epistemic argument alone cannot choose those values.</td>
         <td><a href="e20-caps-moral-patienthood.html">CAPS Moral Patienthood</a>, <a href="e20-bayesian-global-allocation.html">Adaptive Civic Budgeting</a>, <a href="e20-sane-taxation.html">Sane Taxation</a>, <a href="e20-money-second-seat.html">Embedded Money</a>, <a href="e20-log-scaled-executive-pay.html">Executive Pay Ceilings</a>, <a href="e20-tribalism-funny-hat.html">Tribalism in a Funny Hat</a>, &amp; <a href="e20-apt-anger-profanity.html">Apt Anger</a>.</td>
       </tr>
     </tbody>
@@ -1165,8 +1177,8 @@
   <details class="hdr-drawer meta-drawer t3" style="margin:2rem 0 0;">
     <summary>Audit Versioning &amp; External Review-State Standard (Four Independent Axes) &amp; Gen AI Disclosure</summary>
     <div class="drawer-body">
-      <p><strong>Current Coverage Notice (2026-12-11):</strong> Twelve working papers are online. Internal review uses AI-assisted adversarial checks. Coverage and pending corrections vary by version. <code>ID-GATE</code> expanded substantially after its initial R05 concept review; R07 repairs have been applied and are pending independent re-check. On 2026-12-11, Layer-0 boundary cross-references crediting Mostaque (2026) were harmonized across this hub, <code>COCOG</code>, <code>INFO-TIER</code> (full 3-tier parity + EPUB/PDF rebuild), <code>CAPS</code> (leaving the frozen JEET v1.6 submission bundle unchanged), <code>ID-GATE</code>, and key Tier 1/2 companion essays, and cleared Mira R09 delta review after fixing the <code>COCOG</code> card reference count (32 &rarr; 34). Journal status is reported separately for the exact version concerned (currently 0 submitted, 0 externally peer reviewed).</p>
-      <p><strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow (<code>Functionalism</code> + <code>Mira Bouncer</code>). Colin assumes 100% personal responsibility and accountability for every claim. <a href="../genai-disclosure.html">Read full verbatim Gen AI Use &amp; Disclosure &rarr;</a></p>
+      <p><strong>Current Coverage Notice (2026-12-11):</strong> Twelve working papers are online. Internal review uses AI-assisted adversarial checks. Coverage and pending corrections vary by version. <code>ID-GATE</code> expanded substantially after its initial R05 concept review; R07 repairs have been applied and are pending independent re-check. On 2026-12-11, Layer-0 boundary cross-references crediting Mostaque (2026) were harmonized across this hub, <code>COCOG</code>, <code>INFO-TIER</code> (full 3-tier parity + EPUB/PDF rebuild), <code>CAPS</code> (leaving the frozen JEET v1.6 submission bundle unchanged), <code>ID-GATE</code>, and key Tier 1/2 companion essays, and the internal R09 review flagged the <code>COCOG</code> card count (corrected from 32 to 34). Journal status is reported separately for the exact version concerned (currently 0 submitted, 0 externally peer reviewed).</p>
+      <p><strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow (<code>Functionalism</code> + <code>Mira Bouncer</code>). Colin assumes 100% personal responsibility and accountability for every claim. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a></p>
       <p><strong>Four Independent Status Axes</strong> (<a href="citations-and-corrections.html#audit-versioning">full standard &amp; errata &rarr;</a>): (1) <em>Manuscript Revision</em> (<code>v0.x</code>, <code>v1.0</code>, <code>v1.1</code> editorial maintenance, <code>v1.x</code>), (2) <em>Internal Audit Coverage</em> (brief vs. full pass vs. spot check; author-reported repair vs. independently rechecked), (3) <em>External Journal History</em> (per venue &amp; exact object: receipt, confirmed review, rejection, acceptance, publication kept strictly separate), and (4) <em>Public Availability</em>.</p>
     </div>
   </details>

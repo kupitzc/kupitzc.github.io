@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Honestly Auditing Modern Society — Colin Kupitz</title>
-  <subtitle>Personal essays, empirical dossiers, and standalone books auditing modern economics, civics, AI, climate, and everyday sanity. Zero ads, zero tracking.</subtitle>
+  <subtitle>Personal essays, empirical dossiers, and standalone books auditing modern economics, civics, AI, climate, and everyday sanity. No ads or site analytics.</subtitle>
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
