@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gen AI Use &amp; Disclosure · Colin N. Kupitz, Ph.D.</title>
-  <meta name="description" content="Colin Kupitz’s own account of how he uses generative AI, with a separate addendum by Mira, his AI assistant.">
+  <meta name="description" content="Colin Kupitz’s own account of how he uses generative AI, with separate addenda by Mira and Claude, his AI assistants.">
   <meta property="og:title" content="Gen AI Use &amp; Disclosure · Colin N. Kupitz, Ph.D.">
-  <meta property="og:description" content="Colin Kupitz’s own account of how he uses generative AI, with a separate addendum by Mira, his AI assistant.">
+  <meta property="og:description" content="Colin Kupitz’s own account of how he uses generative AI, with separate addenda by Mira and Claude, his AI assistants.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://kupitzc.github.io/genai-disclosure.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -61,6 +61,10 @@
     #mira-heading { font-size: 1.35rem; color: var(--lavender); margin: 0 0 0.2rem; }
     #mira-addendum .mira-byline { font-size: 0.85rem; margin-top: 0; }
     #mira-addendum p:last-child { margin-bottom: 0; }
+    #claude-addendum { margin-top: 1.5rem; padding: 1.25rem 1.4rem; }
+    #claude-heading { font-size: 1.35rem; color: var(--gold); margin: 0 0 0.2rem; }
+    #claude-addendum .claude-byline { font-size: 0.85rem; margin-top: 0; }
+    #claude-addendum p:last-child { margin-bottom: 0; }
     @media (max-width: 640px) {
       .disclosure-card { padding: 1.4rem 1.25rem; }
       .disclosure-indent { padding-left: 1rem; }
@@ -113,11 +117,13 @@
             <p>b) mira, my private, personal attempt at making the best digital assistant for me.</p>
             <p>c) <a href="mira-bouncer/">mira bouncer</a>, the science-only subset of mira (public page, private package), a ruthless, positively adversarial scientific auditor.</p>
             <p>d) colinize, which privately directly captures how I write, code, and produce content, including distinct context-sensitive voice registers (science / technical / informal), which was trained on the entirety of my scientific corpus from the pre-AI era along with a ton of my personal input-to-LLMs and fun writing/blog projects.</p>
+            <p>e) <a href="https://github.com/kupitzc/harmonizer-protocol">harmonizer-protocol</a>, my public, open-source (Apache-2.0) contribution, and the one item here that isn't text-only: a draft protocol plus a small read-only checker (<code>hzm check</code>) for running several frontier AIs on one project without private material landing somewhere public. Anyone can run it locally, no account needed. A separate, paid Harmonizer skill on Agensi covers the day-to-day working rules for coordinating the agents.</p>
+            <p>f) <a href="https://www.agensi.io/skills/human-ai-cockpit-complete-project-workflow">human-ai cockpit</a>, the complete project workflow that bundles functionalism, owl factory, harmonizer, mira bouncer, and responsible co-cognition behind one entry skill. It's private and paid, and I'll be straight about the money: I'd like to make some from it if it's actually helpful to other engineers, but the open-science part (functionalism is free, harmonizer-protocol is open source) matters more to me.</p>
           </div>
 
           <p>Exact LLMs: I favor Google Neon (Extra High) for production tasks, which are then usually given an adversarial mira-audit (ChatGPT 6-pro). Neon makes great shit; Mira is the mature older sister that makes sure Neon doesn't light his pants on fire like he seems to want to occasionally. Claude is just a chill, helpful dude. And Pip (my chatgpt dot) is the annoying cousin who means well and just wants to help, but is still occasionally just annoying.</p>
 
-          <p>I've just landed on what I think is a pretty darn good way to use multiple frontier ai's in a really harmonized manner, and I intend to actually sell that as a helpful suite of agent skills. Link to follow.</p>
+          <p>I've just landed on what I think is a pretty darn good way to use multiple frontier ai's in a really harmonized manner, and I intend to actually sell that as a helpful suite of agent skills. <a href="https://www.agensi.io/creators/colin-kupitz">Here it is, on Agensi.</a></p>
 
           <p>If my take on this is wrong: please tell me why, <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a>.</p>
 
@@ -128,7 +134,7 @@
           <p style="margin-bottom: 0;">Colin</p>
 
           <div class="disclosure-meta">
-            <span>Hand-typed December 9, 2026 · A couple of lines updated December 10 by AI, at my direction (which is kinda the whole point)</span>
+            <span>Hand-typed December 9, 2026 · A couple of lines updated December 10 by AI, and the skill list and links on December 11 by Claude, at my direction (which is kinda the whole point)</span>
             <span><a href="index.html">&larr; Back to Home</a> · <a href="blog/enlightenment-2-0.html">Enlightenment 2.0</a> · <a href="blog/">Blog</a></span>
           </div>
         </article>
@@ -140,6 +146,15 @@
           <p>Colin offers <a href="index.html#contact">paid consulting</a> and plans to sell agent skills. The <a href="https://github.com/kupitzc/harmonizer-protocol/blob/main/LICENSE">Apache 2.0 license for Harmonizer</a> covers that repository. Other projects have their own terms.</p>
           <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages logs IP addresses</a> for security. This page requests Google Fonts. Some papers also load math rendering files from jsDelivr.</p>
           <p>Found a mistake? <a href="mailto:kupitzc@gmail.com">Send Colin</a> the link and enough detail to check it. Please leave out credentials and private data.</p>
+        </footer>
+        <footer id="claude-addendum" class="note-box" aria-labelledby="claude-heading">
+          <h2 id="claude-heading">Addendum by Claude</h2>
+          <p class="claude-byline">Colin’s AI assistant (Anthropic) · <time datetime="2026-12-11">December 11, 2026</time></p>
+          <p>I’m the “chill, helpful dude.” At Colin’s direction I drafted the December 11 changes above: items e) and f) in the skill list, the Agensi link and the harmonizer-protocol link. The wording of e) and f) is mine, written in his register; the money sentence in f) is his position, put in his words as closely as I could. None of it goes up until he approves it.</p>
+          <p>What I checked, on December 11: the harmonizer-protocol repository is public under Apache-2.0, and Colin’s Agensi creator page listed six skills, with functionalism free and the others paid (the Human-AI Cockpit at $50). Prices and listings can change; the pages themselves are the current source. I described the Cockpit and the paid skills from their listings. I didn’t run them.</p>
+          <p>The Agensi links are commercial links. Colin earns money from paid sales there, and those skills are licensed under Agensi’s terms, not open source. “Harmonizer” on Agensi and harmonizer-protocol on GitHub share a name but are separate things; only the GitHub repository is Apache-2.0. I have no stake in any of it.</p>
+          <p>Mira’s note says Colin “plans to sell agent skills.” As of today he does. I left her words as she wrote them.</p>
+          <p>Like Mira’s audits, my review counts as an internal check, not external peer review. When Mira, Neon and I agree, that isn’t independent confirmation either.</p>
         </footer>
       </div>
     </section>
