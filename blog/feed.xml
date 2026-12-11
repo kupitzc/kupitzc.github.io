@@ -5,7 +5,7 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-10T13:00:00Z</updated>
+  <updated>2026-12-11T10:45:00Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
@@ -162,7 +162,7 @@
     <link href="https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:55:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~9,180-word philosophical working paper (47 references): structured uncalibrated Complexity–Agency–Perspective–Stakes framework (situated relative to Warren, Schwitzgebel &amp; Garza, and Butlin et al.), conditional recoverability &amp; severe digital harms, precaution under uncertainty for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</summary>
+    <summary type="text">Full ~9,250-word philosophical working paper (48 references): structured uncalibrated Complexity–Agency–Perspective–Stakes framework (situated relative to Warren, Schwitzgebel &amp; Garza, Butlin et al., and Layer-0 epistemic boundaries), conditional recoverability &amp; severe digital harms, precaution under uncertainty for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</title>
@@ -170,7 +170,7 @@
     <link href="https://kupitzc.github.io/blog/e20-responsible-co-cognition.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:54:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,566-word main-text academic working paper (31 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</summary>
+    <summary type="text">Full ~6,750-word main-text academic working paper (32 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, cross-channel independence &amp; Layer-0 boundary integration, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (INFO-TIER): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</title>
@@ -178,7 +178,7 @@
     <link href="https://kupitzc.github.io/blog/e20-sane-information-transmission.html" rel="alternate" type="text/html"/>
     <updated>2026-12-09T19:53:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~9,300-word working paper (20 works): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), and Shneiderman heuristics—with custody-backed archiving and a live worked cross-tier erratum.</summary>
+    <summary type="text">Full ~9,400-word working paper (21 works): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), Shneiderman heuristics, and disclosed-approximation anti-smuggling—with custody-backed archiving and a live worked cross-tier erratum.</summary>
   </entry>
   <entry>
     <title>Enlightenment 2.0 (METHODS): Process-Preserving Compression and Proportional Material-Loss Disclosure</title>
