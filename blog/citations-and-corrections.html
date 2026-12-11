@@ -1017,7 +1017,7 @@
     margin: 0;
   }
   .nsfw-unlocked-strip {
-    display: none;
+    display: flex;
     margin: 0 0 1.25rem;
     padding: 0.65rem 1rem;
     background: var(--nsfw-bg);
@@ -1033,18 +1033,38 @@
     flex-wrap: wrap;
     gap: 0.6rem;
   }
-  .nsfw-unlocked-strip button {
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
     cursor: pointer;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.7rem;
     border-radius: 4px;
     border: 1px solid var(--nsfw-border);
     background: #ffffff;
     color: var(--nsfw-accent);
     font-size: 12px;
     font-weight: 700;
+    text-decoration: none;
   }
-  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
-  .js-enabled .nsfw-locked { display: none; }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
   @media (max-width: 900px) {
     header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
     .top-links { gap: 0.52rem; }
@@ -1063,6 +1083,8 @@
   }
   @media (max-width: 600px) {
     html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
     header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
     .topbar-inner { gap: 0.35rem; }
     .brand { font-size: 13px; }
@@ -1113,7 +1135,7 @@
   <p>Colin Kupitz describes substantial AI use in the <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure statement</a>, including drafting, coding and adversarial review. He takes responsibility for publication. The page records its own revision history. Verification and external review status depend on the specific artifact.</p>
 
   <h2 id="audit-versioning">4. Audit Versioning &amp; Coverage Standard (Four Independent Axes)</h2>
-  <p>Twelve working papers are online. Internal review uses AI-assisted adversarial checks. Coverage, author-reported repairs, and independent re-check status vary by version. <code>ID-GATE</code> expanded substantially after its initial R05 concept review; R07 repairs have been applied by the author and are pending independent re-check. Journal status is reported separately for the exact version concerned (currently <strong>0 submitted, 0 externally peer reviewed, 0 accepted</strong>).</p>
+  <p>13 general working papers are online. Internal review uses AI-assisted adversarial checks. Coverage, author-reported repairs, and independent re-check status vary by version. <code>ID-GATE</code> expanded substantially after its initial R05 concept review; R07 repairs have been applied by the author and are pending independent re-check. A CAPS submission is recorded; the submitted file is not assumed identical to the displayed edition. No confirmed external peer review or acceptance.</p>
   <p>Short version labels (<code>v0.x</code>, <code>v1.0</code>, <code>v1.1</code> editorial maintenance, <code>v1.x</code>, <code>v2.0+</code>) are display shorthand paired with four independent state axes—so a desk rejection, an unreviewed edit, a post-publication review venue (such as F1000Research), or a publicly readable legacy personal essay never corrupts the record:</p>
   <table>
     <thead>
@@ -1167,6 +1189,12 @@
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td>2026-12-11</td>
+        <td>The Goldwave Theory (Tiers 1&ndash;3) &amp; Separate 18+ Adult Section</td>
+        <td>Series Integration &amp; Two-Step Adult Opt-In Gate (Pending Independent Re-Check)</td>
+        <td>Integrated <a href="the-goldwave-theory.html">The Goldwave Theory</a> (Tier 1, Tier 2, and <a href="e20-the-goldwave-theory.html">Tier 3 <code>GOLDWAVE</code></a>, 23 references, R07-patched dual-horizon &amp; matched-840-edge 2&times;2 simulation + Layer-0 shared-witness note, pending independent re-check) into the series and Architecture Stack. Implemented a two-step static 18+ opt-in gate (<a href="adult-opt-in.html">neutral pre-entry notice</a> &rarr; separate <code>adult/</code> collection excluded from general index, sidebars, feeds, sitemap, OG cards, and general EPUB/PDF) alongside R06 repairs across the adult sexuality &amp; consent series (pending independent re-check).</td>
+      </tr>
       <tr>
         <td>2026-12-11</td>
         <td>Site disclosure and architecture map</td>

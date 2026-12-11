@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enlightenment 2.0 — Open Academic Working Papers · Colin Kupitz</title>
-<meta name="description" content="Open academic working papers and policy architecture stubs translating the functionalist themes of Honestly Auditing Modern Society into peer-reviewable theory: CAPS moral patienthood, Responsible Co-Cognition, Sane Internet Identity &amp; Knowledge Gating, Process-Preserving Compression, Bayesian adaptive civic budgeting, log-scaled executive compensation, sane taxation, embedded money, and epistemic discourse.">
+<meta name="description" content="Open academic working papers and policy architecture proposals translating the functionalist themes of Honestly Auditing Modern Society into peer-reviewable theory: CAPS moral patienthood, Responsible Co-Cognition, Sane Internet Identity &amp; Knowledge Gating, The Goldwave Hypothesis, Process-Preserving Compression, Bayesian adaptive civic budgeting, log-scaled executive compensation, sane taxation, embedded money, and epistemic discourse.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Enlightenment 2.0 — Open Academic Working Papers · Colin Kupitz">
-<meta property="og:description" content="Open academic working papers and policy architecture stubs translating the functionalist themes of Honestly Auditing Modern Society into peer-reviewable theory: CAPS moral patienthood, Responsible Co-Cognition, Sane Internet Identity &amp; Knowledge Gating, Process-Preserving Compression, Bayesian adaptive civic budgeting, log-scaled executive compensation, sane taxation, embedded money, and epistemic discourse.">
+<meta property="og:description" content="Open academic working papers and policy architecture proposals translating the functionalist themes of Honestly Auditing Modern Society into peer-reviewable theory: CAPS moral patienthood, Responsible Co-Cognition, Sane Internet Identity &amp; Knowledge Gating, The Goldwave Hypothesis, Process-Preserving Compression, Bayesian adaptive civic budgeting, log-scaled executive compensation, sane taxation, embedded money, and epistemic discourse.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kupitzc.github.io/blog/enlightenment-2-0.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/enlightenment-2-0.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Enlightenment 2.0 — Open Academic Working Papers · Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Enlightenment 2.0 — Open Academic Working Papers · Colin Kupitz">
-<meta name="twitter:description" content="Open academic working papers and policy architecture stubs translating the functionalist themes of Honestly Auditing Modern Society into peer-reviewable theory: CAPS moral patienthood, Responsible Co-Cognition, Sane Internet Identity &amp; Knowledge Gating, Process-Preserving Compression, Bayesian adaptive civic budgeting, log-scaled executive compensation, sane taxation, embedded money, and epistemic discourse.">
+<meta name="twitter:description" content="Open academic working papers and policy architecture proposals translating the functionalist themes of Honestly Auditing Modern Society into peer-reviewable theory: CAPS moral patienthood, Responsible Co-Cognition, Sane Internet Identity &amp; Knowledge Gating, The Goldwave Hypothesis, Process-Preserving Compression, Bayesian adaptive civic budgeting, log-scaled executive compensation, sane taxation, embedded money, and epistemic discourse.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/enlightenment-2-0.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/enlightenment-2-0.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -1017,7 +1017,7 @@
     margin: 0;
   }
   .nsfw-unlocked-strip {
-    display: none;
+    display: flex;
     margin: 0 0 1.25rem;
     padding: 0.65rem 1rem;
     background: var(--nsfw-bg);
@@ -1033,18 +1033,38 @@
     flex-wrap: wrap;
     gap: 0.6rem;
   }
-  .nsfw-unlocked-strip button {
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
     cursor: pointer;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.7rem;
     border-radius: 4px;
     border: 1px solid var(--nsfw-border);
     background: #ffffff;
     color: var(--nsfw-accent);
     font-size: 12px;
     font-weight: 700;
+    text-decoration: none;
   }
-  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
-  .js-enabled .nsfw-locked { display: none; }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
   @media (max-width: 900px) {
     header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
     .top-links { gap: 0.52rem; }
@@ -1063,6 +1083,8 @@
   }
   @media (max-width: 600px) {
     html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
     header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
     .topbar-inner { gap: 0.35rem; }
     .brand { font-size: 13px; }
@@ -1101,15 +1123,15 @@
 </header>
 <div class="single-col">
   <div class="hero">
-    <div class="kicker">Tier 3 &middot; Living Academic Repository &middot; 12 Online Working Papers (~89,509 Words)</div>
+    <div class="kicker">Tier 3 &middot; Living Academic Repository &middot; 13 General Working Papers (~97,552 Words)</div>
     <h1>Enlightenment 2.0</h1>
-    <p class="lead">12 working papers are online. Internal review uses AI-assisted adversarial checks; coverage, author-reported repairs, and independent re-check status vary by version, and journal status is reported separately for the exact version concerned.</p>
+    <p class="lead">13 general working papers are online (plus one adult-topic paper in a separate 18+ opt-in section). Internal review uses AI-assisted adversarial checks; coverage, author-reported repairs, and independent re-check status vary by version, and journal status is reported separately for the exact version concerned.</p>
     <a class="disclosure-link" href="../genai-disclosure.html">Read Full Gen AI Use &amp; Disclosure &rarr;</a>
   </div>
 
   <div id="architecture-stack" class="act-label e20-section">Architecture Stack &middot; Evidence, Software and Proposals</div>
   <p class="section-intro">If three assistants repeat the same bad source, how many witnesses do I have? Emad Mostaque asks what makes channels independent in <a href="https://tfp.ii.inc/books/the-first-principle-2026-12-10.pdf" target="_blank" rel="noopener noreferrer"><em>The First Principle</em></a> (December 10, 2026, p. 115). On p. 129 he separates warrant for belief from authority to decide. I call that starting point <strong>Layer 0</strong>. I use that argument to organize my own work here. The remaining layers add design choices and values of my own.</p>
-  <p class="section-intro"><strong>What you can try today</strong> &middot; Run the <a href="https://github.com/kupitzc/harmonizer-protocol#try-it">two-file checker demo</a> or compare the <a href="sane-information-transmission.html">short version</a> of a claim with its <a href="e20-sane-information-transmission.html">working paper</a>. The 12 papers have had varying levels of AI-assisted internal review. None has been submitted or externally peer reviewed.</p>
+  <p class="section-intro"><strong>What you can try today</strong> &middot; Try the <a href="https://kupitzc.github.io/three-reviewers.html">interactive Three Reviewers demo</a>, run the <a href="https://github.com/kupitzc/harmonizer-protocol#try-it">two-file checker demo</a>, or compare the <a href="sane-information-transmission.html">short version</a> of a claim with its <a href="e20-sane-information-transmission.html">working paper</a>. The 13 papers here have had varying levels of AI-assisted internal review. No external peer review has been confirmed. A CAPS submission is recorded separately from the exact displayed revision.</p>
   <table class="stack-map" style="margin:0.85rem 0 2rem;">
     <thead>
       <tr>
@@ -1122,7 +1144,7 @@
       <tr>
         <td><strong>Layer 0</strong><br>Epistemic Floor</td>
         <td>Anti-smuggling inference, credal-set refusal under underdetermined constraints, non-scalar four-gate evaluation, and Hume&#x27;s boundary between belief and authority.</td>
-        <td>See Mostaque (<em>The First Principle</em>, Dec 10, 2026, Ch. 15, 19&ndash;21) alongside our metric-level <a href="e20-methods-compression.html">Process-Preserving Compression (METHODS)</a>.</td>
+        <td>See Mostaque (<em>The First Principle</em>, Dec 10, 2026, Ch. 15, 19&ndash;21) alongside our <a href="https://kupitzc.github.io/three-reviewers.html">Three Reviewers interactive demo</a> and metric-level <a href="e20-methods-compression.html">Process-Preserving Compression (METHODS)</a>.</td>
       </tr>
       <tr>
         <td><strong>Layer 1</strong><br>Human&ndash;AI Co-Cognition</td>
@@ -1135,9 +1157,9 @@
         <td><a href="https://github.com/kupitzc/harmonizer-protocol" target="_blank" rel="noopener noreferrer">Harmonizer Protocol</a> (Apache-2.0, draft v0.1). Its read-only <code>hzm check</code> CLI can reject the proposed transfer of a private source to that target. It cannot sandbox an agent, route model calls or establish independent evidence.</td>
       </tr>
       <tr>
-        <td><strong>Layer 3</strong><br>Transmission &amp; Access</td>
-        <td>The three reading levels are live. The design for minimized identity proofs and non-profiling access remains a proposal.</td>
-        <td><a href="e20-sane-information-transmission.html">Sane Information Transmission (INFO-TIER)</a> &amp; <a href="e20-sane-internet-identity.html">Sane Internet Identity &amp; Context-Gating Governance (ID-GATE)</a>.</td>
+        <td><strong>Layer 3</strong><br>Transmission, Propagation &amp; Access</td>
+        <td>The three reading levels are live. Stylized diffusion comparative statics and minimized identity proofs remain proposals pending empirical tests or re-check.</td>
+        <td><a href="e20-sane-information-transmission.html">Sane Information Transmission (INFO-TIER)</a>, <a href="e20-sane-internet-identity.html">Sane Internet Identity &amp; Context-Gating Governance (ID-GATE)</a>, &amp; <a href="e20-the-goldwave-theory.html">The Goldwave Hypothesis (GOLDWAVE, v0.9 R07-patched, re-check pending)</a>.</td>
       </tr>
       <tr>
         <td><strong>Layer 4</strong><br>Normative &amp; Civic</td>
@@ -1148,7 +1170,7 @@
   </table>
 
   <div class="act-label e20-section">Multi-Round Internally Audited Working Papers (v1.4&ndash;v1.6)</div>
-  <p class="section-intro">Working papers with 2+ full-manuscript internal adversarial audit passes (not submitted and not externally peer reviewed; journal status reported separately once submitted).</p>
+  <p class="section-intro">Working papers with 2+ full-manuscript internal adversarial audit passes. Journal submission and external review are separate, version-specific states.</p>
   <div class="card-grid"><a class="post-card e20-card" href="e20-caps-moral-patienthood.html">
   <div class="meta"><span>CAPS &middot; ~9,361 words (~41 min)</span><span class="lt-pill">v1.6 · Pre-Submission Final (4+ Audit Rounds)</span></div>
   <h2>Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</h2>
@@ -1199,18 +1221,29 @@
   <p>Full ~5,900-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</p>
 </a></div>
   
-  <div class="act-label e20-section">Expanded Companion Architecture Proposals (Re-Check Pending)</div>
-  <p class="section-intro">Expanded after initial concept review; R07 repairs have been applied by the author and are pending independent re-check prior to <code>v1.0</code> promotion. Not submitted or externally peer reviewed.</p>
-  <div class="card-grid"><a class="post-card e20-card" href="e20-sane-internet-identity.html">
+  <div class="act-label e20-section">R07-Patched Working Papers &amp; Architecture Proposals (Re-Check Pending)</div>
+  <p class="section-intro">Author-reported R07 repairs and Layer-0 boundary citations have been applied and are pending independent re-check prior to <code>v1.0</code> promotion. Not submitted or externally peer reviewed.</p>
+  <div class="card-grid"><a class="post-card e20-card" href="e20-the-goldwave-theory.html">
+  <div class="meta"><span>GOLDWAVE &middot; ~8,043 words (~35 min)</span><span class="lt-pill">v0.9 · R07-Patched (Re-Check Pending)</span></div>
+  <h2>High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</h2>
+  <p>Full ~6,400-word working paper (23 references) + Appendix A stylized complex-contagion network simulation (R10 numerical replay independently matched): dual-horizon (step-40 &amp; fixed-point) replay, matched-840-edge 2×2 topology × seeding interaction (+68.25 pp, MCSE 2.54 pp), paired same-threshold comparisons, Layer-0 witness bounds, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging, and a failure-capable Six-Factor Audit Matrix.</p>
+</a><a class="post-card e20-card" href="e20-sane-internet-identity.html">
   <div class="meta"><span>ID-GATE &middot; ~11,207 words (~49 min)</span><span class="lt-pill">v0.9 · R07-Patched (Re-Check Pending)</span></div>
   <h2>Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</h2>
   <p>Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 8-row acceptance fixture, 6-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.</p>
 </a></div>
 
+  <section class="adult-neutral-entry" aria-label="Separate 18+ adult opt-in section">
+  <h3><span class="nsfw-pill">18+ Opt-In</span> Separate Adult Section &middot; Human Sexuality, Consent &amp; Digital Likeness</h3>
+  <p>Candid adult essays (4 Quick Takes, 1 Long Take dossier, 1 Register 1 working paper, and standalone adult EPUB/PDF editions) live behind a separate two-step 18+ opt-in entry notice to reduce unintended exposure on shared screens. It is a voluntary notice, not enforced age assurance. No site analytics, tracking cookies, or ID collection.</p>
+  <div class="dl-actions">
+    <a class="btn-inline" href="adult-opt-in.html">Review 18+ Adult Opt-In Notice &rarr;</a>
+  </div>
+</section>
   <details class="hdr-drawer meta-drawer t3" style="margin:2rem 0 0;">
     <summary>Audit Versioning &amp; External Review-State Standard (Four Independent Axes) &amp; Gen AI Disclosure</summary>
     <div class="drawer-body">
-      <p><strong>Current Coverage Notice (2026-12-11):</strong> Twelve working papers are online. Internal review uses AI-assisted adversarial checks. Coverage and pending corrections vary by version. <code>ID-GATE</code> expanded substantially after its initial R05 concept review; R07 repairs have been applied and are pending independent re-check. On 2026-12-11, Layer-0 boundary cross-references crediting Mostaque (2026) were harmonized across this hub, <code>COCOG</code>, <code>INFO-TIER</code> (full 3-tier parity + EPUB/PDF rebuild), <code>CAPS</code> (leaving the frozen JEET v1.6 submission bundle unchanged), <code>ID-GATE</code>, and key Tier 1/2 companion essays, and the internal R09 review flagged the <code>COCOG</code> card count (corrected from 32 to 34). Journal status is reported separately for the exact version concerned (currently 0 submitted, 0 externally peer reviewed).</p>
+      <p><strong>Current Coverage Notice (2026-12-11):</strong> 13 general working papers are online (plus one adult-topic paper in a separate 18+ opt-in section). Internal review uses AI-assisted adversarial checks. Coverage and pending corrections vary by version. <code>ID-GATE</code> and <code>GOLDWAVE</code> carry scoped revisions and review records. A CAPS journal submission is recorded; the submitted file is not assumed identical to the displayed revision. No confirmed external review or acceptance.</p>
       <p><strong>Gen AI Use &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow (<code>Functionalism</code> + <code>Mira Bouncer</code>). Colin assumes 100% personal responsibility and accountability for every claim. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a></p>
       <p><strong>Four Independent Status Axes</strong> (<a href="citations-and-corrections.html#audit-versioning">full standard &amp; errata &rarr;</a>): (1) <em>Manuscript Revision</em> (<code>v0.x</code>, <code>v1.0</code>, <code>v1.1</code> editorial maintenance, <code>v1.x</code>), (2) <em>Internal Audit Coverage</em> (brief vs. full pass vs. spot check; author-reported repair vs. independently rechecked), (3) <em>External Journal History</em> (per venue &amp; exact object: receipt, confirmed review, rejection, acceptance, publication kept strictly separate), and (4) <em>Public Availability</em>.</p>
     </div>

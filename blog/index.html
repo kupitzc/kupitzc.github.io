@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz</title>
-<meta name="description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and peer-reviewable Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
+<meta name="description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, The Goldwave Theory, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz">
-<meta property="og:description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and peer-reviewable Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
+<meta property="og:description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, The Goldwave Theory, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kupitzc.github.io/blog/">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/index.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Honestly Auditing Modern Society — A Living Three-Tier Collection · Colin Kupitz">
-<meta name="twitter:description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and peer-reviewable Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
+<meta name="twitter:description" content="A living, unnumbered three-tier collection auditing modern society—Quick Takes (Tier 1), book-length Long Takes (Tier 2), and Enlightenment 2.0 academic working papers (Tier 3): agency, sane information transmission, The Goldwave Theory, joy, dishes, moral scaling, enshittification, Society 2.0, public digital commons &amp; AI, copyright math, climate physics, longevity, and Number Go Up.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/index.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -1017,7 +1017,7 @@
     margin: 0;
   }
   .nsfw-unlocked-strip {
-    display: none;
+    display: flex;
     margin: 0 0 1.25rem;
     padding: 0.65rem 1rem;
     background: var(--nsfw-bg);
@@ -1033,18 +1033,38 @@
     flex-wrap: wrap;
     gap: 0.6rem;
   }
-  .nsfw-unlocked-strip button {
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
     cursor: pointer;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.7rem;
     border-radius: 4px;
     border: 1px solid var(--nsfw-border);
     background: #ffffff;
     color: var(--nsfw-accent);
     font-size: 12px;
     font-weight: 700;
+    text-decoration: none;
   }
-  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
-  .js-enabled .nsfw-locked { display: none; }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
   @media (max-width: 900px) {
     header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
     .top-links { gap: 0.52rem; }
@@ -1063,6 +1083,8 @@
   }
   @media (max-width: 600px) {
     html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
     header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
     .topbar-inner { gap: 0.35rem; }
     .brand { font-size: 13px; }
@@ -1096,9 +1118,9 @@
     <a class="disclosure-link" href="../genai-disclosure.html">Read Full Gen AI Use &amp; Disclosure &rarr;</a>
   </div>
   <div class="hub-strip" aria-label="Jump by tier">
-    <a class="hub-pill t1" href="#tier-1">Tier 1 (18)</a>
-    <a class="hub-pill t2" href="#long-takes">Tier 2 (14)</a>
-    <a class="hub-pill t3" href="#enlightenment-2-0">Tier 3 (12)</a>
+    <a class="hub-pill t1" href="#tier-1">Tier 1 (19)</a>
+    <a class="hub-pill t2" href="#long-takes">Tier 2 (15)</a>
+    <a class="hub-pill t3" href="#enlightenment-2-0">Tier 3 (13)</a>
     <a class="hub-pill" href="start-here.html">Start Here &rarr;</a>
   </div>
   <div id="tier-1"></div>
@@ -1158,7 +1180,7 @@
   <div class="meta"><span>Quick Take &middot; ~4,615 words (~20 min) &middot; 10 reference notes</span><span><span class="lt-pill">Tier 2: Long Take</span></span></div>
   <h2>The One True Enemy: Number Go Up</h2>
   <p>GameStop receipts, Superstonk forensic plumbing, bipartisan &amp; media capture, Scheidel&#x27;s ugly historical math, and the dark flip side of The Everything Heuristic.</p>
-</a></div><div class="act-label">Ethos &amp; Open Letters · Courage, Permission &amp; The Open Ask</div><div class="card-grid"><a class="post-card" href="12-ride-the-lightning.html">
+</a></div><div class="act-label">Ethos &amp; Open Letters · Courage, Permission, The Goldwave Theory &amp; The Open Ask</div><div class="card-grid"><a class="post-card" href="12-ride-the-lightning.html">
   <div class="meta"><span>Quick Take &middot; ~1,831 words (~8 min) &middot; 2 reference notes</span><span><span class="lt-pill">Tier 2: Long Take</span></span></div>
   <h2>Ride the Lightning</h2>
   <p>Do awesome shit, own your fuck-ups, know when Gold needs teeth (even force against worse violence), and live it up.</p>
@@ -1174,9 +1196,13 @@
   <div class="meta"><span>Open Ask &middot; ~975 words (~4 min) &middot; Personal essay</span><span></span></div>
   <h2>My Humble Request</h2>
   <p>A short, grinning ask: join in on taking over the world for actual functional good—politely, with permission. Nobody owes me a thing, I&#x27;m allowed to be broke, and help at any altitude—big, small, or none at all—is welcome.</p>
+</a><a class="post-card" href="the-goldwave-theory.html">
+  <div class="meta"><span>Quick Take &middot; ~2,113 words (~9 min) &middot; 11 reference notes</span><span><span class="lt-pill">Tier 2: Long Take</span><span class="lt-pill" style="background:var(--e20-bg);color:var(--e20-accent);border-color:var(--e20-border);">Tier 3: Academic</span></span></div>
+  <h2>The Goldwave Theory</h2>
+  <p>What I&#x27;ve actually been doing for six months: organizing my full priors across society&#x27;s touchstones, admitting the odds are tiny (and possibly zero), welcoming every human upgrade, and taking a clean, polite shot at positive information propagation anyway.</p>
 </a></div>
   <div id="long-takes" class="act-label long-section">Tier 2 · The Long Takes (Full Books &amp; Deep Empirical Dossiers)</div>
-<p class="section-intro">The Quick Takes above are the fast, honest base layer. When you want the full chapters, extra narratives, and deep philosophical, signal-processing, empirical, or forensic scaffolding, every Long Take below stands cleanly on its own merits (~173,223 additional words across 14 living companions, also available as <a href="downloads.html" style="color:var(--long-accent);font-weight:600;">free EPUB &amp; 6&times;9 PDF downloads</a>).</p>
+<p class="section-intro">The Quick Takes above are the fast, honest base layer. When you want the full chapters, extra narratives, and deep philosophical, signal-processing, empirical, or forensic scaffolding, every Long Take below stands cleanly on its own merits (~178,582 additional words across 15 living companions, also available as <a href="downloads.html" style="color:var(--long-accent);font-weight:600;">free EPUB &amp; 6&times;9 PDF downloads</a>).</p>
 <div class="card-grid"><a class="post-card long-card" href="long-the-everything-heuristic.html">
   <div class="meta"><span>Tier 2 Long Take · Full Book Edition (22 Chapters) &middot; ~72,687 words (~5.3 hr) &middot; 36 reference notes</span><span class="lt-pill">Tier 2 · The Everything Heuristic</span></div>
   <h2>The Everything Heuristic</h2>
@@ -1233,9 +1259,13 @@
   <div class="meta"><span>Tier 2 Long Take · Forensic Market-Plumbing &amp; Capture Dossier (6 Chapters) &middot; ~6,956 words (~30 min) &middot; 14 reference notes</span><span class="lt-pill">Tier 2 · The One True Enemy: Number Go Up</span></div>
   <h2>The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier</h2>
   <p>The deep forensic companion to Number Go Up: explicit epistemic gates, the $9.7B Jan 28 DTCC waivers (Robinhood + Instinet), Cede &amp; Co., ETF operational shorting (JFE 2026), Archegos total return swaps, honest calibration on r/Superstonk misses &amp; 2024–2026 dilution, and the 1933 Pecora/Glass–Steagall blueprint.</p>
+</a><a class="post-card long-card" href="long-the-goldwave-theory.html">
+  <div class="meta"><span>Tier 2 Long Take · Epistemic Cascades &amp; Decision-Theory Dossier (7 Chapters · v0.9 R07-Patched) &middot; ~5,359 words (~23 min) &middot; 23 reference notes</span><span class="lt-pill">Tier 2 · The Goldwave Theory</span></div>
+  <h2>The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</h2>
+  <p>Full seven-chapter dossier behind the six-month Goldwave experiment (23 reference notes): gap-compressed cross-domain packets, Layer-0 shared-witness limits, why falsehood outruns truth online (Vosoughi et al.), complex contagion across wide bridges (Centola &amp; Macy), preference falsification (Kuran), open-source Bazaar limits, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging (Bostrom), and five failure-capable anti-delusion guardrails.</p>
 </a></div>
   <div id="enlightenment-2-0" class="act-label e20-section">Tier 3 · Enlightenment 2.0 (Living Academic Repository)</div>
-<p class="section-intro">Formal, claim-calibrated academic working papers and policy stubs testing these ideas adversarially against the primary literature in philosophy of mind, information theory, cognitive science, political economy, and methodology (~89,509 words across 12 living academic entries &middot; <a href="enlightenment-2-0.html" style="color:var(--e20-accent);font-weight:600;">Open Dedicated Enlightenment 2.0 Hub &rarr;</a>).</p>
+<p class="section-intro">Formal, claim-calibrated academic working papers and policy proposals testing these ideas adversarially against the primary literature in philosophy of mind, information theory, cognitive science, political economy, and methodology (~97,552 words across 13 general academic entries &middot; <a href="enlightenment-2-0.html" style="color:var(--e20-accent);font-weight:600;">Open Dedicated Enlightenment 2.0 Hub &rarr;</a>).</p>
 <div class="card-grid"><a class="post-card e20-card" href="e20-caps-moral-patienthood.html">
   <div class="meta"><span>CAPS &middot; ~9,361 words (~41 min)</span><span class="lt-pill">v1.6 · Pre-Submission Final (4+ Audit Rounds)</span></div>
   <h2>Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</h2>
@@ -1248,6 +1278,10 @@
   <div class="meta"><span>INFO-TIER &middot; ~10,103 words (~44 min)</span><span class="lt-pill">v1.0 · Internal Audit (R06/R07-Patched)</span></div>
   <h2>Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</h2>
   <p>Full ~9,400-word working paper (21 works): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), Shneiderman heuristics, and disclosed-approximation anti-smuggling—with custody-backed archiving and a live worked cross-tier erratum.</p>
+</a><a class="post-card e20-card" href="e20-the-goldwave-theory.html">
+  <div class="meta"><span>GOLDWAVE &middot; ~8,043 words (~35 min)</span><span class="lt-pill">v0.9 · R07-Patched (Re-Check Pending)</span></div>
+  <h2>High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</h2>
+  <p>Full ~6,400-word working paper (23 references) + Appendix A stylized complex-contagion network simulation (R10 numerical replay independently matched): dual-horizon (step-40 &amp; fixed-point) replay, matched-840-edge 2×2 topology × seeding interaction (+68.25 pp, MCSE 2.54 pp), paired same-threshold comparisons, Layer-0 witness bounds, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging, and a failure-capable Six-Factor Audit Matrix.</p>
 </a><a class="post-card e20-card" href="e20-methods-compression.html">
   <div class="meta"><span>METHODS &middot; ~7,792 words (~34 min)</span><span class="lt-pill">v1.0 · 1st-Pass Audited (R04)</span></div>
   <h2>Process-Preserving Compression and Proportional Material-Loss Disclosure</h2>
@@ -1285,10 +1319,17 @@
   <h2>Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</h2>
   <p>Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 8-row acceptance fixture, 6-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.</p>
 </a></div>
+  <section class="adult-neutral-entry" aria-label="Separate 18+ adult opt-in section">
+  <h3><span class="nsfw-pill">18+ Opt-In</span> Separate Adult Section &middot; Human Sexuality, Consent &amp; Digital Likeness</h3>
+  <p>Candid adult essays (4 Quick Takes, 1 Long Take dossier, 1 Register 1 working paper, and standalone adult EPUB/PDF editions) live behind a separate two-step 18+ opt-in entry notice to reduce unintended exposure on shared screens. It is a voluntary notice, not enforced age assurance. No site analytics, tracking cookies, or ID collection.</p>
+  <div class="dl-actions">
+    <a class="btn-inline" href="adult-opt-in.html">Review 18+ Adult Opt-In Notice &rarr;</a>
+  </div>
+</section>
   <details class="hdr-drawer meta-drawer" style="margin:2rem 0 0;">
     <summary>About This Living Collection, Audit Status &amp; Gen AI Disclosure</summary>
     <div class="drawer-body">
-      <p>Spanning cognitive science, information theory, moral scaling, extractive economics, Society 2.0, public digital commons &amp; AI, copyright math, climate mobilization, longevity, and market plumbing (~48,218 words &middot; 118 reference notes in Tier 1; ~173,223 words in Tier 2; ~89,509 words across 12 Tier 3 working papers).</p>
+      <p>Spanning cognitive science, information theory, complex contagion, moral scaling, extractive economics, Society 2.0, public digital commons &amp; AI, copyright math, climate mobilization, longevity, and market plumbing (~50,331 words &middot; 129 reference notes in Tier 1; ~178,582 words in Tier 2; ~97,552 words across 13 general Tier 3 working papers).</p>
       <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a></p>
       <div class="dl-actions">
         <a class="btn-inline primary" href="start-here.html">Start Here (By Topic) &rarr;</a>

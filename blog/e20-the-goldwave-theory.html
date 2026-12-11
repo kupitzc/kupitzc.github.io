@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (GOLDWAVE): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis — Colin Kupitz</title>
+<meta name="description" content="Full ~6,400-word working paper (23 references) + Appendix A stylized complex-contagion network simulation (R10 numerical replay independently matched): dual-horizon (step-40 &amp; fixed-point) replay, matched-840-edge 2×2 topology × seeding interaction (+68.25 pp, MCSE 2.54 pp), paired same-threshold comparisons, Layer-0 witness bounds, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging, and a failure-capable Six-Factor Audit Matrix.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (GOLDWAVE): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis — Colin Kupitz">
+<meta property="og:description" content="Full ~6,400-word working paper (23 references) + Appendix A stylized complex-contagion network simulation (R10 numerical replay independently matched): dual-horizon (step-40 &amp; fixed-point) replay, matched-840-edge 2×2 topology × seeding interaction (+68.25 pp, MCSE 2.54 pp), paired same-threshold comparisons, Layer-0 witness bounds, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging, and a failure-capable Six-Factor Audit Matrix.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-the-goldwave-theory.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-the-goldwave-theory.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (GOLDWAVE): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (GOLDWAVE): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis — Colin Kupitz">
+<meta name="twitter:description" content="Full ~6,400-word working paper (23 references) + Appendix A stylized complex-contagion network simulation (R10 numerical replay independently matched): dual-horizon (step-40 &amp; fixed-point) replay, matched-840-edge 2×2 topology × seeding interaction (+68.25 pp, MCSE 2.54 pp), paired same-threshold comparisons, Layer-0 witness bounds, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging, and a failure-capable Six-Factor Audit Matrix.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-the-goldwave-theory.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-the-goldwave-theory.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .topbar-inner > .nav-disclosure {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .topbar-inner > .nav-disclosure:hover { color: var(--accent-dark); }
+  .top-links .short-home { display: none; }
+  @media (max-width: 960px) {
+    .top-links { flex: 1 0 100%; justify-content: space-between; }
+  }
+  @media (max-width: 420px) {
+    .top-links .full-home { display: none; }
+    .top-links .top-more { margin-left: auto; }
+    .top-links .short-home { display: inline; }
+  }
+  .hero .disclosure-link {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 0.94rem/1.65 "Inter", system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .hero .disclosure-link:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: flex;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
+    cursor: pointer;
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <a class="nav-disclosure" href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html" class="nav-active"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><a href="../index.html" aria-label="Colin Kupitz’s website, research and CV"><span class="full-home">Research &amp; CV</span><span class="short-home">Website</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="feed.xml">Atom Feed (RSS)</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <h3 class="e20-heading">In This Paper</h3>
+    <div class="toc">
+<ul>
+<li><a href="#high-coherence-epistemic-packets-complex-contagion-and-bounded-cost-local-rationality-evaluating-the-goldwave-hypothesis">High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</a></li>
+<li><a href="#2-conceptual-and-epistemic-foundations">2. Conceptual and Epistemic Foundations</a><ul>
+<li><a href="#21-deflating-the-metaphor-what-goldwave-actually-denotes">2.1 Deflating the Metaphor: What "Goldwave" Actually Denotes</a></li>
+<li><a href="#22-the-gap-compressed-epistemic-packet">2.2 The Gap-Compressed Epistemic Packet</a></li>
+<li><a href="#23-epistemic-honesty-on-base-rates-and-missing-denominators">2.3 Epistemic Honesty on Base Rates and Missing Denominators</a></li>
+<li><a href="#24-non-coercion-layer-0-witness-boundaries-and-foreseeable-harm-accounting-politely-with-permission">2.4 Non-Coercion, Layer-0 Witness Boundaries, and Foreseeable-Harm Accounting ("Politely, With Permission")</a></li>
+</ul>
+</li>
+<li><a href="#3-core-framework-complex-contagion-constraints-and-bounded-cost-local-rationality">3. Core Framework: Complex-Contagion Constraints and Bounded-Cost Local Rationality</a><ul>
+<li><a href="#31-complex-contagion-structure-and-honest-modeling-limits">3.1 Complex-Contagion Structure and Honest Modeling Limits</a></li>
+<li><a href="#32-the-bounded-cost-local-replacement-rule-defeating-pascals-mugging">3.2 The Bounded-Cost Local Replacement Rule (Defeating Pascal's Mugging)</a></li>
+</ul>
+</li>
+<li><a href="#4-functionalist-cash-out-the-six-factor-propagation-and-anti-delusion-audit-matrix">4. Functionalist Cash-Out: The Six-Factor Propagation and Anti-Delusion Audit Matrix</a></li>
+<li><a href="#5-objections-and-replies">5. Objections and Replies</a><ul>
+<li><a href="#objection-1-the-solitary-genius-fallacy-watts-dodds-2007">Objection 1: The Solitary-Genius Fallacy (Watts &amp; Dodds, 2007)</a></li>
+<li><a href="#objection-2-falsehood-outruns-truth-on-fast-social-platforms-vosoughi-roy-aral-2018">Objection 2: Falsehood Outruns Truth on Fast Social Platforms (Vosoughi, Roy, &amp; Aral, 2018)</a></li>
+<li><a href="#objection-3-cross-domain-synthesis-provokes-motivated-evaluation-across-camps-kahan-2013">Objection 3: Cross-Domain Synthesis Provokes Motivated Evaluation Across Camps (Kahan, 2013)</a></li>
+<li><a href="#objection-4-pascals-mugging-in-disguise-bostrom-2009">Objection 4: Pascal's Mugging in Disguise (Bostrom, 2009)</a></li>
+<li><a href="#objection-5-material-interests-beat-accurate-information-acemoglu-robinson-2006-gilens-page-2014">Objection 5: Material Interests Beat Accurate Information (Acemoglu &amp; Robinson, 2006; Gilens &amp; Page, 2014)</a></li>
+<li><a href="#objection-6-the-ai-co-cognition-coherence-illusion">Objection 6: The AI Co-Cognition Coherence Illusion</a></li>
+</ul>
+</li>
+<li><a href="#6-conclusion-and-bounded-research-program">6. Conclusion and Bounded Research Program</a></li>
+<li><a href="#appendix-a-stylized-network-comparative-statics-dual-horizons-crossed-22-design-and-paired-threshold-reduction-checks">Appendix A · Stylized Network Comparative Statics (Dual Horizons, Crossed 2×2 Design, and Paired Threshold-Reduction Checks)</a><ul>
+<li><a href="#a1-stylized-model-specification-and-mechanistic-limits">A.1 Stylized Model Specification and Mechanistic Limits</a></li>
+<li><a href="#a2-original-five-regime-replay-step-40-truncation-vs-fixed-point-stabilization-math_block_96-runsregime-seed-20261210">A.2 Original Five-Regime Replay: Step-40 Truncation vs. Fixed-Point Stabilization ($M = 200$ Runs/Regime, Seed 20261210)</a></li>
+<li><a href="#a3-crossed-22-design-topology-seeding-with-matched-840-unique-cross-edges-math_block_113-paired-runscell">A.3 Crossed 2×2 Design (Topology × Seeding) With Matched 840 Unique Cross-Edges ($M = 400$ Paired Runs/Cell)</a></li>
+<li><a href="#a4-same-threshold-paired-comparisons-of-assumed-adoption-linked-reduction-math_block_118-vs-math_block_119-math_block_120">A.4 Same-Threshold Paired Comparisons of Assumed Adoption-Linked Reduction ($q_{\max} = 0$ vs. $0.08$, $M = 400$)</a></li>
+<li><a href="#a5-three-scoped-structural-takeaways">A.5 Three Scoped Structural Takeaways</a></li>
+</ul>
+</li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (19)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (15)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (13)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="active">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip tier3">
+  <div class="page-id-left"><span class="tier-badge t3">Tier 3 · GOLDWAVE</span><span>v0.9 · R07-Patched (Re-Check Pending) &middot; ~8,043w (~35 min)</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="the-goldwave-theory.html">&larr; T1 Quick Take</a><a class="tier-chip t2" href="long-the-goldwave-theory.html">&larr; T2 Long Take</a><span class="tier-chip t3 here" aria-current="page">T3 &middot; Here</span></div>
+</div>
+    <h1 id="high-coherence-epistemic-packets-complex-contagion-and-bounded-cost-local-rationality-evaluating-the-goldwave-hypothesis">High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</h1>
+    
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#high-coherence-epistemic-packets-complex-contagion-and-bounded-cost-local-rationality-evaluating-the-goldwave-hypothesis">High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</a></li>
+<li><a href="#2-conceptual-and-epistemic-foundations">2. Conceptual and Epistemic Foundations</a><ul>
+<li><a href="#21-deflating-the-metaphor-what-goldwave-actually-denotes">2.1 Deflating the Metaphor: What "Goldwave" Actually Denotes</a></li>
+<li><a href="#22-the-gap-compressed-epistemic-packet">2.2 The Gap-Compressed Epistemic Packet</a></li>
+<li><a href="#23-epistemic-honesty-on-base-rates-and-missing-denominators">2.3 Epistemic Honesty on Base Rates and Missing Denominators</a></li>
+<li><a href="#24-non-coercion-layer-0-witness-boundaries-and-foreseeable-harm-accounting-politely-with-permission">2.4 Non-Coercion, Layer-0 Witness Boundaries, and Foreseeable-Harm Accounting ("Politely, With Permission")</a></li>
+</ul>
+</li>
+<li><a href="#3-core-framework-complex-contagion-constraints-and-bounded-cost-local-rationality">3. Core Framework: Complex-Contagion Constraints and Bounded-Cost Local Rationality</a><ul>
+<li><a href="#31-complex-contagion-structure-and-honest-modeling-limits">3.1 Complex-Contagion Structure and Honest Modeling Limits</a></li>
+<li><a href="#32-the-bounded-cost-local-replacement-rule-defeating-pascals-mugging">3.2 The Bounded-Cost Local Replacement Rule (Defeating Pascal's Mugging)</a></li>
+</ul>
+</li>
+<li><a href="#4-functionalist-cash-out-the-six-factor-propagation-and-anti-delusion-audit-matrix">4. Functionalist Cash-Out: The Six-Factor Propagation and Anti-Delusion Audit Matrix</a></li>
+<li><a href="#5-objections-and-replies">5. Objections and Replies</a><ul>
+<li><a href="#objection-1-the-solitary-genius-fallacy-watts-dodds-2007">Objection 1: The Solitary-Genius Fallacy (Watts &amp; Dodds, 2007)</a></li>
+<li><a href="#objection-2-falsehood-outruns-truth-on-fast-social-platforms-vosoughi-roy-aral-2018">Objection 2: Falsehood Outruns Truth on Fast Social Platforms (Vosoughi, Roy, &amp; Aral, 2018)</a></li>
+<li><a href="#objection-3-cross-domain-synthesis-provokes-motivated-evaluation-across-camps-kahan-2013">Objection 3: Cross-Domain Synthesis Provokes Motivated Evaluation Across Camps (Kahan, 2013)</a></li>
+<li><a href="#objection-4-pascals-mugging-in-disguise-bostrom-2009">Objection 4: Pascal's Mugging in Disguise (Bostrom, 2009)</a></li>
+<li><a href="#objection-5-material-interests-beat-accurate-information-acemoglu-robinson-2006-gilens-page-2014">Objection 5: Material Interests Beat Accurate Information (Acemoglu &amp; Robinson, 2006; Gilens &amp; Page, 2014)</a></li>
+<li><a href="#objection-6-the-ai-co-cognition-coherence-illusion">Objection 6: The AI Co-Cognition Coherence Illusion</a></li>
+</ul>
+</li>
+<li><a href="#6-conclusion-and-bounded-research-program">6. Conclusion and Bounded Research Program</a></li>
+<li><a href="#appendix-a-stylized-network-comparative-statics-dual-horizons-crossed-22-design-and-paired-threshold-reduction-checks">Appendix A · Stylized Network Comparative Statics (Dual Horizons, Crossed 2×2 Design, and Paired Threshold-Reduction Checks)</a><ul>
+<li><a href="#a1-stylized-model-specification-and-mechanistic-limits">A.1 Stylized Model Specification and Mechanistic Limits</a></li>
+<li><a href="#a2-original-five-regime-replay-step-40-truncation-vs-fixed-point-stabilization-math_block_96-runsregime-seed-20261210">A.2 Original Five-Regime Replay: Step-40 Truncation vs. Fixed-Point Stabilization ($M = 200$ Runs/Regime, Seed 20261210)</a></li>
+<li><a href="#a3-crossed-22-design-topology-seeding-with-matched-840-unique-cross-edges-math_block_113-paired-runscell">A.3 Crossed 2×2 Design (Topology × Seeding) With Matched 840 Unique Cross-Edges ($M = 400$ Paired Runs/Cell)</a></li>
+<li><a href="#a4-same-threshold-paired-comparisons-of-assumed-adoption-linked-reduction-math_block_118-vs-math_block_119-math_block_120">A.4 Same-Threshold Paired Comparisons of Assumed Adoption-Linked Reduction ($q_{\max} = 0$ vs. $0.08$, $M = 400$)</a></li>
+<li><a href="#a5-three-scoped-structural-takeaways">A.5 Three Scoped Structural Takeaways</a></li>
+</ul>
+</li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (19)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (15)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (13) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="active">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <h2 id="abstract">Abstract</h2>
+<p>Independent scholars, essayists, and institutional reformers periodically assemble cross-domain syntheses diagnosing systemic failures in hopes of clarifying public debate and institutional practice. Commentary often splits between naive optimism about "the power of good ideas" and blanket cynicism dismissing independent synthesis as futile vanity. Positioning accurately against six scholarly literatures—threshold models and complex contagion, informational cascades and preference falsification, norm life cycles, empirical diffusion and attention headwinds, cultural attraction and peer-production error correction, and extreme-tail decision theory—this article evaluates the <strong>Goldwave Hypothesis</strong>: how an open-revision, multiresolution epistemic packet interacts with social-diffusion constraints and how a creator can choose to build it without falling into Pascal's Mugging. The paper introduces three scoped constructs: (1) the <em>Gap-Compressed Epistemic Packet</em>, pairing separately labeled empirical baselines and normative targets with a proposed multiresolution transmission stack and open reuse/revision hooks; (2) a <em>Complex-Contagion Structural Analysis</em>, isolating why the interaction between clustered network topology and clustered seeding drives reach inside a stylized threshold model while explicitly flagging the limits of assumed adoption-linked threshold reductions; and (3) the <em>Bounded-Cost Local Replacement Rule</em>, which compares the project against the next-best feasible activity under separate time, money, and maintenance caps, forbids coercion, prices reasonably foreseeable harms (including honest-error reader costs), counts enjoyment once, and excludes extreme global payoffs from both eligibility and selection—establishing local preference when incremental local value is positive at zero global benefit and classifying any tolerated deficit as discretionary permission rather than strict rationality. An operational Six-Factor Propagation and Anti-Delusion Audit Matrix with explicit denominators and failure-reporting rules separates external scrutiny from vanity metrics and AI fluency illusions, six specialist objections are addressed, and Appendix A reports stylized Monte Carlo simulations across both step-40 and fixed-point stabilization horizons, a matched-840-edge crossed 2×2 topology × seeding design (interaction +68.25 percentage points, paired MCSE 2.54 pp), and paired same-threshold comparisons of an assumed adoption-linked threshold reduction. <em>In short: I would still choose this use of my spare time if the global odds were zero. The model explores how reinforcement can change reach. It cannot tell us whether this project will spread or whether spreading it would help.</em></p>
+<p><strong>Keywords:</strong> complex contagion; informational cascades; preference falsification; norm dynamics; cultural attraction; Pascal's Mugging; open-source epistemology; scientific communication</p>
+<hr />
+<h2 id="1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</h2>
+<p>Over the past six months, the author compiled a living repository—combining public Quick Takes, extended Long Takes, and formal Enlightenment 2.0 working papers—organizing a coherent set of current priors across major societal touchstones: epistemology and loss disclosure, moral patienthood, personal flourishing and bandwidth, economic extraction and fiscal architecture, civic design, digital commons and AI co-cognition, energy and climate physics, longevity, global conflict risk, and human consent. Across these domains, the proposed pattern is consistent: document the primary empirical baseline (<em>what actually exists</em>, kept distinct from value judgments), articulate an agency-oriented normative target (<em>what ideally should exist</em>, labeled as a normative proposal), expose premises to adversarial refutation, and invite external readers to critique, correct, fork, or supersede the work without authority or coercion.</p>
+<p>Taken at face value, hoping that an independent informational package could catch an exponential feedback loop and exert broad corrective pressure across society sounds implausible. A rigorous scholar should not conceal that implausibility behind visionary rhetoric. Neither historical reference classes nor computational diffusion models supply a reliable empirical base rate showing that an unaligned author's repository will catalyze society-wide institutional reform; for any individual project, the probability of a global cascade may be negligible or zero.</p>
+<p>Yet dismissing the enterprise outright conflates two distinct analytical questions:
+1. <strong>The Diffusion Mechanism Question:</strong> Under what network structures, seeding patterns, cognitive-attraction properties, and revision protocols do complex informational signals propagate in theoretical and experimental studies—and what empirical headwinds constrain real-world institutional syntheses?
+2. <strong>The Decision-Theoretic Choice Question:</strong> Under what explicit local constraints is spending bounded voluntary effort to build and share an open, non-coercive epistemic packet locally preferred over the next-best feasible activity <em>even when</em> global cascade value is set to zero?</p>
+<p>Six established scholarly traditions govern pieces of these two questions. Naming their actual empirical and theoretical boundaries prevents reinventing known mechanics or overclaiming external evidence:</p>
+<ol>
+<li><strong>Threshold Models and Complex Contagion.</strong> Granovetter (1978) formalized how collective behavior depends on the distribution of heterogeneous adoption thresholds, where small differences in early-adopter density can separate minimal spread from wide mobilization. Extending threshold mechanics to network structure, Centola and Macy (2007) established theoretical network conditions distinguishing <strong>simple contagion</strong> (single-exposure spread favored by random weak ties) from <strong>complex contagion</strong> (behaviors or beliefs requiring reinforcing exposure from multiple neighbors, which spread more effectively across <strong>wide clustered bridges</strong>). Centola (2010) tested this mechanism empirically for health-forum adoption in a randomized online network experiment in <em>Science</em>. Complementary simulations by Watts and Dodds (2007) challenged the "Influentials Hypothesis," showing that under <strong>most modeled conditions</strong>, large cascades are driven by a critical mass of easily influenced individuals in receptive networks rather than by a small number of exceptional broadcasters. None of these studies estimates a specific exposure threshold (such as $m = 2$) for policy reform, and real-world institutional uptake requires distinguishing four separate stages: <strong>seeing, sharing, adopting, and implementing</strong>.</li>
+<li><strong>Informational Cascades and Preference Falsification.</strong> Bikhchandani, Hirshleifer, and Welch (1992) modeled how sequential agents following observed public actions despite private signals can generate abrupt <strong>informational cascades</strong>—explicitly noting that such cascades are fragile to small shocks and can <strong>propagate error just as easily as truth</strong>. Kuran (1995) analyzed <strong>preference falsification</strong>, showing that populations <em>can</em> harbor concealed private disagreement beneath public conformity until a salient public signal lowers perceived coordination costs; critically, however, <strong>silence does not count supporters</strong>—a quiet audience may quietly agree, quietly disagree, or simply remain indifferent. Neither framework supplies a prevalence estimate for concealed agreement or a success rate for independent repositories.</li>
+<li><strong>Norm Life Cycles and Institutional Tipping.</strong> Sunstein (1996) analyzed how <strong>norm entrepreneurs</strong> attempt to shift the social meaning and reputational incentives attached to existing rules. In international relations, Finnemore and Sikkink (1998) developed a <strong>distinct</strong> institutional account of a three-stage <strong>norm life cycle</strong>—norm emergence, tipping into a broad norm cascade, and eventual internalization—emphasizing organizational platforms, state/coalition networks, and framing resonance with existing norms. Like threshold and cascade models, norm life-cycle scholarship describes retrospective mechanisms rather than supplying an empirical success probability for an independent open repository.</li>
+<li><strong>Empirical Headwinds: Misinformation Speed, Motivated Evaluation, and Collective Attention Turnover.</strong> Any realistic proposal must confront documented ecosystem headwinds without distorting their measured endpoints. First, analyzing roughly 126,000 fact-checked stories on Twitter from 2006 to 2017, Vosoughi, Roy, and Aral (2018) reported in <em>Science</em> that false stories diffused farther, faster, deeper, and more broadly than true stories—with <strong>true stories taking about six times as long as false stories to reach 1,500 people</strong>—and observed higher novelty and more fear, disgust, and surprise in replies to false stories; those associations document a severe speed disadvantage on that platform without establishing a universal "outrage mechanism" across all media. Second, in Kahan's (2013) experiment—which measured <strong>judgments of a test's validity under differing climate-change-related cues</strong>—participants scoring higher on the Cognitive Reflection Test exhibited stronger ideologically motivated evaluation; while narrower than a universal law of partisan rejection across all policy domains, this warns that cognitive sophistication alone does not neutralize motivated evaluation. Third, building on Simon's (1971) attention bottleneck, Lorenz-Spreen et al. (2019) documented accelerating turnover in <strong>collective attention</strong> across several media streams (such as Twitter hashtags, Google Books, movie tickets, and Reddit)—while explicitly <strong>exempting Wikipedia and scientific publication citations</strong> from that acceleration result, showing that slower reference layers behave differently from fast social feeds.</li>
+<li><strong>Cultural Attraction and Open-Source Peer Production.</strong> Sperber (1996) argued that cultural transmission is rarely faithful photocopying; human minds actively reconstruct representations toward <strong>cultural attractors</strong> (see also Boyd &amp; Richerson, 1985; Rogers, 2003; Henrich, 2016). Because reconstruction <strong>allows transformation</strong>, cognitive memorability cuts both ways: recall can <strong>distort</strong> nuanced caveats rather than preserving them. Simultaneously, Popper's (1963) epistemology of <em>conjectures and refutations</em>, Raymond's (1999) open-source <em>Bazaar</em> analogy, and Benkler's (2006) analysis of commons-based peer production motivate open, forkable architectures welcoming distributed error reports—without guaranteeing superior outcomes. Public corrections can <em>reduce</em> adoption if readers lose confidence or prefer simpler slogans, and an independent fork can be <em>worse</em> than the original. Fidelity and corrected errors must therefore be measured separately from clicks or diffusion.</li>
+<li><strong>Extreme-Tail Decision Theory and Pascal's Mugging.</strong> Bostrom (2009) posed <strong>Pascal's Mugging</strong> as a sharp dilemma for naive expected-utility maximization: multiplying a tiny probability $\epsilon$ by an enormous claimed payoff $V$ can formally overwhelm real present costs unless decision rules impose strict safeguards against tail exploitation.</li>
+</ol>
+<p>The contribution of this article is <strong>a scoped cross-disciplinary synthesis linking these six traditions to evaluate independent open-knowledge interventions</strong>. Section 2 defines the Goldwave Hypothesis, separates empirical baselines from normative proposals, and states honest epistemic and reuse boundaries. Section 3 analyzes complex-contagion structural constraints alongside the Bounded-Cost Local Replacement Rule defeating Pascal's Mugging. Section 4 translates these principles into a failure-capable Six-Factor Propagation and Anti-Delusion Audit Matrix with explicit denominators and precommitted stop/retirement criteria. Section 5 addresses six specialist objections, Section 6 specifies three falsifiable empirical research tracks, and Appendix A reports stylized Monte Carlo simulations across step-40 and fixed-point horizons, a matched-840-edge crossed 2×2 design, and paired same-threshold comparisons of an assumed adoption-linked threshold reduction.</p>
+<hr />
+<h2 id="2-conceptual-and-epistemic-foundations">2. Conceptual and Epistemic Foundations</h2>
+<p>Four strict conceptual definitions and boundaries prevent the Goldwave Hypothesis from sliding into physical-metaphor overreach, ungrounded base-rate optimism, or unpriced harm.</p>
+<h3 id="21-deflating-the-metaphor-what-goldwave-actually-denotes">2.1 Deflating the Metaphor: What "Goldwave" Actually Denotes</h3>
+<p>The phrase <em>Goldwave</em> is an informal label adopted in the companion essays to convey two concrete ideas: (i) <strong>agency-oriented, non-coercive normative orientation</strong> (in the series' vernacular, "Gold" denotes constructive, good-faith action aimed at expanding human choice space without domination), and (ii) <strong>propagating informational diffusion</strong> ("wave" denotes cumulative social spread across interconnected communities). In strict Register 1 analysis, "wave" carries <strong>zero literal physical-wave, quantum, or harmonic-resonance ontology</strong>. Social diffusion obeys discrete network structures, cognitive-processing bottlenecks, and institutional incentive constraints—not linear wave superposition. Any explanatory work must come entirely from social-diffusion modeling, cultural evolution, and decision theory.</p>
+<h3 id="22-the-gap-compressed-epistemic-packet">2.2 The Gap-Compressed Epistemic Packet</h3>
+<p>Define a <strong>Gap-Compressed Epistemic Packet</strong> $\mathcal{P}$ as an open, living knowledge architecture composed of four coupled elements:</p>
+<p>$$\mathcal{P} = \Big\langle \mathcal{T},\; \{\Delta_k\}_{k=1}^{K},\; \mathcal{A},\; \mathcal{R}_{\text{open}} \Big\rangle,$$</p>
+<p>where:
+1. <strong>Proposed Multiresolution Transmission Stack ($\mathcal{T} = (T_1, T_2, T_3)$):</strong> As a design proposal (detailed in companion working paper <a href="e20-sane-information-transmission.html"><code>INFO-TIER</code></a>), substantive topics are targeted for coordinated encoding across an accessible overview ($T_1$), an extended mechanistic walkthrough ($T_2$), and a citation-backed, adversarially audited working paper ($T_3$) obeying cross-tier non-contradiction. Coverage across the live repository is uneven and progressive rather than universal, and whether three tiers outperform a strong single summary paired with a linked paper remains an empirical hypothesis subject to retirement if it fails under adequate exposure (Section 4).
+2. <strong>Cross-Domain Discrepancy Pairs ($\{\Delta_k = (A_k, I_k)\}_{k=1}^K$):</strong> Across $K$ societal domains (e.g., epistemology, economic floors/taxation, civic governance, digital commons, energy/climate, biomedicine, conflict prevention), the packet pairs a documented, <strong>testable empirical baseline</strong> $A_k$ with an explicitly labeled <strong>normative institutional target</strong> $I_k$. Because empirical baselines and institutional ideals rarely share commensurate cardinal units across domains, $\Delta_k$ denotes a <strong>structured qualitative comparison</strong> (using numerical subtraction $I_k - A_k$ <em>only</em> within a specific indicator where $A_k$ and $I_k$ share verified common units). Positive empirical claims are kept strictly separate from normative proposals.
+3. <strong>Cultural Attraction Anchors ($\mathcal{A}$):</strong> Everyday concrete analogies and lived-experience touchstones paired with formal definitions to aid memory and comprehension while flagging transformation risk—since cognitive reconstruction can distort as well as preserve technical distinctions (Sperber, 1996).
+4. <strong>Open-Revision and Reuse Protocol ($\mathcal{R}_{\text{open}}$):</strong> Explicit invitation for external readers to falsify errors, log public errata, discard weak arguments, and supersede the original author—treating the initial creator's draft as provisional rather than fixed doctrine (Popper, 1963; Raymond, 1999; Benkler, 2006). Because free online reading alone leaves legal reuse and forking rights ambiguous, eventual public release requires explicit open-license terms (intended dual license: <strong>CC BY 4.0</strong> for prose and figures, <strong>MIT License</strong> for simulation and analysis code, shipped with a repository <code>LICENSE</code> file and pinned reproducibility receipts).</p>
+<h3 id="23-epistemic-honesty-on-base-rates-and-missing-denominators">2.3 Epistemic Honesty on Base Rates and Missing Denominators</h3>
+<p>A recurring pathology among independent system-builders is silently inflating subjective success probabilities after months of immersive work. Disciplined reasoning requires admitting what the outside-view reference class actually lacks: we do <strong>not</strong> possess a clean denominator of all independent essays, manifestos, and policy repositories ever written, nor a standardized event definition, time horizon, or counterfactual isolating a single text's causal effect from pre-existing material crises and organized coalitions (Watts &amp; Dodds, 2007; Finnemore &amp; Sikkink, 1998).</p>
+<p>Accordingly, this paper assigns <strong>no empirical probability interval</strong> and makes <strong>no guarantee that the real-world cascade probability is positive</strong> for any specific repository. Any numerical probability mentioned in an objection or thought experiment (e.g., 1 in 10,000) is strictly an <strong>illustrative subjective scenario</strong> used to test decision rules—never an estimated base rate. The working expectation is that global diffusion will not occur.</p>
+<h3 id="24-non-coercion-layer-0-witness-boundaries-and-foreseeable-harm-accounting-politely-with-permission">2.4 Non-Coercion, Layer-0 Witness Boundaries, and Foreseeable-Harm Accounting ("Politely, With Permission")</h3>
+<p>History records ideological projects that sought rapid societal convergence through propaganda, coercion, or vanguard authority—routinely generating tyranny or violence. The Goldwave protocol enforces a hard <strong>non-coercion constraint</strong> ($H_{\text{coerce}} = 0$): zero compulsion, zero deceptive dark patterns, zero harassment, and zero entitlement to anyone else's attention, money, or agreement. This aligns directly with the <strong>Layer-0 epistemic floor</strong> articulated in Emad Mostaque's <em>The First Principle</em> (2026, pp. 115, 129), which separates (i) <strong>channel independence</strong>—recognizing that repeated echoes drawn from a single unverified source carry only one witness's weight rather than multiplying evidence (illustrated interactively in the companion <a href="https://kupitzc.github.io/three-reviewers.html">Three Reviewers demo</a>)—from (ii) <strong>authority to decide</strong>, ensuring that warrant for belief never confers authority to compel adoption.</p>
+<p>Crucially, however, <strong>lack of coercion does not guarantee zero harm.</strong> Even a polite, voluntary publication can impose real costs on readers if it propagates an <strong>honest error</strong>, misstates a citation, wastes scarce attention, or nudges a reader toward a poor decision. Open web distribution keeps marginal copying cost near zero, but verification, correction, and human attention all consume real time. Section 3.2 therefore prices <strong>reasonably foreseeable harms</strong> ($H_{\text{foreseeable}}$) explicitly inside the local decision rule rather than assuming them away.</p>
+<hr />
+<h2 id="3-core-framework-complex-contagion-constraints-and-bounded-cost-local-rationality">3. Core Framework: Complex-Contagion Constraints and Bounded-Cost Local Rationality</h2>
+<p>The Goldwave Hypothesis rests on two distinct analytical pillars: one scoping what stylized complex-contagion models can and cannot say about reach, and one establishing when building and sharing an open epistemic packet is locally justifiable even if global diffusion odds are zero.</p>
+<h3 id="31-complex-contagion-structure-and-honest-modeling-limits">3.1 Complex-Contagion Structure and Honest Modeling Limits</h3>
+<p>In threshold models of collective behavior (Granovetter, 1978; Centola &amp; Macy, 2007; Watts &amp; Dodds, 2007), whether an individual $i$ adopts a behavior or framework depends on both exposure count and fractional neighbor support. Conceptually, an individual's effective resistance $\theta_i$ reflects baseline skepticism $\theta_{i,0}$, cognitive decoding friction $c_{\text{cog}}(\mathcal{T})$, identity-protective evaluation costs $c_{\text{id}}(\mathcal{A})$ (Kahan, 2013), and any credibility shift $q(t)$ gained—or lost—through public scrutiny:</p>
+<p>$$\theta_i^{\text{eff}}(t) = \theta_{i,0} + c_{\text{cog}}(\mathcal{T}) + c_{\text{id}}(\mathcal{A}) - q(t).$$</p>
+<p>Two strict analytical boundaries govern how this conceptual decomposition relates to real-world diffusion and to the stylized simulation in Appendix A:</p>
+<ol>
+<li><strong>Seeing, Sharing, Adopting, and Implementing Are Distinct Stages.</strong> Clicking or resharing a brief essay is a low-cost act that can follow single exposure. Revising an entrenched policy prior, defending a nuanced framework among colleagues, or implementing an institutional rule carries far higher cognitive and reputational costs. While Centola and Macy (2007) give network conditions for complex contagion and Centola (2010) demonstrated reinforcing-exposure effects for joining an online health forum, <strong>no empirical study estimates $m = 2$ for multi-domain policy reform.</strong> The condition $m \ge 2$ in Appendix A is a stylized modeling rule illustrating multi-exposure dynamics, not an empirical parameter.</li>
+<li><strong>What Stylized Network Comparative Statics Do—and Do Not—Establish.</strong> Inside Appendix A's synthetic 600-node modular graph (30 communities of 20), two structural findings emerge cleanly when edge counts and random streams are properly controlled:</li>
+<li><strong>Topology × Seeding Interaction (Not a Universal "Bridges Are Necessary" Law):</strong> In a matched-840-unique-cross-edge crossed 2×2 design ($M = 400$ paired runs/cell, mean threshold <code>0.28</code>, zero feedback), switching from scattered cross-community ties to ring-clustered cross-community bridges (offsets 1 and 2) increases runs reaching $\ge 25\%$ adoption by <code>+8.75</code> percentage points under scattered seeding (<code>4/400</code> to <code>39/400</code>, paired MCSE <code>1.54</code> pp) and by <code>+77.00</code> percentage points under clustered seeding (<code>0/400</code> to <code>308/400</code>, paired MCSE <code>2.11</code> pp)—a topology × seeding interaction (difference-in-differences) of <strong><code>+68.25</code> percentage points</strong> (paired MCSE <strong><code>2.54</code> pp</strong>). Notice what this <strong>does not</strong> prove: random exposure does not fail universally (<code>4/400</code> under scattered+scattered and <code>39/400</code> under ring+scattered still cross 25%, and the original R2 stream itself had <code>1/200</code> breakthrough), and because the ring topology also alters path distances and community degree patterns without measuring tie strength or trust, the contrast demonstrates a strong conditional interaction inside this graph family rather than a universal pure bridge-width law.</li>
+<li><strong>Assumed Adoption-Linked Threshold Reduction (Not a Test of Truth or Peer Critique):</strong> Appendix A also examines an <strong>assumed adoption-linked threshold reduction</strong> $q(t) = q_{\max}\big(1 - \exp(-12 \max(0, f_t - f_0))\big)$ that depends solely on total adopter share $f_t$. Because $q(t)$ ignores community diversity, truth value, critique quality, competing falsehoods, and potential backfire—30 adopters across 30 communities and 30 adopters across 2 communities produce the exact same $q$—holding a graph and threshold vector fixed, any $q_{\max} &gt; 0$ can only weakly add adopters relative to $q_{\max} = 0$ by mathematical induction on synchronous updates. <strong>A rumor assigned the same parameters behaves identically.</strong> The paired same-threshold comparisons in Appendix A therefore quantify the <em>magnitude and timing</em> of an assumed positive feedback parameter within a toy model (<code>0/400</code> vs. <code>64/400</code> at baseline <code>0.36</code>; <code>305/400</code> vs. <code>362/400</code> at baseline <code>0.28</code>); they do <strong>not</strong> test whether open peer revision actually increases credibility or lowers polarization in reality.</li>
+</ol>
+<h3 id="32-the-bounded-cost-local-replacement-rule-defeating-pascals-mugging">3.2 The Bounded-Cost Local Replacement Rule (Defeating Pascal's Mugging)</h3>
+<p>Suppose a skeptical decision theorist grants the limits above and asks: <em>"Even if you never claim a proven probability, suppose you subjectively picture a 1-in-10,000 shot at helping society. Isn't spending six months on an independent synthesis still Pascal's Mugging?"</em></p>
+<p>That objection identifies a real flaw in naive expected-value reasoning—and also exposes why a loose "hobby allowance" fails to establish strict rationality. Suppose a decision rule merely required $V_{\text{local}} - C \ge -\delta_{\text{hobby}}$ with $V_{\text{local}} = 9$, $C = 10$, $\delta_{\text{hobby}} = 1$, and zero cascade benefit: every inequality passes, yet net local utility is $-1$ compared with doing nothing at $0$, and even a positive local surplus can still lose to a <em>better</em> feasible project. Worse, if an extreme global tail payoff is kept out of <em>eligibility</em> but allowed back in for <em>selection</em> among locally permissible projects, an astronomical tail claim can still select the worst locally permissible option.</p>
+<p>To close both loopholes cleanly, the Goldwave protocol adopts the <strong>Bounded-Cost Local Replacement Rule</strong>:</p>
+<ol>
+<li><strong>Specify the Next-Best Feasible Activity ($a^*$):</strong> Evaluate the candidate project $a$ against the concrete next-best feasible use of the same spare resources $a^*$ (not merely against an unexamined zero baseline).</li>
+<li><strong>Enforce Separate Resource Caps (<em>Dishes First</em>):</strong> Bound time expenditure $T(a) \le T_{\max}$, monetary expenditure $M(a) \le M_{\max}$, and ongoing maintenance/correction burden $B_{\text{maint}}(a) \le B_{\max}$ <strong>separately</strong> inside genuine spare capacity so family obligations, livelihood, health, and core responsibilities remain protected (<a href="03-save-the-world-dishes-first.html"><em>Dishes First</em></a>).</li>
+<li><strong>Forbid Coercion and Price Reasonably Foreseeable Harms:</strong> Enforce zero coercion, deception, or manipulation ($H_{\text{coerce}}(a) = 0$), and explicitly deduct reasonably foreseeable external harms $H_{\text{foreseeable}}(a)$—including reader attention costs and the expected cost of honest errors that require time to catch and repair.</li>
+<li><strong>Count Enjoyment Once Inside Incremental Local Balance (at World-Scale Benefit $= 0$):</strong> Include intrinsic creative enjoyment, intellectual clarification, transferable methods, and modest direct utility to a small local readership <strong>once</strong> inside $V_{\text{local}}(a)$. Compute the expected <strong>incremental local net balance</strong> relative to $a^*$ with world-scale cascade benefit set identically to zero:</li>
+</ol>
+<p>$$\Delta \mathbb{E}\big[U_{\text{local}}(a, a^*)\big] = \mathbb{E}\Big[V_{\text{local}}(a) - C(a) - H_{\text{foreseeable}}(a)\Big] - \mathbb{E}\Big[V_{\text{local}}(a^*) - C(a^*) - H_{\text{foreseeable}}(a^*)\Big],$$</p>
+<p>where $C(\cdot)$ prices the time, money, and maintenance effort in common local utility units.
+5. <strong>Exact Decision Classification:</strong>
+   * If all separate resource caps hold, $H_{\text{coerce}}(a) = 0$, and $\Delta \mathbb{E}[U_{\text{local}}(a, a^*)] &gt; 0$, proceeding with $a$ is <strong>locally preferred</strong> over $a^*$ under those assumptions—with zero reliance on global cascade odds.
+   * If $\Delta \mathbb{E}[U_{\text{local}}(a, a^*)] = 0$, the actor is <strong>indifferent</strong> between $a$ and $a^*$.
+   * If $\Delta \mathbb{E}[U_{\text{local}}(a, a^*)] &lt; 0$ yet falls within a personal tolerated deficit, proceeding is at most a <strong>discretionary permission</strong> (an optional hobby spend), <strong>not</strong> strict rationality.
+6. <strong>Exclude Extreme Tail Payoffs From Both Eligibility and Selection:</strong> To remain immune to Pascal's Mugging (Bostrom, 2009), unverified extreme world-scale payoffs are excluded from <strong>both</strong> eligibility <em>and</em> selection among feasible activities. For illustrative conceptual comparison only—never entering the choice rule—one may decompose conditional expected utility cleanly without double-counting the cascade event probability and while preserving <strong>both positive and negative signs</strong> for possible global impact:</p>
+<p>$$\mathbb{E}\big[U_{\text{illustrative}}(a)\big] = \mathbb{E}\big[U_{\text{local}}(a)\big] + P(\text{cascade} \mid a)\,\mathbb{E}\big[\Delta V_{\text{global}} \mid \text{cascade}, a\big],$$</p>
+<p>where $\mathbb{E}[\Delta V_{\text{global}} \mid \text{cascade}, a]$ is the incremental world-scale payoff <strong>conditional on a cascade occurring and intervention $a$ being chosen</strong>, which can be negative if a persuasive error propagates. Because the second term is barred from eligibility and selection, even an adversary claiming $\Delta V_{\text{global}} = 10^{100}$ cannot override local resource caps, harm accounting, or preference over $a^*$.</p>
+<p>In plain language (held constant across all three tiers): <strong>I would still choose this use of my spare time if the global odds were zero. The model explores how reinforcement can change reach. It cannot tell us whether this project will spread or whether spreading it would help.</strong></p>
+<hr />
+<h2 id="4-functionalist-cash-out-the-six-factor-propagation-and-anti-delusion-audit-matrix">4. Functionalist Cash-Out: The Six-Factor Propagation and Anti-Delusion Audit Matrix</h2>
+<p>Independent synthesis projects face an acute internal hazard: <strong>mistaking private elegance or fluent AI-assisted prose for external validity or usefulness.</strong> To ensure anti-delusion rules can actually <strong>report failure</strong>, three diagnostic principles govern Table 1 (distinct from, and complementary to, the five personal guardrails stated in the companion Long Take):</p>
+<ol>
+<li><strong>Interpret Silence and Zero Defects Honestly:</strong> Silence without documented exposure is <strong>unknown</strong>, neither confirmation of a conspiracy nor proof of refutation. A careful external review returning zero defects is <strong>possible</strong>—the actual red flag is an <em>unexamined</em> claim that has never been exposed to competent criticism.</li>
+<li><strong>Track Denominators, Independent Groups, and Separate Fidelity From Diffusion:</strong> Raw counts without denominators hide failure. Track external reviews completed <strong>per invitation</strong>, claims challenged <strong>per claim inspected</strong>, sustained objections, time to repair, independent reuse <strong>with denominators</strong> (counting <strong>independent groups</strong>, never echoes within the same social thread), and weekly creator burden. Measure <strong>blinded comprehension and calibration separately from clicks or diffusion</strong>, because a distorted summary can spread widely while lowering understanding.</li>
+<li><strong>Enforce Precommitted Retirement and Stop Rules:</strong> If exposure is adequate and blinded comprehension or net usefulness fails to beat a simpler summary paired with a linked paper, <strong>retire the added tier for that use</strong>. And <strong>pause at the first precommitted resource breach</strong> (time, money, or maintenance cap exceeded), rather than waiting for subjective burnout.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Audit Dimension</th>
+<th>Failure-Capable Operational Metric (With Denominator)</th>
+<th>Vanity / Self-Deception Trap (Do Not Count)</th>
+<th>Precommitted Corrective / Retirement Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. External Adversarial Scrutiny</strong></td>
+<td>External reviews completed per invitation sent; claims challenged per claim inspected; count of sustained objections</td>
+<td>Agreeable praise from friends or fluent AI approval (<a href="e20-responsible-co-cognition.html"><code>COCOG</code></a>); treating uninspected claims as "verified"</td>
+<td>Log unexamined status openly; invite domain critics with explicit scope; downgrade or withdraw claims sustaining valid objections</td>
+</tr>
+<tr>
+<td><strong>2. Fidelity, Comprehension &amp; Calibration</strong></td>
+<td>Blinded reader comprehension accuracy and calibration scores tested against a simpler summary + linked paper (measured separately from clicks/shares)</td>
+<td>High click-through, raw pageviews, or viral shares where readers miss load-bearing caveats</td>
+<td><strong>Tier retirement rule:</strong> If adequate exposure shows comprehension or net usefulness fails to beat summary + paper, retire the added tier for that use</td>
+</tr>
+<tr>
+<td><strong>3. Public Errata &amp; Repair Latency</strong></td>
+<td>Sustained errors logged publicly per audit pass; median and maximum <strong>time to repair</strong> across linked tiers (T3 → T2 → T1)</td>
+<td>Assuming zero logged errors proves perfection when no external review occurred; silently editing text without a dated erratum</td>
+<td>Run scheduled audits on high-stakes claims; publish dated before/after errata and attach stale-mismatch banners during repair lag</td>
+</tr>
+<tr>
+<td><strong>4. Independent Group Reuse &amp; Fork Quality</strong></td>
+<td>Independent citations, forks, or tool adoptions per unique exposed specialist group—counting <strong>distinct independent groups</strong> and auditing whether forks preserve or degrade accuracy</td>
+<td>Echoes inside one personal network thread; uninspected forks that amplify distortion; raw social likes</td>
+<td>Isolate modular, well-licensed tools (CC BY 4.0 / MIT upon release); document bad forks honestly rather than counting all remixes as wins</td>
+</tr>
+<tr>
+<td><strong>5. Bounded-Cost Resource Compliance</strong></td>
+<td>Weekly time hours, monetary spend, and maintenance hours tracked directly against precommitted caps ($T_{\max}, M_{\max}, B_{\max}$)</td>
+<td>Subjective claims of "feeling fine" while exceeding precommitted time, maintenance, or budget limits; resentment toward indifferent readers</td>
+<td><strong>Stop rule:</strong> Pause project expansion immediately at the <strong>first precommitted resource breach</strong> until scope is reduced inside spare capacity</td>
+</tr>
+<tr>
+<td><strong>6. Practical Utility vs. Next-Best Alternative</strong></td>
+<td>Periodic honest check of incremental local balance $\Delta \mathbb{E}[U_{\text{local}}(a, a^*)]$ (including foreseeable error/maintenance costs) and concrete ordinary-Tuesday tool use</td>
+<td>Abstract compliments ("cool worldview!") with zero analytical, instructional, or practical reuse, or continuing a negative-balance project under tail-payoff rationalization</td>
+<td>Reallocate spare time to the next-best feasible activity $a^*$ unless explicitly reclassified as a bounded, harmless discretionary hobby</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-objections-and-replies">5. Objections and Replies</h2>
+<h3 id="objection-1-the-solitary-genius-fallacy-watts-dodds-2007">Objection 1: The Solitary-Genius Fallacy (Watts &amp; Dodds, 2007)</h3>
+<p><strong>Objection:</strong> Watts and Dodds (2007) showed that under most modeled conditions, large cascades hinge on a critical mass of easily influenced individuals in receptive networks rather than on a single exceptional broadcaster. Framing an independent six-month corpus as a cascade trigger overstates individual agency.</p>
+<p><strong>Reply:</strong> <em>Accepted and integrated.</em> The Goldwave framework rejects the "solitary genius" model. Precisely because macro-level network readiness and overlapping communities govern whether complex ideas gain traction (Watts &amp; Dodds, 2007; Centola &amp; Macy, 2007), an independent author's role is modest: placing a clearly documented, open-licensed artifact into the commons without expecting solitary broadcast to move society. Even when external dissatisfaction is real, silence does not measure hidden support (Kuran, 1995), and the default expectation remains local readership only.</p>
+<h3 id="objection-2-falsehood-outruns-truth-on-fast-social-platforms-vosoughi-roy-aral-2018">Objection 2: Falsehood Outruns Truth on Fast Social Platforms (Vosoughi, Roy, &amp; Aral, 2018)</h3>
+<p><strong>Objection:</strong> Analyzing fact-checked stories on Twitter (2006–2017), Vosoughi et al. (2018) found that true stories took about six times as long as false stories to reach 1,500 people, while Lorenz-Spreen et al. (2019) documented accelerating turnover in collective attention across fast media feeds. Caveat-honest, multiresolution writing is structurally disadvantaged in that environment.</p>
+<p><strong>Reply:</strong> <em>Accommodated via channel realism and empirical testability.</em> An epistemic packet is not designed to out-race viral claims on fast social feeds. Notably, Lorenz-Spreen et al. (2019) explicitly exempted Wikipedia and scientific publication citations from their collective-attention acceleration finding—indicating that slower, reference-oriented knowledge layers operate on different timescales from social hashtags. Pairing accessible overviews with auditable reference documents targets those slower channels, while conceding that overall reach remains unestimated and subject to Section 4's tier-retirement test.</p>
+<h3 id="objection-3-cross-domain-synthesis-provokes-motivated-evaluation-across-camps-kahan-2013">Objection 3: Cross-Domain Synthesis Provokes Motivated Evaluation Across Camps (Kahan, 2013)</h3>
+<p><strong>Objection:</strong> Mapping empirical baselines and normative proposals across economics, taxation, energy, AI, and civic design cuts across multiple partisan coalitions simultaneously. In Kahan's (2013) experiment—which measured judgments of a test's validity under differing climate-change-related cues—higher Cognitive Reflection Test scorers exhibited stronger ideologically motivated evaluation, suggesting that educated readers may rationalize away unwelcome sections rather than adopt the corpus.</p>
+<p><strong>Reply:</strong> <em>Real trade-off acknowledged without overclaiming Kahan (2013).</em> Even keeping Kahan's (2013) empirical scope precise (test-validity judgments under differing cues rather than a universal law of partisan rejection), cross-partisan candor clearly forfeits easy partisan amplification. The operational mitigation is <strong>modularity and open licensing</strong>: readers need not accept a whole worldview to inspect, critique, or reuse an individual verified module, while accepting that no formatting trick neutralizes motivated evaluation.</p>
+<h3 id="objection-4-pascals-mugging-in-disguise-bostrom-2009">Objection 4: Pascal's Mugging in Disguise (Bostrom, 2009)</h3>
+<p><strong>Objection:</strong> Invoking a tiny chance of helping society to justify building a sprawling corpus looks like Pascal's Mugging (Bostrom, 2009)—especially if a loose "hobby allowance" permits negative local net utility or lets an astronomical tail payoff select among permissible projects.</p>
+<p><strong>Reply:</strong> <em>Blocked by Section 3.2's Bounded-Cost Local Replacement Rule.</em> Unlike a hobby-allowance shortcut, the Replacement Rule compares the project directly against the <strong>next-best feasible activity</strong> $a^*$ with world-scale benefit fixed at zero, enforces separate time, money, and maintenance caps, forbids coercion, prices reasonably foreseeable harms (including honest-error reader costs), counts enjoyment once, and <strong>excludes extreme tail payoffs from both eligibility and selection</strong>. Only positive incremental local balance yields local preference; any tolerated deficit is labeled honestly as discretionary permission, not strict rationality.</p>
+<h3 id="objection-5-material-interests-beat-accurate-information-acemoglu-robinson-2006-gilens-page-2014">Objection 5: Material Interests Beat Accurate Information (Acemoglu &amp; Robinson, 2006; Gilens &amp; Page, 2014)</h3>
+<p><strong>Objection:</strong> Entrenched institutional arrangements persist primarily because organized material interests benefit from them and wield disproportionate policy influence (Acemoglu &amp; Robinson, 2006; Gilens &amp; Page, 2014, who documented unequal conditional associations between affluent/interest-group preferences and U.S. policy outcomes across 1,779 issues in 1981–2002). Publishing clean documents cannot overcome organized power.</p>
+<p><strong>Reply:</strong> <em>Accepted as a hard causal boundary.</em> Accurate information is never sufficient to alter entrenched institutional incentives; durable reform requires organized civic coalitions, legal mechanisms, and countervailing power. At best, clear shared documentation lowers coordination friction for actors who are already organizing—and even that modest contribution is conditional, unguaranteed, and distinct from seeing or sharing a text.</p>
+<h3 id="objection-6-the-ai-co-cognition-coherence-illusion">Objection 6: The AI Co-Cognition Coherence Illusion</h3>
+<p><strong>Objection:</strong> Frontier LLMs let a single author produce polished cross-disciplinary prose quickly, creating an acute risk of mistaking internal fluency and AI agreeableness for external validity, originality, or comprehension.</p>
+<p><strong>Reply:</strong> <em>Accepted as a primary operational hazard.</em> As analyzed in companion paper <a href="e20-responsible-co-cognition.html"><code>COCOG</code></a>, fluent AI collaboration easily produces <strong>salience-validation loops</strong> if internal polish or AI praise is treated as evidence. Section 4's Audit Matrix therefore assigns AI praise zero weight and requires denominator-tracked external scrutiny, blinded comprehension testing against simpler baselines, logged repair latency, and independent-group reuse checks.</p>
+<hr />
+<h2 id="6-conclusion-and-bounded-research-program">6. Conclusion and Bounded Research Program</h2>
+<p>Stripped of hype and held to strict local accounting, the Goldwave Hypothesis is neither a prediction of social transformation nor a theorem proving that independent synthesis is strictly rational regardless of alternatives. It is a bounded, open-protocol proposal: separate testable empirical baselines from normative ideals, compare them qualitatively (or quantitatively only where common units exist), document sources and limits candidly, release prose and code under explicit open reuse licenses when cleared for release, obey separate resource caps and the Local Replacement Rule so the effort stands on its own at zero global odds, and track denominator-grounded failure metrics rather than vanity clicks.</p>
+<p>No empirical human trial is required to release this conceptual synthesis and honestly labeled stylized simulation as a working paper. Moving its empirical hypotheses beyond conceptual analysis would require three bounded research tracks:</p>
+<ol>
+<li><strong>Track 1 — Blinded Comprehension and Calibration Test of Multiresolution Packets vs. Summary + Paper.</strong> Compare blinded reader comprehension, caveat retention, and calibration across three formats—single short summary, standard summary + linked paper, and three-tier synchronized packet—measuring fidelity separately from sharing intent, with a precommitted rule to retire the added tier if it fails to outperform summary + paper under adequate exposure.</li>
+<li><strong>Track 2 — Open-Errata Credibility and Backfire Experiment.</strong> Extend Kahan-style cue-sensitivity designs (Kahan, 2013) to test whether visible public errata logs and explicit non-tribal trade-off disclosures <em>reduce</em>, leave unchanged, or <em>backfire on</em> perceived credibility and error correction—explicitly allowing for negative effects.</li>
+<li><strong>Track 3 — Prospective Cohort Audit of Independent Open Repositories.</strong> Track a prospective cohort of independent open research/policy repositories over 3–5 years using Table 1's denominator-grounded metrics (reviews completed per invitation, claims challenged per claim inspected, sustained objections, repair latency, independent-group reuse, fork fidelity, and weekly creator burden) to measure actual base rates without survivorship bias.</li>
+</ol>
+<hr />
+<h2 id="appendix-a-stylized-network-comparative-statics-dual-horizons-crossed-22-design-and-paired-threshold-reduction-checks">Appendix A · Stylized Network Comparative Statics (Dual Horizons, Crossed 2×2 Design, and Paired Threshold-Reduction Checks)</h2>
+<p>To inspect the internal logical behavior of threshold contagion under controlled synthetic network conditions—without fitting empirical diffusion parameters—we execute a deterministic stylized agent-based simulation (<code>scripts/sim_goldwave_contagion.py</code>, frozen JSON receipt <code>scripts/goldwave_sim_v1_summary.json</code>; pinned runtime environment: <code>Python 3.12.0</code>, <code>NumPy 2.5.5</code>, <code>PCG64</code>, seeds <code>20261210</code>–<code>20261213</code>).</p>
+<p><strong>Explicit Epistemic Boundary:</strong> This appendix is a <strong>purely theoretical stylized toy model</strong> ($N = 600$ agents partitioned into 30 communities of 20 agents each; initial seed $k_0 = 5$ agents, <code>0.83%</code>). It fits <strong>zero</strong> empirical parameters, never observes truth, critique, tie strength, trust, polarization, or competing signals, and <strong>cannot estimate the real-world probability that any essay collection will spread or whether spreading it would help.</strong> Zero events in 200 simulated runs corresponds to a one-sided 95% exact binomial upper bound of roughly <code>1.49%</code> (<code>0.75%</code> in 400 runs) under independent runs of <em>this toy model</em>—it says nothing numerical about eight billion people.</p>
+<h3 id="a1-stylized-model-specification-and-mechanistic-limits">A.1 Stylized Model Specification and Mechanistic Limits</h3>
+<p>Within each community of 20 agents, internal edges form i.i.d. with probability <code>0.42</code> (expected within-community degree $\approx 7.98$). Across communities, two topologies are compared:
+* <strong>Ring Offsets 1 and 2 ("Wide Clustered Bridges"):</strong> In the original with-replacement generator, <code>14</code> attempted cross-community edges are drawn into adjacency sets for each ordered pair <code>(c, c+1)</code> and <code>(c, c+2) mod 30</code> (60 ordered pairs $\times$ 14 attempts = <code>840</code> attempted draws; collapsing duplicates yields a mean of <code>~826.5</code> unique cross-edges). In the matched-edge sensitivity run, <strong>exact without-replacement sampling</strong> draws exactly <code>14</code> unique edges per ordered pair (<code>840</code> unique cross-edges in every replicate).
+* <strong>Scattered Cross-Community Links:</strong> In the original with-replacement generator, <code>840</code> attempted cross-community links are drawn uniformly across distinct community pairs (yielding a mean of <code>~838.0</code> unique cross-edges). In the matched-edge sensitivity run, <strong>exactly <code>840</code> unique cross-edges</strong> are drawn without replacement across all $435 \times 400$ cross-community dyads.</p>
+<p>Each agent $i$ draws a fractional threshold $\theta_i \sim \text{Beta}(\kappa\bar{\theta}, \kappa(1-\bar{\theta}))$ ($\kappa = 12$) and adopts synchronously at step $t+1$ if not yet adopted and BOTH $k_i \ge 2$ active neighbors AND active fraction $k_i / d_i \ge \text{clip}(\theta_i - q(t), 0.05, 0.98)$.</p>
+<p><strong>Exact Definition of $q(t)$ (Assumed Adoption-Linked Threshold Reduction):</strong>
+$$q(t) = q_{\max}\Big(1 - \exp\big(-12 \max(0, f_t - f_0)\big)\Big),$$
+where $f_t$ is the total adopted fraction of all 600 agents and $f_0 = 5/600$. <strong>Critical caveat:</strong> $q(t)$ is an <strong>assumed adoption-linked threshold reduction</strong> depending solely on total adopter count (30 adopters across 30 communities and 30 adopters across 2 communities produce the exact same $q$). There is no critique, error correction, diversity, credibility, polarization, rejection, or competing signal in the model. Holding a graph and thresholds fixed, $q_{\max} &gt; 0$ can only weakly add adopters relative to $q_{\max} = 0$ by mathematical induction on synchronous updates; <strong>a rumor assigned the same parameters produces identical trajectories.</strong></p>
+<p><strong>Dual Horizon Reporting and State Alignment:</strong> Because adoption is irreversible and $q(t)$ depends only on the current adopted set, equality of consecutive synchronous adoption sets certifies a fixed point (requiring at most 596 equality tests from 5 seeds in $N=600$). Every experiment reports <strong>both</strong>:
+1. <strong>Step-40 Horizon:</strong> adoption state after at most 40 synchronous updates (or earlier if fixed-point stabilization occurred by step 40); and
+2. <strong>Fixed-Point Stabilization:</strong> adoption state upon certified convergence (<code>new_adopted == adopted</code>).</p>
+<p>All percentages are calculated directly from unrounded arrays (keeping two decimals, e.g., <code>92.25%</code> for <code>0.922492</code>, which rounds to <code>92.2%</code> at one decimal). Displayed 5th–95th percentiles (<code>[q05, q95]</code>) summarize <strong>dispersion across simulated runs</strong>, not sampling uncertainty about the mean (for which Monte Carlo standard errors are reported). Because initial seeds remain adopted and <code>5%</code> spans up to <code>30</code> agents while a community holds <code>20</code>, runs ending at $\le 5\%$ are labeled <strong><code>share &lt;= 5%</code></strong> rather than treated as single-community confinement, and active community counts / single-community-only counts are reported separately. Finally, both <code>q_last_used_at_40</code> (the lagged value applied during step 40 in v1) and <code>q_at_40</code> / <code>q_at_stable</code> (evaluated on the exact recorded states) are saved in the JSON receipt.</p>
+<h3 id="a2-original-five-regime-replay-step-40-truncation-vs-fixed-point-stabilization-math_block_96-runsregime-seed-20261210">A.2 Original Five-Regime Replay: Step-40 Truncation vs. Fixed-Point Stabilization ($M = 200$ Runs/Regime, Seed <code>20261210</code>)</h3>
+<p>Replaying the exact original RNG stream (<code>SEED = 20261210</code>) to certified fixed-point stabilization reveals that capping runs at step 40 truncated ongoing cascades in <code>R3</code> (<code>119/200</code> runs still growing after step 40, max check <code>88</code>) and in the higher-threshold <code>0.36</code> arm <code>H</code> (<code>32/200</code> runs still growing after step 40, max check <code>82</code>). Table A1 reports both horizons side by side with raw counts.</p>
+<table>
+<thead>
+<tr>
+<th>Regime (Original Bundled Stream, $M=200$)</th>
+<th style="text-align: right;">Mean Unique Cross-Edges</th>
+<th style="text-align: right;">Still Growing $&gt;40$</th>
+<th>Mean Share: Step 40 → Stable (MCSE Stable)</th>
+<th>Run 5th–95th Pct: Step 40 → Stable</th>
+<th>Share $\le 5\%$ (Single-Comm Only)</th>
+<th>Runs $\ge 25\%$: Step 40 → Stable</th>
+<th>Runs $\ge 50\%$: Step 40 → Stable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R1</strong> ($\bar{\theta}=0.38$, ring, clustered, $q_{\max}=0$)</td>
+<td style="text-align: right;"><code>826.85</code></td>
+<td style="text-align: right;"><code>0/200</code></td>
+<td><code>2.55%</code> → <code>2.55%</code> (<code>0.10</code> pp)</td>
+<td><code>[0.83%, 3.83%]</code> → <code>[0.83%, 3.83%]</code></td>
+<td><code>197/200</code> (<code>117/200</code>; mean <code>1.57</code> comms)</td>
+<td><code>0/200</code> → <code>0/200</code> <em>(95% UB: <code>1.49%</code>)</em></td>
+<td><code>0/200</code> → <code>0/200</code></td>
+</tr>
+<tr>
+<td><strong>R2</strong> ($\bar{\theta}=0.28$, scattered links &amp; seeds, $q_{\max}=0$)</td>
+<td style="text-align: right;"><code>837.95</code></td>
+<td style="text-align: right;"><code>0/200</code></td>
+<td><code>1.80%</code> → <code>1.80%</code> (<code>0.50</code> pp)</td>
+<td><code>[0.83%, 4.18%]</code> → <code>[0.83%, 4.18%]</code></td>
+<td><code>194/200</code> (<code>0/200</code>; mean <code>4.93</code> comms)</td>
+<td><code>1/200</code> (<code>0.50%</code>) → <code>1/200</code> (<code>0.50%</code>)</td>
+<td><code>1/200</code> (<code>0.50%</code>) → <code>1/200</code> (<code>0.50%</code>)</td>
+</tr>
+<tr>
+<td><strong>R3</strong> ($\bar{\theta}=0.28$, ring, clustered, $q_{\max}=0$)</td>
+<td style="text-align: right;"><code>826.37</code></td>
+<td style="text-align: right;"><strong><code>119/200</code></strong></td>
+<td><strong><code>53.51%</code> → <code>66.22%</code></strong> (<code>2.88</code> pp)</td>
+<td><code>[3.33%, 99.04%]</code> → <code>[3.33%, 100.00%]</code></td>
+<td><code>43/200</code> (<code>9/200</code>; mean <code>17.90</code>→<code>20.61</code> comms)</td>
+<td><code>145/200</code> (<code>72.50%</code>) → <code>145/200</code> (<code>72.50%</code>)</td>
+<td><strong><code>124/200</code> (<code>62.00%</code>) → <code>137/200</code> (<code>68.50%</code>)</strong></td>
+</tr>
+<tr>
+<td><strong>R4</strong> ($\bar{\theta}=0.28$, ring, clustered, $q_{\max}=0.08$)</td>
+<td style="text-align: right;"><code>826.61</code></td>
+<td style="text-align: right;"><code>0/200</code></td>
+<td><strong><code>92.25%</code></strong> → <code>92.25%</code> (<code>1.86</code> pp)</td>
+<td><code>[3.67%, 100.00%]</code> → <code>[3.67%, 100.00%]</code></td>
+<td><code>16/200</code> (<code>5/200</code>; mean <code>27.79</code> comms)</td>
+<td><code>184/200</code> (<code>92.00%</code>) → <code>184/200</code> (<code>92.00%</code>)</td>
+<td><code>184/200</code> (<code>92.00%</code>) → <code>184/200</code> (<code>92.00%</code>)</td>
+</tr>
+<tr>
+<td><strong>H · Higher-Threshold Arm</strong> ($\bar{\theta}=0.36$, ring, clustered, $q_{\max}=0.08$)</td>
+<td style="text-align: right;"><code>826.59</code></td>
+<td style="text-align: right;"><strong><code>32/200</code></strong></td>
+<td><strong><code>13.73%</code> → <code>18.85%</code></strong> (<code>2.43</code> pp)</td>
+<td><code>[0.83%, 71.72%]</code> → <code>[0.83%, 100.00%]</code></td>
+<td><code>157/200</code> (<code>79/200</code>; mean <code>5.35</code>→<code>6.57</code> comms)</td>
+<td><code>37/200</code> (<code>18.50%</code>) → <code>37/200</code> (<code>18.50%</code>)</td>
+<td><strong><code>27/200</code> (<code>13.50%</code>) → <code>35/200</code> (<code>17.50%</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table A1 notes:</em> <code>R4</code> unrounded mean share is <code>0.922492</code> (<code>92.25%</code> at 2 decimals; <code>92.2%</code> at 1 decimal). Letting cascades stabilize shrinks the <code>R4 − R3</code> mean adoption gap from <strong><code>38.74</code> percentage points</strong> at step 40 (<code>92.25% − 53.51%</code>) to <strong><code>26.03</code> percentage points</strong> at stabilization (<code>92.25% − 66.22%</code>), showing that step-40 truncation credited propagation speed as ultimate reach. Evaluating <code>q</code> on the exact state fixes v1's one-step lag: in <code>H</code>, mean <code>q_last_used_at_40</code> is <code>0.028691</code>, <code>q_at_40</code> is <code>0.028695</code>, and <code>q_at_stable</code> is <code>0.028717</code> (in <code>R4</code>, all three equal <code>0.075117</code>). In <code>R2</code>, <code>194/200</code> runs end with share $\le 5\%$, yet <code>0/200</code> are confined to a single community (mean <code>4.93</code> active communities) because five uniformly scattered seeds start across distinct communities.</p>
+<h3 id="a3-crossed-22-design-topology-seeding-with-matched-840-unique-cross-edges-math_block_113-paired-runscell">A.3 Crossed 2×2 Design (Topology × Seeding) With Matched 840 Unique Cross-Edges ($M = 400$ Paired Runs/Cell)</h3>
+<p>Because the original <code>R2</code> vs. <code>R3</code> contrast changed <strong>two</strong> treatments simultaneously (topology <em>and</em> seeding) while also differing slightly in mean unique cross-edges (<code>837.95</code> vs. <code>826.37</code>), Table A2 crosses both seeding policies with both topologies at mean threshold <code>0.28</code>, $m \ge 2$, and zero feedback ($q_{\max} = 0$), sharing local graphs, thresholds, and random seed sets within each of <code>400</code> paired replicates (seeds <code>20261211</code>, <code>20261212</code>, <code>20261213</code>). Entries report runs reaching $\ge 25\%$ adoption (identical at step 40 and fixed-point stabilization across all cells in Table A2).</p>
+<table>
+<thead>
+<tr>
+<th>Cross-Community Topology</th>
+<th style="text-align: right;">Scattered Seeds (5 Random Nodes)</th>
+<th style="text-align: right;">Clustered Seeds (First 5 in Community 0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scattered links, original generator</strong> (mean <code>837.99</code> unique edges)</td>
+<td style="text-align: right;"><code>4/400</code> (<code>1.00%</code>)</td>
+<td style="text-align: right;"><code>1/400</code> (<code>0.25%</code>)</td>
+</tr>
+<tr>
+<td><strong>Ring offsets 1 &amp; 2, original generator</strong> (mean <code>826.56</code> unique edges)</td>
+<td style="text-align: right;"><code>43/400</code> (<code>10.75%</code>)</td>
+<td style="text-align: right;"><code>305/400</code> (<code>76.25%</code>)</td>
+</tr>
+<tr>
+<td><strong>Scattered links, exact 840 unique edges</strong></td>
+<td style="text-align: right;"><strong><code>4/400</code> (<code>1.00%</code>)</strong> <em>(mean <code>2.28%</code>→<code>2.28%</code>)</em></td>
+<td style="text-align: right;"><strong><code>0/400</code> (<code>0.00%</code>)</strong> <em>(mean <code>3.45%</code>→<code>3.45%</code>; 95% UB <code>0.75%</code>)</em></td>
+</tr>
+<tr>
+<td><strong>Ring offsets 1 &amp; 2, exact 840 unique edges</strong></td>
+<td style="text-align: right;"><strong><code>39/400</code> (<code>9.75%</code>)</strong> <em>(mean <code>8.24%</code>→<code>9.98%</code>)</em></td>
+<td style="text-align: right;"><strong><code>308/400</code> (<code>77.00%</code>)</strong> <em>(mean <code>55.87%</code>→<code>69.91%</code>)</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Paired Contrasts (Exact 840 Unique Cross-Edges, $\ge 25\%$ Outcome, Identical at Step 40 and Stable):</strong>
+* Ring vs. scattered under scattered seeding: <strong><code>+8.75</code> percentage points</strong> (paired MCSE <strong><code>1.54</code> pp</strong>).
+* Ring vs. scattered under clustered seeding: <strong><code>+77.00</code> percentage points</strong> (paired MCSE <strong><code>2.11</code> pp</strong>).
+* <strong>Difference-in-differences (topology × seeding interaction): <code>+68.25</code> percentage points</strong> (paired MCSE <strong><code>2.54</code> pp</strong>). <em>(On mean final share, the matched-840 interaction is <code>+46.45</code> pp [MCSE <code>1.91</code> pp] at step 40 and <code>+58.76</code> pp [MCSE <code>2.34</code> pp] at fixed-point stabilization.)</em></p>
+<h3 id="a4-same-threshold-paired-comparisons-of-assumed-adoption-linked-reduction-math_block_118-vs-math_block_119-math_block_120">A.4 Same-Threshold Paired Comparisons of Assumed Adoption-Linked Reduction ($q_{\max} = 0$ vs. $0.08$, $M = 400$)</h3>
+<p>Comparing <code>R1</code> ($\bar{\theta} = 0.38$) against <code>H</code> ($\bar{\theta} = 0.36$) confounds baseline threshold with feedback. Table A3 compares zero lift (<code>q_max = 0.00</code>) against <code>+0.08</code> assumed adoption-linked threshold reduction (<code>q_max = 0.08</code>) at the <strong>exact same baseline threshold</strong> (<code>0.36</code> and <code>0.28</code>) on paired ring-topology graphs with clustered seeds (<code>400</code> paired replicates, original generator).</p>
+<table>
+<thead>
+<tr>
+<th>Baseline Mean Threshold $\bar{\theta}$ (Ring + Clustered)</th>
+<th>Null Arm ($q_{\max} = 0.00$): $\ge 25\%$ &amp; Mean (Step 40 → Stable)</th>
+<th>Assumed Reduction ($q_{\max} = 0.08$): $\ge 25\%$ &amp; Mean (Step 40 → Stable)</th>
+<th>Paired Difference ($\ge 25\%$; Mean Share Step 40 → Stable)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Higher threshold (<code>0.36</code>)</strong></td>
+<td><strong><code>0/400</code> (<code>0.00%</code>; 95% UB <code>0.75%</code>)</strong>; mean <code>3.17%</code> → <code>3.17%</code> (<code>0</code> growing $&gt;40$)</td>
+<td><strong><code>64/400</code> (<code>16.00%</code>)</strong>; mean <code>12.62%</code> → <code>17.00%</code> (<code>58/400</code> growing $&gt;40$; $\ge 50\%$: <code>51</code>→<code>62</code>)</td>
+<td><strong><code>+16.00</code> pp</strong> (MCSE <code>1.84</code> pp); mean <code>+9.45</code> pp (MCSE <code>1.08</code>) → <code>+13.83</code> pp (MCSE <code>1.59</code>)</td>
+</tr>
+<tr>
+<td><strong>Lower threshold (<code>0.28</code>)</strong></td>
+<td><strong><code>305/400</code> (<code>76.25%</code>)</strong>; mean <code>55.48%</code> → <code>69.49%</code> (<code>247/400</code> growing $&gt;40$; $\ge 50\%$: <code>254</code>→<code>278</code>)</td>
+<td><strong><code>362/400</code> (<code>90.50%</code>)</strong>; mean <code>90.79%</code> → <code>90.79%</code> (<code>0</code> growing $&gt;40$; $\ge 50\%$: <code>362</code>→<code>362</code>)</td>
+<td><strong><code>+14.25</code> pp</strong> (MCSE <code>1.75</code> pp); mean <code>+35.31</code> pp (MCSE <code>1.49</code>) → <code>+21.30</code> pp (MCSE <code>1.71</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a5-three-scoped-structural-takeaways">A.5 Three Scoped Structural Takeaways</h3>
+<ol>
+<li><strong>Strong Conditional Topology × Seeding Interaction (Table A2):</strong> Holding total unique cross-edges strictly equal at <code>840</code> and feedback at zero, ring-clustered cross-links and clustered seeding interact strongly (<code>+68.25</code> pp difference-in-differences, paired MCSE <code>2.54</code> pp). Random seeding still occasionally breaks through (<code>4/400</code> scattered, <code>39/400</code> ring), and the ring graph changes path distances and degree structure alongside clustering, so this result demonstrates a sharp conditional interaction within this graph family rather than a universal law that wide bridges are strictly necessary.</li>
+<li><strong>Horizon Matters for Speed vs. Reach (Table A1 &amp; A3):</strong> Without positive adoption-linked feedback, many cascades in <code>R3</code> (<code>119/200</code>) and the paired <code>0.28</code> null arm (<code>247/400</code>) are still propagating at step 40; evaluating only at step 40 overstates the ultimate reach gap relative to fixed-point stabilization (<code>38.74</code> pp vs. <code>26.03</code> pp in <code>R4 − R3</code>).</li>
+<li><strong>High-Threshold Resistance Still Dominates, and Feedback Direction Is Built In (Table A3):</strong> At the higher baseline threshold (<code>0.36</code>), even with the <code>+0.08</code> assumed adoption-linked reduction, <code>320/400</code> runs (<code>80.0%</code>) end at share $\le 5\%$ (<code>152/400</code> confined to a single community), though <code>64/400</code> (<code>16.0%</code>) cross <code>25%</code> versus <code>0/400</code> in the paired null arm. Because positive $q_{\max}$ can only weakly increase adoption by induction and cannot distinguish truth from rumor, this quantifies sensitivity to an assumed feedback parameter inside a toy model—not empirical proof about credibility, polarization, or real-world societies.</li>
+</ol>
+<hr />
+<h2 id="declarations">Declarations</h2>
+<p><strong>Claim Status, Provenance, and Review Status.</strong> This manuscript is a <strong>working draft (<code>v0.9</code>, R07-patched &amp; Layer-0 harmonized)</strong> pending independent re-check prior to any public release or journal submission; it has <strong>not</strong> been submitted for external peer review. It advances a conceptual synthesis, a decision-theoretic replacement rule, and a purely theoretical stylized threshold simulation (Appendix A) reporting no new human-subjects or empirical diffusion data. No empirical human trial is required to release an honestly scoped toy model and conceptual essay once audit findings close.</p>
+<p><strong>Code, Reproducibility, and Open Reuse Terms.</strong> Simulation code (<code>scripts/sim_goldwave_contagion.py</code>) and the frozen numerical receipt (<code>scripts/goldwave_sim_v1_summary.json</code>, pinned environment <code>Python 3.12.0</code>, <code>NumPy 2.5.5</code>, <code>PCG64</code>, seeds <code>20261210</code>–<code>20261213</code>) accompany this manuscript. Because free online reading alone leaves forking rights legally uncertain, the intended open-reuse terms upon public release are <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong> for prose and figures and the <strong>MIT License</strong> for simulation and analysis code (to be bundled with a top-level <code>LICENSE</code> file and reproducibility receipt upon release).</p>
+<p><strong>Competing Interests and Funding.</strong> The author develops and offers related AI-workflow tools and seeks funded research collaborations, and therefore may have a financial interest in wider dissemination of this work. No dedicated external grant funding was received for this draft.</p>
+<p><strong>Ethical Approval.</strong> Not applicable; no human or animal subjects were enrolled.</p>
+<p><strong>Generative AI Disclosure.</strong> Generative AI tools were used under direct author direction during literature synthesis, manuscript drafting, Appendix A simulation implementation and debugging, structural editing, cross-tier consistency checks, and bibliographic metadata checks (noting that checking listed bibliographic metadata/DOIs does not substitute for exhaustive passage-level auditing of every source). All core thesis framing, non-coercion boundaries, decision-theoretic guardrails, and final editorial responsibility rest with the author. Full workflow provenance and verification standards are documented at https://kupitzc.github.io/genai-disclosure.html.</p>
+<hr />
+<h2 id="references">References</h2>
+<p>Acemoglu, D., &amp; Robinson, J. A. (2006). <em>Economic origins of dictatorship and democracy</em>. Cambridge University Press.</p>
+<p>Benkler, Y. (2006). <em>The wealth of networks: How social production transforms markets and freedom</em>. Yale University Press.</p>
+<p>Bikhchandani, S., Hirshleifer, D., &amp; Welch, I. (1992). A theory of fads, fashion, custom, and cultural change as informational cascades. <em>Journal of Political Economy</em>, 100(5), 992–1026. https://doi.org/10.1086/261849</p>
+<p>Bostrom, N. (2009). Pascal's mugging. <em>Analysis</em>, 69(3), 443–445. https://doi.org/10.1093/analys/anp062</p>
+<p>Boyd, R., &amp; Richerson, P. J. (1985). <em>Culture and the evolutionary process</em>. University of Chicago Press.</p>
+<p>Centola, D. (2010). The spread of behavior in an online social network experiment. <em>Science</em>, 329(5996), 1194–1197. https://doi.org/10.1126/science.1185231</p>
+<p>Centola, D., &amp; Macy, M. (2007). Complex contagions and the weakness of long ties. <em>American Journal of Sociology</em>, 113(3), 702–734. https://doi.org/10.1086/521848</p>
+<p>Finnemore, M., &amp; Sikkink, K. (1998). International norm dynamics and political change. <em>International Organization</em>, 52(4), 887–917. https://doi.org/10.1162/002081898550789</p>
+<p>Gilens, M., &amp; Page, B. I. (2014). Testing theories of American politics: Elites, interest groups, and average citizens. <em>Perspectives on Politics</em>, 12(3), 564–581. https://doi.org/10.1017/S1537592714001595</p>
+<p>Granovetter, M. (1978). Threshold models of collective behavior. <em>American Journal of Sociology</em>, 83(6), 1420–1443. https://doi.org/10.1086/226707</p>
+<p>Henrich, J. (2016). <em>The secret of our success: How culture is driving human evolution, domesticating our species, and making us smarter</em>. Princeton University Press.</p>
+<p>Kahan, D. M. (2013). Ideology, motivated reasoning, and cognitive reflection. <em>Judgment and Decision Making</em>, 8(4), 407–424. https://doi.org/10.1017/S1930297500005271</p>
+<p>Kuran, T. (1995). <em>Private truths, public lies: The social consequences of preference falsification</em>. Harvard University Press.</p>
+<p>Lorenz-Spreen, P., Mønsted, B. M., Hövel, P., &amp; Lehmann, S. (2019). Accelerating dynamics of collective attention. <em>Nature Communications</em>, 10, 1759. https://doi.org/10.1038/s41467-019-09311-w</p>
+<p>Mostaque, E. (2026). <em>The First Principle: Reasoning in the Intelligence Age</em>. Intelligent Internet. https://tfp.ii.inc/books/the-first-principle-2026-12-10.pdf</p>
+<p>Popper, K. R. (1963). <em>Conjectures and refutations: The growth of scientific knowledge</em>. Routledge and Kegan Paul.</p>
+<p>Raymond, E. S. (1999). <em>The cathedral and the bazaar: Musings on Linux and open source by an accidental revolutionary</em>. O'Reilly Media.</p>
+<p>Rogers, E. M. (2003). <em>Diffusion of innovations</em> (5th ed.). Free Press.</p>
+<p>Simon, H. A. (1971). Designing organizations for an information-rich world. In M. Greenberger (Ed.), <em>Computers, communications, and the public interest</em> (pp. 37–72). Johns Hopkins Press.</p>
+<p>Sperber, D. (1996). <em>Explaining culture: A naturalistic approach</em>. Blackwell Publishers.</p>
+<p>Sunstein, C. R. (1996). Social norms and social roles. <em>Columbia Law Review</em>, 96(4), 903–968. https://doi.org/10.2307/1123430</p>
+<p>Vosoughi, S., Roy, D., &amp; Aral, S. (2018). The spread of true and false news online. <em>Science</em>, 359(6380), 1146–1151. https://doi.org/10.1126/science.aap9559</p>
+<p>Watts, D. J., &amp; Dodds, P. S. (2007). Influentials, networks, and public opinion formation. <em>Journal of Consumer Research</em>, 34(4), 441–458. https://doi.org/10.1086/518527</p><section aria-label="Appendix A reproduction files"><h2>Reproduce Appendix A</h2><p><a href="goldwave-reproduction/sim_goldwave_contagion.py">Simulation script</a> &middot; <a href="goldwave-reproduction/goldwave_sim_v1_summary.json">Frozen numerical receipt</a> &middot; <a href="goldwave-reproduction/README.txt">Reproduction instructions</a> &middot; <a href="goldwave-reproduction/LICENSE.txt">Scoped reuse terms</a>. Synthetic model, not an empirical forecast.</p></section>
+    <details class="hdr-drawer meta-drawer t3" style="margin:1.8rem 0 0;">
+  <summary>Manuscript Status, Claim Scope (v0.9 · R07-Patched (Re-Check Pending)) &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Declared Type:</strong> Conceptual synthesis, decision-theoretic analysis &amp; stylized complex-contagion network appendix (~8,043 words, ~35 min).</p>
+    <p><strong>Companion Tiers:</strong> <a href="the-goldwave-theory.html">Tier 1 Quick Take: The Goldwave Theory</a> &middot; <a href="long-the-goldwave-theory.html">Tier 2 Long Take: Epistemic Cascades Dossier</a></p>
+    <p><strong>Author:</strong> Colin N. Kupitz<br />
+<strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
+<strong>Correspondence:</strong> kupitzc@gmail.com<br />
+<strong>Status:</strong> Working Draft v0.9 (December 11, 2026 — R07-Patched &amp; Layer-0 Harmonized; Pending Independent Re-Check; Unsubmitted, Not Externally Peer-Reviewed; Companion to <a href="the-goldwave-theory.html">The Goldwave Theory (Quick Take)</a>, <a href="long-the-goldwave-theory.html">Long Take</a>, and the <a href="enlightenment-2-0.html#architecture-stack">Enlightenment 2.0 Architecture Stack</a>)<br />
+<strong>Article Type and Claim Status:</strong> Conceptual synthesis, decision-theoretic analysis, and stylized theoretical network simulation (Appendix A). This working paper formalizes and adversarially evaluates what the author terms the <strong>Goldwave Hypothesis</strong>: the conjecture that organizing a cross-domain synthesis comparing documented empirical baselines (<em>what is</em>) against explicit normative institutional targets (<em>what ought to be</em>) inside a multiresolution, publicly auditable, open-to-revision knowledge package might—under favorable external conditions—exert non-coercive informational pressure through complex social contagion, while remaining locally justifiable under a bounded-cost replacement rule even if global diffusion odds are zero. This paper reports <strong>no</strong> new human-subjects or real-world diffusion data, asserts <strong>no</strong> numerical empirical probability (nor any guarantee of positive probability) that any independent corpus will trigger a societal cascade, and strictly separates stylized theoretical comparative statics (Appendix A) from empirical diffusion forecasts. No human trial is required to evaluate this conceptual framework and honestly scoped toy model.</p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="e20-sane-information-transmission.html">&larr; INFO-TIER: Successive Refinement for Human Knowledge Transmission</a>
+      <a href="e20-methods-compression.html">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

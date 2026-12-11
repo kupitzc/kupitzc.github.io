@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /blog/adult/
+Disallow: /blog/adult-opt-in.html
+Disallow: /blog/nsfw-
+Disallow: /blog/long-human-sexuality-and-consent.html
+Disallow: /blog/e20-sexuality-consent-digital-likeness.html
+Disallow: /blog/downloads/human-sexuality-consent-adult-dossier.epub
+Disallow: /blog/downloads/human-sexuality-consent-adult-dossier.pdf
 
 Sitemap: https://kupitzc.github.io/sitemap.xml

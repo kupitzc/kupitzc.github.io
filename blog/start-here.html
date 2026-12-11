@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start Here (By Topic) — Honestly Auditing Modern Society</title>
-<meta name="description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
+<meta name="description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, The Goldwave Theory, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
 <meta name="author" content="Colin Kupitz">
 <meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
 <meta property="og:title" content="Start Here (By Topic) — Honestly Auditing Modern Society">
-<meta property="og:description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
+<meta property="og:description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, The Goldwave Theory, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kupitzc.github.io/blog/start-here.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/start-here.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Start Here (By Topic) — Honestly Auditing Modern Society">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start Here (By Topic) — Honestly Auditing Modern Society">
-<meta name="twitter:description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
+<meta name="twitter:description" content="New to Honestly Auditing Modern Society? Start with the core entry points or jump directly by topic: information architecture, The Goldwave Theory, enshittification &amp; UBI, AI &amp; digital minds, climate &amp; energy physics, market plumbing, copyright, longevity &amp; universal healthcare, or personal agency and everyday joy.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/start-here.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/start-here.html">
 <link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -1017,7 +1017,7 @@
     margin: 0;
   }
   .nsfw-unlocked-strip {
-    display: none;
+    display: flex;
     margin: 0 0 1.25rem;
     padding: 0.65rem 1rem;
     background: var(--nsfw-bg);
@@ -1033,18 +1033,38 @@
     flex-wrap: wrap;
     gap: 0.6rem;
   }
-  .nsfw-unlocked-strip button {
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
     cursor: pointer;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.7rem;
     border-radius: 4px;
     border: 1px solid var(--nsfw-border);
     background: #ffffff;
     color: var(--nsfw-accent);
     font-size: 12px;
     font-weight: 700;
+    text-decoration: none;
   }
-  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
-  .js-enabled .nsfw-locked { display: none; }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
   @media (max-width: 900px) {
     header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
     .top-links { gap: 0.52rem; }
@@ -1063,6 +1083,8 @@
   }
   @media (max-width: 600px) {
     html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
     header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
     .topbar-inner { gap: 0.35rem; }
     .brand { font-size: 13px; }
@@ -1092,7 +1114,7 @@
   <div class="hero">
     <div class="kicker">Reader Orientation &middot; Living Three-Tier Collection</div>
     <h1>Start Here: Explore by Topic &amp; Resolution</h1>
-    <p class="lead"><em>Honestly Auditing Modern Society</em> + <em>Enlightenment 2.0</em> form an unnumbered, dynamically scaling <strong>living document</strong> built on three tiers (<a href="sane-information-transmission.html">read why</a>): punchy <strong>Tier 1 Quick Takes</strong> (~48,218 words), deep <strong>Tier 2 Long Takes</strong> (~173,223 words), and internally reviewed <strong>Tier 3 Enlightenment 2.0</strong> working papers—free to read, with no site analytics.</p>
+    <p class="lead"><em>Honestly Auditing Modern Society</em> + <em>Enlightenment 2.0</em> form an unnumbered, dynamically scaling <strong>living document</strong> built on three tiers (<a href="sane-information-transmission.html">read why</a>): punchy <strong>Tier 1 Quick Takes</strong> (~50,331 words), deep <strong>Tier 2 Long Takes</strong> (~178,582 words), and internally reviewed <strong>Tier 3 Enlightenment 2.0</strong> working papers—free to read, with no site analytics.</p>
   </div>
 
   <div class="act-label">Short on Time? Four Core Entry Points (~40 min total)</div>
@@ -1198,7 +1220,8 @@
       <h3>Agency, Joy, Ordinary Tuesdays &amp; Ethics</h3>
       <p>The personal philosophy underneath the policy work: dishes first, joy without a business case, shopping-cart paladin honor, high-voltage living, and radical humility.</p>
       <ul>
-        <li><a href="01-the-everything-heuristic.html">The Everything Heuristic</a> &middot; <a href="02-the-golden-standard-of-living.html">Golden Standard</a> &middot; <a href="03-save-the-world-dishes-first.html">Dishes First</a> &middot; <a href="04-moral-imperative.html">Moral Imperative</a> &middot; <a href="12-ride-the-lightning.html">Ride the Lightning</a> &middot; <a href="13-politely-with-permission.html">Politely, With Permission</a> &middot; <a href="epilogue-my-humble-request.html">My Humble Request</a></li>
+        <li><a href="01-the-everything-heuristic.html">The Everything Heuristic</a> &middot; <a href="02-the-golden-standard-of-living.html">Golden Standard</a> &middot; <a href="03-save-the-world-dishes-first.html">Dishes First</a> &middot; <a href="04-moral-imperative.html">Moral Imperative</a> &middot; <a href="12-ride-the-lightning.html">Ride the Lightning</a> &middot; <a href="13-politely-with-permission.html">Politely, With Permission</a> &middot; <a href="the-goldwave-theory.html">The Goldwave Theory</a> &middot; <a href="epilogue-my-humble-request.html">My Humble Request</a></li>
+        <li><a class="lt-ref" href="long-the-goldwave-theory.html">Long Take: The Goldwave Theory (7 Chapters &middot; 23 Notes · v0.9 R07-Patched)</a> (~22 min)</li>
         <li><a class="lt-ref" href="long-the-everything-heuristic.html">Full Book: The Everything Heuristic (22 Chapters)</a> (~5.3 hr)</li>
         <li><a class="lt-ref" href="long-the-golden-standard.html">Selected Essays: The Golden Standard</a> (~38 min)</li>
         <li><a class="lt-ref" href="long-save-the-world-dishes.html">Pocket Book: I Want to Save the World (There Are Also Dishes)</a> (~33 min)</li>
@@ -1214,10 +1237,18 @@
         <li><a class="e20-ref" href="e20-caps-moral-patienthood.html">CAPS Functionalism: Moral Patienthood (Pre-Submission Final v1.6)</a></li>
         <li><a class="e20-ref" href="e20-responsible-co-cognition.html">Responsible Co-Cognition Under LLM Assistance (Multi-Round Audited v1.4)</a></li>
         <li><a class="e20-ref" href="e20-sane-information-transmission.html">Successive Refinement for Human Knowledge Transmission (1st-Pass Audited v1.0)</a></li>
+        <li><a class="e20-ref" href="e20-the-goldwave-theory.html">The Goldwave Hypothesis: High-Coherence Epistemic Packets &amp; Complex Contagion (v0.9 &middot; R07-Patched, Re-Check Pending)</a></li>
         <li><a class="e20-ref" href="e20-sane-internet-identity.html">Sane Internet Identity &amp; Context-Gating Governance (v0.9 &middot; R07-Patched, Re-Check Pending)</a></li>
       </ul>
     </section>
 
+    <section class="topic-card nsfw-topic-card">
+      <h3><span class="nsfw-pill">18+ Opt-In</span> Separate Adult Section &middot; Human Sexuality, Consent &amp; Digital Likeness</h3>
+      <p>Candid adult essays (4 Quick Takes, 1 Long Take dossier, 1 Register 1 working paper, and standalone adult EPUB/PDF downloads) live behind a separate two-step 18+ opt-in entry notice to reduce unintended exposure on shared screens. This is voluntary self-attestation, not enforced access control.</p>
+      <ul>
+        <li><a href="adult-opt-in.html">Review 18+ Adult Opt-In Notice &rarr;</a></li>
+      </ul>
+    </section>
     <section class="topic-card">
       <h3>Offline Books, Feeds, Corrections &amp; Disclosure</h3>
       <p>Built for slow reading and durable correspondence—no algorithms, no newsletter pop-ups, no paywalls.</p>

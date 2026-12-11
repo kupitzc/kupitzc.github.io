@@ -136,6 +136,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kupitzc.github.io/blog/e20-the-goldwave-theory.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
@@ -216,6 +221,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kupitzc.github.io/blog/long-the-goldwave-theory.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kupitzc.github.io/blog/long-this-is-fine.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
@@ -244,6 +254,11 @@
     <loc>https://kupitzc.github.io/blog/start-here.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/the-goldwave-theory.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kupitzc.github.io/daira20-amendment-1.1.html</loc>

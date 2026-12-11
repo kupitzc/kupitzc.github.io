@@ -1017,7 +1017,7 @@
     margin: 0;
   }
   .nsfw-unlocked-strip {
-    display: none;
+    display: flex;
     margin: 0 0 1.25rem;
     padding: 0.65rem 1rem;
     background: var(--nsfw-bg);
@@ -1033,18 +1033,38 @@
     flex-wrap: wrap;
     gap: 0.6rem;
   }
-  .nsfw-unlocked-strip button {
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
     cursor: pointer;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.7rem;
     border-radius: 4px;
     border: 1px solid var(--nsfw-border);
     background: #ffffff;
     color: var(--nsfw-accent);
     font-size: 12px;
     font-weight: 700;
+    text-decoration: none;
   }
-  .nsfw-unlocked-strip button:hover { background: var(--nsfw-accent); color: #ffffff; }
-  .js-enabled .nsfw-locked { display: none; }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
   @media (max-width: 900px) {
     header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
     .top-links { gap: 0.52rem; }
@@ -1063,6 +1083,8 @@
   }
   @media (max-width: 600px) {
     html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
     header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
     .topbar-inner { gap: 0.35rem; }
     .brand { font-size: 13px; }
@@ -1097,10 +1119,10 @@
 
   <div class="act-label">Complete Essay Series (Single Volume)</div>
   <div class="download-card featured">
-  <div class="meta">Complete Living Collection &middot; 18 Quick Takes &amp; Open Letters &middot; ~48,218 words (~3.5 hr) &middot; 118 reference notes</div>
-  <h2>Honestly Auditing Modern Society: Complete Living Edition</h2>
-  <p>Every Quick Take essay and Open Letter in this living collection compiled into a single offline reader with linked contents and footnotes.</p>
-  <div class="dl-actions"><a class="btn-inline primary" href="downloads/honestly-auditing-modern-society-complete.epub">Download EPUB (236 KB)</a><a class="btn-inline" href="downloads/honestly-auditing-modern-society-complete.pdf">Download 6&times;9 PDF (2.33 MB &middot; 184 pp.)</a><a class="btn-inline" href="index.html">Read Online (Living Index)</a></div>
+  <div class="meta">Complete General-Audience Living Collection &middot; 19 Quick Takes &amp; Open Letters &middot; ~50,331 words (~3.6 hr) &middot; 129 reference notes</div>
+  <h2>Honestly Auditing Modern Society: Complete Living Edition (General Audience)</h2>
+  <p>Every general-audience Quick Take essay and Open Letter in this living collection compiled into a single offline reader with linked contents and footnotes. To respect context boundaries, the separate 18+ adult dossier is intentionally kept out of general volumes and linked only behind the 18+ opt-in notice below.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/honestly-auditing-modern-society-complete.epub">Download EPUB (243 KB)</a><a class="btn-inline" href="downloads/honestly-auditing-modern-society-complete.pdf">Download 6&times;9 PDF (714 KB &middot; 190 pp.)</a><a class="btn-inline" href="index.html">Read Online (Living Index)</a></div>
 </div>
 
   <div class="act-label long-section" style="margin-top:2rem;">Standalone Books &amp; Deep Empirical Dossiers (The Long Takes)</div>
@@ -1174,7 +1196,19 @@
   <h2>The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier</h2>
   <p>The deep forensic companion to Number Go Up: explicit epistemic gates, the $9.7B Jan 28 DTCC waivers (Robinhood + Instinet), Cede &amp; Co., ETF operational shorting (JFE 2026), Archegos total return swaps, honest calibration on r/Superstonk misses &amp; 2024–2026 dilution, and the 1933 Pecora/Glass–Steagall blueprint.</p>
   <div class="dl-actions"><a class="btn-inline primary" href="downloads/number-go-up-forensic-dossier.epub">Download EPUB (146 KB)</a><a class="btn-inline" href="downloads/number-go-up-forensic-dossier.pdf">Download 6&times;9 PDF (490 KB &middot; 34 pp.)</a><a class="btn-inline" href="long-number-go-up.html">Read Online</a></div>
+</div><div class="download-card">
+  <div class="meta">Tier 2 Long Take · Epistemic Cascades &amp; Decision-Theory Dossier (7 Chapters · v0.9 R07-Patched) &middot; ~5,359 words (~23 min) &middot; 23 reference notes</div>
+  <h2>The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</h2>
+  <p>Full seven-chapter dossier behind the six-month Goldwave experiment (23 reference notes): gap-compressed cross-domain packets, Layer-0 shared-witness limits, why falsehood outruns truth online (Vosoughi et al.), complex contagion across wide bridges (Centola &amp; Macy), preference falsification (Kuran), open-source Bazaar limits, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging (Bostrom), and five failure-capable anti-delusion guardrails.</p>
+  <div class="dl-actions"><a class="btn-inline primary" href="downloads/the-goldwave-theory-dossier.epub">Download EPUB (148 KB)</a><a class="btn-inline" href="downloads/the-goldwave-theory-dossier.pdf">Download 6&times;9 PDF (148 KB &middot; 25 pp.)</a><a class="btn-inline" href="long-the-goldwave-theory.html">Read Online</a></div>
 </div>
+  <section class="adult-neutral-entry" aria-label="Separate 18+ adult opt-in section">
+  <h3><span class="nsfw-pill">18+ Opt-In</span> Separate Adult Section &middot; Human Sexuality, Consent &amp; Digital Likeness</h3>
+  <p>Candid adult essays (4 Quick Takes, 1 Long Take dossier, 1 Register 1 working paper, and standalone adult EPUB/PDF editions) live behind a separate two-step 18+ opt-in entry notice to reduce unintended exposure on shared screens. It is a voluntary notice, not enforced age assurance. No site analytics, tracking cookies, or ID collection.</p>
+  <div class="dl-actions">
+    <a class="btn-inline" href="adult-opt-in.html">Review 18+ Adult Opt-In Notice &rarr;</a>
+  </div>
+</section>
 
   <div class="policy-box">
     <p style="margin:0;"><strong>Spotted a formatting snag or citation error in an EPUB or PDF?</strong> Every edition rebuilds from one source tree—send a quick note to <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a> or check the <a href="citations-and-corrections.html">Citations &amp; Corrections Policy</a>.</p>
