@@ -220,9 +220,15 @@
   table.tm-table td.tm-rn, table.tm-table th.tm-rn { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; white-space: nowrap; width: 2.6em; }
   .tm-mini .tm-rn { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; margin-right: 0.15em; }
   .tm-legend code { font-size: 0.95em; }
-  .mx-tally { margin: .6rem 0 .9rem; padding: .55rem .8rem; border: 1px solid var(--rule); border-left: 4px solid #2f6f62; border-radius: 8px; background: #f6f9f8; font-size: 13.5px; }
-  .mx-tally ul { margin: .25rem 0 .3rem 1.05rem; padding: 0; } .mx-tally li { margin: .1rem 0; }
-  .mx-tally-h { margin: 0; } .mx-tally-f { margin: .2rem 0 0; color: var(--muted); font-size: 12.5px; }
+  .mx-tally { margin: .6rem 0 .9rem; font-size: 13.5px; }
+  .mx-tally-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  @media (max-width: 560px) { .mx-tally-grid { grid-template-columns: 1fr; } }
+  .mx-box { border: 1px solid var(--rule); border-radius: 10px; padding: .6rem .8rem; background: #f6f9f8; }
+  .mx-box.h { border-top: 4px solid #2f6f62; } .mx-box.l { border-top: 4px solid #6b5ca5; background: #f7f6fb; }
+  .mx-box h4 { margin: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .mx-num { font-size: 30px; font-weight: 700; line-height: 1.15; margin: .1rem 0; }
+  .mx-sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .mx-tally-f { margin: .45rem 0 0; color: var(--muted); font-size: 12.5px; }
   .coord-chip { margin-left: .55rem; font: 600 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 1px 7px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink, #1f2a2e); text-decoration: none; background: #f6f8f7; white-space: nowrap; }
   .coord-chip:hover { border-color: #2f6f62; color: #2f6f62; }
   .page-id-left .tm-ct { margin-left: .35rem; }
