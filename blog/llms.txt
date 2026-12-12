@@ -221,12 +221,18 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 
 ### R30: What Can a Counter Tell You? (Measurement, Choice & Possibility)
 
+- [Quick Take: Fine. Give Me One.](https://kupitzc.github.io/blog/violation-counts.html): AI-drafted, not yet checked by Colin
+- [Long Take: How Much Is the Right Bit Worth?](https://kupitzc.github.io/blog/long-violation-counts.html): AI-drafted, not yet checked by Colin
 - [Working paper: When Violation Counts Determine Satisfiability](https://kupitzc.github.io/blog/e20-violation-counts.html): AI-drafted, not yet checked by Colin
 
 ### R31: Positive Infinity is the Goal (Measurement, Choice & Possibility)
 
+- [Quick Take: Positive Infinity is the Goal](https://kupitzc.github.io/blog/positive-infinity.html): AI-drafted, not yet checked by Colin
+- [Long Take: What Happens the Day After We Fix Everything?](https://kupitzc.github.io/blog/long-positive-infinity.html): AI-drafted, not yet checked by Colin
 - [Working paper: Positive Infinity is the Goal](https://kupitzc.github.io/blog/e20-positive-infinity.html): AI-drafted, not yet checked by Colin
 
 ### R32: Can We Turn Gravity Down? (Measurement, Choice & Possibility)
 
+- [Quick Take: Can We Turn Gravity Down? I Have a Couch to Move](https://kupitzc.github.io/blog/gravity-and-impedance.html): AI-drafted, not yet checked by Colin
+- [Long Take: How to Fool Two Instruments With One Dial](https://kupitzc.github.io/blog/long-gravity-and-impedance.html): AI-drafted, not yet checked by Colin
 - [Working paper: Does Impedance Matching Change Gravity or Inertia?](https://kupitzc.github.io/blog/e20-gravity-and-impedance.html): AI-drafted, not yet checked by Colin

@@ -13,6 +13,54 @@
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
   <entry>
+    <title>How Much Is the Right Bit Worth? (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-violation-counts.html</id>
+    <link href="https://kupitzc.github.io/blog/long-violation-counts.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:45:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Two six-bit counters, 240 rules, and one irritatingly useful question about switches 1, 3, and 4. Where does the information actually disappear? AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>What Happens the Day After We Fix Everything? (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-positive-infinity.html</id>
+    <link href="https://kupitzc.github.io/blog/long-positive-infinity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:45:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">A sideways eight, a remarkably bad experiment with an infinite sample size, and a phone nobody uses. What have we actually accomplished when we give someone a choice? AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>How to Fool Two Instruments With One Dial (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-gravity-and-impedance.html</id>
+    <link href="https://kupitzc.github.io/blog/long-gravity-and-impedance.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:45:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Two instruments agree on a one-percent reduction. Every kilogram stays put. One more measurement gives the game away. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Fine. Give Me One. (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/violation-counts.html</id>
+    <link href="https://kupitzc.github.io/blog/violation-counts.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:45:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">You’ve tried all 1,024 settings. You know exactly 256 work. I’d like you to set the switches for me. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Positive Infinity is the Goal (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/positive-infinity.html</id>
+    <link href="https://kupitzc.github.io/blog/positive-infinity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:45:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">I’d like to save the world. I’d also like the world to be able to hang up on me. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Can We Turn Gravity Down? I Have a Couch to Move (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/gravity-and-impedance.html</id>
+    <link href="https://kupitzc.github.io/blog/gravity-and-impedance.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:45:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">One disk, two frequencies, and a discrepancy of 47,738. The other calculation is close enough to make me want a second disk. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
     <title>When Violation Counts Determine Satisfiability (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-violation-counts.html</id>
     <link href="https://kupitzc.github.io/blog/e20-violation-counts.html" rel="alternate" type="text/html"/>
