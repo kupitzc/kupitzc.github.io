@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (COPYRIGHT-COMMONS): Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity — Colin Kupitz</title>
+<meta name="description" content="Full ~6,480-word working paper (22 references): non-rivalrous cultural economics, Ecorys/EU &amp; econometric piracy comparator matrix, Waldfogel creative-output evidence, stylized continuous-time discounted-welfare model with counterexample reversals, Berne/TRIPS Track A vs. Track B legal-feasibility matrix, and physical/live complementarity.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (COPYRIGHT-COMMONS): Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity — Colin Kupitz">
+<meta property="og:description" content="Full ~6,480-word working paper (22 references): non-rivalrous cultural economics, Ecorys/EU &amp; econometric piracy comparator matrix, Waldfogel creative-output evidence, stylized continuous-time discounted-welfare model with counterexample reversals, Berne/TRIPS Track A vs. Track B legal-feasibility matrix, and physical/live complementarity.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-copyright-temporal-gating.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-copyright-temporal-gating.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (COPYRIGHT-COMMONS): Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (COPYRIGHT-COMMONS): Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity — Colin Kupitz">
+<meta name="twitter:description" content="Full ~6,480-word working paper (22 references): non-rivalrous cultural economics, Ecorys/EU &amp; econometric piracy comparator matrix, Waldfogel creative-output evidence, stylized continuous-time discounted-welfare model with counterexample reversals, Berne/TRIPS Track A vs. Track B legal-feasibility matrix, and physical/live complementarity.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-copyright-temporal-gating.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-copyright-temporal-gating.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --t4-accent: #2f6f62;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .topbar-inner > .nav-disclosure {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .topbar-inner > .nav-disclosure:hover { color: var(--accent-dark); }
+  .top-links .short-home { display: none; }
+  @media (max-width: 960px) {
+    .top-links { flex: 1 0 100%; justify-content: space-between; }
+  }
+  @media (max-width: 420px) {
+    .top-links .full-home { display: none; }
+    .top-links .top-more { margin-left: auto; }
+    .top-links .short-home { display: inline; }
+  }
+  .hero .disclosure-link {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 0.94rem/1.65 "Inter", system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .hero .disclosure-link:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-badge.t4 { background: var(--t4-accent); }
+  .page-id-strip.tier4 { border-left-color: var(--t4-accent); }
+  .tier-chip.t4.here { background: var(--t4-accent); border-color: var(--t4-accent); color: #ffffff; }
+  .tier-chip.t4:not(.here) { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .t4-bridge-callout { margin: 1.6rem 0 0; padding: 0.7rem 0.95rem; border-left: 3px solid var(--t4-accent); background: #f4f8f7; font-size: 0.95em; }
+  .t4-bridge-callout a { color: var(--t4-accent); font-weight: 700; }
+  table.tm-table .tm-min, table.tm-table .tm-shared { color: var(--muted); font-size: 0.85em; }
+  table.tm-table td a.tm-t4 { color: var(--t4-accent); font-weight: 500; font-size: 0.9em; margin-left: 0.35rem; }
+  .hub-pill.t4 { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Take Matrix: every general-audience topic at every tier */
+  .take-matrix { margin: 0 0 1.4rem; border: 1px solid var(--rule); border-radius: 10px; background: #ffffff; }
+  .take-matrix > summary {
+    list-style: none; cursor: pointer; padding: 0.7rem 0.95rem; display: flex; align-items: baseline;
+    justify-content: space-between; gap: 0.8rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 800; font-size: 15px; letter-spacing: 0.02em; user-select: none;
+  }
+  .take-matrix > summary::-webkit-details-marker { display: none; }
+  .take-matrix > summary::after { content: "▸"; color: var(--muted); }
+  .take-matrix[open] > summary::after { content: "▾"; }
+  .take-matrix > summary .tm-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); letter-spacing: 0; flex: 1; }
+  .tm-scroll { overflow-x: auto; border-top: 1px solid var(--rule); }
+  table.tm-table { width: 100%; border-collapse: collapse; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; }
+  table.tm-table th, table.tm-table td { padding: 0.42rem 0.7rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.tm-table thead th { position: sticky; top: 0; background: #fafafa; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+  table.tm-table thead th.t1 { color: var(--accent); }
+  table.tm-table thead th.t2 { color: var(--long-accent); }
+  table.tm-table thead th.t3 { color: var(--e20-accent); }
+  table.tm-table tr.tm-group th { background: #f4f4f4; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  table.tm-table td.tm-topic { font-weight: 650; color: var(--ink); min-width: 12rem; }
+  table.tm-table td a { text-decoration: none; font-weight: 600; white-space: nowrap; }
+  table.tm-table td.t1 a { color: var(--accent); }
+  table.tm-table td.t2 a { color: var(--long-accent); }
+  table.tm-table td.t3 a { color: var(--e20-accent); }
+  table.tm-table td a:hover { text-decoration: underline; }
+  table.tm-table td .tm-none { color: #c4c4c4; }
+  table.tm-table tbody tr:hover td { background: #fbfbfb; }
+  /* Compact matrix inside the sidebar / mobile drawer */
+  .tm-mini { list-style: none; margin: 0.45rem 0 0; padding: 0; }
+  .tm-mini li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem; margin: 0.2rem 0; }
+  .tm-mini .tm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--ink); }
+  .tm-mini li.active .tm-name { font-weight: 700; }
+  .tm-pills { display: inline-flex; gap: 3px; }
+  .tm-pill {
+    display: inline-block; min-width: 1.35rem; text-align: center; font-size: 11px; font-weight: 700;
+    line-height: 1.35rem; border-radius: 4px; text-decoration: none; border: 1px solid var(--rule); color: var(--muted);
+  }
+  a.tm-pill.t1 { color: var(--accent); border-color: var(--accent); }
+  a.tm-pill.t2 { color: var(--long-accent); border-color: var(--long-accent); }
+  a.tm-pill.t3 { color: var(--e20-accent); border-color: var(--e20-accent); }
+  a.tm-pill.t1.active { background: var(--accent); color: #fff; }
+  a.tm-pill.t2.active { background: var(--long-accent); color: #fff; }
+  a.tm-pill.t3.active { background: var(--e20-accent); color: #fff; }
+  span.tm-pill { opacity: 0.35; }
+  nav.sidebar details.side-drawer.matrix > summary { color: var(--ink); }
+  nav.sidebar details.side-drawer.matrix { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 0.7rem; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: flex;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
+    cursor: pointer;
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <a class="nav-disclosure" href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html" class="nav-active"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><a href="../index.html" aria-label="Colin Kupitz’s website, research and CV"><span class="full-home">Research &amp; CV</span><span class="short-home">Website</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="feed.xml">Atom Feed (RSS)</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <details class="side-drawer matrix">
+      <summary>Take Matrix &middot; All Tiers (25)</summary>
+      <ul class="tm-mini"><li class=""><a class="tm-name" href="01-the-everything-heuristic.html" title="The Everything Heuristic">The Everything Heuristic</a><span class="tm-pills"><a class="tm-pill t1" href="01-the-everything-heuristic.html" title="Quick Take: The Everything Heuristic">1</a><a class="tm-pill t2" href="long-the-everything-heuristic.html" title="Long Take: The Everything Heuristic">2</a><a class="tm-pill t3" href="e20-methods-compression.html" title="Working paper: Process-Preserving Compression and Proportional Material-Loss Disclosure">3</a></span></li><li class=""><a class="tm-name" href="sane-information-transmission.html" title="Sane Information Transmission">Sane Information Transmission</a><span class="tm-pills"><a class="tm-pill t1" href="sane-information-transmission.html" title="Quick Take: Sane Information Transmission">1</a><a class="tm-pill t2" href="long-sane-information-transmission.html" title="Long Take: Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World">2</a><a class="tm-pill t3" href="e20-sane-information-transmission.html" title="Working paper: Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification">3</a></span></li><li class=""><a class="tm-name" href="02-the-golden-standard-of-living.html" title="The Golden Standard of Living">The Golden Standard of Living</a><span class="tm-pills"><a class="tm-pill t1" href="02-the-golden-standard-of-living.html" title="Quick Take: The Golden Standard of Living">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-golden-standard-of-living.html" title="Working paper: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well">3</a></span></li><li class=""><a class="tm-name" href="03-save-the-world-dishes-first.html" title="I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a><span class="tm-pills"><a class="tm-pill t1" href="03-save-the-world-dishes-first.html" title="Quick Take: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">1</a><a class="tm-pill t2" href="long-save-the-world-dishes.html" title="Long Take: I Want to Save the World (There Are Also Dishes)">2</a><a class="tm-pill t3" href="e20-civic-bandwidth.html" title="Working paper: Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage">3</a></span></li><li class=""><a class="tm-name" href="04-moral-imperative.html" title="Moral Imperative">Moral Imperative</a><span class="tm-pills"><a class="tm-pill t1" href="04-moral-imperative.html" title="Quick Take: Moral Imperative">1</a><a class="tm-pill t2" href="long-moral-imperative.html" title="Long Take: Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship">2</a><a class="tm-pill t3" href="e20-ethics-bandwidth-bounded-easy-rescue.html" title="Working paper: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints">3</a></span></li><li class=""><a class="tm-name" href="interlude-who-counts.html" title="Who Counts? (And How Much?)">Who Counts? (And How Much?)</a><span class="tm-pills"><a class="tm-pill t1" href="interlude-who-counts.html" title="Quick Take: Who Counts? (And How Much?)">1</a><a class="tm-pill t2" href="long-who-counts.html" title="Long Take: Who Counts? Complexity, Agency, Perspective, and Stakes">2</a><a class="tm-pill t3" href="e20-caps-moral-patienthood.html" title="Working paper: Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood">3</a></span></li><li class=""><a class="tm-name" href="the-different-hats-problem.html" title="The Different Hats Problem">The Different Hats Problem</a><span class="tm-pills"><a class="tm-pill t1" href="the-different-hats-problem.html" title="Quick Take: The Different Hats Problem">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-different-hats-undeclared-search.html" title="Working paper: Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap">3</a></span></li><li class=""><a class="tm-name" href="05-lets-cut-the-crap.html" title="Let&#x27;s Cut the Crap: Death to the Enshittification of Society">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a><span class="tm-pills"><a class="tm-pill t1" href="05-lets-cut-the-crap.html" title="Quick Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-money-second-seat.html" title="Working paper: Money as Coordination Instrument, Never Objective Function">3</a></span></li><li class=""><a class="tm-name" href="06-society-2-0.html" title="Society 2.0">Society 2.0</a><span class="tm-pills"><a class="tm-pill t1" href="06-society-2-0.html" title="Quick Take: Society 2.0">1</a><a class="tm-pill t2" href="long-society-2-0.html" title="Long Take: Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans">2</a><a class="tm-pill t3" href="e20-tribalism-funny-hat.html" title="Working paper: Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design">3</a></span></li><li class=""><a class="tm-name" href="07-modern-enlightenment.html" title="Modern Enlightenment">Modern Enlightenment</a><span class="tm-pills"><a class="tm-pill t1" href="07-modern-enlightenment.html" title="Quick Take: Modern Enlightenment">1</a><a class="tm-pill t2" href="long-modern-enlightenment.html" title="Long Take: Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene">2</a><a class="tm-pill t3" href="e20-apt-anger-profanity.html" title="Working paper: Apt Anger, Surgical Profanity, and Epistemic Signal">3</a></span></li><li class="active"><a class="tm-name" href="08-yo-ho-yo-ho.html" title="Yo-Ho, Yo-Ho">Yo-Ho, Yo-Ho</a><span class="tm-pills"><a class="tm-pill t1" href="08-yo-ho-yo-ho.html" title="Quick Take: Yo-Ho, Yo-Ho">1</a><a class="tm-pill t2" href="long-yo-ho-yo-ho.html" title="Long Take: Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft">2</a><a class="tm-pill t3 active" href="e20-copyright-temporal-gating.html" title="Working paper: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity">3</a></span></li><li class=""><a class="tm-name" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="The World Is a Dumpster Fire: This Is Fine">The World Is a Dumpster Fire: This Is Fine</a><span class="tm-pills"><a class="tm-pill t1" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="Quick Take: The World Is a Dumpster Fire: This Is Fine">1</a><a class="tm-pill t2" href="long-this-is-fine.html" title="Long Take: The World Is a Dumpster Fire: This Is Fine">2</a><a class="tm-pill t3" href="e20-responsible-co-cognition.html" title="Working paper: Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance">3</a></span></li><li class=""><a class="tm-name" href="10-seriously-though-guys-dont-look-up.html" title="Seriously Though, Guys — Don&#x27;t Look Up">Seriously Though, Guys — Don&#x27;t Look Up</a><span class="tm-pills"><a class="tm-pill t1" href="10-seriously-though-guys-dont-look-up.html" title="Quick Take: Seriously Though, Guys — Don&#x27;t Look Up">1</a><a class="tm-pill t2" href="long-dont-look-up.html" title="Long Take: Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier">2</a><a class="tm-pill t3" href="e20-bayesian-global-allocation.html" title="Working paper: A Bayesian Framework for Adaptive Civic Budgeting">3</a></span></li><li class=""><a class="tm-name" href="11-come-together.html" title="Come Together">Come Together</a><span class="tm-pills"><a class="tm-pill t1" href="11-come-together.html" title="Quick Take: Come Together">1</a><a class="tm-pill t2" href="long-come-together.html" title="Long Take: Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience">2</a><a class="tm-pill t3" href="e20-health-geroscience.html" title="Working paper: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation">3</a></span></li><li class=""><a class="tm-name" href="14-the-one-true-enemy-number-go-up.html" title="The One True Enemy: Number Go Up">The One True Enemy: Number Go Up</a><span class="tm-pills"><a class="tm-pill t1" href="14-the-one-true-enemy-number-go-up.html" title="Quick Take: The One True Enemy: Number Go Up">1</a><a class="tm-pill t2" href="long-number-go-up.html" title="Long Take: The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier">2</a><a class="tm-pill t3" href="e20-number-go-up-score-capture.html" title="Working paper: Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power">3</a></span></li><li class=""><a class="tm-name" href="global-weather-report.html" title="Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a><span class="tm-pills"><a class="tm-pill t1" href="global-weather-report.html" title="Quick Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">1</a><a class="tm-pill t2" href="long-global-weather-report.html" title="Long Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">2</a><a class="tm-pill t3" href="e20-global-weather-report.html" title="Working paper: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture">3</a></span></li><li class=""><a class="tm-name" href="cognition-with-a-memory.html" title="Cognition With a Memory">Cognition With a Memory</a><span class="tm-pills"><a class="tm-pill t1" href="cognition-with-a-memory.html" title="Quick Take: Cognition With a Memory">1</a><a class="tm-pill t2" href="long-cognition-with-a-memory.html" title="Long Take: Cognition With a Memory">2</a><a class="tm-pill t3" href="e20-cognitive-embodiment.html" title="Working paper: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents">3</a></span></li><li class=""><a class="tm-name" href="12-ride-the-lightning.html" title="Ride the Lightning">Ride the Lightning</a><span class="tm-pills"><a class="tm-pill t1" href="12-ride-the-lightning.html" title="Quick Take: Ride the Lightning">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-ride-the-lightning.html" title="Working paper: Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force">3</a></span></li><li class=""><a class="tm-name" href="13-politely-with-permission.html" title="Politely, With Permission">Politely, With Permission</a><span class="tm-pills"><a class="tm-pill t1" href="13-politely-with-permission.html" title="Quick Take: Politely, With Permission">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-politely-with-permission.html" title="Working paper: Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-the-001-percent.html" title="An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a><span class="tm-pills"><a class="tm-pill t1" href="open-letter-to-the-001-percent.html" title="Quick Take: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-sane-taxation.html" title="Working paper: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing">3</a></span></li><li class=""><a class="tm-name" href="epilogue-my-humble-request.html" title="My Humble Request">My Humble Request</a><span class="tm-pills"><a class="tm-pill t1" href="epilogue-my-humble-request.html" title="Quick Take: My Humble Request">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-humble-request.html" title="Working paper: Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project">3</a></span></li><li class=""><a class="tm-name" href="the-goldwave-theory.html" title="The Goldwave Theory">The Goldwave Theory</a><span class="tm-pills"><a class="tm-pill t1" href="the-goldwave-theory.html" title="Quick Take: The Goldwave Theory">1</a><a class="tm-pill t2" href="long-the-goldwave-theory.html" title="Long Take: The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot">2</a><a class="tm-pill t3" href="e20-the-goldwave-theory.html" title="Working paper: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis">3</a></span></li><li class=""><a class="tm-name" href="e20-log-scaled-executive-pay.html" title="Log-Scaled Executive Pay">Log-Scaled Executive Pay</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-log-scaled-executive-pay.html" title="Working paper: Logarithmic Executive Compensation Ceilings">3</a></span></li><li class=""><a class="tm-name" href="e20-euphemism-treadmill.html" title="Off the Euphemism Treadmill">Off the Euphemism Treadmill</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-euphemism-treadmill.html" title="Working paper: Off the Euphemism Treadmill Without Throwing People Under It">3</a></span></li><li class=""><a class="tm-name" href="e20-sane-internet-identity.html" title="Sane Internet Identity">Sane Internet Identity</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-sane-internet-identity.html" title="Working paper: Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation">3</a></span></li></ul>
+    </details>
+    <h3 class="e20-heading">In This Paper</h3>
+    <div class="toc">
+<ul>
+<li><a href="#temporal-gating-cultural-preservation-and-rivalrous-craft-a-stylized-economic-and-legal-feasibility-analysis-of-shorter-copyright-architecture">Temporal Gating, Cultural Preservation, and Rivalrous Craft: A Stylized Economic and Legal-Feasibility Analysis of Shorter Copyright Architecture</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</a></li>
+<li><a href="#2-conceptual-foundations-positive-law-baseline-and-normative-principles">2. Conceptual Foundations, Positive-Law Baseline, and Normative Principles</a><ul>
+<li><a href="#21-operational-definitions-and-positive-law-baseline">2.1 Operational Definitions and Positive-Law Baseline</a></li>
+<li><a href="#22-four-explicit-normative-design-principles">2.2 Four Explicit Normative Design Principles</a></li>
+</ul>
+</li>
+<li><a href="#3-stylized-economic-framework-revenue-decay-displacement-and-boundary-conditions">3. Stylized Economic Framework: Revenue Decay, Displacement, and Boundary Conditions</a><ul>
+<li><a href="#31-variable-definitions-and-stylized-creator-payoff-accounting">3.1 Variable Definitions and Stylized Creator-Payoff Accounting</a></li>
+<li><a href="#32-mandatory-counterexample-and-boundary-condition-audit">3.2 Mandatory Counterexample and Boundary-Condition Audit</a></li>
+</ul>
+</li>
+<li><a href="#4-empirical-synthesis-displacement-creative-output-disappearance-and-complementarity">4. Empirical Synthesis: Displacement, Creative Output, Disappearance, and Complementarity</a><ul>
+<li><a href="#41-heterogeneous-piracy-displacement-and-enforcement-evidence">4.1 Heterogeneous Piracy Displacement and Enforcement Evidence</a></li>
+<li><a href="#42-supply-quality-resilience-and-streaming-substitution">4.2 Supply Quality Resilience and Streaming Substitution</a></li>
+<li><a href="#43-optimal-duration-copyright-disappearance-and-live-complementarity">4.3 Optimal Duration, Copyright Disappearance, and Live Complementarity</a></li>
+</ul>
+</li>
+<li><a href="#5-normative-reform-architecture-and-the-international-treaty-constraint">5. Normative Reform Architecture and the International Treaty Constraint</a><ul>
+<li><a href="#51-three-pillar-normative-reform-proposal">5.1 Three-Pillar Normative Reform Proposal</a></li>
+<li><a href="#52-confronting-the-berne-convention-and-trips-treaty-wall">5.2 Confronting the Berne Convention and TRIPS Treaty Wall</a></li>
+</ul>
+</li>
+<li><a href="#6-objections-and-replies">6. Objections and Replies</a><ul>
+<li><a href="#61-the-capital-intensive-blockbuster-and-franchise-financing-objection">6.1 The Capital-Intensive Blockbuster and Franchise Financing Objection</a></li>
+<li><a href="#62-the-non-tourable-creator-and-sleeper-hit-objection">6.2 The Non-Tourable Creator and Sleeper-Hit Objection</a></li>
+<li><a href="#63-the-piracy-truly-harms-sales-and-enforcement-works-objection">6.3 The "Piracy Truly Harms Sales and Enforcement Works" Objection</a></li>
+<li><a href="#64-the-indefinitely-renewable-copyright-already-solves-disappearance-objection">6.4 The "Indefinitely Renewable Copyright Already Solves Disappearance" Objection</a></li>
+<li><a href="#65-the-treaty-lock-in-and-political-economy-capture-objection">6.5 The Treaty Lock-In and Political-Economy Capture Objection</a></li>
+</ul>
+</li>
+<li><a href="#7-conclusion-and-bounded-empirical-research-agenda">7. Conclusion and Bounded Empirical Research Agenda</a></li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (22)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="">The Different Hats Problem</a></li>
+<li><a href="cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (17)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li>
+<li><a href="long-cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (25)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-cognitive-embodiment.html" class="">COG-EMBODIMENT: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+<li><a href="e20-copyright-temporal-gating.html" class="active">COPYRIGHT-COMMONS: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design</a></li>
+<li><a href="e20-health-geroscience.html" class="">HEALTH-GEROSCIENCE: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation</a></li>
+<li><a href="e20-ethics-bandwidth-bounded-easy-rescue.html" class="">ETHICS-EASY-RESCUE: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="e20-golden-standard-of-living.html" class="">LIVING-WELL: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair</a></li>
+<li><a href="e20-civic-bandwidth.html" class="">CIVIC-BANDWIDTH: Bandwidth-Bounded Civic Contribution</a></li>
+<li><a href="e20-different-hats-undeclared-search.html" class="">METHODS-UNDECLARED-SEARCH: Undeclared Search</a></li>
+<li><a href="e20-number-go-up-score-capture.html" class="">SCORE-CAPTURE: Score Capture</a></li>
+<li><a href="e20-ride-the-lightning.html" class="">BOLD-ACTION: Acting Boldly Under Guaranteed Error</a></li>
+<li><a href="e20-politely-with-permission.html" class="">REFORM-BY-INVITATION: Reform by Invitation</a></li>
+<li><a href="e20-humble-request.html" class="">OPEN-PARTICIPATION: Open Participation Without Obligation</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip tier3">
+  <div class="page-id-left"><span class="tier-badge t3">Tier 3 · COPYRIGHT-COMMONS</span><span>v0.9 · Pre-Audit Draft · LLM-drafted, Unchecked by Colin &middot; ~6,482w (~28 min)</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="08-yo-ho-yo-ho.html">&larr; T1 Quick Take</a><a class="tier-chip t2" href="long-yo-ho-yo-ho.html">&larr; T2 Long Take</a><span class="tier-chip t3 here" aria-current="page">T3 &middot; Here</span><a class="tier-chip t4" href="t4-copyright-temporal-gating.html">T4 Bridge &rarr;</a></div>
+</div>
+    <h1 id="temporal-gating-cultural-preservation-and-rivalrous-craft-a-stylized-economic-and-legal-feasibility-analysis-of-shorter-copyright-architecture">Temporal Gating, Cultural Preservation, and Rivalrous Craft: A Stylized Economic and Legal-Feasibility Analysis of Shorter Copyright Architecture</h1>
+    
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer matrix-drawer">
+      <summary>Take Matrix &middot; every topic, every tier</summary>
+      <div class="drawer-body"><ul class="tm-mini"><li class=""><a class="tm-name" href="01-the-everything-heuristic.html" title="The Everything Heuristic">The Everything Heuristic</a><span class="tm-pills"><a class="tm-pill t1" href="01-the-everything-heuristic.html" title="Quick Take: The Everything Heuristic">1</a><a class="tm-pill t2" href="long-the-everything-heuristic.html" title="Long Take: The Everything Heuristic">2</a><a class="tm-pill t3" href="e20-methods-compression.html" title="Working paper: Process-Preserving Compression and Proportional Material-Loss Disclosure">3</a></span></li><li class=""><a class="tm-name" href="sane-information-transmission.html" title="Sane Information Transmission">Sane Information Transmission</a><span class="tm-pills"><a class="tm-pill t1" href="sane-information-transmission.html" title="Quick Take: Sane Information Transmission">1</a><a class="tm-pill t2" href="long-sane-information-transmission.html" title="Long Take: Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World">2</a><a class="tm-pill t3" href="e20-sane-information-transmission.html" title="Working paper: Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification">3</a></span></li><li class=""><a class="tm-name" href="02-the-golden-standard-of-living.html" title="The Golden Standard of Living">The Golden Standard of Living</a><span class="tm-pills"><a class="tm-pill t1" href="02-the-golden-standard-of-living.html" title="Quick Take: The Golden Standard of Living">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-golden-standard-of-living.html" title="Working paper: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well">3</a></span></li><li class=""><a class="tm-name" href="03-save-the-world-dishes-first.html" title="I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a><span class="tm-pills"><a class="tm-pill t1" href="03-save-the-world-dishes-first.html" title="Quick Take: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">1</a><a class="tm-pill t2" href="long-save-the-world-dishes.html" title="Long Take: I Want to Save the World (There Are Also Dishes)">2</a><a class="tm-pill t3" href="e20-civic-bandwidth.html" title="Working paper: Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage">3</a></span></li><li class=""><a class="tm-name" href="04-moral-imperative.html" title="Moral Imperative">Moral Imperative</a><span class="tm-pills"><a class="tm-pill t1" href="04-moral-imperative.html" title="Quick Take: Moral Imperative">1</a><a class="tm-pill t2" href="long-moral-imperative.html" title="Long Take: Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship">2</a><a class="tm-pill t3" href="e20-ethics-bandwidth-bounded-easy-rescue.html" title="Working paper: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints">3</a></span></li><li class=""><a class="tm-name" href="interlude-who-counts.html" title="Who Counts? (And How Much?)">Who Counts? (And How Much?)</a><span class="tm-pills"><a class="tm-pill t1" href="interlude-who-counts.html" title="Quick Take: Who Counts? (And How Much?)">1</a><a class="tm-pill t2" href="long-who-counts.html" title="Long Take: Who Counts? Complexity, Agency, Perspective, and Stakes">2</a><a class="tm-pill t3" href="e20-caps-moral-patienthood.html" title="Working paper: Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood">3</a></span></li><li class=""><a class="tm-name" href="the-different-hats-problem.html" title="The Different Hats Problem">The Different Hats Problem</a><span class="tm-pills"><a class="tm-pill t1" href="the-different-hats-problem.html" title="Quick Take: The Different Hats Problem">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-different-hats-undeclared-search.html" title="Working paper: Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap">3</a></span></li><li class=""><a class="tm-name" href="05-lets-cut-the-crap.html" title="Let&#x27;s Cut the Crap: Death to the Enshittification of Society">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a><span class="tm-pills"><a class="tm-pill t1" href="05-lets-cut-the-crap.html" title="Quick Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-money-second-seat.html" title="Working paper: Money as Coordination Instrument, Never Objective Function">3</a></span></li><li class=""><a class="tm-name" href="06-society-2-0.html" title="Society 2.0">Society 2.0</a><span class="tm-pills"><a class="tm-pill t1" href="06-society-2-0.html" title="Quick Take: Society 2.0">1</a><a class="tm-pill t2" href="long-society-2-0.html" title="Long Take: Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans">2</a><a class="tm-pill t3" href="e20-tribalism-funny-hat.html" title="Working paper: Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design">3</a></span></li><li class=""><a class="tm-name" href="07-modern-enlightenment.html" title="Modern Enlightenment">Modern Enlightenment</a><span class="tm-pills"><a class="tm-pill t1" href="07-modern-enlightenment.html" title="Quick Take: Modern Enlightenment">1</a><a class="tm-pill t2" href="long-modern-enlightenment.html" title="Long Take: Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene">2</a><a class="tm-pill t3" href="e20-apt-anger-profanity.html" title="Working paper: Apt Anger, Surgical Profanity, and Epistemic Signal">3</a></span></li><li class="active"><a class="tm-name" href="08-yo-ho-yo-ho.html" title="Yo-Ho, Yo-Ho">Yo-Ho, Yo-Ho</a><span class="tm-pills"><a class="tm-pill t1" href="08-yo-ho-yo-ho.html" title="Quick Take: Yo-Ho, Yo-Ho">1</a><a class="tm-pill t2" href="long-yo-ho-yo-ho.html" title="Long Take: Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft">2</a><a class="tm-pill t3 active" href="e20-copyright-temporal-gating.html" title="Working paper: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity">3</a></span></li><li class=""><a class="tm-name" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="The World Is a Dumpster Fire: This Is Fine">The World Is a Dumpster Fire: This Is Fine</a><span class="tm-pills"><a class="tm-pill t1" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="Quick Take: The World Is a Dumpster Fire: This Is Fine">1</a><a class="tm-pill t2" href="long-this-is-fine.html" title="Long Take: The World Is a Dumpster Fire: This Is Fine">2</a><a class="tm-pill t3" href="e20-responsible-co-cognition.html" title="Working paper: Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance">3</a></span></li><li class=""><a class="tm-name" href="10-seriously-though-guys-dont-look-up.html" title="Seriously Though, Guys — Don&#x27;t Look Up">Seriously Though, Guys — Don&#x27;t Look Up</a><span class="tm-pills"><a class="tm-pill t1" href="10-seriously-though-guys-dont-look-up.html" title="Quick Take: Seriously Though, Guys — Don&#x27;t Look Up">1</a><a class="tm-pill t2" href="long-dont-look-up.html" title="Long Take: Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier">2</a><a class="tm-pill t3" href="e20-bayesian-global-allocation.html" title="Working paper: A Bayesian Framework for Adaptive Civic Budgeting">3</a></span></li><li class=""><a class="tm-name" href="11-come-together.html" title="Come Together">Come Together</a><span class="tm-pills"><a class="tm-pill t1" href="11-come-together.html" title="Quick Take: Come Together">1</a><a class="tm-pill t2" href="long-come-together.html" title="Long Take: Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience">2</a><a class="tm-pill t3" href="e20-health-geroscience.html" title="Working paper: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation">3</a></span></li><li class=""><a class="tm-name" href="14-the-one-true-enemy-number-go-up.html" title="The One True Enemy: Number Go Up">The One True Enemy: Number Go Up</a><span class="tm-pills"><a class="tm-pill t1" href="14-the-one-true-enemy-number-go-up.html" title="Quick Take: The One True Enemy: Number Go Up">1</a><a class="tm-pill t2" href="long-number-go-up.html" title="Long Take: The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier">2</a><a class="tm-pill t3" href="e20-number-go-up-score-capture.html" title="Working paper: Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power">3</a></span></li><li class=""><a class="tm-name" href="global-weather-report.html" title="Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a><span class="tm-pills"><a class="tm-pill t1" href="global-weather-report.html" title="Quick Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">1</a><a class="tm-pill t2" href="long-global-weather-report.html" title="Long Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">2</a><a class="tm-pill t3" href="e20-global-weather-report.html" title="Working paper: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture">3</a></span></li><li class=""><a class="tm-name" href="cognition-with-a-memory.html" title="Cognition With a Memory">Cognition With a Memory</a><span class="tm-pills"><a class="tm-pill t1" href="cognition-with-a-memory.html" title="Quick Take: Cognition With a Memory">1</a><a class="tm-pill t2" href="long-cognition-with-a-memory.html" title="Long Take: Cognition With a Memory">2</a><a class="tm-pill t3" href="e20-cognitive-embodiment.html" title="Working paper: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents">3</a></span></li><li class=""><a class="tm-name" href="12-ride-the-lightning.html" title="Ride the Lightning">Ride the Lightning</a><span class="tm-pills"><a class="tm-pill t1" href="12-ride-the-lightning.html" title="Quick Take: Ride the Lightning">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-ride-the-lightning.html" title="Working paper: Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force">3</a></span></li><li class=""><a class="tm-name" href="13-politely-with-permission.html" title="Politely, With Permission">Politely, With Permission</a><span class="tm-pills"><a class="tm-pill t1" href="13-politely-with-permission.html" title="Quick Take: Politely, With Permission">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-politely-with-permission.html" title="Working paper: Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-the-001-percent.html" title="An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a><span class="tm-pills"><a class="tm-pill t1" href="open-letter-to-the-001-percent.html" title="Quick Take: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-sane-taxation.html" title="Working paper: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing">3</a></span></li><li class=""><a class="tm-name" href="epilogue-my-humble-request.html" title="My Humble Request">My Humble Request</a><span class="tm-pills"><a class="tm-pill t1" href="epilogue-my-humble-request.html" title="Quick Take: My Humble Request">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-humble-request.html" title="Working paper: Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project">3</a></span></li><li class=""><a class="tm-name" href="the-goldwave-theory.html" title="The Goldwave Theory">The Goldwave Theory</a><span class="tm-pills"><a class="tm-pill t1" href="the-goldwave-theory.html" title="Quick Take: The Goldwave Theory">1</a><a class="tm-pill t2" href="long-the-goldwave-theory.html" title="Long Take: The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot">2</a><a class="tm-pill t3" href="e20-the-goldwave-theory.html" title="Working paper: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis">3</a></span></li><li class=""><a class="tm-name" href="e20-log-scaled-executive-pay.html" title="Log-Scaled Executive Pay">Log-Scaled Executive Pay</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-log-scaled-executive-pay.html" title="Working paper: Logarithmic Executive Compensation Ceilings">3</a></span></li><li class=""><a class="tm-name" href="e20-euphemism-treadmill.html" title="Off the Euphemism Treadmill">Off the Euphemism Treadmill</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-euphemism-treadmill.html" title="Working paper: Off the Euphemism Treadmill Without Throwing People Under It">3</a></span></li><li class=""><a class="tm-name" href="e20-sane-internet-identity.html" title="Sane Internet Identity">Sane Internet Identity</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-sane-internet-identity.html" title="Working paper: Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation">3</a></span></li></ul></div>
+    </details>
+    <details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#temporal-gating-cultural-preservation-and-rivalrous-craft-a-stylized-economic-and-legal-feasibility-analysis-of-shorter-copyright-architecture">Temporal Gating, Cultural Preservation, and Rivalrous Craft: A Stylized Economic and Legal-Feasibility Analysis of Shorter Copyright Architecture</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</a></li>
+<li><a href="#2-conceptual-foundations-positive-law-baseline-and-normative-principles">2. Conceptual Foundations, Positive-Law Baseline, and Normative Principles</a><ul>
+<li><a href="#21-operational-definitions-and-positive-law-baseline">2.1 Operational Definitions and Positive-Law Baseline</a></li>
+<li><a href="#22-four-explicit-normative-design-principles">2.2 Four Explicit Normative Design Principles</a></li>
+</ul>
+</li>
+<li><a href="#3-stylized-economic-framework-revenue-decay-displacement-and-boundary-conditions">3. Stylized Economic Framework: Revenue Decay, Displacement, and Boundary Conditions</a><ul>
+<li><a href="#31-variable-definitions-and-stylized-creator-payoff-accounting">3.1 Variable Definitions and Stylized Creator-Payoff Accounting</a></li>
+<li><a href="#32-mandatory-counterexample-and-boundary-condition-audit">3.2 Mandatory Counterexample and Boundary-Condition Audit</a></li>
+</ul>
+</li>
+<li><a href="#4-empirical-synthesis-displacement-creative-output-disappearance-and-complementarity">4. Empirical Synthesis: Displacement, Creative Output, Disappearance, and Complementarity</a><ul>
+<li><a href="#41-heterogeneous-piracy-displacement-and-enforcement-evidence">4.1 Heterogeneous Piracy Displacement and Enforcement Evidence</a></li>
+<li><a href="#42-supply-quality-resilience-and-streaming-substitution">4.2 Supply Quality Resilience and Streaming Substitution</a></li>
+<li><a href="#43-optimal-duration-copyright-disappearance-and-live-complementarity">4.3 Optimal Duration, Copyright Disappearance, and Live Complementarity</a></li>
+</ul>
+</li>
+<li><a href="#5-normative-reform-architecture-and-the-international-treaty-constraint">5. Normative Reform Architecture and the International Treaty Constraint</a><ul>
+<li><a href="#51-three-pillar-normative-reform-proposal">5.1 Three-Pillar Normative Reform Proposal</a></li>
+<li><a href="#52-confronting-the-berne-convention-and-trips-treaty-wall">5.2 Confronting the Berne Convention and TRIPS Treaty Wall</a></li>
+</ul>
+</li>
+<li><a href="#6-objections-and-replies">6. Objections and Replies</a><ul>
+<li><a href="#61-the-capital-intensive-blockbuster-and-franchise-financing-objection">6.1 The Capital-Intensive Blockbuster and Franchise Financing Objection</a></li>
+<li><a href="#62-the-non-tourable-creator-and-sleeper-hit-objection">6.2 The Non-Tourable Creator and Sleeper-Hit Objection</a></li>
+<li><a href="#63-the-piracy-truly-harms-sales-and-enforcement-works-objection">6.3 The "Piracy Truly Harms Sales and Enforcement Works" Objection</a></li>
+<li><a href="#64-the-indefinitely-renewable-copyright-already-solves-disappearance-objection">6.4 The "Indefinitely Renewable Copyright Already Solves Disappearance" Objection</a></li>
+<li><a href="#65-the-treaty-lock-in-and-political-economy-capture-objection">6.5 The Treaty Lock-In and Political-Economy Capture Objection</a></li>
+</ul>
+</li>
+<li><a href="#7-conclusion-and-bounded-empirical-research-agenda">7. Conclusion and Bounded Empirical Research Agenda</a></li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (22)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="">The Different Hats Problem</a></li>
+<li><a href="cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (17)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li>
+<li><a href="long-cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (25) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-cognitive-embodiment.html" class="">COG-EMBODIMENT: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+<li><a href="e20-copyright-temporal-gating.html" class="active">COPYRIGHT-COMMONS: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design</a></li>
+<li><a href="e20-health-geroscience.html" class="">HEALTH-GEROSCIENCE: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation</a></li>
+<li><a href="e20-ethics-bandwidth-bounded-easy-rescue.html" class="">ETHICS-EASY-RESCUE: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="e20-golden-standard-of-living.html" class="">LIVING-WELL: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair</a></li>
+<li><a href="e20-civic-bandwidth.html" class="">CIVIC-BANDWIDTH: Bandwidth-Bounded Civic Contribution</a></li>
+<li><a href="e20-different-hats-undeclared-search.html" class="">METHODS-UNDECLARED-SEARCH: Undeclared Search</a></li>
+<li><a href="e20-number-go-up-score-capture.html" class="">SCORE-CAPTURE: Score Capture</a></li>
+<li><a href="e20-ride-the-lightning.html" class="">BOLD-ACTION: Acting Boldly Under Guaranteed Error</a></li>
+<li><a href="e20-politely-with-permission.html" class="">REFORM-BY-INVITATION: Reform by Invitation</a></li>
+<li><a href="e20-humble-request.html" class="">OPEN-PARTICIPATION: Open Participation Without Obligation</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <h2 id="abstract">Abstract</h2>
+<p>Contemporary copyright law governs non-rivalrous digital copies through statutory durations stretching across generations—life of the author plus 70 years for natural persons, or the earlier of 95 years from publication or 120 years from creation for works made for hire under 17 U.S.C. § 302—while platform-mediated digital distribution has eroded personal property ownership via revocable licenses. Synthesizing law-and-economics models, empirical piracy-displacement studies, optimal-duration estimates, out-of-commerce availability audits, and complementary live-market econometrics, this working paper advances a scoped conceptual synthesis and normative reform framework built around three mechanisms: short temporal gating (5 to 15 years, optionally paired with bounded capped renewals), active-availability preservation triggers ("use it or lose it"), and institutional support for rivalrous physical and live-performance complements. A stylized discounted-welfare accounting framework demonstrates why exponential commercial decay concentrates present-value incentives inside the first 15 years while explicitly documenting counterexamples—slow-burn sleeper works, high-fixed-cost non-tourable media, and high-friction legal channels—that reverse blanket shortening. Recognizing that Berne Convention Articles 5(2) and 7 and TRIPS Articles 9, 12, and 13 bar unilateral domestic enactment of 5-to-15-year terms, the manuscript separates immediate treaty-compliant domestic levers from long-horizon multilateral amendment targets, confronts five steelmanned objections, and specifies three falsifiable empirical evaluation tracks.</p>
+<p><strong>Keywords:</strong> copyright duration; temporal gating; cultural commons; digital piracy displacement; Berne Convention; complementary craft markets</p>
+<hr />
+<h2 id="1-problem-and-closest-work-positioning">1. Problem and Closest-Work Positioning</h2>
+<p>Modern intellectual property debates frequently collapse into an unproductive binary. Industry trade advocates equate unauthorized duplication of a non-rivalrous digital file directly with physical larceny and defend century-scale exclusivity as indispensable for creative investment. Conversely, maximalist anti-copyright critics treat copying restrictions as uniformly extractive, minimizing real fixed-cost financing barriers faced by working creators and capital-intensive creative teams. Both poles obscure the central institutional design question: how to structure <strong>limited, enforceable commercial recoupment windows</strong> for non-rivalrous cultural goods without locking decades of shared cultural heritage into commercially abandoned vaults or eroding consumer property rights over acquired media.</p>
+<p>A disciplined synthesis need not portray prior legal or economic scholarship as defective. Six mature research traditions already establish the primary theoretical, empirical, and doctrinal building blocks; crediting what each accomplishes isolates the narrower integrative contribution of this working draft:</p>
+<ol>
+<li><strong>Law-and-Economics Access–Incentive and Optimal-Duration Models.</strong> Landes and Posner (1989) formalized the core trade-off between upfront fixed costs of expression and downstream access and cumulative-creation costs, later proposing indefinitely renewable copyright via periodic registration fees to clear commercially dead works out of copyright (Landes &amp; Posner, 2003). Extending welfare optimization with calibrated historical revenue-decay curves for books and recordings, Pollock (2009) derived an optimal-term point estimate of approximately 15 years, with a 99% confidence interval extending to roughly 38 years. These models anchor duration math cleanly but rarely integrate digital service-friction dynamics, streaming substitution, rivalrous craft complementarity, and treaty-compliance tracks.</li>
+<li><strong>Cultural Commons, Peer Production, and Anti-Monopoly Critiques.</strong> Lessig (2004) documented how expanding duration and control converted cumulative cultural iteration into a restrictive "permission culture," while Benkler (2006) showed how networked architectures sustain commons-based peer production outside strictly proprietary firms. Boldrin and Levine (2008) carried the critique to full abolition, arguing competitive first-mover advantages make intellectual monopolies unnecessary. Drawing on Lessig, Benkler, and Baumol's (1990) distinction between productive enterprise and unproductive rent-seeking, this paper deliberately diverges from Boldrin and Levine's zero-day abolition: absent universal income security, bounded temporal exclusivity remains a pragmatic financing safeguard under near-instantaneous digital replication.</li>
+<li><strong>Empirical Piracy Displacement, Enforcement, and Creative Supply Quality.</strong> The empirical literature is genuinely heterogeneous. Oberholzer-Gee and Strumpf (2007) matched P2P download logs to weekly U.S. album sales using exogenous instruments and found an effect statistically indistinguishable from zero. Conversely, Liebowitz (2016) translated competing studies onto one scale attributing virtually all pre-streaming recorded-music sales decline to file sharing, and Danaher, Smith, and Telang (2014) found measurable sales displacement in most peer-reviewed studies alongside natural-experiment revenue lifts from France's graduated-response Hadopi law and the 2012 Megaupload shutdown. Across four EU sectors, van der Ende et al. (2015/2017; Ecorys) found no robust statistical evidence of displacement for music, books, or video games—leaving empirical uncertainty rather than proving zero displacement—alongside notable displacement for recent top films. Meanwhile, Waldfogel (2012, 2018) showed stable or rising post-Napster music quality as digital production and distribution costs fell, and Aguiar and Waldfogel (2018) showed convenient interactive streaming displaces unpaid music piracy while remaining roughly revenue-neutral to positive.</li>
+<li><strong>Complementary Rivalrous Markets and Digital Ownership Erosion.</strong> Mortimer, Nosko, and Sorensen (2012) found that file sharing reduced recorded album sales while boosting live concert demand, concentrated heavily among small, lesser-known artists rather than established superstars. Concurrently, Perzanowski and Schultz (2016) showed how Digital Rights Management (DRM) and platform licenses dismantled first-sale exhaustion, replacing durable ownership with revocable platform access.</li>
+<li><strong>Out-of-Commerce Disappearance and Formalities Reform.</strong> Auditing random Amazon samples, Heald (2014) revealed a "copyright hole," with significantly more unique titles and new editions from the public-domain 1910s commercially available than titles from the copyrighted 1980s. Addressing legal clearance barriers, Sprigman (2004) developed "new-style formalities" to separate active works from abandoned catalogs inside international treaty limits.</li>
+<li><strong>Domestic Statutory Architecture and Binding International Treaty Floors.</strong> Current U.S. terms under 17 U.S.C. § 302—upheld in <em>Eldred v. Ashcroft</em> (2003)—far exceed both the 1790 Copyright Act (14 years, renewable once) and Pollock's (2009) empirical welfare bounds. Yet unilateral domestic enactment of 5-to-15-year terms confronts binding obligations under the Berne Convention (1971/1979) Articles 7 and 5(2), enforced through WTO TRIPS Agreement (1994) Articles 9, 12, and 13.</li>
+</ol>
+<p>The narrower integrative contribution of this working draft is coupling these six strands into one transparent, counterexample-checked normative architecture: <strong>Temporal Gating, Preservation Floors, and Rivalrous Craft Complementarity</strong>. Section 2 establishes operational definitions, the positive-law baseline, and four explicit normative design principles. Section 3 develops a stylized discounted-welfare accounting model with explicit boundary and counterexample checks. Section 4 synthesizes the empirical record across displacement, quality, availability, and complementarity without omitting countervailing evidence. Section 5 details the three-pillar reform proposal and maps a realistic two-track legal-feasibility strategy confronting Berne and TRIPS. Section 6 evaluates five steelmanned specialist objections, and Section 7 outlines three falsifiable empirical evaluation tracks.</p>
+<hr />
+<h2 id="2-conceptual-foundations-positive-law-baseline-and-normative-principles">2. Conceptual Foundations, Positive-Law Baseline, and Normative Principles</h2>
+<p>To avoid conflating positive law, empirical estimation, and ethical preference, this section separates definitions and statutory baselines cleanly from explicit normative design criteria.</p>
+<h3 id="21-operational-definitions-and-positive-law-baseline">2.1 Operational Definitions and Positive-Law Baseline</h3>
+<p><strong>Definition 1 (Rivalry and Artificial Excludability).</strong> A physical cultural artifact (vinyl record, printed book, concert seat) is <em>rivalrous</em>, whereas a digital file is <em>non-rivalrous</em>: copying leaves the original intact at a small hardware- and network-dependent marginal transfer cost. Statutory copyright creates <em>artificial, time-limited legal excludability</em> to enable recoupment of upfront fixed creation costs (Landes &amp; Posner, 1989).</p>
+<p><strong>Definition 2 (Temporal Gating).</strong> <em>Temporal gating</em> restricts exclusive commercial digital copying and distribution rights to a calibrated post-release horizon $T$, after which non-rivalrous copies graduate into the cultural commons while attribution norms and rivalrous craft markets continue operating.</p>
+<p><strong>Definition 3 (Active Commercial Availability and Preservation Floor).</strong> A published work is <em>actively available DRM-free</em> when ordinary buyers can lawfully acquire an unencumbered, locally preservable copy at a non-prohibitive retail price. A <em>preservation floor</em> ("use it or lose it") is a normative legal trigger opening archival and public-access rights when a rights-holder withdraws availability for a defined consecutive interval or abandons the work for a tax deduction.</p>
+<p><strong>Definition 4 (Complementary Rivalrous Craft).</strong> <em>Complementary rivalrous craft</em> comprises physical editions, live embodied performances, communal theatrical exhibition, and direct creator patronage whose scarcity derives from physical materials, venues, craftsmanship, and live presence rather than legal barriers against file copying (Mortimer et al., 2012; Perzanowski &amp; Schultz, 2016).</p>
+<p><strong>Positive-Law Baseline (U.S. Statutory Duration and Unavailability Rule).</strong> Under current U.S. federal law, <strong>17 U.S.C. § 302</strong>, copyright in works created on or after January 1, 1978 by an individual natural-person author endures for the <strong>life of the author plus 70 years</strong> (17 U.S.C. § 302(a)), whereas copyright in <strong>works made for hire</strong>, anonymous works, and pseudonymous works endures for the <strong>earlier of 95 years from the year of first publication or 120 years from the year of creation</strong> (17 U.S.C. § 302(c)). Following <em>Eldred v. Ashcroft</em> (2003), these statutory horizons remain constitutionally valid under the Copyright Clause's "limited Times" requirement. Crucially, <strong>under existing copyright law, commercial unavailability, out-of-print status, or corporate vaulting alone confers no blanket legal license to copy, archive publicly, or redistribute a protected work.</strong> All shorter-term and use-it-or-lose-it mechanisms examined below are explicitly normative policy proposals requiring statutory and—for full deployment—international treaty reform.</p>
+<h3 id="22-four-explicit-normative-design-principles">2.2 Four Explicit Normative Design Principles</h3>
+<p>Stated transparently as value-grounded institutional criteria rather than deductive theorems, the proposed framework commits to four principles reflecting a "society-first information, real creator compensation" ethic:</p>
+<ol>
+<li><strong>Principle 1 (Proportional Recoupment Over Perpetual Rent).</strong> Exclusive digital control over shared human culture should be calibrated to the empirically relevant recoupment horizon of living creators and production teams rather than stretched into multi-generational rent extraction (Baumol, 1990; Pollock, 2009).</li>
+<li><strong>Principle 2 (Preservation Conditionality).</strong> The social bargain justifying temporary digital exclusivity presupposes public access; society has no obligation to enforce private suppression of commercially abandoned or tax-written-off cultural artifacts (Heald, 2014).</li>
+<li><strong>Principle 3 (Rivalrous-Complement Reweighting and Real Property Restoration).</strong> Public policy should restore authentic personal ownership over purchased copies (Perzanowski &amp; Schultz, 2016) and eliminate intermediary rent extraction (such as vertical ticketing monopolies) in live and physical craft markets so non-artificial scarcity channels revenue reliably toward working creators.</li>
+<li><strong>Principle 4 (Basis-Respecting Derivative Value Routing).</strong> During active temporal gating, derivative regulation should neither enable uncompensated commercial extraction from living basis creators nor strangle cumulative cultural iteration through punitive holdout (Lessig, 2004). Any computational or semantic-similarity tooling explored to inform derivative attribution must remain strictly transparent, contestable, bias-audited, and advisory under human legal governance—never autonomous algorithmic adjudication.</li>
+</ol>
+<hr />
+<h2 id="3-stylized-economic-framework-revenue-decay-displacement-and-boundary-conditions">3. Stylized Economic Framework: Revenue Decay, Displacement, and Boundary Conditions</h2>
+<p>To move beyond rhetorical slogans while maintaining strict formal discipline (avoiding decorative theorem claims unsupported by cross-sector identification), this section specifies a <strong>stylized continuous-time discounted-welfare accounting framework</strong> building directly on Landes and Posner (1989) and Pollock (2009).</p>
+<h3 id="31-variable-definitions-and-stylized-creator-payoff-accounting">3.1 Variable Definitions and Stylized Creator-Payoff Accounting</h3>
+<p>Consider a single creative project in media sector $m$ characterized by upfront fixed creation cost $F &gt; 0$ (constant currency), time since release $t \ge 0$ (years), statutory digital-exclusivity duration $T \ge 0$ (years), and real annual discount rate $r &gt; 0$. Let:</p>
+<ul>
+<li>$\pi_D(t) \ge 0$ denote baseline annual net quasi-rents from legally exclusive digital exploitation at age $t$ under low-friction legal distribution (constant currency/year);</li>
+<li>$\delta(t, s) \in [0, 1]$ denote the effective net digital-revenue displacement fraction due to unauthorized copying at work age $t$ and legal service-friction level $s \ge 0$ (where higher $s$ represents region locks, subscription fragmentation, DRM restrictions, or delayed release, with $\partial \delta / \partial s \ge 0$);</li>
+<li>$\pi_C(t; \theta_m, T) \ge 0$ denote net annual creator payoffs from complementary rivalrous markets (live performances, physical craft media, theatrical exhibition, merchandise, direct patronage), parameterized by sector-specific complementarity elasticity $\theta_m \ge 0$; and</li>
+<li>$L(t) \ge 0$ denote per-year social access losses during exclusivity $t \in [0, T]$, aggregating static monopoly deadweight pricing loss, barriers to cumulative derivative creation (Landes &amp; Posner, 1989; Lessig, 2004), and out-of-commerce cultural disappearance loss (Heald, 2014).</li>
+</ul>
+<p>The creator's discounted private return $V(T; F, s, \theta_m)$ over statutory horizon $T$ is:</p>
+<p>$$V(T) = \int_0^T e^{-rt}\,[1 - \delta(t, s)]\,\pi_D(t)\,dt + \int_0^\infty e^{-rt}\,\pi_C(t; \theta_m, T)\,dt.$$</p>
+<p>Creation proceeds if $V(T) \ge F$. Under the baseline exponential revenue-decay benchmark $\pi_D(t) = \pi_0 e^{-\gamma t}$ (with commercial decay rate $\gamma &gt; 0$) and constant baseline displacement $\delta_0 &lt; 1$, the fraction of infinite-horizon present-value digital quasi-rents captured inside finite horizon $T$ simplifies cleanly to:</p>
+<p>$$\Phi(T; r, \gamma) = \frac{\int_0^T \pi_0 e^{-(r+\gamma)t}\,dt}{\int_0^\infty \pi_0 e^{-(r+\gamma)t}\,dt} = 1 - e^{-(r+\gamma)T}.$$</p>
+<p>Notice the steep concavity of $\Phi(T; r, \gamma)$ as an illustrative benchmark:</p>
+<ul>
+<li>Under combined effective discounting $r + \gamma = 0.20\,\text{yr}^{-1}$ (for example, real discount rate $r = 0.05$ and annual commercial decay $\gamma = 0.15$), a 15-year window captures $\Phi(15) = 1 - e^{-3} \approx 95.0\%$ of infinite-horizon present value; a 10-year window captures $1 - e^{-2} \approx 86.5\%$; and a 5-year window captures $1 - e^{-1} \approx 63.2\%$.</li>
+<li>Even under slower decay $r + \gamma = 0.15\,\text{yr}^{-1}$ ($r = 0.05$, $\gamma = 0.10$), 15 years still captures $1 - e^{-2.25} \approx 89.5\%$ of perpetual present value, whereas extending exclusivity from year 50 to year 95 adds approximately $0.055\%$ of infinite-horizon present value ($e^{-7.5} - e^{-14.25} \approx 0.000552$).</li>
+<li>Meanwhile, per-period social access loss $L(t)$ persists across the entire statutory span $[0, T]$—and whenever a publisher withdraws a work from print or digital sale at $t_{\text{drop}} \ll T$, private revenue drops to $\pi_D(t) = 0$ for $t &gt; t_{\text{drop}}$ while disappearance loss $L(t)$ remains strictly positive until $T$ expires (Heald, 2014).</li>
+</ul>
+<h3 id="32-mandatory-counterexample-and-boundary-condition-audit">3.2 Mandatory Counterexample and Boundary-Condition Audit</h3>
+<p>Because exponential decay is a stylized benchmark rather than a universal law of creative markets, rigorous welfare evaluation requires stating explicitly <strong>three concrete counterexamples that reverse a blanket shortening rule</strong>:</p>
+<ol>
+<li><strong>Counterexample A (Non-Monotonic "Sleeper" Revenue Paths).</strong> Suppose a specialized literary novel, archival reference work, or cult film earns negligible digital return during years $0$ to $10$ ($\pi_D(t) \approx 0$) and experiences a sudden cultural rediscovery during years $12$ to $22$. Here exponential decay fails completely: a rigid 5- or 10-year cutoff yields $\Phi(T) \approx 0$ and strips the creator right when commercial demand arrives. <em>Institutional implication:</em> Justifies testing a short automatic initial window paired with optional, publicly registered bounded renewals capped strictly below Pollock's (2009) 38-year upper bound rather than an unyielding 5-year cliff for all works.</li>
+<li><strong>Counterexample B (High Fixed Cost, Low Complementarity Media).</strong> Suppose a project carries large fixed cost $F$ (e.g., an investigative multi-year nonfiction book, complex single-player narrative software, or specialized scholarly monograph) with minimal rivalrous-complement elasticity ($\theta_m \approx 0$, meaning the author cannot monetize through concert tours or live arenas). If $V(T_{\text{short}}) &lt; F &lt; V(T_{\text{med}})$, cutting $T$ below the recoupment threshold $T_{\min}$ causes project non-production—destroying both producer and consumer surplus. <em>Institutional implication:</em> Shortening must remain bounded above $T_{\min}$ across core non-tourable genres (favoring the upper end of the 5–15 year proposal or capped renewals for high-$F$, low-$\theta_m$ sectors, reinforced by library procurement and broader social-floor policies).</li>
+<li><strong>Counterexample C (High Service Friction and Uncontrolled Early-Window Displacement).</strong> Because realized payoff scales by $[1 - \delta(t, s)]$, if legal providers impose high service friction $s$ (region blocks, fractured paywalls, delayed availability, DRM degradation) that elevates launch-window displacement $\delta(t, s)$ toward 1, shortening $T$ fails to expand legal participation and risks eroding early recoupment. Conversely, lowering $s$ shrinks $\delta(t, s)$ directly (Aguiar &amp; Waldfogel, 2018; Danaher et al., 2014), raising net early-window creator income <em>even under shorter statutory horizons</em>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Creative Sector ($m$)</th>
+<th>Upfront Fixed Cost ($F$)</th>
+<th>Typical Revenue Decay ($\gamma$)</th>
+<th>Empirical Early Displacement ($\delta$)</th>
+<th>Rivalrous Complementarity ($\theta_m$)</th>
+<th>Structural Policy Sensitivity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recent Top Theatrical Films</strong></td>
+<td>Very high</td>
+<td>Steep front-loaded (theatrical + early window)</td>
+<td>Elevated (~40% first-view, ~20% repeat; van der Ende et al., 2015/2017)</td>
+<td>High (theatrical exhibition, repertory events, physical collector editions)</td>
+<td>High launch-window sensitivity; low tail sensitivity past 15 years</td>
+</tr>
+<tr>
+<td><strong>Recorded Music (Indies / Mid-Tier)</strong></td>
+<td>Declining (Waldfogel, 2012)</td>
+<td>Moderate-to-steep</td>
+<td>Mixed across eras (Oberholzer-Gee &amp; Strumpf, 2007 vs. Liebowitz, 2016)</td>
+<td>High (live concerts boosted by digital discovery; Mortimer et al., 2012)</td>
+<td>Strong streaming substitution (Aguiar &amp; Waldfogel, 2018); touring + vinyl vital</td>
+</tr>
+<tr>
+<td><strong>Trade Fiction &amp; Scholarly Books</strong></td>
+<td>Low-to-moderate capital; high author time</td>
+<td>Steep initial; high out-of-print rate (Heald, 2014)</td>
+<td>No robust statistical displacement in EU survey (uncertain, not zero)</td>
+<td>Low-to-moderate (hardcover craft, speaking; poor tour scalability)</td>
+<td>Vulnerable to rigid 5-year cutoff; huge preservation gain from use-it-or-lose-it</td>
+</tr>
+<tr>
+<td><strong>AAA vs. Indie Video Games</strong></td>
+<td>Very high (AAA) to low (indie)</td>
+<td>Front-loaded + DLC/expansion tails</td>
+<td>No robust displacement in EU survey (wide uncertainty; positive point est.)</td>
+<td>Moderate (collector physical carts/discs, DRM-free ownership, live events)</td>
+<td>High sensitivity to DRM/server kill switches; strong Steam-style service elasticity</td>
+</tr>
+<tr>
+<td><strong>Out-of-Commerce Back-Catalogs</strong></td>
+<td>Already sunk ($F$ historical)</td>
+<td>$\pi_D(t) \approx 0$ once withdrawn</td>
+<td>Negligible legal revenue at risk while unavailable</td>
+<td>High archival/reprint latent demand (Heald, 2014)</td>
+<td>Pure deadweight cultural disappearance loss under current 95/120-year law</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. Cross-Sector Mapping of Structural Economic Parameters Inside the Stylized Accounting Framework (Synthesizing Cited Empirical Studies).</em></p>
+<hr />
+<h2 id="4-empirical-synthesis-displacement-creative-output-disappearance-and-complementarity">4. Empirical Synthesis: Displacement, Creative Output, Disappearance, and Complementarity</h2>
+<p>Policy design anchored in single-study cherry-picking collapses under referee scrutiny. This section integrates four bodies of empirical evidence—preserving methodological disagreements, statistical uncertainty, and exact study boundaries.</p>
+<h3 id="41-heterogeneous-piracy-displacement-and-enforcement-evidence">4.1 Heterogeneous Piracy Displacement and Enforcement Evidence</h3>
+<p>Empirical work on unauthorized copying reveals neither uniform one-for-one sales loss nor universal harmlessness:</p>
+<ul>
+<li><strong>Early P2P Music Studies and Econometric Contestation.</strong> Matching direct P2P logs to weekly U.S. album sales with instruments including international school holidays, Oberholzer-Gee and Strumpf (2007) estimated a CD-sales effect statistically indistinguishable from zero. Challenging that result, Liebowitz (2016) standardized prior studies onto one scale and concluded that unauthorized file sharing accounted for virtually all pre-streaming recorded-music sales decline and remained the primary loss driver afterward.</li>
+<li><strong>Natural Experiments in Enforcement.</strong> Reviewing the broader literature, Danaher, Smith, and Telang (2014) reported that most rigorous studies detect sales displacement—strongest where pirated files closely substitute for paid digital downloads—and highlighted natural-experiment lifts from France's graduated-response Hadopi law (~20% to 25% digital music sales increase) and the January 2012 DOJ Megaupload shutdown (~6.5% to 8.5% studio digital movie revenue increase), while stressing that enforcement gains depend heavily on convenient, competitively priced legal channels.</li>
+<li><strong>The Multi-Sector EU Displacement Audit (Ecorys / van der Ende et al., 2015/2017).</strong> Commissioned by the European Commission and finalized in May 2015 before public release in September 2017 via an EU access-to-documents request, van der Ende et al. (2015/2017) surveyed six EU countries across music, film, books, and video games. Two guardrails are load-bearing: first, whether the Commission's two-year publication delay reflected political reluctance or administrative routine remains contested and unproved; second, finding <strong>no robust statistical evidence of sales displacement</strong> across music, books, and video games reflects <strong>empirical uncertainty rather than proof of zero displacement</strong> (and while the video-game point estimate leaned slightly positive, sampling or promotional explanations remain plausible conjectures rather than mechanisms proven by the survey). One clear exception emerged: for <strong>recent top films</strong>, the study estimated a <strong>40% displacement rate</strong>—roughly <strong>four fewer legal views per ten illegal first views</strong>—and roughly <strong>two fewer legal views per ten illegal repeat (second) views</strong>, from which lower displacement for older films was <strong>inferred</strong> rather than directly estimated with equal precision.</li>
+</ul>
+<h3 id="42-supply-quality-resilience-and-streaming-substitution">4.2 Supply Quality Resilience and Streaming Substitution</h3>
+<p>Evaluating copyright strictly through legacy producer revenue risks mistaking intermediary rents for social welfare. Waldfogel (2012) tested whether post-Napster revenue contraction degraded recorded-music quality using both retrospective critics' indices and depreciation-adjusted long-run sales and airplay metrics. He found <strong>no evidence of declining creative quality</strong> after 1999—with usage-based indices rising—explaining the paradox through digital cost collapse: dramatically lower recording, production, and distribution costs democratized supply and expanded consumer surplus across music, books, film, and television (Waldfogel, 2012, 2018).</p>
+<p>On the demand-service margin, Aguiar and Waldfogel (2018) evaluated interactive streaming's 2013–2015 expansion (centered on Spotify). While streaming displaced permanent track sales (with foundational working estimates indicating roughly 137 streams displacing one permanent track purchase), <strong>streaming simultaneously displaced unpaid music piracy</strong>, and streaming payouts roughly offset displaced track-sale losses to yield a roughly revenue-neutral to positive net industry effect. Together with Danaher et al. (2014), these results underscore that <strong>lowering legal service friction $s$ is a primary lever for curbing unauthorized copying</strong>—and warn that contemporary streaming fragmentation, ad-tier degradation, and library deletions (exacerbating DRM license revocability documented by Perzanowski &amp; Schultz, 2016) actively reverse those service gains.</p>
+<h3 id="43-optimal-duration-copyright-disappearance-and-live-complementarity">4.3 Optimal Duration, Copyright Disappearance, and Live Complementarity</h3>
+<p>Three additional empirical anchors directly shape institutional architecture:</p>
+<ol>
+<li><strong>Optimal Term Calibration (Pollock, 2009).</strong> Calibrating a dynamic welfare model to empirical revenue-decay data for books and recordings, Pollock (2009) derived an optimal-duration point estimate of <strong>approximately 15 years</strong>, with a <strong>99% confidence interval extending to roughly 38 years</strong>—far below U.S. life-plus-70 and 95/120-year statutory terms (17 U.S.C. § 302).</li>
+<li><strong>Empirical Disappearance of Copyrighted Works (Heald, 2014).</strong> Auditing a random Amazon sample exceeding 2,000 new books (plus nearly 2,000 songs on new DVDs), Heald (2014) found a steep "copyright hole": <strong>significantly more unique titles and new editions from the public-domain 1910s were commercially available as new books than titles from the copyrighted 1980s</strong>, despite far larger 1980s output.</li>
+<li><strong>Digital-to-Live Complementarity (Mortimer, Nosko, &amp; Sorensen, 2012).</strong> Studying recorded music and concerts jointly, Mortimer et al. (2012) found file sharing lowered album sales while <strong>increasing live concert demand</strong>, with discovery gains <strong>most pronounced for small, lesser-known artists</strong> and negligible for established superstars.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Primary Study</th>
+<th>Sector &amp; Design</th>
+<th>Core Empirical Finding</th>
+<th>Key Scope Limit / Qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oberholzer-Gee &amp; Strumpf (2007)</strong></td>
+<td>U.S. music; P2P logs matched to weekly album sales (IV)</td>
+<td>File-sharing effect on CD sales statistically indistinguishable from zero</td>
+<td>Methodologically contested in subsequent music econometrics</td>
+</tr>
+<tr>
+<td><strong>Liebowitz (2016)</strong></td>
+<td>Recorded music; cross-study synthesis &amp; accounting translation</td>
+<td>Attributes virtually all pre-streaming sales decline (and primary loss after) to file sharing</td>
+<td>Focuses on recorded sales revenue rather than total consumer surplus or live offsets</td>
+</tr>
+<tr>
+<td><strong>Danaher, Smith, &amp; Telang (2014)</strong></td>
+<td>Multi-sector review + Hadopi &amp; Megaupload natural experiments</td>
+<td>Majority of studies find displacement; Hadopi +20–25% digital music; Megaupload shutdown +6.5–8.5% studio digital movies</td>
+<td>Enforcement lifts depend critically on accessible, competitively priced legal channels</td>
+</tr>
+<tr>
+<td><strong>van der Ende et al. (2015/2017; Ecorys)</strong></td>
+<td>EU 6-country survey across music, film, books, games</td>
+<td>No robust displacement for music/books/games; ~4 fewer legal views per 10 illegal first views (~2 per 10 repeat) for recent top films</td>
+<td>Null results leave empirical uncertainty (not zero proof); older-title drop inferred; Commission delay motive unproved</td>
+</tr>
+<tr>
+<td><strong>Waldfogel (2012, 2018)</strong></td>
+<td>Recorded music (1960s–2000s) + books/film/TV quality indices</td>
+<td>No post-Napster quality decline (usage indices rose) as digital production/distribution costs fell</td>
+<td>Lower fixed costs do not equally reduce budgets for all capital-intensive genres (e.g., AAA cinema)</td>
+</tr>
+<tr>
+<td><strong>Aguiar &amp; Waldfogel (2018)</strong></td>
+<td>Interactive streaming (Spotify, 2013–2015) vs. sales &amp; piracy</td>
+<td>Streaming displaces paid track sales (~137 streams/track in draft benchmarks) <em>and</em> displaces piracy; roughly revenue-neutral/positive</td>
+<td>Measured during early streaming consolidation prior to current multi-platform fragmentation</td>
+</tr>
+<tr>
+<td><strong>Mortimer, Nosko, &amp; Sorensen (2012)</strong></td>
+<td>Recorded music &amp; live concerts</td>
+<td>File sharing lowered album sales while boosting live concert demand, especially for small/lesser-known artists</td>
+<td>Negligible live boost for superstars; does not generalize automatically to non-tourable media (books/translators)</td>
+</tr>
+<tr>
+<td><strong>Pollock (2009)</strong></td>
+<td>Optimal-term welfare model calibrated on book &amp; recording decay</td>
+<td>Optimal copyright term point estimate ~15 years; 99% confidence interval extends to ~38 years</td>
+<td>Parameter-sensitive welfare calibration; 99% denotes CI level, never a share of works</td>
+</tr>
+<tr>
+<td><strong>Heald (2014)</strong></td>
+<td>Random Amazon sample (&gt;2,000 new books; ~2,000 DVD songs)</td>
+<td>More unique new print editions from public-domain 1910s available than copyrighted 1980s titles</td>
+<td>Captures print/DVD commercial availability in sample window rather than all digital licensing streams</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 2. Empirical Comparator Matrix Anchoring the Normative Framework Across Displacement, Quality, Duration, Disappearance, and Complementarity.</em></p>
+<hr />
+<h2 id="5-normative-reform-architecture-and-the-international-treaty-constraint">5. Normative Reform Architecture and the International Treaty Constraint</h2>
+<p>Integrating Sections 2 through 4 yields a three-pillar <strong>normative reform proposal</strong>, paired explicitly with a legal-feasibility audit confronting international copyright treaties.</p>
+<h3 id="51-three-pillar-normative-reform-proposal">5.1 Three-Pillar Normative Reform Proposal</h3>
+<ol>
+<li><strong>Pillar 1 — Baseline Temporal Gating (5–15 Years) With Bounded Renewal.</strong> Replace century-long uniformity (17 U.S.C. § 302) with a baseline commercial digital window calibrated in the <strong>5-to-15-year range</strong> around Pollock's (2009) ~15-year estimate. To accommodate sleeper works (Counterexample A) and high-fixed-cost non-tourable genres (Counterexample B) without Landes and Posner's (2003) perpetual franchise monopoly, an institutional variant pairs a 5–10 year initial term with at most one or two modest publicly registered renewals <strong>capped well below Pollock's 38-year bound</strong> (e.g., 15–25 years).</li>
+<li><strong>Pillar 2 — Use-It-or-Lose-It Preservation Triggers and Tax Clawbacks.</strong> Address Heald's (2014) copyright hole via: (a) a normative two-year DRM-free availability rule triggering a statutory public-archive preservation license when a published work is withdrawn from retail sale for over two consecutive years; and (b) a tax-code rule conditioning any corporate tax write-off for shelving or destroying a completed work on dedicating the work and a preservation master to the public domain.</li>
+<li><strong>Pillar 3 — Rivalrous Craft, Real Ownership, and Derivative Value Routing.</strong> Reinforce physical and live complements by banning deceptive "Buy Now" labels on revocable DRM licenses and strengthening digital exhaustion (Perzanowski &amp; Schultz, 2016), dismantling vertical ticketing monopolies so live gains (Mortimer et al., 2012) reach performers, and building transparent semi-compulsory derivative licensing windows during active gating (Lessig, 2004).</li>
+</ol>
+<h3 id="52-confronting-the-berne-convention-and-trips-treaty-wall">5.2 Confronting the Berne Convention and TRIPS Treaty Wall</h3>
+<p>Serious institutional scholarship cannot treat a domestic 5-to-15-year copyright term as a simple act of Congress. Three binding international-law provisions directly constrain unilateral national enactment:</p>
+<ul>
+<li><strong>Berne Convention Article 7 (Minimum Duration Floor).</strong> Under the Paris Act (1971, as amended 1979), Article 7(1) establishes a mandatory minimum term of <strong>life of the author plus 50 years</strong> for general literary and artistic works; Article 7(2) sets a 50-year minimum for cinematographic works; Article 7(3) sets 50 years for anonymous and pseudonymous works; and Article 7(4) sets 25 years for photographic works and works of applied art (Berne Convention, 1971/1979).</li>
+<li><strong>Berne Convention Article 5(2) (Prohibition of Formalities).</strong> Article 5(2) mandates that <em>"the enjoyment and the exercise of these rights shall not be subject to any formality"</em>—directly barring signatory states from conditioning foreign convention works' copyright existence or enforcement on mandatory registration, renewal fees, or outright forfeiture for commercial non-use (Berne Convention, 1971/1979).</li>
+<li><strong>WTO TRIPS Agreement Articles 9(1), 12, and 13.</strong> TRIPS Article 9(1) incorporates Berne Articles 1 through 21 (excluding moral rights under Art. 6<em>bis</em>) into WTO trade law backed by binding dispute settlement and trade sanctions; Article 12 locks in at least a <strong>50-year minimum term</strong> whenever protection is calculated on a non-life basis (excluding photographs and applied art); and Article 13 binds all domestic limitations and exceptions to the cumulative <strong>three-step test</strong>: exceptions must be confined to <em>(1) certain special cases, (2) that do not conflict with a normal exploitation of the work, and (3) that do not unreasonably prejudice the legitimate interests of the right holder</em> (World Trade Organization, 1994).</li>
+</ul>
+<p>Unilaterally cutting domestic copyright terms to 10 years or imposing copyright forfeiture for non-renewal on foreign works would breach Berne Articles 5(2) and 7 and TRIPS Articles 9 and 12 outright, inviting WTO trade retaliation and reciprocal loss of protection abroad. Legal realism therefore demands a <strong>Two-Track Feasibility Architecture</strong> (Table 3):</p>
+<table>
+<thead>
+<tr>
+<th>Reform Mechanism</th>
+<th>Legal Track</th>
+<th>Berne / TRIPS Status &amp; Primary Constraint</th>
+<th>Concrete Operational Pathway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prospective rollback of "Berne-plus" terms</strong> (life+70 → life+50; 95/120 → 50 yr non-life)</td>
+<td><strong>Track A</strong> (Immediate Domestic)</td>
+<td>Fully compliant with Berne Art. 7 &amp; TRIPS Art. 12</td>
+<td>Amend 17 U.S.C. § 302 prospectively back to international treaty floors, shaving 20–45 years immediately</td>
+</tr>
+<tr>
+<td><strong>Tax-write-off public-domain dedication condition</strong></td>
+<td><strong>Track A</strong> (Immediate Domestic)</td>
+<td>Compliant (optional tax-deduction eligibility, not a Berne Art. 5(2) copyright formality)</td>
+<td>Amend federal tax code so shelving/destruction loss deductions require public-domain and master-copy deposit</td>
+</tr>
+<tr>
+<td><strong>Sprigman-style domestic &amp; remedy-calibrated formalities</strong></td>
+<td><strong>Track A</strong> (Immediate Domestic)</td>
+<td>Berne Art. 5(2) binds foreign works; domestic formalities &amp; remedy caps preserve nominal rights (Sprigman, 2004)</td>
+<td>Impose renewal/registry formalities on domestic works; cap remedies on unregistered/abandoned works at reasonable royalties instead of statutory damages or injunctions</td>
+</tr>
+<tr>
+<td><strong>Narrow out-of-commerce archive &amp; preservation exceptions</strong></td>
+<td><strong>Track A</strong> (Immediate Domestic)</td>
+<td>Must satisfy TRIPS Art. 13 three-step test</td>
+<td>Limit statutory preservation access to accredited archives for verifiably out-of-commerce works with opt-back-in upon active commercial restoration</td>
+</tr>
+<tr>
+<td><strong>Truthful digital ownership &amp; anti-monopoly live ticketing reform</strong></td>
+<td><strong>Track A</strong> (Immediate Domestic)</td>
+<td>Fully outside copyright treaty restrictions (consumer-protection &amp; antitrust law)</td>
+<td>Prohibit deceptive "Buy" labels on revocable DRM licenses (Perzanowski &amp; Schultz, 2016); break vertical live-ticketing bottlenecks</td>
+</tr>
+<tr>
+<td><strong>Universal 5–15 year baseline term (or capped 15–25 yr renewal) + automatic non-use forfeiture</strong></td>
+<td><strong>Track B</strong> (Long-Horizon Multilateral)</td>
+<td><strong>Blocked unilaterally</strong> by Berne Arts. 5(2), 7 &amp; TRIPS Arts. 9, 12</td>
+<td>Build WIPO/WTO coalition (developing nations, libraries, educators, creator unions) to modernize Berne/TRIPS for digital non-rivalry</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3. Two-Track Legal-Feasibility Matrix Separating Immediate Berne/TRIPS-Compliant Domestic Levers (Track A) From Multilateral Treaty-Amendment Targets (Track B).</em></p>
+<hr />
+<h2 id="6-objections-and-replies">6. Objections and Replies</h2>
+<p>A credible normative framework must confront the strongest specialist critiques from law, economics, and creative-industry practice without caricature.</p>
+<h3 id="61-the-capital-intensive-blockbuster-and-franchise-financing-objection">6.1 The Capital-Intensive Blockbuster and Franchise Financing Objection</h3>
+<p><strong>Objection.</strong> <em>Nine-figure theatrical films and AAA games face heavy upfront fixed costs $F$ and cross-subsidized portfolio risk. Both van der Ende et al. (2015/2017) (~40% first-view displacement for recent top films) and Danaher et al. (2014) (6.5–8.5% post-Megaupload digital movie lift) confirm early commercial vulnerability that a 5-year cutoff could destabilize.</em></p>
+<p><strong>Reply (Accommodated via sector calibration and upper-range baseline).</strong> As flagged in Counterexample B (Section 3.2), the proposal rejects a blanket 5-year cliff for capital-intensive media; its 5-to-15-year window places high-$F$ cinema and software near Pollock's (2009) ~15-year benchmark (~89.5%–95.0% of perpetual present value under standard decay). Strengthening clean theatrical and early digital service during $[0, T]$ protects greenlight finance where actual cash flows occur.</p>
+<h3 id="62-the-non-tourable-creator-and-sleeper-hit-objection">6.2 The Non-Tourable Creator and Sleeper-Hit Objection</h3>
+<p><strong>Objection.</strong> <em>Live-concert complementarity (Mortimer et al., 2012) serves touring performers, not literary novelists, translators, historians, chronically ill authors, textbook writers, or classical composers—and slow-burn works breaking out after year 10 lose protection under rigid short terms.</em></p>
+<p><strong>Reply (Accommodated via non-abolition, bounded renewals, and institutional complements).</strong> Because $\theta_m$ varies widely across media (Table 1), this framework rejects Boldrin and Levine's (2008) abolition. Non-tourable creators retain enforceable temporal gating, DRM-free retail channels, public-library licensing, and optional publicly registered renewals capped below Pollock's 38-year bound—complemented at the macro level by universal basic economic security rather than forcing copyright to serve as a fragile retirement lottery.</p>
+<h3 id="63-the-piracy-truly-harms-sales-and-enforcement-works-objection">6.3 The "Piracy Truly Harms Sales and Enforcement Works" Objection</h3>
+<p><strong>Objection.</strong> <em>Syntheses by Liebowitz (2016) and Danaher, Smith, and Telang (2014) document real displacement and enforcement revenue gains; emphasizing cultural access risks legitimizing unauthorized copying.</em></p>
+<p><strong>Reply (Fully integrated).</strong> The framework explicitly incorporates Liebowitz (2016), Danaher et al. (2014), and Ecorys's recent-film estimates, and states plainly that unavailability confers no current legal license. Pairing Danaher et al.'s (2014) finding that enforcement depends on convenient legal channels with Aguiar and Waldfogel's (2018) streaming-substitution results shows that shorter, demonstrably fair windows coupled with reliable DRM-free services support stronger voluntary compliance than century-long exclusivity paired with degraded digital rentals.</p>
+<h3 id="64-the-indefinitely-renewable-copyright-already-solves-disappearance-objection">6.4 The "Indefinitely Renewable Copyright Already Solves Disappearance" Objection</h3>
+<p><strong>Objection.</strong> <em>Landes and Posner (2003) already clear Heald's (2014) abandoned deadwood via periodic renewal fees while preserving protection for commercially active works. Why impose a hard ceiling?</em></p>
+<p><strong>Reply (Partially accommodated and distinguished).</strong> Periodic renewal filtering—and Sprigman's (2004) treaty-aware adaptation—is incorporated into our optional bounded-renewal variant. Yet <em>indefinite</em> renewability fails on cumulative culture (Lessig, 2004): the most commercially enduring works are precisely the core characters, melodies, and narratives that become shared public vocabulary, imposing dynamic expressive costs that justify a firm statutory ceiling even when fees are paid.</p>
+<h3 id="65-the-treaty-lock-in-and-political-economy-capture-objection">6.5 The Treaty Lock-In and Political-Economy Capture Objection</h3>
+<p><strong>Objection.</strong> <em>Berne Articles 5(2) and 7 and TRIPS Articles 9, 12, and 13 make multilateral term shortening politically remote under asymmetric media lobbying (Baumol, 1990).</em></p>
+<p><strong>Reply (Scoped as binding constraint).</strong> Section 5.2 separates Track A from Track B so immediate progress does not wait on WIPO/WTO unanimity. Track A deploys unilaterally lawful levers—tax-write-off public-domain dedication, Berne-plus rollback, domestic/remedy formalities (Sprigman, 2004), TRIPS Article 13 out-of-commerce library exceptions, consumer-protection ownership rules (Perzanowski &amp; Schultz, 2016), and live-ticketing antitrust reform—while keeping empirical duration benchmarks visible for Track B diplomacy.</p>
+<hr />
+<h2 id="7-conclusion-and-bounded-empirical-research-agenda">7. Conclusion and Bounded Empirical Research Agenda</h2>
+<p>Century-long copyright exclusivity and revocable DRM-tethered digital licensing pull modern cultural institutions in the wrong direction simultaneously: stretching legal monopoly far past empirically meaningful day-one creative incentives while disappearing out-of-print works and stripping citizens of durable personal media ownership. Synthesizing law-and-economics models, competing piracy-displacement studies, supply-quality audits, out-of-commerce evidence, live-complementarity econometrics, and international treaty doctrine, this working draft has proposed a scoped normative architecture—<strong>Temporal Gating (5–15 years, optionally paired with bounded capped renewals), Active-Availability Preservation Floors, and Rivalrous-Craft Reweighting</strong>—strictly distinguishing immediate Berne/TRIPS-compliant domestic levers (Track A) from long-horizon multilateral treaty reforms (Track B).</p>
+<p>Consistent with its pre-audit claim status, this paper leaves empirical validation open across <strong>three falsifiable tracks</strong>:</p>
+<ol>
+<li><strong>Track 1 — Longitudinal Public-Domain Reappearance Audits (Extending Heald, 2014).</strong> Track post-1928 U.S. public-domain cohorts using matched difference-in-differences designs against adjacent copyrighted cohorts on print/digital availability, median price, DRM-free archive hosting, and derivative volume. <em>Falsification:</em> If graduation fails to expand availability or archival access in modern digital retail, the disappearance rationale weakens materially.</li>
+<li><strong>Track 2 — Streaming Fragmentation, Service Friction, and Piracy Elasticity (Extending Aguiar &amp; Waldfogel, 2018).</strong> Use staggered catalog removals, ad-tier degradation, and regional blackouts across streaming platforms to identify unauthorized-consumption elasticity $\partial \delta / \partial s$, physical/DRM-free substitution, and net creator revenue. <em>Falsification:</em> If service degradation triggers negligible unauthorized substitution relative to pure price sensitivity, the service-friction pillar requires empirical reweighting.</li>
+<li><strong>Track 3 — Legal-Economic Microsimulation of Track A Formalities and Tax Clawbacks.</strong> Calibrate sector microsimulations (extending Pollock, 2009 and Sprigman, 2004) incorporating heavy-tailed sleeper works and non-tourable genres under Track A remedy-calibrated formalities, Berne-plus rollbacks, and tax-write-off dedication rules. <em>Falsification:</em> If plausible non-tourable book or independent film distributions suffer substantial viable-project attrition ($V(T) &lt; F$) under 15-year or capped-renewal terms despite low-friction service, baseline durations or renewal ceilings must shift upward.</li>
+</ol>
+<hr />
+<h2 id="declarations">Declarations</h2>
+<p><strong>Claim Status, Audit Scope, and Provenance.</strong> This pre-audit working draft (<code>v0.9</code>, December 10, 2026; not submitted, not externally peer reviewed, not accepted) advances a conceptual synthesis, stylized discounted-welfare accounting framework, empirical literature integration, and normative copyright-reform proposal. It reports no newly collected primary empirical data and proves no universal cross-industry equilibrium. All 22 works listed in References have undergone live bibliographic metadata verification for authors, publication years, venues, and DOIs or official statutory/treaty URLs; exhaustive passage-level independent peer audit remains pending.</p>
+<p><strong>Competing Interests and Funding.</strong> The author declares no competing financial or non-financial interests and received no dedicated external grant funding for this draft.</p>
+<p><strong>Ethical Approval.</strong> Not applicable; no human or animal subjects were enrolled.</p>
+<p><strong>Generative AI Disclosure.</strong> Generative AI tools were used under direct author direction during manuscript drafting, structural organization, cross-tier consistency alignment, and bibliographic metadata and parity checking. All conceptual framing, normative boundaries, counterexample audits, legal-feasibility scoping, and final editorial responsibility rest with the author. Full workflow provenance and verification standards are documented at https://kupitzc.github.io/genai-disclosure.html.</p>
+<hr />
+<h2 id="references">References</h2>
+<p>Aguiar, L., &amp; Waldfogel, J. (2018). As streaming reaches flood stage, does it stimulate or depress music sales? <em>International Journal of Industrial Organization</em>, 57, 278–307. https://doi.org/10.1016/j.ijindorg.2017.06.004</p>
+<p>Baumol, W. J. (1990). Entrepreneurship: Productive, unproductive, and destructive. <em>Journal of Political Economy</em>, 98(5, Pt. 1), 893–921. https://doi.org/10.1086/261712</p>
+<p>Benkler, Y. (2006). <em>The wealth of networks: How social production transforms markets and freedom</em>. Yale University Press.</p>
+<p>Berne Convention for the Protection of Literary and Artistic Works, Paris Act of July 24, 1971, as amended on September 28, 1979, Arts. 5(2), 7, &amp; 9(2). World Intellectual Property Organization (WIPO). https://www.wipo.int/wipolex/en/treaties/text.jsp?file_id=283698</p>
+<p>Boldrin, M., &amp; Levine, D. K. (2008). <em>Against intellectual monopoly</em>. Cambridge University Press. https://doi.org/10.1017/CBO9780511510854</p>
+<p>Danaher, B., Smith, M. D., &amp; Telang, R. (2014). Piracy and copyright enforcement mechanisms. <em>Innovation Policy and the Economy</em>, 14(1), 25–61. https://doi.org/10.1086/674020</p>
+<p><em>Eldred v. Ashcroft</em>, 537 U.S. 186 (2003).</p>
+<p>Heald, P. J. (2014). How copyright keeps works disappeared. <em>Journal of Empirical Legal Studies</em>, 11(4), 829–866. https://doi.org/10.1111/jels.12057</p>
+<p>Landes, W. M., &amp; Posner, R. A. (1989). An economic analysis of copyright law. <em>The Journal of Legal Studies</em>, 18(2), 325–363. https://doi.org/10.1086/468150</p>
+<p>Landes, W. M., &amp; Posner, R. A. (2003). <em>The economic structure of intellectual property law</em>. Belknap Press of Harvard University Press.</p>
+<p>Lessig, L. (2004). <em>Free culture: How big media uses technology and the law to lock down culture and control creativity</em>. Penguin Press.</p>
+<p>Liebowitz, S. J. (2016). How much of the decline in sound recording sales is due to file-sharing? <em>Journal of Cultural Economics</em>, 40(1), 13–28. https://doi.org/10.1007/s10824-014-9233-2</p>
+<p>Mortimer, J. H., Nosko, C., &amp; Sorensen, A. (2012). Supply responses to digital distribution: Recorded music and live performances. <em>Information Economics and Policy</em>, 24(1), 3–14. https://doi.org/10.1016/j.infoecopol.2012.01.007</p>
+<p>Oberholzer-Gee, F., &amp; Strumpf, K. (2007). The effect of file sharing on record sales: An empirical analysis. <em>Journal of Political Economy</em>, 115(1), 1–42. https://doi.org/10.1086/511995</p>
+<p>Perzanowski, A., &amp; Schultz, J. (2016). <em>The end of ownership: Personal property in the digital economy</em>. MIT Press. https://doi.org/10.7551/mitpress/9780262035019.001.0001</p>
+<p>Pollock, R. (2009). Forever minus a day? Calculating optimal copyright term. <em>Review of Economic Research on Copyright Issues</em>, 6(1), 35–60.</p>
+<p>Sprigman, C. (2004). Reform(aliz)ing copyright. <em>Stanford Law Review</em>, 57(2), 485–568.</p>
+<p>U.S. Copyright Act, Duration of Copyright: Works Created on or after January 1, 1978, 17 U.S.C. § 302 (2024). https://www.law.cornell.edu/uscode/text/17/302</p>
+<p>van der Ende, M., Poort, J., Haffner, R., de Bas, P., Yagafarova, A., Rohlfs, S., &amp; van Til, H. (2015/2017). <em>Estimating displacement rates of copyrighted content in the EU</em> (Final report prepared by Ecorys for the European Commission, finalized May 2015; published September 2017). Publications Office of the European Union. https://doi.org/10.2780/26736</p>
+<p>Waldfogel, J. (2012). Copyright protection, technological change, and the quality of new products: Evidence from recorded music since Napster. <em>The Journal of Law and Economics</em>, 55(4), 715–740. https://doi.org/10.1086/665824</p>
+<p>Waldfogel, J. (2018). <em>Digital renaissance: What data and economics tell us about the future of popular culture</em>. Princeton University Press. https://doi.org/10.2307/j.ctvc77knc</p>
+<p>World Trade Organization. (1994). <em>Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS)</em>, Annex 1C of the Marrakesh Agreement Establishing the World Trade Organization (April 15, 1994), Arts. 9, 12, &amp; 13. https://www.wto.org/english/docs_e/legal_e/27-trips_01_e.htm</p><aside class="t4-bridge-callout" aria-label="Tier 4 bridge"><strong>Tier 4 bridge:</strong> the same argument, compacted, with each key concept linked to its open, neutral reference (mostly Wikipedia), for anyone who wants to check how it connects to the existing literature. <a href="t4-copyright-temporal-gating.html">Open the bridge &rarr;</a></aside>
+    <details class="hdr-drawer meta-drawer t3" style="margin:1.8rem 0 0;">
+  <summary>Manuscript Status, Claim Scope (v0.9 · Pre-Audit Draft · LLM-drafted, Unchecked by Colin) &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Declared Type:</strong> Normative law-and-economics policy proposal &amp; empirical copyright synthesis (~6,482 words, ~28 min).</p>
+    <p><strong>Companion Tiers:</strong> <a href="08-yo-ho-yo-ho.html">Tier 1 Quick Take: Yo-Ho, Yo-Ho</a> &middot; <a href="long-yo-ho-yo-ho.html">Tier 2 Long Take: Copyright &amp; Cultural Commons Dossier</a></p>
+    <p><strong>Author:</strong> Colin N. Kupitz<br />
+<strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
+<strong>Correspondence:</strong> kupitzc@gmail.com<br />
+<strong>Topic ID:</strong> <code>COPYRIGHT-COMMONS</code><br />
+<strong>Status:</strong> Working Draft v0.9 (December 10, 2026 — Pre-Audit Working Draft; Not Submitted, Not Externally Peer Reviewed, Not Accepted)<br />
+<strong>Companion Living Tiers:</strong> <a href="08-yo-ho-yo-ho.html">Tier 1 · Yo-Ho, Yo-Ho (Quick Take)</a> · <a href="long-yo-ho-yo-ho.html">Tier 2 · Yo-Ho, Yo-Ho (Long Take)</a> · <a href="e20-sane-information-transmission.html">Sane Information Transmission (<code>INFO-TIER</code>)</a> · <a href="e20-money-second-seat.html">Money as Coordination Instrument (<code>ECON-MONEY</code>)</a><br />
+<strong>Article Type and Claim Status:</strong> Conceptual synthesis, stylized discounted-welfare accounting framework, empirical literature integration, and normative institutional-reform proposal. This working draft reports no newly collected empirical trials and proves no universal cross-industry welfare optimum. Its central institutional package—a 5-to-15-year commercial temporal-gating baseline (optionally paired with bounded, fee-escalating renewals capped strictly below existing empirical upper bounds), use-it-or-lose-it preservation triggers, and reweighting toward complementary physical and live craft markets—is advanced explicitly as a <strong>normative reform proposal</strong> confronting binding international treaty floors under the Berne Convention (Articles 5(2) and 7) and the WTO TRIPS Agreement (Articles 9, 12, and 13). Under existing positive copyright law, commercial unavailability alone confers no blanket legal license to copy, archive publicly, or redistribute protected works.</p>
+    <p><strong>Provisional LLM-only draft:</strong> Colin authorized provisional publication; human vetting and independent audit remain pending. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="e20-sane-internet-identity.html">&larr; ID-GATE: Sane Internet Identity and Context-Gating Governance</a>
+      <a href="e20-health-geroscience.html">HEALTH-GEROSCIENCE: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

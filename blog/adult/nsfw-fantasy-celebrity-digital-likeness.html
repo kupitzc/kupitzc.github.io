@@ -40,6 +40,7 @@
     --long-bg: #f4f0fa;
     --long-border: #dcd2f0;
     --e20-accent: #1d4e89;
+    --t4-accent: #2f6f62;
     --e20-bg: #eff5fb;
     --e20-border: #c5daf0;
     --nsfw-accent: #9b1c31;
@@ -208,6 +209,15 @@
   }
   .tier-badge.t2 { background: var(--long-accent); }
   .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-badge.t4 { background: var(--t4-accent); }
+  .page-id-strip.tier4 { border-left-color: var(--t4-accent); }
+  .tier-chip.t4.here { background: var(--t4-accent); border-color: var(--t4-accent); color: #ffffff; }
+  .tier-chip.t4:not(.here) { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .t4-bridge-callout { margin: 1.6rem 0 0; padding: 0.7rem 0.95rem; border-left: 3px solid var(--t4-accent); background: #f4f8f7; font-size: 0.95em; }
+  .t4-bridge-callout a { color: var(--t4-accent); font-weight: 700; }
+  table.tm-table .tm-min, table.tm-table .tm-shared { color: var(--muted); font-size: 0.85em; }
+  table.tm-table td a.tm-t4 { color: var(--t4-accent); font-weight: 500; font-size: 0.9em; margin-left: 0.35rem; }
+  .hub-pill.t4 { color: var(--t4-accent); border-color: var(--t4-accent); }
   .tier-switcher {
     display: flex;
     flex-wrap: wrap;

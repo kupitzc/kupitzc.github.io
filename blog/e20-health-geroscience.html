@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (HEALTH-GEROSCIENCE): Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation — Colin Kupitz</title>
+<meta name="description" content="Full ~6,220-word working paper (24 references): Four-Ledger accounting separation (CMS NHE, Galvani/Cai/CBO single-payer savings, Scott/Ellison/Sinclair non-cash WTP healthspan valuations vs. Olshansky limits, NIA/NIH R&amp;D), Arrow medical-market failures, Mirror, Mirror 2024, 12 hallmarks of aging, AlphaFold 2 &amp; Casgevy caveats, and dual push–pull biomedical R&amp;D.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (HEALTH-GEROSCIENCE): Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation — Colin Kupitz">
+<meta property="og:description" content="Full ~6,220-word working paper (24 references): Four-Ledger accounting separation (CMS NHE, Galvani/Cai/CBO single-payer savings, Scott/Ellison/Sinclair non-cash WTP healthspan valuations vs. Olshansky limits, NIA/NIH R&amp;D), Arrow medical-market failures, Mirror, Mirror 2024, 12 hallmarks of aging, AlphaFold 2 &amp; Casgevy caveats, and dual push–pull biomedical R&amp;D.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-health-geroscience.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-health-geroscience.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (HEALTH-GEROSCIENCE): Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (HEALTH-GEROSCIENCE): Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation — Colin Kupitz">
+<meta name="twitter:description" content="Full ~6,220-word working paper (24 references): Four-Ledger accounting separation (CMS NHE, Galvani/Cai/CBO single-payer savings, Scott/Ellison/Sinclair non-cash WTP healthspan valuations vs. Olshansky limits, NIA/NIH R&amp;D), Arrow medical-market failures, Mirror, Mirror 2024, 12 hallmarks of aging, AlphaFold 2 &amp; Casgevy caveats, and dual push–pull biomedical R&amp;D.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-health-geroscience.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-health-geroscience.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --t4-accent: #2f6f62;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .topbar-inner > .nav-disclosure {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .topbar-inner > .nav-disclosure:hover { color: var(--accent-dark); }
+  .top-links .short-home { display: none; }
+  @media (max-width: 960px) {
+    .top-links { flex: 1 0 100%; justify-content: space-between; }
+  }
+  @media (max-width: 420px) {
+    .top-links .full-home { display: none; }
+    .top-links .top-more { margin-left: auto; }
+    .top-links .short-home { display: inline; }
+  }
+  .hero .disclosure-link {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 0.94rem/1.65 "Inter", system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .hero .disclosure-link:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-badge.t4 { background: var(--t4-accent); }
+  .page-id-strip.tier4 { border-left-color: var(--t4-accent); }
+  .tier-chip.t4.here { background: var(--t4-accent); border-color: var(--t4-accent); color: #ffffff; }
+  .tier-chip.t4:not(.here) { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .t4-bridge-callout { margin: 1.6rem 0 0; padding: 0.7rem 0.95rem; border-left: 3px solid var(--t4-accent); background: #f4f8f7; font-size: 0.95em; }
+  .t4-bridge-callout a { color: var(--t4-accent); font-weight: 700; }
+  table.tm-table .tm-min, table.tm-table .tm-shared { color: var(--muted); font-size: 0.85em; }
+  table.tm-table td a.tm-t4 { color: var(--t4-accent); font-weight: 500; font-size: 0.9em; margin-left: 0.35rem; }
+  .hub-pill.t4 { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Take Matrix: every general-audience topic at every tier */
+  .take-matrix { margin: 0 0 1.4rem; border: 1px solid var(--rule); border-radius: 10px; background: #ffffff; }
+  .take-matrix > summary {
+    list-style: none; cursor: pointer; padding: 0.7rem 0.95rem; display: flex; align-items: baseline;
+    justify-content: space-between; gap: 0.8rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 800; font-size: 15px; letter-spacing: 0.02em; user-select: none;
+  }
+  .take-matrix > summary::-webkit-details-marker { display: none; }
+  .take-matrix > summary::after { content: "▸"; color: var(--muted); }
+  .take-matrix[open] > summary::after { content: "▾"; }
+  .take-matrix > summary .tm-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); letter-spacing: 0; flex: 1; }
+  .tm-scroll { overflow-x: auto; border-top: 1px solid var(--rule); }
+  table.tm-table { width: 100%; border-collapse: collapse; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; }
+  table.tm-table th, table.tm-table td { padding: 0.42rem 0.7rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.tm-table thead th { position: sticky; top: 0; background: #fafafa; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+  table.tm-table thead th.t1 { color: var(--accent); }
+  table.tm-table thead th.t2 { color: var(--long-accent); }
+  table.tm-table thead th.t3 { color: var(--e20-accent); }
+  table.tm-table tr.tm-group th { background: #f4f4f4; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  table.tm-table td.tm-topic { font-weight: 650; color: var(--ink); min-width: 12rem; }
+  table.tm-table td a { text-decoration: none; font-weight: 600; white-space: nowrap; }
+  table.tm-table td.t1 a { color: var(--accent); }
+  table.tm-table td.t2 a { color: var(--long-accent); }
+  table.tm-table td.t3 a { color: var(--e20-accent); }
+  table.tm-table td a:hover { text-decoration: underline; }
+  table.tm-table td .tm-none { color: #c4c4c4; }
+  table.tm-table tbody tr:hover td { background: #fbfbfb; }
+  /* Compact matrix inside the sidebar / mobile drawer */
+  .tm-mini { list-style: none; margin: 0.45rem 0 0; padding: 0; }
+  .tm-mini li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem; margin: 0.2rem 0; }
+  .tm-mini .tm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--ink); }
+  .tm-mini li.active .tm-name { font-weight: 700; }
+  .tm-pills { display: inline-flex; gap: 3px; }
+  .tm-pill {
+    display: inline-block; min-width: 1.35rem; text-align: center; font-size: 11px; font-weight: 700;
+    line-height: 1.35rem; border-radius: 4px; text-decoration: none; border: 1px solid var(--rule); color: var(--muted);
+  }
+  a.tm-pill.t1 { color: var(--accent); border-color: var(--accent); }
+  a.tm-pill.t2 { color: var(--long-accent); border-color: var(--long-accent); }
+  a.tm-pill.t3 { color: var(--e20-accent); border-color: var(--e20-accent); }
+  a.tm-pill.t1.active { background: var(--accent); color: #fff; }
+  a.tm-pill.t2.active { background: var(--long-accent); color: #fff; }
+  a.tm-pill.t3.active { background: var(--e20-accent); color: #fff; }
+  span.tm-pill { opacity: 0.35; }
+  nav.sidebar details.side-drawer.matrix > summary { color: var(--ink); }
+  nav.sidebar details.side-drawer.matrix { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 0.7rem; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: flex;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
+    cursor: pointer;
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <a class="nav-disclosure" href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html" class="nav-active"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><a href="../index.html" aria-label="Colin Kupitz’s website, research and CV"><span class="full-home">Research &amp; CV</span><span class="short-home">Website</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="feed.xml">Atom Feed (RSS)</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <details class="side-drawer matrix">
+      <summary>Take Matrix &middot; All Tiers (25)</summary>
+      <ul class="tm-mini"><li class=""><a class="tm-name" href="01-the-everything-heuristic.html" title="The Everything Heuristic">The Everything Heuristic</a><span class="tm-pills"><a class="tm-pill t1" href="01-the-everything-heuristic.html" title="Quick Take: The Everything Heuristic">1</a><a class="tm-pill t2" href="long-the-everything-heuristic.html" title="Long Take: The Everything Heuristic">2</a><a class="tm-pill t3" href="e20-methods-compression.html" title="Working paper: Process-Preserving Compression and Proportional Material-Loss Disclosure">3</a></span></li><li class=""><a class="tm-name" href="sane-information-transmission.html" title="Sane Information Transmission">Sane Information Transmission</a><span class="tm-pills"><a class="tm-pill t1" href="sane-information-transmission.html" title="Quick Take: Sane Information Transmission">1</a><a class="tm-pill t2" href="long-sane-information-transmission.html" title="Long Take: Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World">2</a><a class="tm-pill t3" href="e20-sane-information-transmission.html" title="Working paper: Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification">3</a></span></li><li class=""><a class="tm-name" href="02-the-golden-standard-of-living.html" title="The Golden Standard of Living">The Golden Standard of Living</a><span class="tm-pills"><a class="tm-pill t1" href="02-the-golden-standard-of-living.html" title="Quick Take: The Golden Standard of Living">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-golden-standard-of-living.html" title="Working paper: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well">3</a></span></li><li class=""><a class="tm-name" href="03-save-the-world-dishes-first.html" title="I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a><span class="tm-pills"><a class="tm-pill t1" href="03-save-the-world-dishes-first.html" title="Quick Take: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">1</a><a class="tm-pill t2" href="long-save-the-world-dishes.html" title="Long Take: I Want to Save the World (There Are Also Dishes)">2</a><a class="tm-pill t3" href="e20-civic-bandwidth.html" title="Working paper: Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage">3</a></span></li><li class=""><a class="tm-name" href="04-moral-imperative.html" title="Moral Imperative">Moral Imperative</a><span class="tm-pills"><a class="tm-pill t1" href="04-moral-imperative.html" title="Quick Take: Moral Imperative">1</a><a class="tm-pill t2" href="long-moral-imperative.html" title="Long Take: Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship">2</a><a class="tm-pill t3" href="e20-ethics-bandwidth-bounded-easy-rescue.html" title="Working paper: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints">3</a></span></li><li class=""><a class="tm-name" href="interlude-who-counts.html" title="Who Counts? (And How Much?)">Who Counts? (And How Much?)</a><span class="tm-pills"><a class="tm-pill t1" href="interlude-who-counts.html" title="Quick Take: Who Counts? (And How Much?)">1</a><a class="tm-pill t2" href="long-who-counts.html" title="Long Take: Who Counts? Complexity, Agency, Perspective, and Stakes">2</a><a class="tm-pill t3" href="e20-caps-moral-patienthood.html" title="Working paper: Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood">3</a></span></li><li class=""><a class="tm-name" href="the-different-hats-problem.html" title="The Different Hats Problem">The Different Hats Problem</a><span class="tm-pills"><a class="tm-pill t1" href="the-different-hats-problem.html" title="Quick Take: The Different Hats Problem">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-different-hats-undeclared-search.html" title="Working paper: Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap">3</a></span></li><li class=""><a class="tm-name" href="05-lets-cut-the-crap.html" title="Let&#x27;s Cut the Crap: Death to the Enshittification of Society">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a><span class="tm-pills"><a class="tm-pill t1" href="05-lets-cut-the-crap.html" title="Quick Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-money-second-seat.html" title="Working paper: Money as Coordination Instrument, Never Objective Function">3</a></span></li><li class=""><a class="tm-name" href="06-society-2-0.html" title="Society 2.0">Society 2.0</a><span class="tm-pills"><a class="tm-pill t1" href="06-society-2-0.html" title="Quick Take: Society 2.0">1</a><a class="tm-pill t2" href="long-society-2-0.html" title="Long Take: Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans">2</a><a class="tm-pill t3" href="e20-tribalism-funny-hat.html" title="Working paper: Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design">3</a></span></li><li class=""><a class="tm-name" href="07-modern-enlightenment.html" title="Modern Enlightenment">Modern Enlightenment</a><span class="tm-pills"><a class="tm-pill t1" href="07-modern-enlightenment.html" title="Quick Take: Modern Enlightenment">1</a><a class="tm-pill t2" href="long-modern-enlightenment.html" title="Long Take: Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene">2</a><a class="tm-pill t3" href="e20-apt-anger-profanity.html" title="Working paper: Apt Anger, Surgical Profanity, and Epistemic Signal">3</a></span></li><li class=""><a class="tm-name" href="08-yo-ho-yo-ho.html" title="Yo-Ho, Yo-Ho">Yo-Ho, Yo-Ho</a><span class="tm-pills"><a class="tm-pill t1" href="08-yo-ho-yo-ho.html" title="Quick Take: Yo-Ho, Yo-Ho">1</a><a class="tm-pill t2" href="long-yo-ho-yo-ho.html" title="Long Take: Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft">2</a><a class="tm-pill t3" href="e20-copyright-temporal-gating.html" title="Working paper: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity">3</a></span></li><li class=""><a class="tm-name" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="The World Is a Dumpster Fire: This Is Fine">The World Is a Dumpster Fire: This Is Fine</a><span class="tm-pills"><a class="tm-pill t1" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="Quick Take: The World Is a Dumpster Fire: This Is Fine">1</a><a class="tm-pill t2" href="long-this-is-fine.html" title="Long Take: The World Is a Dumpster Fire: This Is Fine">2</a><a class="tm-pill t3" href="e20-responsible-co-cognition.html" title="Working paper: Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance">3</a></span></li><li class=""><a class="tm-name" href="10-seriously-though-guys-dont-look-up.html" title="Seriously Though, Guys — Don&#x27;t Look Up">Seriously Though, Guys — Don&#x27;t Look Up</a><span class="tm-pills"><a class="tm-pill t1" href="10-seriously-though-guys-dont-look-up.html" title="Quick Take: Seriously Though, Guys — Don&#x27;t Look Up">1</a><a class="tm-pill t2" href="long-dont-look-up.html" title="Long Take: Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier">2</a><a class="tm-pill t3" href="e20-bayesian-global-allocation.html" title="Working paper: A Bayesian Framework for Adaptive Civic Budgeting">3</a></span></li><li class="active"><a class="tm-name" href="11-come-together.html" title="Come Together">Come Together</a><span class="tm-pills"><a class="tm-pill t1" href="11-come-together.html" title="Quick Take: Come Together">1</a><a class="tm-pill t2" href="long-come-together.html" title="Long Take: Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience">2</a><a class="tm-pill t3 active" href="e20-health-geroscience.html" title="Working paper: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation">3</a></span></li><li class=""><a class="tm-name" href="14-the-one-true-enemy-number-go-up.html" title="The One True Enemy: Number Go Up">The One True Enemy: Number Go Up</a><span class="tm-pills"><a class="tm-pill t1" href="14-the-one-true-enemy-number-go-up.html" title="Quick Take: The One True Enemy: Number Go Up">1</a><a class="tm-pill t2" href="long-number-go-up.html" title="Long Take: The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier">2</a><a class="tm-pill t3" href="e20-number-go-up-score-capture.html" title="Working paper: Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power">3</a></span></li><li class=""><a class="tm-name" href="global-weather-report.html" title="Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a><span class="tm-pills"><a class="tm-pill t1" href="global-weather-report.html" title="Quick Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">1</a><a class="tm-pill t2" href="long-global-weather-report.html" title="Long Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">2</a><a class="tm-pill t3" href="e20-global-weather-report.html" title="Working paper: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture">3</a></span></li><li class=""><a class="tm-name" href="cognition-with-a-memory.html" title="Cognition With a Memory">Cognition With a Memory</a><span class="tm-pills"><a class="tm-pill t1" href="cognition-with-a-memory.html" title="Quick Take: Cognition With a Memory">1</a><a class="tm-pill t2" href="long-cognition-with-a-memory.html" title="Long Take: Cognition With a Memory">2</a><a class="tm-pill t3" href="e20-cognitive-embodiment.html" title="Working paper: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents">3</a></span></li><li class=""><a class="tm-name" href="12-ride-the-lightning.html" title="Ride the Lightning">Ride the Lightning</a><span class="tm-pills"><a class="tm-pill t1" href="12-ride-the-lightning.html" title="Quick Take: Ride the Lightning">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-ride-the-lightning.html" title="Working paper: Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force">3</a></span></li><li class=""><a class="tm-name" href="13-politely-with-permission.html" title="Politely, With Permission">Politely, With Permission</a><span class="tm-pills"><a class="tm-pill t1" href="13-politely-with-permission.html" title="Quick Take: Politely, With Permission">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-politely-with-permission.html" title="Working paper: Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-the-001-percent.html" title="An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a><span class="tm-pills"><a class="tm-pill t1" href="open-letter-to-the-001-percent.html" title="Quick Take: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-sane-taxation.html" title="Working paper: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing">3</a></span></li><li class=""><a class="tm-name" href="epilogue-my-humble-request.html" title="My Humble Request">My Humble Request</a><span class="tm-pills"><a class="tm-pill t1" href="epilogue-my-humble-request.html" title="Quick Take: My Humble Request">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-humble-request.html" title="Working paper: Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project">3</a></span></li><li class=""><a class="tm-name" href="the-goldwave-theory.html" title="The Goldwave Theory">The Goldwave Theory</a><span class="tm-pills"><a class="tm-pill t1" href="the-goldwave-theory.html" title="Quick Take: The Goldwave Theory">1</a><a class="tm-pill t2" href="long-the-goldwave-theory.html" title="Long Take: The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot">2</a><a class="tm-pill t3" href="e20-the-goldwave-theory.html" title="Working paper: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis">3</a></span></li><li class=""><a class="tm-name" href="e20-log-scaled-executive-pay.html" title="Log-Scaled Executive Pay">Log-Scaled Executive Pay</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-log-scaled-executive-pay.html" title="Working paper: Logarithmic Executive Compensation Ceilings">3</a></span></li><li class=""><a class="tm-name" href="e20-euphemism-treadmill.html" title="Off the Euphemism Treadmill">Off the Euphemism Treadmill</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-euphemism-treadmill.html" title="Working paper: Off the Euphemism Treadmill Without Throwing People Under It">3</a></span></li><li class=""><a class="tm-name" href="e20-sane-internet-identity.html" title="Sane Internet Identity">Sane Internet Identity</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-sane-internet-identity.html" title="Working paper: Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation">3</a></span></li></ul>
+    </details>
+    <h3 class="e20-heading">In This Paper</h3>
+    <div class="toc">
+<ul>
+<li><a href="#universal-healthcare-administration-single-payer-economics-and-public-geroscience-allocation-a-normative-institutional-synthesis">Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: A Normative-Institutional Synthesis</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-empirical-baseline-and-closest-work-positioning">1. Problem, Empirical Baseline, and Closest-Work Positioning</a></li>
+<li><a href="#2-normative-foundations-and-accounting-boundaries">2. Normative Foundations and Accounting Boundaries</a><ul>
+<li><a href="#21-operational-definitions">2.1 Operational Definitions</a></li>
+<li><a href="#22-four-load-bearing-normative-principles">2.2 Four Load-Bearing Normative Principles</a></li>
+</ul>
+</li>
+<li><a href="#3-empirical-synthesis-healthcare-administration-single-payer-economics-and-frontier-geroscience">3. Empirical Synthesis: Healthcare Administration, Single-Payer Economics, and Frontier Geroscience</a><ul>
+<li><a href="#31-administrative-friction-and-price-divergence-in-us-healthcare">3.1 Administrative Friction and Price Divergence in U.S. Healthcare</a></li>
+<li><a href="#32-single-payer-models-coverage-causality-and-cbo-constraints">3.2 Single-Payer Models, Coverage Causality, and CBO Constraints</a></li>
+<li><a href="#33-geroscience-biology-demographic-realism-and-frontier-platforms">3.3 Geroscience Biology, Demographic Realism, and Frontier Platforms</a></li>
+</ul>
+</li>
+<li><a href="#4-institutional-and-allocation-framework-the-dual-track-public-healthgeroscience-architecture">4. Institutional and Allocation Framework: The Dual-Track Public Health–Geroscience Architecture</a><ul>
+<li><a href="#track-1-universal-single-payer-delivery-floor-with-anti-congestion-guardrails">Track 1: Universal Single-Payer Delivery Floor With Anti-Congestion Guardrails</a></li>
+<li><a href="#track-2-decoupled-pushpull-biomedical-and-geroscience-innovation-engine">Track 2: Decoupled Push–Pull Biomedical and Geroscience Innovation Engine</a></li>
+<li><a href="#track-3-regulatory-modernization-for-composite-multimorbidity-endpoints">Track 3: Regulatory Modernization for Composite Multimorbidity Endpoints</a></li>
+<li><a href="#track-4-global-access-licensing-and-anti-bifurcation-safeguards">Track 4: Global Access Licensing and Anti-Bifurcation Safeguards</a></li>
+</ul>
+</li>
+<li><a href="#5-steelmanned-objections-and-replies">5. Steelmanned Objections and Replies</a><ul>
+<li><a href="#objection-1-transition-shock-demand-surges-and-wait-time-rationing-cbo-2020">Objection 1: Transition Shock, Demand Surges, and Wait-Time Rationing (CBO, 2020)</a></li>
+<li><a href="#objection-2-drug-price-negotiation-will-chill-pharmaceutical-innovation-acemoglu-linn-2004">Objection 2: Drug Price Negotiation Will Chill Pharmaceutical Innovation (Acemoglu &amp; Linn, 2004)</a></li>
+<li><a href="#objection-3-fiscal-slippagebilling-savings-are-not-automatic-nih-cash-and-welfare-valuations-are-not-budgets">Objection 3: Fiscal Slippage—Billing Savings Are Not Automatic NIH Cash, and Welfare Valuations Are Not Budgets</a></li>
+<li><a href="#objection-4-longer-lives-expand-pension-and-entitlement-liabilities-goldman-et-al-2013">Objection 4: Longer Lives Expand Pension and Entitlement Liabilities (Goldman et al., 2013)</a></li>
+<li><a href="#objection-5-biological-complexity-translation-failure-and-longevity-hype-olshansky-et-al-2024">Objection 5: Biological Complexity, Translation Failure, and Longevity Hype (Olshansky et al., 2024)</a></li>
+<li><a href="#objection-6-why-single-payer-over-regulated-multi-payer-universal-systems-blumenthal-et-al-2024">Objection 6: Why Single-Payer Over Regulated Multi-Payer Universal Systems? (Blumenthal et al., 2024)</a></li>
+</ul>
+</li>
+<li><a href="#6-conclusion-and-bounded-empirical-research-program">6. Conclusion and Bounded Empirical Research Program</a></li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (22)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="">The Different Hats Problem</a></li>
+<li><a href="cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (17)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li>
+<li><a href="long-cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (25)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-cognitive-embodiment.html" class="">COG-EMBODIMENT: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+<li><a href="e20-copyright-temporal-gating.html" class="">COPYRIGHT-COMMONS: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design</a></li>
+<li><a href="e20-health-geroscience.html" class="active">HEALTH-GEROSCIENCE: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation</a></li>
+<li><a href="e20-ethics-bandwidth-bounded-easy-rescue.html" class="">ETHICS-EASY-RESCUE: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="e20-golden-standard-of-living.html" class="">LIVING-WELL: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair</a></li>
+<li><a href="e20-civic-bandwidth.html" class="">CIVIC-BANDWIDTH: Bandwidth-Bounded Civic Contribution</a></li>
+<li><a href="e20-different-hats-undeclared-search.html" class="">METHODS-UNDECLARED-SEARCH: Undeclared Search</a></li>
+<li><a href="e20-number-go-up-score-capture.html" class="">SCORE-CAPTURE: Score Capture</a></li>
+<li><a href="e20-ride-the-lightning.html" class="">BOLD-ACTION: Acting Boldly Under Guaranteed Error</a></li>
+<li><a href="e20-politely-with-permission.html" class="">REFORM-BY-INVITATION: Reform by Invitation</a></li>
+<li><a href="e20-humble-request.html" class="">OPEN-PARTICIPATION: Open Participation Without Obligation</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip tier3">
+  <div class="page-id-left"><span class="tier-badge t3">Tier 3 · HEALTH-GEROSCIENCE</span><span>v0.9 · Pre-Audit Draft · LLM-drafted, Unchecked by Colin &middot; ~6,224w (~27 min)</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="11-come-together.html">&larr; T1 Quick Take</a><a class="tier-chip t2" href="long-come-together.html">&larr; T2 Long Take</a><span class="tier-chip t3 here" aria-current="page">T3 &middot; Here</span><a class="tier-chip t4" href="t4-health-geroscience.html">T4 Bridge &rarr;</a></div>
+</div>
+    <h1 id="universal-healthcare-administration-single-payer-economics-and-public-geroscience-allocation-a-normative-institutional-synthesis">Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: A Normative-Institutional Synthesis</h1>
+    
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer matrix-drawer">
+      <summary>Take Matrix &middot; every topic, every tier</summary>
+      <div class="drawer-body"><ul class="tm-mini"><li class=""><a class="tm-name" href="01-the-everything-heuristic.html" title="The Everything Heuristic">The Everything Heuristic</a><span class="tm-pills"><a class="tm-pill t1" href="01-the-everything-heuristic.html" title="Quick Take: The Everything Heuristic">1</a><a class="tm-pill t2" href="long-the-everything-heuristic.html" title="Long Take: The Everything Heuristic">2</a><a class="tm-pill t3" href="e20-methods-compression.html" title="Working paper: Process-Preserving Compression and Proportional Material-Loss Disclosure">3</a></span></li><li class=""><a class="tm-name" href="sane-information-transmission.html" title="Sane Information Transmission">Sane Information Transmission</a><span class="tm-pills"><a class="tm-pill t1" href="sane-information-transmission.html" title="Quick Take: Sane Information Transmission">1</a><a class="tm-pill t2" href="long-sane-information-transmission.html" title="Long Take: Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World">2</a><a class="tm-pill t3" href="e20-sane-information-transmission.html" title="Working paper: Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification">3</a></span></li><li class=""><a class="tm-name" href="02-the-golden-standard-of-living.html" title="The Golden Standard of Living">The Golden Standard of Living</a><span class="tm-pills"><a class="tm-pill t1" href="02-the-golden-standard-of-living.html" title="Quick Take: The Golden Standard of Living">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-golden-standard-of-living.html" title="Working paper: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well">3</a></span></li><li class=""><a class="tm-name" href="03-save-the-world-dishes-first.html" title="I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a><span class="tm-pills"><a class="tm-pill t1" href="03-save-the-world-dishes-first.html" title="Quick Take: I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">1</a><a class="tm-pill t2" href="long-save-the-world-dishes.html" title="Long Take: I Want to Save the World (There Are Also Dishes)">2</a><a class="tm-pill t3" href="e20-civic-bandwidth.html" title="Working paper: Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage">3</a></span></li><li class=""><a class="tm-name" href="04-moral-imperative.html" title="Moral Imperative">Moral Imperative</a><span class="tm-pills"><a class="tm-pill t1" href="04-moral-imperative.html" title="Quick Take: Moral Imperative">1</a><a class="tm-pill t2" href="long-moral-imperative.html" title="Long Take: Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship">2</a><a class="tm-pill t3" href="e20-ethics-bandwidth-bounded-easy-rescue.html" title="Working paper: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints">3</a></span></li><li class=""><a class="tm-name" href="interlude-who-counts.html" title="Who Counts? (And How Much?)">Who Counts? (And How Much?)</a><span class="tm-pills"><a class="tm-pill t1" href="interlude-who-counts.html" title="Quick Take: Who Counts? (And How Much?)">1</a><a class="tm-pill t2" href="long-who-counts.html" title="Long Take: Who Counts? Complexity, Agency, Perspective, and Stakes">2</a><a class="tm-pill t3" href="e20-caps-moral-patienthood.html" title="Working paper: Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood">3</a></span></li><li class=""><a class="tm-name" href="the-different-hats-problem.html" title="The Different Hats Problem">The Different Hats Problem</a><span class="tm-pills"><a class="tm-pill t1" href="the-different-hats-problem.html" title="Quick Take: The Different Hats Problem">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-different-hats-undeclared-search.html" title="Working paper: Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap">3</a></span></li><li class=""><a class="tm-name" href="05-lets-cut-the-crap.html" title="Let&#x27;s Cut the Crap: Death to the Enshittification of Society">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a><span class="tm-pills"><a class="tm-pill t1" href="05-lets-cut-the-crap.html" title="Quick Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-money-second-seat.html" title="Working paper: Money as Coordination Instrument, Never Objective Function">3</a></span></li><li class=""><a class="tm-name" href="06-society-2-0.html" title="Society 2.0">Society 2.0</a><span class="tm-pills"><a class="tm-pill t1" href="06-society-2-0.html" title="Quick Take: Society 2.0">1</a><a class="tm-pill t2" href="long-society-2-0.html" title="Long Take: Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans">2</a><a class="tm-pill t3" href="e20-tribalism-funny-hat.html" title="Working paper: Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design">3</a></span></li><li class=""><a class="tm-name" href="07-modern-enlightenment.html" title="Modern Enlightenment">Modern Enlightenment</a><span class="tm-pills"><a class="tm-pill t1" href="07-modern-enlightenment.html" title="Quick Take: Modern Enlightenment">1</a><a class="tm-pill t2" href="long-modern-enlightenment.html" title="Long Take: Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene">2</a><a class="tm-pill t3" href="e20-apt-anger-profanity.html" title="Working paper: Apt Anger, Surgical Profanity, and Epistemic Signal">3</a></span></li><li class=""><a class="tm-name" href="08-yo-ho-yo-ho.html" title="Yo-Ho, Yo-Ho">Yo-Ho, Yo-Ho</a><span class="tm-pills"><a class="tm-pill t1" href="08-yo-ho-yo-ho.html" title="Quick Take: Yo-Ho, Yo-Ho">1</a><a class="tm-pill t2" href="long-yo-ho-yo-ho.html" title="Long Take: Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft">2</a><a class="tm-pill t3" href="e20-copyright-temporal-gating.html" title="Working paper: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity">3</a></span></li><li class=""><a class="tm-name" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="The World Is a Dumpster Fire: This Is Fine">The World Is a Dumpster Fire: This Is Fine</a><span class="tm-pills"><a class="tm-pill t1" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="Quick Take: The World Is a Dumpster Fire: This Is Fine">1</a><a class="tm-pill t2" href="long-this-is-fine.html" title="Long Take: The World Is a Dumpster Fire: This Is Fine">2</a><a class="tm-pill t3" href="e20-responsible-co-cognition.html" title="Working paper: Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance">3</a></span></li><li class=""><a class="tm-name" href="10-seriously-though-guys-dont-look-up.html" title="Seriously Though, Guys — Don&#x27;t Look Up">Seriously Though, Guys — Don&#x27;t Look Up</a><span class="tm-pills"><a class="tm-pill t1" href="10-seriously-though-guys-dont-look-up.html" title="Quick Take: Seriously Though, Guys — Don&#x27;t Look Up">1</a><a class="tm-pill t2" href="long-dont-look-up.html" title="Long Take: Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier">2</a><a class="tm-pill t3" href="e20-bayesian-global-allocation.html" title="Working paper: A Bayesian Framework for Adaptive Civic Budgeting">3</a></span></li><li class="active"><a class="tm-name" href="11-come-together.html" title="Come Together">Come Together</a><span class="tm-pills"><a class="tm-pill t1" href="11-come-together.html" title="Quick Take: Come Together">1</a><a class="tm-pill t2" href="long-come-together.html" title="Long Take: Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience">2</a><a class="tm-pill t3 active" href="e20-health-geroscience.html" title="Working paper: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation">3</a></span></li><li class=""><a class="tm-name" href="14-the-one-true-enemy-number-go-up.html" title="The One True Enemy: Number Go Up">The One True Enemy: Number Go Up</a><span class="tm-pills"><a class="tm-pill t1" href="14-the-one-true-enemy-number-go-up.html" title="Quick Take: The One True Enemy: Number Go Up">1</a><a class="tm-pill t2" href="long-number-go-up.html" title="Long Take: The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier">2</a><a class="tm-pill t3" href="e20-number-go-up-score-capture.html" title="Working paper: Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power">3</a></span></li><li class=""><a class="tm-name" href="global-weather-report.html" title="Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a><span class="tm-pills"><a class="tm-pill t1" href="global-weather-report.html" title="Quick Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">1</a><a class="tm-pill t2" href="long-global-weather-report.html" title="Long Take: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">2</a><a class="tm-pill t3" href="e20-global-weather-report.html" title="Working paper: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture">3</a></span></li><li class=""><a class="tm-name" href="cognition-with-a-memory.html" title="Cognition With a Memory">Cognition With a Memory</a><span class="tm-pills"><a class="tm-pill t1" href="cognition-with-a-memory.html" title="Quick Take: Cognition With a Memory">1</a><a class="tm-pill t2" href="long-cognition-with-a-memory.html" title="Long Take: Cognition With a Memory">2</a><a class="tm-pill t3" href="e20-cognitive-embodiment.html" title="Working paper: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents">3</a></span></li><li class=""><a class="tm-name" href="12-ride-the-lightning.html" title="Ride the Lightning">Ride the Lightning</a><span class="tm-pills"><a class="tm-pill t1" href="12-ride-the-lightning.html" title="Quick Take: Ride the Lightning">1</a><a class="tm-pill t2" href="long-the-golden-standard.html" title="Long Take: The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3" href="e20-ride-the-lightning.html" title="Working paper: Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force">3</a></span></li><li class=""><a class="tm-name" href="13-politely-with-permission.html" title="Politely, With Permission">Politely, With Permission</a><span class="tm-pills"><a class="tm-pill t1" href="13-politely-with-permission.html" title="Quick Take: Politely, With Permission">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-politely-with-permission.html" title="Working paper: Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-the-001-percent.html" title="An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a><span class="tm-pills"><a class="tm-pill t1" href="open-letter-to-the-001-percent.html" title="Quick Take: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">1</a><a class="tm-pill t2" href="long-lets-cut-the-crap.html" title="Long Take: Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3" href="e20-sane-taxation.html" title="Working paper: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing">3</a></span></li><li class=""><a class="tm-name" href="epilogue-my-humble-request.html" title="My Humble Request">My Humble Request</a><span class="tm-pills"><a class="tm-pill t1" href="epilogue-my-humble-request.html" title="Quick Take: My Humble Request">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-humble-request.html" title="Working paper: Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project">3</a></span></li><li class=""><a class="tm-name" href="the-goldwave-theory.html" title="The Goldwave Theory">The Goldwave Theory</a><span class="tm-pills"><a class="tm-pill t1" href="the-goldwave-theory.html" title="Quick Take: The Goldwave Theory">1</a><a class="tm-pill t2" href="long-the-goldwave-theory.html" title="Long Take: The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot">2</a><a class="tm-pill t3" href="e20-the-goldwave-theory.html" title="Working paper: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis">3</a></span></li><li class=""><a class="tm-name" href="e20-log-scaled-executive-pay.html" title="Log-Scaled Executive Pay">Log-Scaled Executive Pay</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-log-scaled-executive-pay.html" title="Working paper: Logarithmic Executive Compensation Ceilings">3</a></span></li><li class=""><a class="tm-name" href="e20-euphemism-treadmill.html" title="Off the Euphemism Treadmill">Off the Euphemism Treadmill</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-euphemism-treadmill.html" title="Working paper: Off the Euphemism Treadmill Without Throwing People Under It">3</a></span></li><li class=""><a class="tm-name" href="e20-sane-internet-identity.html" title="Sane Internet Identity">Sane Internet Identity</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3" href="e20-sane-internet-identity.html" title="Working paper: Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation">3</a></span></li></ul></div>
+    </details>
+    <details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#universal-healthcare-administration-single-payer-economics-and-public-geroscience-allocation-a-normative-institutional-synthesis">Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: A Normative-Institutional Synthesis</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem-empirical-baseline-and-closest-work-positioning">1. Problem, Empirical Baseline, and Closest-Work Positioning</a></li>
+<li><a href="#2-normative-foundations-and-accounting-boundaries">2. Normative Foundations and Accounting Boundaries</a><ul>
+<li><a href="#21-operational-definitions">2.1 Operational Definitions</a></li>
+<li><a href="#22-four-load-bearing-normative-principles">2.2 Four Load-Bearing Normative Principles</a></li>
+</ul>
+</li>
+<li><a href="#3-empirical-synthesis-healthcare-administration-single-payer-economics-and-frontier-geroscience">3. Empirical Synthesis: Healthcare Administration, Single-Payer Economics, and Frontier Geroscience</a><ul>
+<li><a href="#31-administrative-friction-and-price-divergence-in-us-healthcare">3.1 Administrative Friction and Price Divergence in U.S. Healthcare</a></li>
+<li><a href="#32-single-payer-models-coverage-causality-and-cbo-constraints">3.2 Single-Payer Models, Coverage Causality, and CBO Constraints</a></li>
+<li><a href="#33-geroscience-biology-demographic-realism-and-frontier-platforms">3.3 Geroscience Biology, Demographic Realism, and Frontier Platforms</a></li>
+</ul>
+</li>
+<li><a href="#4-institutional-and-allocation-framework-the-dual-track-public-healthgeroscience-architecture">4. Institutional and Allocation Framework: The Dual-Track Public Health–Geroscience Architecture</a><ul>
+<li><a href="#track-1-universal-single-payer-delivery-floor-with-anti-congestion-guardrails">Track 1: Universal Single-Payer Delivery Floor With Anti-Congestion Guardrails</a></li>
+<li><a href="#track-2-decoupled-pushpull-biomedical-and-geroscience-innovation-engine">Track 2: Decoupled Push–Pull Biomedical and Geroscience Innovation Engine</a></li>
+<li><a href="#track-3-regulatory-modernization-for-composite-multimorbidity-endpoints">Track 3: Regulatory Modernization for Composite Multimorbidity Endpoints</a></li>
+<li><a href="#track-4-global-access-licensing-and-anti-bifurcation-safeguards">Track 4: Global Access Licensing and Anti-Bifurcation Safeguards</a></li>
+</ul>
+</li>
+<li><a href="#5-steelmanned-objections-and-replies">5. Steelmanned Objections and Replies</a><ul>
+<li><a href="#objection-1-transition-shock-demand-surges-and-wait-time-rationing-cbo-2020">Objection 1: Transition Shock, Demand Surges, and Wait-Time Rationing (CBO, 2020)</a></li>
+<li><a href="#objection-2-drug-price-negotiation-will-chill-pharmaceutical-innovation-acemoglu-linn-2004">Objection 2: Drug Price Negotiation Will Chill Pharmaceutical Innovation (Acemoglu &amp; Linn, 2004)</a></li>
+<li><a href="#objection-3-fiscal-slippagebilling-savings-are-not-automatic-nih-cash-and-welfare-valuations-are-not-budgets">Objection 3: Fiscal Slippage—Billing Savings Are Not Automatic NIH Cash, and Welfare Valuations Are Not Budgets</a></li>
+<li><a href="#objection-4-longer-lives-expand-pension-and-entitlement-liabilities-goldman-et-al-2013">Objection 4: Longer Lives Expand Pension and Entitlement Liabilities (Goldman et al., 2013)</a></li>
+<li><a href="#objection-5-biological-complexity-translation-failure-and-longevity-hype-olshansky-et-al-2024">Objection 5: Biological Complexity, Translation Failure, and Longevity Hype (Olshansky et al., 2024)</a></li>
+<li><a href="#objection-6-why-single-payer-over-regulated-multi-payer-universal-systems-blumenthal-et-al-2024">Objection 6: Why Single-Payer Over Regulated Multi-Payer Universal Systems? (Blumenthal et al., 2024)</a></li>
+</ul>
+</li>
+<li><a href="#6-conclusion-and-bounded-empirical-research-program">6. Conclusion and Bounded Empirical Research Program</a></li>
+<li><a href="#declarations">Declarations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (22)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="">The Different Hats Problem</a></li>
+<li><a href="cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (17)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li>
+<li><a href="long-cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (25) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-cognitive-embodiment.html" class="">COG-EMBODIMENT: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+<li><a href="e20-copyright-temporal-gating.html" class="">COPYRIGHT-COMMONS: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design</a></li>
+<li><a href="e20-health-geroscience.html" class="active">HEALTH-GEROSCIENCE: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation</a></li>
+<li><a href="e20-ethics-bandwidth-bounded-easy-rescue.html" class="">ETHICS-EASY-RESCUE: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="e20-golden-standard-of-living.html" class="">LIVING-WELL: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair</a></li>
+<li><a href="e20-civic-bandwidth.html" class="">CIVIC-BANDWIDTH: Bandwidth-Bounded Civic Contribution</a></li>
+<li><a href="e20-different-hats-undeclared-search.html" class="">METHODS-UNDECLARED-SEARCH: Undeclared Search</a></li>
+<li><a href="e20-number-go-up-score-capture.html" class="">SCORE-CAPTURE: Score Capture</a></li>
+<li><a href="e20-ride-the-lightning.html" class="">BOLD-ACTION: Acting Boldly Under Guaranteed Error</a></li>
+<li><a href="e20-politely-with-permission.html" class="">REFORM-BY-INVITATION: Reform by Invitation</a></li>
+<li><a href="e20-humble-request.html" class="">OPEN-PARTICIPATION: Open Participation Without Obligation</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <h2 id="abstract">Abstract</h2>
+<p>In 2024, U.S. national health expenditures reached &#36;5.3 trillion (18.0% of GDP), yet the Commonwealth Fund's <em>Mirror, Mirror 2024</em> evaluation ranked the United States 10th of 10 peer nations overall—2nd in care process, but 9th in administrative efficiency and last in outcomes, access, and equity. Simultaneously, while the National Institutes of Health operates near &#36;47.1–&#36;48.7 billion annually, the National Institute on Aging's Aging Biology program line—one specific federal budget line targeting fundamental aging mechanisms—stood at &#36;342.34 million in FY2025. Positioning accurately against medical welfare economics, single-payer modeling, bioethics, geroscience demography, and pharmaceutical innovation studies, this working paper presents a normative-institutional synthesis coupling universal single-payer reform with a push–pull public geroscience allocation engine. It introduces a Four-Ledger Accounting Separation keeping clinical outlays, multi-mechanism single-payer savings, discretionary R&amp;D appropriations, and non-cash willingness-to-pay welfare valuations strictly distinct. Synthesizing comparative administrative audits, randomized Medicaid evidence, demographic limits, and frontier platforms (AlphaFold 2; exagamglogene autotemcel), the framework pairs phased universal coverage and capacity expansion with scaled public push funding, Advance Market Commitments, open licensing, and composite multimorbidity endpoints. Six steelmanned specialist objections—including Congressional Budget Office wait-time and transition risks, market-size pharmaceutical R&amp;D responses, entitlement costs, biological limits, and regulated multi-payer alternatives—define explicit boundary conditions and three bounded research tracks.</p>
+<p><strong>Keywords:</strong> universal healthcare; single-payer economics; administrative efficiency; geroscience allocation; biomedical innovation policy</p>
+<hr />
+<h2 id="1-problem-empirical-baseline-and-closest-work-positioning">1. Problem, Empirical Baseline, and Closest-Work Positioning</h2>
+<p>Health policy in the United States displays a stark imbalance between downstream clinical spending and upstream aging biology. Official Centers for Medicare &amp; Medicaid Services (CMS) National Health Expenditure Accounts published in <em>Health Affairs</em> report that total U.S. health care spending climbed 7.2% in 2024 to <strong>&#36;5.3 trillion</strong>—equal to <strong>&#36;15,474 per capita</strong> and <strong>18.0% of U.S. Gross Domestic Product (GDP)</strong> (Hartman et al., 2026). Yet in the Commonwealth Fund's <em>Mirror, Mirror 2024</em> evaluation across ten high-income peer nations (Exhibit 1), the United States finished <strong>10th out of 10 overall</strong> (Blumenthal et al., 2024). Preserving the disaggregated scorecard avoids caricature: the United States ranked <strong>2nd in care process</strong> (clinical reminders, preventive workflows, and coordination for patients inside the system), while finishing <strong>9th in administrative efficiency</strong> and <strong>10th (last)</strong> in health outcomes, access, and equity, with the lowest life expectancy and highest preventable and treatable mortality rates in the cohort (Blumenthal et al., 2024).</p>
+<p>Upstream mechanistic aging investment sits on a vastly smaller ledger. Across all 27 Institutes and Centers, the U.S. National Institutes of Health (NIH) operates around &#36;47.1 billion to &#36;48.7 billion annually—under 1% of national health expenditures—and inside the National Institute on Aging (NIA), the <strong>Aging Biology</strong> program line stood at <strong>&#36;342.34 million in FY2025</strong> (NIA, 2026, p. 11). Scope accuracy is essential: &#36;342.34 million represents <strong>one specific NIA program line</strong>, not total NIH or federal aging-related spending (which encompasses substantially larger Alzheimer's disease and geriatric portfolios). Even with that boundary preserved, the dedicated federal program line targeting fundamental cellular aging mechanisms—the dominant shared risk factor driving late-life chronic multimorbidity (Kennedy et al., 2014)—represents a negligible fraction of annual healthcare outlays.</p>
+<p>Policy discussions frequently treat healthcare financing and frontier biomedical allocation as separate silos, or link them via flawed accounting that turns administrative reductions into automatic NIH funding or equates willingness-to-pay welfare estimates with spendable cash. Conversely, advancing longevity biotech inside an extractive private market risks stratifying biological healthspan by wealth.</p>
+<p>Five mature research literatures already anchor distinct parts of this problem; positioning accurately against them clarifies the narrower synthesis advanced here:</p>
+<ol>
+<li><strong>Medical Welfare Economics and Administrative Overhead.</strong> Arrow (1963) proved that unpredictable disease incidence, severe information asymmetry, and adverse selection break competitive market theorems in healthcare, explaining society's reliance on non-market risk pooling and trust norms. Empirically, Papanicolas, Woskie, and Jha (2018) showed that U.S. spending excess over ten peers reflects high prices and administrative costs rather than higher aggregate utilization, while Himmelstein, Campbell, and Woolhandler (2020) documented a wide U.S.–Canada gap in combined payer and provider administrative spending.</li>
+<li><strong>Single-Payer Modeling, Transition Trade-Offs, and Coverage Causality.</strong> Galvani et al. (2020) modeled a full single-payer reform package projecting large mortality reductions and net expenditure savings; Cai et al. (2020) reviewed 22 U.S. single-payer economic models, finding first-year net savings in 19 of 22 alongside clear sensitivity to pricing and cost-sharing rules. Crucially, the Congressional Budget Office (CBO, 2020) formalized how eliminating cost-sharing drives demand surges that outpace supply under lower provider reimbursement rates, raising unmet demand and wait times. At the individual level, the Oregon Health Insurance Experiment randomized trial (Baicker et al., 2013) showed Medicaid coverage virtually eliminated catastrophic financial strain and reduced clinical depression while yielding null two-year effects on measured blood pressure, cholesterol, and glycated hemoglobin (HbA1c).</li>
+<li><strong>Bioethics and Embodied Agency.</strong> Daniels (2008) grounded universal healthcare obligations in fair equality of opportunity, showing that maintaining normal biological and psychological functioning protects an individual's opportunity range—an ethic naturally unified across somatic and mental health.</li>
+<li><strong>Geroscience Biology, Demography, and Longevity Economics.</strong> Kennedy et al. (2014) and López-Otín et al. (2023) mapped aging into twelve interconnected, targetable biological hallmarks. Goldman et al. (2013) demonstrated in the Future Elderly Model that delayed aging outperforms isolated single-disease cures under competing risks while transparently raising entitlement outlays. Scott, Ellison, and Sinclair (2021) estimated large aggregate willingness-to-pay welfare valuations for slower aging, whereas Olshansky et al. (2024) documented post-1990 life-expectancy deceleration across ten longest-lived populations, underscoring biological limits absent genuine aging-rate breakthroughs. Barzilai et al. (2016) exposed the regulatory and commercial vacuum confronting off-patent geroprotectors when aging is not a recognized FDA indication.</li>
+<li><strong>Biomedical Innovation Economics and Clinical Platforms.</strong> Acemoglu and Linn (2004) demonstrated causal responsiveness of private pharmaceutical entry to expected market size, whereas Cleary et al. (2018) traced NIH basic research across all 210 FDA-approved drugs from 2010–2016 and Kremer, Levin, and Snyder (2020) proved the real-world efficacy of Advance Market Commitments (AMCs) in decoupling R&amp;D rewards from monopoly consumer prices. Recent structural-biology (AlphaFold 2; Jumper et al., 2021) and CRISPR gene-editing milestones (Casgevy / exa-cel; MHRA, 2023; FDA, 2023; Frangoul et al., 2024) highlight both rapid scientific capability and acute access-pricing risks.</li>
+</ol>
+<p>This paper contributes a <strong>normative-institutional allocation framework</strong> integrating these five traditions under strict accounting discipline: Section 2 defines operational concepts, a Four-Ledger Accounting Separation, and four normative principles; Section 3 synthesizes core empirical anchors and caveats; Section 4 details a four-track institutional architecture; Section 5 confronts six steelmanned objections; and Section 6 specifies three bounded empirical research tracks.</p>
+<hr />
+<h2 id="2-normative-foundations-and-accounting-boundaries">2. Normative Foundations and Accounting Boundaries</h2>
+<p>To separate empirical findings from ethical premises and block recurring accounting errors in health and longevity policy, this section defines three operational constructs, a four-ledger boundary rule, and four declared normative principles (never presented as deductive theorems).</p>
+<h3 id="21-operational-definitions">2.1 Operational Definitions</h3>
+<p><strong>Definition 1 (Embodied Agency Floor).</strong> Extending Daniels's (2008) opportunity-range account through biological embodiment—recognizing that perception, emotion, and deliberation run on living nervous systems—an <em>embodied agency floor</em> is universal, need-based access to preventive, acute, chronic, rehabilitative, and behavioral healthcare (unifying somatic and mental health without carve-outs) sufficient to preserve practical agency without financial ruin. Agency is a good to protect where present, never an entrance test excluding infants, disabled individuals, or cognitively impaired patients from unconditional care.</p>
+<p><strong>Definition 2 (Healthspan Compression vs. Mere Lifespan Extension).</strong> <em>Healthspan compression</em> (morbidity compression) denotes interventions delaying chronic multimorbidity and disability relative to chronological age, expanding vigorous, cognitively lucid years while compressing terminal decline (Goldman et al., 2013; Scott et al., 2021). It excludes prolonging terminal frailty and preserves unconditional patient autonomy, including voluntary refusal of treatment.</p>
+<p><strong>Definition 3 (Four-Ledger Accounting Separation).</strong> Linking healthcare financing reform to biomedical allocation requires isolating four non-interchangeable ledgers:</p>
+<ul>
+<li><strong>Ledger A — National Health Expenditure ($E_{\text{NHE}}$):</strong> Aggregate public and private annual care and administrative outlays (e.g., &#36;5.3 trillion, or 18.0% of U.S. GDP in 2024; Hartman et al., 2026).</li>
+<li><strong>Ledger B — Modeled Single-Payer Package Expenditure Delta ($\Delta E_{\text{SP}}$):</strong> Counterfactual changes in $E_{\text{NHE}}$ across an explicit multi-lever reform package (overhead, provider fee schedules, drug pricing, expanded utilization, and fraud controls; Galvani et al., 2020; Cai et al., 2020; CBO, 2020). Economy-wide resource savings never transfer automatically into federal R&amp;D agencies.</li>
+<li><strong>Ledger C — Discretionary Public Biomedical R&amp;D Appropriations ($R_{\text{pub}}$):</strong> Explicit legislative budget outlays (e.g., NIH ~&#36;47.1–&#36;48.7 billion; NIA FY2025 Aging Biology program line &#36;342.34 million; NIA, 2026) and authorized pull-funding commitments.</li>
+<li><strong>Ledger D — Aggregate Willingness-to-Pay Welfare Valuations ($W_{\text{WTP}}$):</strong> Present-discounted social welfare valuations of mortality and morbidity reductions (Scott et al., 2021; Goldman et al., 2013). Ledger D guides social priority weights; it is <strong>never</strong> an annual cash flow or spendable treasury revenue.</li>
+</ul>
+<p><strong>Table 1. Four-Ledger Accounting Separation and Inference Guardrails.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Accounting Ledger</th>
+<th>Unit &amp; Basis</th>
+<th>Verified Anchor</th>
+<th>Permitted Inference</th>
+<th>Prohibited Fallacy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ledger A ($E_{\text{NHE}}$)</strong></td>
+<td>Annual public + private health spending flow</td>
+<td>&#36;5.3T in 2024 (&#36;15,474/capita; 18.0% GDP; Hartman et al., 2026)</td>
+<td>Measures aggregate economic resource absorption by care and billing</td>
+<td>Inferring high utilization or strong outcomes from high spending</td>
+</tr>
+<tr>
+<td><strong>Ledger B ($\Delta E_{\text{SP}}$)</strong></td>
+<td>Modeled multi-lever package expenditure delta</td>
+<td>&gt;&#36;450B/yr net savings (~13%, 2017&#36;; Galvani et al., 2020); median -3.46% yr-1 across 22 models (Cai et al., 2020)</td>
+<td>Quantifies reducible macro drag; sensitive to rates &amp; utilization (CBO, 2020)</td>
+<td>Claiming billing-only savings or automatic cash transfer to NIH</td>
+</tr>
+<tr>
+<td><strong>Ledger C ($R_{\text{pub}}$)</strong></td>
+<td>Explicit annual legislative appropriations</td>
+<td>NIH ~&#36;47.1–&#36;48.7B; NIA FY2025 Aging Biology line &#36;342.34M (one NIA line; NIA, 2026)</td>
+<td>Measures real public fiscal commitment to basic biology and trials</td>
+<td>Conflating one NIA line with all federal aging research</td>
+</tr>
+<tr>
+<td><strong>Ledger D ($W_{\text{WTP}}$)</strong></td>
+<td>Aggregate WTP present-discounted welfare valuation</td>
+<td>&#36;38T (+1 yr) &amp; &#36;367T (+10 yrs life expectancy; Scott et al., 2021); &#36;7.1T over 50 yrs (Goldman et al., 2013)</td>
+<td>Guides social priority weights across preventive vs. disease-siloed R&amp;D</td>
+<td>Reporting an annual per-year cash flow or spendable treasury fund</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-four-load-bearing-normative-principles">2.2 Four Load-Bearing Normative Principles</h3>
+<ol>
+<li><strong>Principle 1 (Universal Embodied Access Floor).</strong> Preventive, acute, chronic, behavioral, and addiction care should be allocated by clinical need rather than wealth or employment, unifying mental and somatic care (Daniels, 2008; Baicker et al., 2013).</li>
+<li><strong>Principle 2 (Anti-Bifurcation Equity Constraint).</strong> Publicly catalyzed biomedical and geroscience breakthroughs must deploy through universal coverage and open/tiered licensing rather than luxury markets, blocking biological caste stratification.</li>
+<li><strong>Principle 3 (Upstream Competing-Risk Priority).</strong> Because aging multiplies risk across major chronic diseases, explicit Ledger C budgets should substantially expand mechanistic aging biology and cross-cutting platforms alongside disease-specific medicine without starving primary care.</li>
+<li><strong>Principle 4 (Proportional Effort Under Non-Perfection).</strong> Inevitable residual mortality and translation uncertainty never justify underinvesting in preventable morbidity; public stewardship funds mitigation proportional to expected human agency preserved, governed by empirical stopping rules.</li>
+</ol>
+<hr />
+<h2 id="3-empirical-synthesis-healthcare-administration-single-payer-economics-and-frontier-geroscience">3. Empirical Synthesis: Healthcare Administration, Single-Payer Economics, and Frontier Geroscience</h2>
+<p>An honest institutional architecture must confront the empirical evidence across four linked domains while keeping exact denominators, mixed findings, and biological caveats visible inline.</p>
+<h3 id="31-administrative-friction-and-price-divergence-in-us-healthcare">3.1 Administrative Friction and Price Divergence in U.S. Healthcare</h3>
+<p>Arrow's (1963) analysis of medical uncertainty predicts severe administrative and pricing pathologies under fragmented for-profit insurance. Three empirical benchmarks quantify the contemporary U.S. divergence:</p>
+<ul>
+<li><strong>Comparative System Performance (Blumenthal et al., 2024):</strong> Across ten high-income nations in <em>Mirror, Mirror 2024</em> (Exhibit 1), the United States ranked <strong>10th overall</strong>, <strong>9th in administrative efficiency</strong>, and <strong>10th in access, equity, and health outcomes</strong>, yet <strong>2nd in care process</strong>. Clinical delivery among insured patients is strong; fragmented financing and administrative barriers drive poor population outcomes.</li>
+<li><strong>Prices and Narrow Overhead vs. Utilization (Papanicolas et al., 2018):</strong> Across eleven high-income nations (17.8% of GDP in the 2016 U.S. baseline vs. 9.6%–12.4% in peers; 90% vs. 99%–100% coverage), aggregate U.S. clinical utilization was comparable to or lower than peers. Spending divergence reflected <strong>prices</strong>—prescription drugs at &#36;1,443 per capita (vs. &#36;466–&#36;939) and generalist physician pay at &#36;218,173 (vs. &#36;86,607–&#36;154,126)—plus narrow payer-side <strong>administration</strong> (8% vs. 1%–3%).</li>
+<li><strong>Provider-Inclusive Administrative Accounting (Himmelstein et al., 2020):</strong> Auditing both insurers and provider billing offices in 2017, Himmelstein et al. (2020) documented U.S. administrative spending of <strong>&#36;812 billion</strong> (<strong>&#36;2,497 per capita</strong>, or <strong>34.2%</strong> of NHE) versus Canada's <strong>&#36;551 per capita</strong> (<strong>17.0%</strong>)—spanning insurers (<strong>&#36;844</strong> vs. <strong>&#36;146</strong>), hospitals (<strong>&#36;933</strong> vs. <strong>&#36;196</strong>), physician insurance-related costs (<strong>&#36;465</strong> vs. <strong>&#36;87</strong>), and post-acute/nursing administration (<strong>&#36;255</strong> vs. <strong>&#36;123</strong>). Narrow OECD accounting (8%) and provider-inclusive accounting (34.2%) measure different perimeters rather than contradicting one another; Canada's 17.0% shows non-zero operational management persists even under single-payer, isolating the ~17-percentage-point U.S. excess generated by multi-payer fragmentation.</li>
+</ul>
+<h3 id="32-single-payer-models-coverage-causality-and-cbo-constraints">3.2 Single-Payer Models, Coverage Causality, and CBO Constraints</h3>
+<ul>
+<li><strong>Full Modeled Package (Galvani et al., 2020):</strong> Modeling a comprehensive single-payer transition from a baseline exceeding 37 million uninsured and 41 million underinsured Americans, Galvani et al. (2020, Fig. 2) estimated <strong>&gt;68,000 lives</strong> (<strong>1.73 million life-years</strong>) saved annually alongside <strong>&gt;&#36;450 billion</strong> (~13%, <strong>2017 dollars</strong>) in net annual expenditure savings. Strictly under Ledger B, these savings stem from the <strong>combined five-lever package</strong>—overhead reduction, unified provider fee schedules, drug pricing, expanded utilization (a cost offset), and fraud controls—never billing cuts alone.</li>
+<li><strong>Systematic Review of 22 Models (Cai et al., 2020):</strong> Across 22 U.S. single-payer economic models, <strong>19 of 22 (86%)</strong> projected first-year net savings (median <strong>3.46%</strong>, driven by ~<strong>8.8%</strong> median administrative savings and drug price negotiation) and <strong>20 of 22 (91%)</strong> projected long-term savings, whereas models assuming zero cost-sharing and rich benefits without strong pricing/administrative offsets projected year-one cost increases.</li>
+<li><strong>CBO Transition and Wait-Time Mechanics (CBO, 2020):</strong> Working Paper 2020-08 shows that eliminating deductibles and copays triggers sharp demand surges, while cutting provider reimbursement rates compresses provider wages and slows capacity expansion—raising <strong>unmet demand and non-price rationing via longer wait times and delayed care</strong>.</li>
+<li><strong>Randomized Coverage Causality (Baicker et al., 2013):</strong> In the two-year Oregon Medicaid lottery trial, coverage virtually eliminated catastrophic financial strain, <strong>significantly reduced clinical depression</strong>, and increased utilization and diabetes diagnosis/medication, while showing <strong>no statistically significant effect</strong> on measured blood pressure, cholesterol, or HbA1c. Coverage immediately secures households and mental health, yet does not rapidly reverse chronic biological decline on its own.</li>
+</ul>
+<h3 id="33-geroscience-biology-demographic-realism-and-frontier-platforms">3.3 Geroscience Biology, Demographic Realism, and Frontier Platforms</h3>
+<ul>
+<li><strong>Twelve Hallmarks and Competing Risks (Kennedy et al., 2014; López-Otín et al., 2023; Goldman et al., 2013):</strong> Aging acts as the primary shared driver of major chronic diseases through <strong>twelve interconnected hallmarks</strong>—genomic instability, telomere attrition, epigenetic alterations, loss of proteostasis, disabled macroautophagy, deregulated nutrient-sensing, mitochondrial dysfunction, cellular senescence, stem-cell exhaustion, altered intercellular communication, chronic inflammation, and dysbiosis—paired with hallmarks of health. In the Future Elderly Model, Goldman et al. (2013) showed isolated disease cures face diminishing competing-risk returns by 2060, whereas delayed aging adds ~<strong>2.2 healthy years</strong> valued at <strong>&#36;7.1 trillion over 50 years</strong>—while transparently increasing Medicare and Social Security entitlement outlays unless modest policy adjustments follow.</li>
+<li><strong>Welfare Valuations vs. Demographic Limits (Scott et al., 2021; Olshansky et al., 2024):</strong> Scott et al. (2021) estimated U.S. <strong>aggregate willingness-to-pay welfare valuations</strong> (Ledger D) of <strong>&#36;38 trillion</strong> (+1 year of life expectancy) and <strong>&#36;367 trillion</strong> (+10 years of life expectancy), with morbidity compression dominating raw lifespan extension. Counterbalancing longevity hype, Olshansky et al. (2024) showed life-expectancy gains across ten longest-lived nations <strong>decelerated sharply after 1990</strong> (survival to 100 unlikely to exceed 15% female / 5% male under current paradigms), demonstrating that radical life extension is implausible absent breakthroughs targeting fundamental aging biology.</li>
+<li><strong>Frontier Platform Evidence With Caveats (Jumper et al., 2021; MHRA, 2023; FDA, 2023; Frangoul et al., 2024):</strong> <strong>AlphaFold 2</strong> (Jumper et al., 2021; 2024 Nobel Prize in Chemistry) achieved benchmark 3D protein-structure accuracy and opened public databases, yet prediction confidence varies across proteins and disordered regions—making database coverage a research catalyst rather than experimentally verified atomic accuracy. In gene editing, following the <strong>UK MHRA's world-first conditional authorization</strong> (November 16, 2023; MHRA, 2023), the FDA approved <strong>Casgevy (exa-cel)</strong> on <strong>December 8, 2023</strong> as the <strong>first FDA-approved CRISPR/Cas9 therapy</strong>, reporting <strong>29 of 31 evaluable recipients (among 44 treated)</strong> free of severe vaso-occlusive crises for $\ge 12$ consecutive months (FDA, 2023), corroborated by the published Phase 3 <em>NEJM</em> readout of <strong>29 of 30 evaluable patients (97%) among 44 infused</strong> (Frangoul et al., 2024). Despite its milestone significance, myeloablative conditioning toxicity, finite follow-up (falling short of a proven universal lifelong cure), and multi-million-dollar commercial pricing underscore the equity imperative.</li>
+</ul>
+<p><strong>Table 2. Core Empirical Anchors and Explicit Scope Limits.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Primary Source</th>
+<th>Design / Scope</th>
+<th>Load-Bearing Anchor</th>
+<th>Scope Limit &amp; Caveat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hartman et al. (2026)</td>
+<td>CMS NHE Accounts (2024)</td>
+<td>&#36;5.3T total (&#36;15,474/capita; 18.0% GDP)</td>
+<td>Aggregate public + private flow; reflects high prices &amp; elevated utilization</td>
+</tr>
+<tr>
+<td>Blumenthal et al. (2024)</td>
+<td>Commonwealth Fund 10-nation audit (Exhibit 1)</td>
+<td>U.S. 10th overall, 9th admin efficiency, 2nd care process, 10th outcomes/access/equity</td>
+<td>Top peers include regulated multi-payer systems (Netherlands, Germany, Switzerland)</td>
+</tr>
+<tr>
+<td>Himmelstein et al. (2020); Papanicolas et al. (2018)</td>
+<td>U.S.–Canada 2017 audit &amp; 11-nation <em>JAMA</em> study</td>
+<td>34.2% (&#36;2,497/cap) vs. 17.0% (&#36;551); narrow payer admin 8% vs. 1%–3%</td>
+<td>Different perimeters; Canada's 17.0% confirms baseline management overhead remains</td>
+</tr>
+<tr>
+<td>Galvani et al. (2020); Cai et al. (2020)</td>
+<td><em>Lancet</em> Fig. 2 model &amp; 22-model <em>PLOS</em> review</td>
+<td>&gt;68,000 lives &amp; &gt;&#36;450B/yr (2017&#36;) full package; 19/22 models yr-1 savings (median 3.46%)</td>
+<td>Requires all five reform levers (not billing alone); never automatic NIH cash</td>
+</tr>
+<tr>
+<td>CBO (2020)</td>
+<td>Working Paper 2020-08 single-payer model</td>
+<td>Eliminated cost-sharing raises demand; lower rates slow supply, increasing wait times</td>
+<td>Congestion depends on rate tier, benefit scope, and supply expansion</td>
+</tr>
+<tr>
+<td>Baicker et al. (2013)</td>
+<td>Oregon Medicaid lottery RCT (~2 yrs)</td>
+<td>Catastrophic debt nearly eliminated; depression fell significantly</td>
+<td>Null 2-year effects on measured blood pressure, cholesterol, and HbA1c</td>
+</tr>
+<tr>
+<td>Goldman et al. (2013); Scott et al. (2021); Olshansky et al. (2024)</td>
+<td>Microsimulation, WTP model, 10-nation demography</td>
+<td>&#36;7.1T (50-yr) &amp; +2.2 healthy yrs; &#36;38T (+1 yr) &amp; &#36;367T (+10 yrs) WTP; post-1990 slowdown</td>
+<td>Non-cash WTP (Ledger D); entitlement outlays rise; no guaranteed radical life extension</td>
+</tr>
+<tr>
+<td>Jumper et al. (2021); MHRA (2023); FDA (2023); Frangoul et al. (2024)</td>
+<td>AlphaFold 2 &amp; Casgevy (exa-cel) Phase 3</td>
+<td>Benchmark folding accuracy; FDA 29/31 of 44 (NEJM 29/30 of 44) crisis-free $\ge 12$ mo</td>
+<td>Variable protein confidence; conditioning toxicity, finite follow-up, high price</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-institutional-and-allocation-framework-the-dual-track-public-healthgeroscience-architecture">4. Institutional and Allocation Framework: The Dual-Track Public Health–Geroscience Architecture</h2>
+<p>Translating Principles 1–4 and the empirical boundaries of Section 3 into institutional decisions requires coupling healthcare financing reform with biomedical innovation design. The architecture below is advanced explicitly as a <strong>normative-institutional proposal</strong>—not a solved general-equilibrium forecast—across four operational tracks.</p>
+<h3 id="track-1-universal-single-payer-delivery-floor-with-anti-congestion-guardrails">Track 1: Universal Single-Payer Delivery Floor With Anti-Congestion Guardrails</h3>
+<p>To compress administrative overhead (Himmelstein et al., 2020) while directly addressing CBO (2020) transition risks, Track 1 pairs four operational mechanisms:</p>
+<ol>
+<li><strong>Unified Billing Rail and Global Hospital Budgets:</strong> Replace multi-payer claims negotiation with a single standardized outpatient electronic claims rail and prospective <strong>global hospital operating budgets</strong>, cutting per-procedure billing drag and ending rural hospitals' dependence on commercial cross-subsidies.</li>
+<li><strong>Pre-Loaded Supply Capacity and Phased Cost-Sharing Elimination:</strong> Directly countering CBO (2020) congestion mechanics, expand graduate medical education residencies, nursing/allied-health training subsidies, primary-care payment parity, and telehealth triage <em>prior to</em> and alongside phased elimination of deductibles and copays, backed by rural stabilization pools during multi-year rate harmonization.</li>
+<li><strong>Full Somatic–Mental Health Parity:</strong> Integrate psychiatric care, psychotherapy, addiction treatment, neurodevelopmental care, dental, vision, and long-term supports inside one unified benefit floor—capturing the depression-reduction and financial-security gains observed by Baicker et al. (2013) without behavioral carve-outs.</li>
+<li><strong>Administrative Workforce Just Transition:</strong> Fund multi-year wage insurance, paid retraining, and priority placement for displaced insurance and billing personnel into patient navigation, clinical coordination, behavioral health, and eldercare roles.</li>
+</ol>
+<h3 id="track-2-decoupled-pushpull-biomedical-and-geroscience-innovation-engine">Track 2: Decoupled Push–Pull Biomedical and Geroscience Innovation Engine</h3>
+<p>Single-payer drug price negotiation lowers clinical outlays (Ledger A/B) yet exposes the innovation margin demonstrated by Acemoglu and Linn (2004). Simultaneously, patent monopolies fail to finance off-patent geroprotectors (Barzilai et al., 2016) even though NIH basic science underlies virtually all approved new molecular entities (Cleary et al., 2018). Track 2 addresses both failures through an explicit <strong>Ledger C</strong> budget architecture legislated via progressive fiscal policy (never assumed to transfer automatically from healthcare billing savings):</p>
+<ol>
+<li><strong>Scaled Multi-Year Public Push Appropriations:</strong> Substantially expand dedicated multi-year funding for basic aging biology (moving well beyond the &#36;342.34 million FY2025 NIA Aging Biology program line; NIA, 2026), neuropsychiatry, oncology, rare diseases, and federally supported open clinical-trial networks.</li>
+<li><strong>Open-Science Biological Foundation Infrastructure:</strong> Finance public-utility biological compute, open longitudinal biobanks, and open-weight protein and cellular models paired with wet-lab experimental validation grants—generalizing AlphaFold 2's open structural-database catalyst (Jumper et al., 2021) while systematically closing per-region confidence gaps.</li>
+<li><strong>Advance Market Commitments (AMCs) and Outcome-Indexed Prizes:</strong> Extending the &#36;1.5 billion pneumococcal vaccine AMC reviewed by Kremer, Levin, and Snyder (2020)—which spurred competing developers, immunized over 150 million children, and averted ~700,000 deaths under affordable tail pricing—establish legally binding <strong>AMC milestone prizes and intellectual-property buyouts</strong>. Competing biotechs and academic teams earn risk-adjusted public payouts upon independently replicated Phase 3 efficacy across composite multimorbidity delay, neurodegeneration, severe psychiatric illness, and lethal malignancies, in exchange for <strong>generic-cost open licensing</strong> across the universal health system.</li>
+</ol>
+<h3 id="track-3-regulatory-modernization-for-composite-multimorbidity-endpoints">Track 3: Regulatory Modernization for Composite Multimorbidity Endpoints</h3>
+<p>Addressing Barzilai et al.'s (2016) TAME regulatory impasse without weakening clinical safety standards, regulatory agencies (FDA, EMA, MHRA) should formalize preregistered <strong>composite age-related multimorbidity and functional healthspan endpoints</strong>—tracking time to major cardiovascular, oncologic, metabolic, neurocognitive, or validated functional-decline events alongside longitudinal safety registries. Formalizing composite endpoints enables public push trials for off-patent repurposed compounds and private AMC competition across the twelve aging hallmarks (López-Otín et al., 2023).</p>
+<h3 id="track-4-global-access-licensing-and-anti-bifurcation-safeguards">Track 4: Global Access Licensing and Anti-Bifurcation Safeguards</h3>
+<p>To enforce Principle 2 domestically and internationally, major Ledger C push grants and AMC payouts require <strong>tiered global licensing and open trial-data clauses</strong>: validated therapies enter the domestic universal formulary near marginal manufacturing cost, while low- and middle-income countries receive tiered generic manufacturing access (Kremer et al., 2020). Platform therapies such as CRISPR editing (FDA, 2023; Frangoul et al., 2024) are paired with public delivery-manufacturing R&amp;D targeting order-of-magnitude cost compression so breakthroughs scale universally.</p>
+<p><strong>Table 3. Institutional Design Matrix: Failure Modes, Levers, Verification Metrics, and Revision Triggers.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Structural Failure Mode</th>
+<th>Operational Lever</th>
+<th>Verification Metric</th>
+<th>Revision Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multi-payer admin drag</strong> (Himmelstein et al., 2020)</td>
+<td>Unified billing rail + global hospital budgets (Track 1)</td>
+<td>Broad admin share of $E_{\text{NHE}}$ converging toward $\le 17\%$ ($\le 3\%$ narrow)</td>
+<td>Broad admin stays $&gt;22\%$ post-phase-in; audit compliance creep</td>
+</tr>
+<tr>
+<td><strong>Post-expansion congestion</strong> (CBO, 2020)</td>
+<td>Pre-loaded residency/nursing growth + phased cost-sharing removal (Track 1)</td>
+<td>Regional wait times (primary, oncology, behavioral) &amp; rural hospital solvency</td>
+<td>Sustained wait-time spikes $&gt;25\%$ trigger automatic capacity &amp; rate floors</td>
+</tr>
+<tr>
+<td><strong>Post-negotiation R&amp;D drop</strong> (Acemoglu &amp; Linn, 2004)</td>
+<td>Scaled Ledger C push grants + legally binding AMC prizes (Track 2)</td>
+<td>Phase 1–3 clinical trial starts &amp; first-in-class approvals per therapeutic area</td>
+<td>Detectable decline in novel clinical entries triggers AMC pool expansion</td>
+</tr>
+<tr>
+<td><strong>Geroscience orphan trap</strong> (Barzilai et al., 2016)</td>
+<td>Composite multimorbidity endpoints + public Phase 3 trials (Tracks 2–3)</td>
+<td>Powered RCTs reporting composite healthspan outcomes across repurposed &amp; novel agents</td>
+<td>Repeated Phase 3 null/safety failures trigger milestone-gated reallocation</td>
+</tr>
+<tr>
+<td><strong>Biological caste stratification</strong> (Principle 2)</td>
+<td>Universal formulary inclusion + tiered global open licensing (Tracks 1 &amp; 4)</td>
+<td>Income-quintile uptake parity for frontier therapies; global generic access lag</td>
+<td>Socioeconomic uptake gap $&gt;15\%$ triggers public-manufacturing intervention</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-steelmanned-objections-and-replies">5. Steelmanned Objections and Replies</h2>
+<p>This section confronts six specialist critiques, stating candidly whether each is <em>resolved</em>, <em>accommodated via boundary condition</em>, or <em>scoped as an open empirical trade-off</em>.</p>
+<h3 id="objection-1-transition-shock-demand-surges-and-wait-time-rationing-cbo-2020">Objection 1: Transition Shock, Demand Surges, and Wait-Time Rationing (CBO, 2020)</h3>
+<p><strong>Steelman:</strong> Moving a &#36;5.3 trillion sector to single-payer is not frictionless. As CBO (2020) demonstrates, eliminating cost-sharing unleashes pent-up clinical demand; cutting provider payment rates sharply toward Medicare levels compresses hospital margins and clinician wages, threatens rural hospitals dependent on commercial cross-subsidies, slows capacity expansion, generates longer wait times, and displaces hundreds of thousands of administrative workers.</p>
+<p><strong>Reply (<em>Accommodated via Sequencing; Open Trade-Off Acknowledged</em>):</strong> This critique is decisive against overnight unbuffered reform. Track 1 mitigates it through pre-loaded residency and nursing expansion, global hospital budgets with rural stabilization floors, phased cost-sharing removal, and funded worker Just Transition programs. An irreducible fiscal trade-off remains: higher transitional provider payment rates curb wait-time and rural-solvency risk while narrowing short-run net expenditure savings (closer to Cai et al.'s 2020 median 3.46% saving than upper-bound scenarios). Honest policy selects that trade-off openly.</p>
+<h3 id="objection-2-drug-price-negotiation-will-chill-pharmaceutical-innovation-acemoglu-linn-2004">Objection 2: Drug Price Negotiation Will Chill Pharmaceutical Innovation (Acemoglu &amp; Linn, 2004)</h3>
+<p><strong>Steelman:</strong> Private pharmaceutical R&amp;D responds causally to expected market size (Acemoglu &amp; Linn, 2004). Elevated U.S. drug prices (&#36;1,443 per capita vs. &#36;466–&#36;939 in peers; Papanicolas et al., 2018) currently cross-subsidize substantial global Phase 3 development. Monopsony U.S. price cuts could shrink private clinical pipelines, undermining the exact breakthroughs sought here.</p>
+<p><strong>Reply (<em>Accommodated via Push–Pull Replacement; Calibration Risk Scoped</em>):</strong> The framework concedes Acemoglu and Linn's mechanism: cutting drug prices <em>alone</em> without replacement R&amp;D incentives risks contracting late-stage entry. Track 2 therefore pairs price negotiation with scaled public push grants (building on Cleary et al., 2018) and legally binding AMC milestone buyouts (Kremer et al., 2020)—preserving risk-adjusted clinical rewards while eliminating monopoly access barriers and funding off-patent geroprotectors (Barzilai et al., 2016). Accurate AMC prize calibration remains a real operational challenge, monitored via clinical-entry triggers in Table 3.</p>
+<h3 id="objection-3-fiscal-slippagebilling-savings-are-not-automatic-nih-cash-and-welfare-valuations-are-not-budgets">Objection 3: Fiscal Slippage—Billing Savings Are Not Automatic NIH Cash, and Welfare Valuations Are Not Budgets</h3>
+<p><strong>Steelman:</strong> Reform advocacy routinely misattributes multi-mechanism single-payer savings (such as Galvani et al.'s &gt;&#36;450 billion/yr in 2017 dollars) solely to billing cuts or treats them as automatic NIH cash, while misquoting Scott et al.'s (2021) &#36;38 trillion and &#36;367 trillion welfare valuations as annual cash flows or spendable fiscal revenues.</p>
+<p><strong>Reply (<em>Resolved via Four-Ledger Separation</em>):</strong> Definition 3 and Table 1 seal this boundary permanently. Ledger B system savings lower economy-wide drag across households, employers, and payers without automatically funding Ledger C research agencies; expanding NIH and AMC budgets requires explicit congressional appropriation. Similarly, Ledger D willingness-to-pay valuations quantify non-cash social welfare to guide priority weighting—never annual cash flows or treasury balances.</p>
+<h3 id="objection-4-longer-lives-expand-pension-and-entitlement-liabilities-goldman-et-al-2013">Objection 4: Longer Lives Expand Pension and Entitlement Liabilities (Goldman et al., 2013)</h3>
+<p><strong>Steelman:</strong> Larger surviving older cohorts expand public pension, Social Security, and cumulative late-life healthcare obligations, straining public budgets even when morbidity compresses.</p>
+<p><strong>Reply (<em>Accommodated via Healthspan Targeting and Fiscal Adaptation</em>):</strong> Goldman et al.'s (2013) Future Elderly Model confirms this entitlement pressure directly. Focusing on <strong>healthspan compression</strong> boosts healthy working capacity and caregiver availability, yet—following Goldman et al. (2013)—long-run fiscal sustainability still requires transparent, gradual policy adjustments (such as modestly indexing standard retirement ages to <em>healthy</em> life-expectancy gains while safeguarding physically demanding occupations) rather than assuming longevity self-finances entitlements automatically.</p>
+<h3 id="objection-5-biological-complexity-translation-failure-and-longevity-hype-olshansky-et-al-2024">Objection 5: Biological Complexity, Translation Failure, and Longevity Hype (Olshansky et al., 2024)</h3>
+<p><strong>Steelman:</strong> Life-expectancy gains have decelerated markedly across ten longest-lived populations since 1990 (Olshansky et al., 2024), murine aging interventions frequently fail in human trials, and overinvesting in speculative longevity biology could divert scarce funds from proven primary care and public health.</p>
+<p><strong>Reply (<em>Scoped via Portfolio Guardrails and Milestone Gating</em>):</strong> This framework rejects radical immortality claims and integrates Olshansky et al.'s (2024) realism directly. Track 1 protects universal primary and behavioral care as an unconditional floor never raided for speculative R&D; Track 2 subjects geroscience funding tranches to preregistered composite clinical endpoints and empirical stopping rules (Table 3). Crucially, post-1990 deceleration under single-disease medicine reinforces rather than weakens the case for rigorous, unhyped investment in aging biology.</p>
+<h3 id="objection-6-why-single-payer-over-regulated-multi-payer-universal-systems-blumenthal-et-al-2024">Objection 6: Why Single-Payer Over Regulated Multi-Payer Universal Systems? (Blumenthal et al., 2024)</h3>
+<p><strong>Steelman:</strong> High-performing universal peers in <em>Mirror, Mirror 2024</em> (Blumenthal et al., 2024) include heavily regulated multi-payer systems (the Netherlands, Germany, Switzerland) alongside single-payer models (Australia, the UK, Canada, Sweden). Treating single-payer as uniquely capable of universal access overstates comparative data.</p>
+<p><strong>Reply (<em>Scoped Institutional Flexibility</em>):</strong> Principles 1 and 2 require universal need-based coverage, mental-health parity, unified low-friction billing, and strong cost containment—outcomes achievable under strict all-payer regulated multi-payer architectures in several European contexts. The U.S.-specific comparative case for single-payer rests on stronger modeled administrative compression from today's 34.2% broad baseline (Himmelstein et al., 2020; Cai et al., 2020) and direct national integration with AMC buyouts and open universal formulary licensing. If U.S. reform adopted a strict all-payer universal system meeting equivalent administrative caps and unified AMC authority, the framework's core allocation principles remain fully satisfied.</p>
+<hr />
+<h2 id="6-conclusion-and-bounded-empirical-research-program">6. Conclusion and Bounded Empirical Research Program</h2>
+<p>This working paper integrated medical welfare economics, comparative health-system audits, single-payer modeling, embodied bioethics, geroscience demography, and biomedical innovation design to address a sharp allocation asymmetry: &#36;5.3 trillion in annual U.S. healthcare spending (18.0% of GDP; Hartman et al., 2026) yielding last-place overall peer performance (Blumenthal et al., 2024), paired with &#36;342.34 million in FY2025 for the NIA's dedicated Aging Biology program line (NIA, 2026).</p>
+<p>Three bounded conclusions follow strictly within the paper's declared epistemic scope. First, medical care fails competitive market assumptions (Arrow, 1963), and excess U.S. spending reflects prices and multi-payer administration rather than higher utilization (Papanicolas et al., 2018; Himmelstein et al., 2020). Second, universal single-payer reform carries substantial modeled mortality and expenditure gains across a full multi-lever package (Galvani et al., 2020; Cai et al., 2020)—and delivers rapid financial and mental-health protection (Baicker et al., 2013)—yet requires phased capacity expansion, global hospital budgets, and worker transition design to manage CBO-modeled congestion (CBO, 2020). Third, coupling universal delivery with an explicitly legislated push–pull R&amp;D engine (public grants, open biological infrastructure, AMCs, and composite multimorbidity regulatory endpoints) protects innovation incentives (Acemoglu &amp; Linn, 2004; Cleary et al., 2018; Kremer et al., 2020), fixes off-patent geroscience market failures (Barzilai et al., 2016), enforces strict four-ledger accounting hygiene (Scott et al., 2021), and prevents frontier platforms (Jumper et al., 2021; MHRA, 2023; FDA, 2023; Frangoul et al., 2024) from creating wealth-stratified longevity castes—grounded strictly in demographic realism (Olshansky et al., 2024).</p>
+<p>Testing and operationalizing this framework requires three bounded empirical research tracks:</p>
+<ol>
+<li><strong>Track 1 — Coupled Health-System and Endogenous R&amp;D Microsimulation:</strong> Extend CBO-style single-payer models (CBO, 2020) with endogenous pharmaceutical R&amp;D responses (Acemoglu &amp; Linn, 2004) to evaluate reimbursement schedules, phased capacity growth, and calibrated AMC pools jointly across wait times, rural solvency, and first-in-class clinical drug entries.</li>
+<li><strong>Track 2 — Preregistered Multi-Center Composite Multimorbidity Trials:</strong> Build publicly funded randomized trial networks modeled on Barzilai et al.'s (2016) TAME framework to test off-patent and novel geroprotectors on composite clinical, functional, and behavioral endpoints with open safety registries.</li>
+<li><strong>Track 3 — Comparative Access, Wait-Time, and Gene-Therapy Diffusion Audits:</strong> Execute quasi-experimental cross-national comparisons across single-payer and regulated all-payer systems tracking administrative convergence, wait times, and socioeconomic uptake parity for high-cost genetic therapies (including exagamglogene autotemcel).</li>
+</ol>
+<hr />
+<h2 id="declarations">Declarations</h2>
+<p><strong>Claim Status and Provenance.</strong> This manuscript is a pre-audit working draft (<code>v0.9</code>, December 10, 2026) advancing a conceptual synthesis, empirical-literature integration, normative applied-ethics framework, and institutional allocation proposal. It has not been submitted to, externally peer reviewed by, or accepted at any academic journal, and reports no new primary econometric regressions, actuarial simulations, or clinical trials.</p>
+<p><strong>Competing Interests and Funding.</strong> The author declares no competing financial or non-financial interests and received no dedicated external grant funding for this draft.</p>
+<p><strong>Ethical Approval.</strong> Not applicable; no human or animal subjects were enrolled.</p>
+<p><strong>Generative AI Disclosure.</strong> Generative AI tools were used under direct author direction during literature synthesis, manuscript drafting, structural editing, cross-tier consistency checking, and live bibliographic verification. All core thesis framing, normative principles, accounting boundaries, epistemic claim-status scoping, and final editorial responsibility rest with the author. Full workflow provenance and verification standards are documented at https://kupitzc.github.io/genai-disclosure.html.</p>
+<hr />
+<h2 id="references">References</h2>
+<p>Acemoglu, D., &amp; Linn, J. (2004). Market size in innovation: Theory and evidence from the pharmaceutical industry. <em>The Quarterly Journal of Economics</em>, 119(3), 1049–1090. https://doi.org/10.1162/0033553041502144</p>
+<p>Arrow, K. J. (1963). Uncertainty and the welfare economics of medical care. <em>The American Economic Review</em>, 53(5), 941–973.</p>
+<p>Baicker, K., Taubman, S. L., Allen, H. L., Bernstein, M., Gruber, J. H., Newhouse, J. P., Schneider, E. C., Wright, B. J., Zaslavsky, A. M., &amp; Finkelstein, A. N. (2013). The Oregon experiment — Effects of Medicaid on clinical outcomes. <em>The New England Journal of Medicine</em>, 368(18), 1713–1722. https://doi.org/10.1056/NEJMsa1212321</p>
+<p>Barzilai, N., Crandall, J. P., Kritchevsky, S. B., &amp; Espeland, M. A. (2016). Metformin as a tool to target aging. <em>Cell Metabolism</em>, 23(6), 1060–1065. https://doi.org/10.1016/j.cmet.2016.05.011</p>
+<p>Blumenthal, D., Gumas, E. D., Shah, A., Gunja, M. Z., &amp; Williams, R. D., II. (2024). <em>Mirror, Mirror 2024: A Portrait of the Failing U.S. Health System — Comparing Performance in 10 Nations</em>. The Commonwealth Fund. https://doi.org/10.26099/ta0g-zp66</p>
+<p>Cai, C., Runte, J., Ostrer, I., Berry, K., Ponce, N., Rodriguez, M., Bertozzi, S., White, J. S., &amp; Kahn, J. G. (2020). Projected costs of single-payer healthcare financing in the United States: A systematic review of economic analyses. <em>PLOS Medicine</em>, 17(1), e1003013. https://doi.org/10.1371/journal.pmed.1003013</p>
+<p>Cleary, E. G., Beierlein, J. M., Khanuja, N. S., McNamee, L. M., &amp; Ledley, F. D. (2018). Contribution of NIH funding to new drug approvals 2010–2016. <em>Proceedings of the National Academy of Sciences</em>, 115(10), 2329–2334. https://doi.org/10.1073/pnas.1715368115</p>
+<p>Congressional Budget Office (CBO). (2020). <em>How CBO Analyzes the Costs of Proposals for Single-Payer Health Care Systems That Are Based on Medicare's Fee-for-Service Program</em> (Working Paper 2020-08). Congressional Budget Office. https://www.cbo.gov/publication/56811</p>
+<p>Daniels, N. (2008). <em>Just Health: Meeting Health Needs Fairly</em>. Cambridge University Press. https://doi.org/10.1017/CBO9780511809514</p>
+<p>Frangoul, H., Locatelli, F., Sharma, A., Bhatia, M., Mapara, M. Y., Molinari, L., Wall, D., Liem, R. I., Telfer, P., Shah, A. J., Cavazzana, M., Corbacioglu, S., Rondelli, D., Meisel, R., Dedeken, L., Lobitz, S., de Montalembert, M., Steinberg, M. H., Walters, M. C., ... Grupp, S. A. (2024). Exagamglogene autotemcel for severe sickle cell disease. <em>The New England Journal of Medicine</em>, 390(18), 1649–1662. https://doi.org/10.1056/NEJMoa2309676</p>
+<p>Galvani, A. P., Parpia, A. S., Foster, E. M., Singer, B. H., &amp; Fitzpatrick, M. C. (2020). Improving the prognosis of health care in the USA. <em>The Lancet</em>, 395(10223), 524–533. https://doi.org/10.1016/S0140-6736(19)33019-3</p>
+<p>Goldman, D. P., Cutler, D., Rowe, J. W., Michaud, P.-C., Sullivan, J., Peneva, D., &amp; Olshansky, S. J. (2013). Substantial health and economic returns from delayed aging may warrant a new focus for medical research. <em>Health Affairs</em>, 32(10), 1698–1705. https://doi.org/10.1377/hlthaff.2013.0052</p>
+<p>Hartman, M., Martin, A. B., Lassman, D., Catlin, A., &amp; National Health Expenditure Accounts Team. (2026). National health care spending increased 7.2 percent in 2024 as utilization remained elevated. <em>Health Affairs</em>, 45(2), 110–120. https://doi.org/10.1377/hlthaff.2025.01683</p>
+<p>Himmelstein, D. U., Campbell, T., &amp; Woolhandler, S. (2020). Health care administrative costs in the United States and Canada, 2017. <em>Annals of Internal Medicine</em>, 172(2), 134–142. https://doi.org/10.7326/M19-2818</p>
+<p>Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool, K., Bates, R., Žídek, A., Potapenko, A., Bridgland, A., Meyer, C., Kohl, S. A. A., Ballard, A. J., Cowie, A., Romera-Paredes, B., Nikolov, S., Jain, R., Adler, J., ... Hassabis, D. (2021). Highly accurate protein structure prediction with AlphaFold. <em>Nature</em>, 596(7873), 583–589. https://doi.org/10.1038/s41586-021-03819-2</p>
+<p>Kennedy, B. K., Berger, S. L., Brunet, A., Campisi, J., Cuervo, A. M., Epel, E. S., Franceschi, C., Lithgow, G. J., Morimoto, R. I., Pessin, J. E., Rando, T. A., Richardson, A., Schadt, E. E., Wyss-Coray, T., &amp; Sierra, F. (2014). Geroscience: Linking aging to chronic disease. <em>Cell</em>, 159(4), 709–713. https://doi.org/10.1016/j.cell.2014.10.039</p>
+<p>Kremer, M., Levin, J., &amp; Snyder, C. M. (2020). Advance market commitments: Insights from theory and experience. <em>AEA Papers and Proceedings</em>, 110, 269–273. https://doi.org/10.1257/pandp.20201017</p>
+<p>López-Otín, C., Blasco, M. A., Partridge, L., Serrano, M., &amp; Kroemer, G. (2023). Hallmarks of aging: An expanding universe. <em>Cell</em>, 186(2), 243–278. https://doi.org/10.1016/j.cell.2022.11.001</p>
+<p>Medicines and Healthcare products Regulatory Agency (MHRA). (2023, November 16). <em>MHRA authorises world-first gene therapy that aims to cure sickle-cell disease and transfusion-dependent β-thalassemia</em>. UK Government. https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-b-thalassemia</p>
+<p>National Institute on Aging (NIA). (2026). <em>FY 2027 Congressional Justification</em> (reporting FY 2025 Aging Biology program line, p. 11). National Institutes of Health. https://www.nia.nih.gov/about/budget</p>
+<p>Olshansky, S. J., Willcox, B. J., Demetrius, L., &amp; Beltrán-Sánchez, H. (2024). Implausibility of radical life extension in humans in the twenty-first century. <em>Nature Aging</em>, 4(11), 1635–1642. https://doi.org/10.1038/s43587-024-00702-3</p>
+<p>Papanicolas, I., Woskie, L. R., &amp; Jha, A. K. (2018). Health care spending in the United States and other high-income countries. <em>JAMA</em>, 319(10), 1024–1039. https://doi.org/10.1001/jama.2018.1150</p>
+<p>Scott, A. J., Ellison, M., &amp; Sinclair, D. A. (2021). The economic value of targeting aging. <em>Nature Aging</em>, 1(7), 616–623. https://doi.org/10.1038/s43587-021-00080-0</p>
+<p>U.S. Food and Drug Administration (FDA). (2023, December 8). <em>FDA approves first gene therapies to treat patients with sickle cell disease</em>. https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease</p><aside class="t4-bridge-callout" aria-label="Tier 4 bridge"><strong>Tier 4 bridge:</strong> the same argument, compacted, with each key concept linked to its open, neutral reference (mostly Wikipedia), for anyone who wants to check how it connects to the existing literature. <a href="t4-health-geroscience.html">Open the bridge &rarr;</a></aside>
+    <details class="hdr-drawer meta-drawer t3" style="margin:1.8rem 0 0;">
+  <summary>Manuscript Status, Claim Scope (v0.9 · Pre-Audit Draft · LLM-drafted, Unchecked by Colin) &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Declared Type:</strong> Normative health-economics &amp; biomedical-allocation policy proposal (~6,224 words, ~27 min).</p>
+    <p><strong>Companion Tiers:</strong> <a href="11-come-together.html">Tier 1 Quick Take: Come Together</a> &middot; <a href="long-come-together.html">Tier 2 Long Take: Universal Health &amp; Geroscience Dossier</a></p>
+    <p><strong>Author:</strong> Colin N. Kupitz<br />
+<strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences)<br />
+<strong>Correspondence:</strong> kupitzc@gmail.com<br />
+<strong>Status:</strong> Working Draft v0.9 (December 10, 2026 — Pre-Audit Working Draft; Not Submitted, Not Externally Peer Reviewed, Not Accepted)<br />
+<strong>Companion Living Tiers:</strong> <a href="11-come-together.html">Tier 1 · Come Together (Quick Take)</a> · <a href="long-come-together.html">Tier 2 · Come Together (Long Take)</a><br />
+<strong>Article Type and Claim Status:</strong> Conceptual synthesis, empirical-literature integration, normative applied-ethics framework, and institutional allocation proposal. This working paper synthesizes peer-reviewed health economics, comparative health-system evaluations, single-payer transition models, biomedical innovation economics, and geroscience research to analyze the institutional coupling between universal healthcare financing and public biomedical/geroscience R&amp;D allocation. It reports <strong>no</strong> new primary econometric regressions, actuarial microsimulations, or clinical trials, advances <strong>no</strong> deductive general-equilibrium theorems, and makes <strong>no</strong> empirical promise of radical human life extension. Throughout, it enforces strict accounting separation across four non-interchangeable categories: (1) national health expenditures, (2) modeled single-payer package expenditure changes, (3) discretionary legislative biomedical R&amp;D appropriations, and (4) aggregate willingness-to-pay welfare valuations of extended healthspan.</p>
+    <p><strong>Provisional LLM-only draft:</strong> Colin authorized provisional publication; human vetting and independent audit remain pending. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="e20-copyright-temporal-gating.html">&larr; COPYRIGHT-COMMONS: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design</a>
+      <a href="e20-ethics-bandwidth-bounded-easy-rescue.html">ETHICS-EASY-RESCUE: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

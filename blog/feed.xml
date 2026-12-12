@@ -5,13 +5,93 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T03:06:00Z</updated>
+  <updated>2026-12-12T18:09:00Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>Enlightenment 2.0 (OPEN-PARTICIPATION): Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project</title>
+    <id>https://kupitzc.github.io/blog/e20-humble-request.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-humble-request.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:09:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">LLM-drafted from Colin&#x27;s Tier 1/2 texts to fill the matrix; unchecked by Colin, not audited. An optional contribution ladder, funding norms that limit conflicts of interest, and why an ambitious goal is worth a good-faith try.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (REFORM-BY-INVITATION): Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals</title>
+    <id>https://kupitzc.github.io/blog/e20-politely-with-permission.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-politely-with-permission.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:08:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">LLM-drafted from Colin&#x27;s Tier 1/2 texts to fill the matrix; unchecked by Colin, not audited. Why agency-first reform must be consent-only, Popper&#x27;s piecemeal fallibilism, non-entitlement, and the unrest caveat stated as evidence rather than threat.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (BOLD-ACTION): Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force</title>
+    <id>https://kupitzc.github.io/blog/e20-ride-the-lightning.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-ride-the-lightning.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:07:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">LLM-drafted from Colin&#x27;s Tier 1/2 texts to fill the matrix; unchecked by Colin, not audited. Forecasting evidence on belief updating, behavioral repair, and four conditions on protective force (imminence, proportionality, stopping condition, independent review).</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (SCORE-CAPTURE): Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power</title>
+    <id>https://kupitzc.github.io/blog/e20-number-go-up-score-capture.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-number-go-up-score-capture.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:06:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">LLM-drafted from Colin&#x27;s Tier 1/2 texts to fill the matrix; unchecked by Colin, not audited. Goodhart and Campbell dynamics plus regulatory capture, the GameStop plumbing record, Gilens &amp; Page (and critics), Scheidel&#x27;s leveling pattern, and democratic counter-power.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (METHODS-UNDECLARED-SEARCH): Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap</title>
+    <id>https://kupitzc.github.io/blog/e20-different-hats-undeclared-search.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-different-hats-undeclared-search.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:05:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">LLM-drafted from Colin&#x27;s Tier 1/2 texts to fill the matrix; unchecked by Colin, not audited. What was varied, how sharp the target is, how many tries, and the matching null control, with worked examples from physics, representation learning, and AI memory.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (CIVIC-BANDWIDTH): Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage</title>
+    <id>https://kupitzc.github.io/blog/e20-civic-bandwidth.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-civic-bandwidth.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:04:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">LLM-drafted from Colin&#x27;s Tier 1/2 texts to fill the matrix; unchecked by Colin, not audited. Scarcity and attention (with the replication caveats), equal self-regard, and spending surplus capacity on proximate, tractable levers.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (LIVING-WELL): Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well</title>
+    <id>https://kupitzc.github.io/blog/e20-golden-standard-of-living.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-golden-standard-of-living.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:03:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">LLM-drafted from Colin&#x27;s Tier 1/2 texts to fill the matrix; unchecked by Colin, not audited. Overjustification and intrinsic motivation, environmental design over willpower, preference-sensitive beneficence, and repair as changed behavior.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ETHICS-EASY-RESCUE): Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints</title>
+    <id>https://kupitzc.github.io/blog/e20-ethics-bandwidth-bounded-easy-rescue.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-ethics-bandwidth-bounded-easy-rescue.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:02:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~5,920-word working paper (21 references): Bandwidth-Bounded Easy-Rescue and Stewardship (BBER) uniting Singer/Scanlon/Rawls rescue duties and demandingness critiques with Mani et al. scarcity, Darley &amp; Batson hurry, Cohn et al. 40-country civic honesty, Appiah&#x27;s honor worlds, Pettit&#x27;s non-domination, and Popper&#x27;s defensive guardrail.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (HEALTH-GEROSCIENCE): Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation</title>
+    <id>https://kupitzc.github.io/blog/e20-health-geroscience.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-health-geroscience.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:01:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,220-word working paper (24 references): Four-Ledger accounting separation (CMS NHE, Galvani/Cai/CBO single-payer savings, Scott/Ellison/Sinclair non-cash WTP healthspan valuations vs. Olshansky limits, NIA/NIH R&amp;D), Arrow medical-market failures, Mirror, Mirror 2024, 12 hallmarks of aging, AlphaFold 2 &amp; Casgevy caveats, and dual push–pull biomedical R&amp;D.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (COPYRIGHT-COMMONS): Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity</title>
+    <id>https://kupitzc.github.io/blog/e20-copyright-temporal-gating.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-copyright-temporal-gating.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T18:00:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,480-word working paper (22 references): non-rivalrous cultural economics, Ecorys/EU &amp; econometric piracy comparator matrix, Waldfogel creative-output evidence, stylized continuous-time discounted-welfare model with counterexample reversals, Berne/TRIPS Track A vs. Track B legal-feasibility matrix, and physical/live complementarity.</summary>
+  </entry>
   <entry>
     <title>Cognition With a Memory (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-cognition-with-a-memory.html</id>
@@ -26,7 +106,7 @@
     <link href="https://kupitzc.github.io/blog/e20-cognitive-embodiment.html" rel="alternate" type="text/html"/>
     <updated>2026-12-12T03:06:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Provisional LLM-only working paper: operational self-state integration, competing mechanisms, factorial design, estimands, falsification and corrigibility, plus CAPS tie-ins on precaution toward mind-like systems. Human vetting and independent audit pending.</summary>
+    <summary type="text">Working paper (reviewed and approved by Colin): operational self-state integration, competing mechanisms, factorial design, estimands, falsification and corrigibility, plus CAPS tie-ins on precaution toward mind-like systems. Not independently audited.</summary>
   </entry>
   <entry>
     <title>Cognition With a Memory (Quick Take)</title>
