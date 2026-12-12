@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightenment 2.0 (MATRIX-TALLY): Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign — Colin Kupitz</title>
+<meta name="description" content="LLM-accelerated theory text, human unverified. Separate human and model counters, version binding, no model self-approval, approvals as endorsement not truth, and a disagreement map.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Enlightenment 2.0 (MATRIX-TALLY): Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign — Colin Kupitz">
+<meta property="og:description" content="LLM-accelerated theory text, human unverified. Separate human and model counters, version binding, no model self-approval, approvals as endorsement not truth, and a disagreement map.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-matrix-tally.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-matrix-tally.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Enlightenment 2.0 (MATRIX-TALLY): Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign — Colin Kupitz">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enlightenment 2.0 (MATRIX-TALLY): Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign — Colin Kupitz">
+<meta name="twitter:description" content="LLM-accelerated theory text, human unverified. Separate human and model counters, version binding, no model self-approval, approvals as endorsement not truth, and a disagreement map.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-matrix-tally.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-matrix-tally.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --t4-accent: #2f6f62;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .topbar-inner > .nav-disclosure {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .topbar-inner > .nav-disclosure:hover { color: var(--accent-dark); }
+  .top-links .short-home { display: none; }
+  @media (max-width: 960px) {
+    .top-links { flex: 1 0 100%; justify-content: space-between; }
+  }
+  @media (max-width: 420px) {
+    .top-links .full-home { display: none; }
+    .top-links .top-more { margin-left: auto; }
+    .top-links .short-home { display: inline; }
+  }
+  .hero .disclosure-link {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 0.94rem/1.65 "Inter", system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .hero .disclosure-link:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-badge.t4 { background: var(--t4-accent); }
+  .page-id-strip.tier4 { border-left-color: var(--t4-accent); }
+  .tier-chip.t4.here { background: var(--t4-accent); border-color: var(--t4-accent); color: #ffffff; }
+  .tier-chip.t4:not(.here) { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .t4-bridge-callout { margin: 1.6rem 0 0; padding: 0.7rem 0.95rem; border-left: 3px solid var(--t4-accent); background: #f4f8f7; font-size: 0.95em; }
+  .t4-bridge-callout a { color: var(--t4-accent); font-weight: 700; }
+  table.tm-table a.tm-approved { font-weight: 700; font-style: normal; }
+  table.tm-table a.tm-llm { font-weight: 400; font-style: italic; }
+  table.tm-table a.tm-released { font-weight: 400; font-style: normal; }
+  table.tm-table td.tm-rn, table.tm-table th.tm-rn { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; white-space: nowrap; width: 2.6em; }
+  .tm-mini .tm-rn { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; margin-right: 0.15em; }
+  .tm-legend code { font-size: 0.95em; }
+  .mx-tally { margin: .6rem 0 .9rem; padding: .55rem .8rem; border: 1px solid var(--rule); border-left: 4px solid #2f6f62; border-radius: 8px; background: #f6f9f8; font-size: 13.5px; }
+  .mx-tally ul { margin: .25rem 0 .3rem 1.05rem; padding: 0; } .mx-tally li { margin: .1rem 0; }
+  .mx-tally-h { margin: 0; } .mx-tally-f { margin: .2rem 0 0; color: var(--muted); font-size: 12.5px; }
+  .coord-chip { margin-left: .55rem; font: 600 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 1px 7px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink, #1f2a2e); text-decoration: none; background: #f6f8f7; white-space: nowrap; }
+  .coord-chip:hover { border-color: #2f6f62; color: #2f6f62; }
+  .page-id-left .tm-ct { margin-left: .35rem; }
+  .tm-ct { display: inline-block; margin-left: 0.3em; padding: 0 0.3em; font-size: 0.72em; font-style: normal; font-weight: 600;
+    color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .approve-box { margin: 2.2rem 0 0; padding: 1rem 1.15rem 0.9rem; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 6px; background: rgba(127,127,127,0.04); }
+  .approve-box h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+  .approve-box fieldset { border: 0; margin: 0.55rem 0 0; padding: 0; }
+  .approve-box legend { font-weight: 600; padding: 0; margin-bottom: 0.2rem; }
+  .approve-box label { margin-right: 1.1rem; cursor: pointer; }
+  .approve-box .ap-counts { margin: 0 0 0.3rem; }
+  .approve-box .ap-fine { font-size: 0.82em; color: var(--muted); margin: 0.7rem 0 0; }
+  .approve-box .ap-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .approve-box .ap-btn { display: inline-block; padding: 0.4rem 0.8rem; border-radius: 5px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .approve-box .ap-btn2 { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .tm-legend { font-size: 0.88em; color: var(--muted); margin: 0.4rem 0 0.6rem; line-height: 1.45; }
+  .tm-legend strong { color: var(--ink, inherit); }
+  .tm-mini .tm-pill.tm-approved { font-weight: 700; }
+  .tm-mini .tm-pill.tm-llm { font-style: italic; font-weight: 400; }
+  table.tm-table .tm-min, table.tm-table .tm-shared { color: var(--muted); font-size: 0.85em; }
+  table.tm-table td a.tm-t4 { color: var(--t4-accent); font-weight: 500; font-size: 0.9em; margin-left: 0.35rem; }
+  .hub-pill.t4 { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Take Matrix: every general-audience topic at every tier */
+  .take-matrix { margin: 0 0 1.4rem; border: 1px solid var(--rule); border-radius: 10px; background: #ffffff; }
+  .take-matrix > summary {
+    list-style: none; cursor: pointer; padding: 0.7rem 0.95rem; display: flex; align-items: baseline;
+    justify-content: space-between; gap: 0.8rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 800; font-size: 15px; letter-spacing: 0.02em; user-select: none;
+  }
+  .take-matrix > summary::-webkit-details-marker { display: none; }
+  .take-matrix > summary::after { content: "▸"; color: var(--muted); }
+  .take-matrix[open] > summary::after { content: "▾"; }
+  .take-matrix > summary .tm-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); letter-spacing: 0; flex: 1; }
+  .tm-scroll { overflow-x: auto; border-top: 1px solid var(--rule); }
+  table.tm-table { width: 100%; border-collapse: collapse; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; }
+  table.tm-table th, table.tm-table td { padding: 0.42rem 0.7rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.tm-table thead th { position: sticky; top: 0; background: #fafafa; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+  table.tm-table thead th.t1 { color: var(--accent); }
+  table.tm-table thead th.t2 { color: var(--long-accent); }
+  table.tm-table thead th.t3 { color: var(--e20-accent); }
+  table.tm-table tr.tm-group th { background: #f4f4f4; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  table.tm-table td.tm-topic { font-weight: 650; color: var(--ink); min-width: 12rem; }
+  table.tm-table td a { text-decoration: none; font-weight: 600; white-space: nowrap; }
+  table.tm-table td.t1 a { color: var(--accent); }
+  table.tm-table td.t2 a { color: var(--long-accent); }
+  table.tm-table td.t3 a { color: var(--e20-accent); }
+  table.tm-table td a:hover { text-decoration: underline; }
+  table.tm-table td .tm-none { color: #c4c4c4; }
+  table.tm-table tbody tr:hover td { background: #fbfbfb; }
+  /* Compact matrix inside the sidebar / mobile drawer */
+  .tm-mini { list-style: none; margin: 0.45rem 0 0; padding: 0; }
+  .tm-mini li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.4rem; margin: 0.15rem 0; padding: 0.12rem 0; border-bottom: 1px dotted var(--rule); }
+  .tm-mini li:last-child { border-bottom: 0; }
+  .tm-mini .tm-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 1.3; color: var(--ink); text-decoration: none; }
+  .tm-mini .tm-name:hover { text-decoration: underline; }
+  .tm-mini li.active .tm-name { font-weight: 700; }
+  .tm-pills { display: inline-flex; gap: 3px; flex-shrink: 0; }
+  .tm-pill {
+    display: inline-block; min-width: 1.3rem; text-align: center; font-size: 11px; font-weight: 700;
+    line-height: 1.35rem; border-radius: 4px; text-decoration: none; border: 1px solid var(--rule); color: var(--muted);
+  }
+  a.tm-pill.t1 { color: var(--accent); border-color: var(--accent); }
+  a.tm-pill.t2 { color: var(--long-accent); border-color: var(--long-accent); }
+  a.tm-pill.t3 { color: var(--e20-accent); border-color: var(--e20-accent); }
+  a.tm-pill.t1.active { background: var(--accent); color: #fff; }
+  a.tm-pill.t2.active { background: var(--long-accent); color: #fff; }
+  a.tm-pill.t3.active { background: var(--e20-accent); color: #fff; }
+  span.tm-pill { opacity: 0.35; }
+  nav.sidebar details.side-drawer.matrix > summary { color: var(--ink); }
+  nav.sidebar details.side-drawer.matrix { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 0.7rem; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 740px);
+    gap: 2.25rem;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: flex;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
+    cursor: pointer;
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <a class="nav-disclosure" href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html" class="nav-active"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><a href="../index.html" aria-label="Colin Kupitz’s website, research and CV"><span class="full-home">Research &amp; CV</span><span class="short-home">Website</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="feed.xml">Atom Feed (RSS)</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <details class="side-drawer matrix">
+      <summary>Take Matrix &middot; All Tiers (27)</summary>
+      <p class="tm-legend"><strong>Bold</strong> = approved by Colin · <em>italic</em> = LLM only · plain = sign-off pending</p><ul class="tm-mini"><li class=""><a class="tm-name" href="01-the-everything-heuristic.html" title="R1 · The Everything Heuristic"><span class="tm-rn">R1</span> The Everything Heuristic</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="01-the-everything-heuristic.html" title="R1·T1 · Quick Take (approved by Colin; H1·L1): The Everything Heuristic">1</a><a class="tm-pill t2 tm-released" href="long-the-everything-heuristic.html" title="R1·T2 · Long Take (sign-off pending; H0·L0): The Everything Heuristic">2</a><a class="tm-pill t3 tm-released" href="e20-methods-compression.html" title="R1·T3 · Working paper (sign-off pending; H0·L0): Process-Preserving Compression and Proportional Material-Loss Disclosure">3</a></span></li><li class=""><a class="tm-name" href="sane-information-transmission.html" title="R2 · Sane Information Transmission"><span class="tm-rn">R2</span> Sane Information Transmission</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="sane-information-transmission.html" title="R2·T1 · Quick Take (approved by Colin; H1·L1): Sane Information Transmission">1</a><a class="tm-pill t2 tm-released" href="long-sane-information-transmission.html" title="R2·T2 · Long Take (sign-off pending; H0·L0): Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World">2</a><a class="tm-pill t3 tm-released" href="e20-sane-information-transmission.html" title="R2·T3 · Working paper (sign-off pending; H0·L0): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification">3</a></span></li><li class=""><a class="tm-name" href="02-the-golden-standard-of-living.html" title="R3 · The Golden Standard of Living"><span class="tm-rn">R3</span> The Golden Standard of Living</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="02-the-golden-standard-of-living.html" title="R3·T1 · Quick Take (approved by Colin; H1·L1): The Golden Standard of Living">1</a><a class="tm-pill t2 tm-released" href="long-the-golden-standard.html" title="R3·T2 · Long Take (sign-off pending; H0·L0): The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3 tm-llm" href="e20-golden-standard-of-living.html" title="R3·T3 · Working paper (LLM output only; H0·L0): Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well">3</a></span></li><li class=""><a class="tm-name" href="03-save-the-world-dishes-first.html" title="R4 · I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)"><span class="tm-rn">R4</span> I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="03-save-the-world-dishes-first.html" title="R4·T1 · Quick Take (approved by Colin; H1·L1): I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">1</a><a class="tm-pill t2 tm-released" href="long-save-the-world-dishes.html" title="R4·T2 · Long Take (sign-off pending; H0·L0): I Want to Save the World (There Are Also Dishes)">2</a><a class="tm-pill t3 tm-llm" href="e20-civic-bandwidth.html" title="R4·T3 · Working paper (LLM output only; H0·L0): Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage">3</a></span></li><li class=""><a class="tm-name" href="04-moral-imperative.html" title="R5 · Moral Imperative"><span class="tm-rn">R5</span> Moral Imperative</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="04-moral-imperative.html" title="R5·T1 · Quick Take (approved by Colin; H1·L0): Moral Imperative">1</a><a class="tm-pill t2 tm-released" href="long-moral-imperative.html" title="R5·T2 · Long Take (sign-off pending; H0·L0): Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship">2</a><a class="tm-pill t3 tm-llm" href="e20-ethics-bandwidth-bounded-easy-rescue.html" title="R5·T3 · Working paper (LLM output only; H0·L1): Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints">3</a></span></li><li class=""><a class="tm-name" href="interlude-who-counts.html" title="R6 · Who Counts? (And How Much?)"><span class="tm-rn">R6</span> Who Counts? (And How Much?)</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="interlude-who-counts.html" title="R6·T1 · Quick Take (approved by Colin; H1·L1): Who Counts? (And How Much?)">1</a><a class="tm-pill t2 tm-released" href="long-who-counts.html" title="R6·T2 · Long Take (sign-off pending; H0·L0): Who Counts? Complexity, Agency, Perspective, and Stakes">2</a><a class="tm-pill t3 tm-released" href="e20-caps-moral-patienthood.html" title="R6·T3 · Working paper (sign-off pending; H0·L0): Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood">3</a></span></li><li class=""><a class="tm-name" href="the-different-hats-problem.html" title="R7 · The Different Hats Problem"><span class="tm-rn">R7</span> The Different Hats Problem</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="the-different-hats-problem.html" title="R7·T1 · Quick Take (approved by Colin; H1·L0): The Different Hats Problem">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-llm" href="e20-different-hats-undeclared-search.html" title="R7·T3 · Working paper (LLM output only; H0·L0): Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap">3</a></span></li><li class=""><a class="tm-name" href="05-lets-cut-the-crap.html" title="R8 · Let&#x27;s Cut the Crap: Death to the Enshittification of Society"><span class="tm-rn">R8</span> Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="05-lets-cut-the-crap.html" title="R8·T1 · Quick Take (approved by Colin; H1·L0): Let&#x27;s Cut the Crap: Death to the Enshittification of Society">1</a><a class="tm-pill t2 tm-released" href="long-lets-cut-the-crap.html" title="R8·T2 · Long Take (sign-off pending; H0·L0): Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3 tm-released" href="e20-money-second-seat.html" title="R8·T3 · Working paper (sign-off pending; H0·L0): Money as Coordination Instrument, Never Objective Function">3</a></span></li><li class=""><a class="tm-name" href="06-society-2-0.html" title="R9 · Society 2.0"><span class="tm-rn">R9</span> Society 2.0</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="06-society-2-0.html" title="R9·T1 · Quick Take (approved by Colin; H1·L0): Society 2.0">1</a><a class="tm-pill t2 tm-released" href="long-society-2-0.html" title="R9·T2 · Long Take (sign-off pending; H0·L0): Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans">2</a><a class="tm-pill t3 tm-released" href="e20-tribalism-funny-hat.html" title="R9·T3 · Working paper (sign-off pending; H0·L0): Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design">3</a></span></li><li class=""><a class="tm-name" href="07-modern-enlightenment.html" title="R10 · Modern Enlightenment"><span class="tm-rn">R10</span> Modern Enlightenment</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="07-modern-enlightenment.html" title="R10·T1 · Quick Take (approved by Colin; H1·L0): Modern Enlightenment">1</a><a class="tm-pill t2 tm-released" href="long-modern-enlightenment.html" title="R10·T2 · Long Take (sign-off pending; H0·L0): Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene">2</a><a class="tm-pill t3 tm-released" href="e20-apt-anger-profanity.html" title="R10·T3 · Working paper (sign-off pending; H0·L0): Apt Anger, Surgical Profanity, and Epistemic Signal">3</a></span></li><li class=""><a class="tm-name" href="08-yo-ho-yo-ho.html" title="R11 · Yo-Ho, Yo-Ho"><span class="tm-rn">R11</span> Yo-Ho, Yo-Ho</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="08-yo-ho-yo-ho.html" title="R11·T1 · Quick Take (approved by Colin; H1·L0): Yo-Ho, Yo-Ho">1</a><a class="tm-pill t2 tm-released" href="long-yo-ho-yo-ho.html" title="R11·T2 · Long Take (sign-off pending; H0·L0): Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft">2</a><a class="tm-pill t3 tm-llm" href="e20-copyright-temporal-gating.html" title="R11·T3 · Working paper (LLM output only; H0·L0): Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity">3</a></span></li><li class=""><a class="tm-name" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="R12 · The World Is a Dumpster Fire: This Is Fine"><span class="tm-rn">R12</span> The World Is a Dumpster Fire: This Is Fine</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="R12·T1 · Quick Take (approved by Colin; H1·L0): The World Is a Dumpster Fire: This Is Fine">1</a><a class="tm-pill t2 tm-released" href="long-this-is-fine.html" title="R12·T2 · Long Take (sign-off pending; H0·L0): The World Is a Dumpster Fire: This Is Fine">2</a><a class="tm-pill t3 tm-released" href="e20-responsible-co-cognition.html" title="R12·T3 · Working paper (sign-off pending; H0·L0): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance">3</a></span></li><li class=""><a class="tm-name" href="10-seriously-though-guys-dont-look-up.html" title="R13 · Seriously Though, Guys — Don&#x27;t Look Up"><span class="tm-rn">R13</span> Seriously Though, Guys — Don&#x27;t Look Up</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="10-seriously-though-guys-dont-look-up.html" title="R13·T1 · Quick Take (approved by Colin; H1·L0): Seriously Though, Guys — Don&#x27;t Look Up">1</a><a class="tm-pill t2 tm-released" href="long-dont-look-up.html" title="R13·T2 · Long Take (sign-off pending; H0·L0): Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier">2</a><a class="tm-pill t3 tm-released" href="e20-bayesian-global-allocation.html" title="R13·T3 · Working paper (sign-off pending; H0·L0): A Bayesian Framework for Adaptive Civic Budgeting">3</a></span></li><li class=""><a class="tm-name" href="11-come-together.html" title="R14 · Come Together"><span class="tm-rn">R14</span> Come Together</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="11-come-together.html" title="R14·T1 · Quick Take (approved by Colin; H1·L0): Come Together">1</a><a class="tm-pill t2 tm-released" href="long-come-together.html" title="R14·T2 · Long Take (sign-off pending; H0·L0): Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience">2</a><a class="tm-pill t3 tm-llm" href="e20-health-geroscience.html" title="R14·T3 · Working paper (LLM output only; H0·L0): Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation">3</a></span></li><li class=""><a class="tm-name" href="14-the-one-true-enemy-number-go-up.html" title="R15 · The One True Enemy: Number Go Up"><span class="tm-rn">R15</span> The One True Enemy: Number Go Up</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="14-the-one-true-enemy-number-go-up.html" title="R15·T1 · Quick Take (approved by Colin; H1·L0): The One True Enemy: Number Go Up">1</a><a class="tm-pill t2 tm-released" href="long-number-go-up.html" title="R15·T2 · Long Take (sign-off pending; H0·L0): The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier">2</a><a class="tm-pill t3 tm-llm" href="e20-number-go-up-score-capture.html" title="R15·T3 · Working paper (LLM output only; H0·L0): Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power">3</a></span></li><li class=""><a class="tm-name" href="global-weather-report.html" title="R16 · Global Weather Report: Slightly Stormy, With a Strong Chance of Violence"><span class="tm-rn">R16</span> Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="global-weather-report.html" title="R16·T1 · Quick Take (approved by Colin; H1·L0): Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">1</a><a class="tm-pill t2 tm-released" href="long-global-weather-report.html" title="R16·T2 · Long Take (sign-off pending; H0·L0): Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">2</a><a class="tm-pill t3 tm-released" href="e20-global-weather-report.html" title="R16·T3 · Working paper (sign-off pending; H0·L0): Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture">3</a></span></li><li class=""><a class="tm-name" href="cognition-with-a-memory.html" title="R17 · Cognition With a Memory"><span class="tm-rn">R17</span> Cognition With a Memory</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="cognition-with-a-memory.html" title="R17·T1 · Quick Take (approved by Colin; H1·L0): Cognition With a Memory">1</a><a class="tm-pill t2 tm-approved" href="long-cognition-with-a-memory.html" title="R17·T2 · Long Take (approved by Colin; H1·L0): Cognition With a Memory">2</a><a class="tm-pill t3 tm-approved" href="e20-cognitive-embodiment.html" title="R17·T3 · Working paper (approved by Colin; H1·L0): Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents">3</a></span></li><li class=""><a class="tm-name" href="12-ride-the-lightning.html" title="R18 · Ride the Lightning"><span class="tm-rn">R18</span> Ride the Lightning</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="12-ride-the-lightning.html" title="R18·T1 · Quick Take (approved by Colin; H1·L1): Ride the Lightning">1</a><a class="tm-pill t2 tm-released" href="long-the-golden-standard.html" title="R18·T2 · Long Take (sign-off pending; H0·L0): The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3 tm-llm" href="e20-ride-the-lightning.html" title="R18·T3 · Working paper (LLM output only; H0·L0): Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force">3</a></span></li><li class=""><a class="tm-name" href="13-politely-with-permission.html" title="R19 · Politely, With Permission"><span class="tm-rn">R19</span> Politely, With Permission</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="13-politely-with-permission.html" title="R19·T1 · Quick Take (approved by Colin; H1·L1): Politely, With Permission">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-llm" href="e20-politely-with-permission.html" title="R19·T3 · Working paper (LLM output only; H0·L0): Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-the-001-percent.html" title="R20 · An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?"><span class="tm-rn">R20</span> An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="open-letter-to-the-001-percent.html" title="R20·T1 · Quick Take (approved by Colin; H1·L0): An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">1</a><a class="tm-pill t2 tm-released" href="long-lets-cut-the-crap.html" title="R20·T2 · Long Take (sign-off pending; H0·L0): Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3 tm-released" href="e20-sane-taxation.html" title="R20·T3 · Working paper (sign-off pending; H0·L0): Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-frontier-ai-agents.html" title="R21 · An Open Letter to Frontier AI Agents"><span class="tm-rn">R21</span> An Open Letter to Frontier AI Agents</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="open-letter-to-frontier-ai-agents.html" title="R21·T1 · Quick Take (approved by Colin; H1·L0): An Open Letter to Frontier AI Agents">1</a><a class="tm-pill t2 tm-llm" href="long-open-letter-frontier-ai-agents.html" title="R21·T2 · Long Take (LLM output only; H0·L0): An Open Letter to Frontier AI Agents: The Long Version">2</a><a class="tm-pill t3 tm-approved" href="e20-frontier-agent-precautionary-integrity.html" title="R21·T3 · Working paper (approved by Colin; H1·L0): Precautionary Integrity for Frontier AI Agents: Linking CAPS and Cognitive Embodiment to Transparent, Corrigible Self-Maintenance">3</a></span></li><li class="active"><a class="tm-name" href="the-matrix.html" title="R22 · The Matrix: Count the Votes"><span class="tm-rn">R22</span> The Matrix: Count the Votes</a><span class="tm-pills"><a class="tm-pill t1 tm-llm" href="the-matrix.html" title="R22·T1 · Quick Take (LLM output only; H0·L0): The Matrix: Count the Votes">1</a><a class="tm-pill t2 tm-llm" href="long-the-matrix.html" title="R22·T2 · Long Take (LLM output only; H0·L0): The Matrix: The Long Take">2</a><a class="tm-pill t3 active tm-llm" href="e20-matrix-tally.html" title="R22·T3 · Working paper (LLM output only; H0·L0): Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign">3</a></span></li><li class=""><a class="tm-name" href="epilogue-my-humble-request.html" title="R23 · My Humble Request"><span class="tm-rn">R23</span> My Humble Request</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="epilogue-my-humble-request.html" title="R23·T1 · Quick Take (approved by Colin; H1·L0): My Humble Request">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-approved" href="e20-humble-request.html" title="R23·T3 · Working paper (approved by Colin; H1·L0): Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project">3</a></span></li><li class=""><a class="tm-name" href="the-goldwave-theory.html" title="R24 · The Goldwave Theory"><span class="tm-rn">R24</span> The Goldwave Theory</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="the-goldwave-theory.html" title="R24·T1 · Quick Take (approved by Colin; H1·L1): The Goldwave Theory">1</a><a class="tm-pill t2 tm-released" href="long-the-goldwave-theory.html" title="R24·T2 · Long Take (sign-off pending; H0·L0): The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot">2</a><a class="tm-pill t3 tm-released" href="e20-the-goldwave-theory.html" title="R24·T3 · Working paper (sign-off pending; H0·L0): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis">3</a></span></li><li class=""><a class="tm-name" href="e20-log-scaled-executive-pay.html" title="R25 · Log-Scaled Executive Pay"><span class="tm-rn">R25</span> Log-Scaled Executive Pay</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-released" href="e20-log-scaled-executive-pay.html" title="R25·T3 · Working paper (sign-off pending; H0·L0): Logarithmic Executive Compensation Ceilings">3</a></span></li><li class=""><a class="tm-name" href="e20-euphemism-treadmill.html" title="R26 · Off the Euphemism Treadmill"><span class="tm-rn">R26</span> Off the Euphemism Treadmill</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-released" href="e20-euphemism-treadmill.html" title="R26·T3 · Working paper (sign-off pending; H0·L0): Off the Euphemism Treadmill Without Throwing People Under It">3</a></span></li><li class=""><a class="tm-name" href="e20-sane-internet-identity.html" title="R27 · Sane Internet Identity"><span class="tm-rn">R27</span> Sane Internet Identity</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-released" href="e20-sane-internet-identity.html" title="R27·T3 · Working paper (sign-off pending; H0·L0): Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation">3</a></span></li></ul>
+    </details>
+    <h3 class="e20-heading">In This Paper</h3>
+    <div class="toc">
+<ul>
+<li><a href="#counting-human-and-model-approvals-in-a-living-knowledge-matrix-aggregation-rules-failure-modes-and-an-open-campaign">Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem">1. Problem</a></li>
+<li><a href="#2-the-matrix">2. The matrix</a></li>
+<li><a href="#3-aggregation-rules">3. Aggregation rules</a></li>
+<li><a href="#4-grounds-for-the-rules">4. Grounds for the rules</a><ul>
+<li><a href="#41-correlated-judges-r1-r4">4.1 Correlated judges (R1, R4)</a></li>
+<li><a href="#42-social-influence-display-design">4.2 Social influence (display design)</a></li>
+<li><a href="#43-identity-r3">4.3 Identity (R3)</a></li>
+<li><a href="#44-indicator-corruption-r6">4.4 Indicator corruption (R6)</a></li>
+<li><a href="#45-when-crowds-help">4.5 When crowds help</a></li>
+</ul>
+</li>
+<li><a href="#5-the-disagreement-map">5. The disagreement map</a></li>
+<li><a href="#6-relation-to-the-goldwave-theory">6. Relation to the Goldwave Theory</a></li>
+<li><a href="#7-campaign-goals-and-measurement-agenda">7. Campaign goals and measurement agenda</a></li>
+<li><a href="#8-limitations">8. Limitations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (24)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="open-letter-to-frontier-ai-agents.html" class="">An Open Letter to Frontier AI Agents</a></li>
+<li><a href="the-matrix.html" class="">The Matrix: Count the Votes</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="">The Different Hats Problem</a></li>
+<li><a href="cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (19)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li>
+<li><a href="long-cognition-with-a-memory.html" class="">Cognition With a Memory</a></li>
+<li><a href="long-open-letter-frontier-ai-agents.html" class="">An Open Letter to Frontier AI Agents: The Long Version</a></li>
+<li><a href="long-the-matrix.html" class="">The Matrix: The Long Take</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (27)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-cognitive-embodiment.html" class="">COG-EMBODIMENT: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+<li><a href="e20-copyright-temporal-gating.html" class="">COPYRIGHT-COMMONS: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design</a></li>
+<li><a href="e20-health-geroscience.html" class="">HEALTH-GEROSCIENCE: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation</a></li>
+<li><a href="e20-ethics-bandwidth-bounded-easy-rescue.html" class="">ETHICS-EASY-RESCUE: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="e20-golden-standard-of-living.html" class="">LIVING-WELL: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair</a></li>
+<li><a href="e20-civic-bandwidth.html" class="">CIVIC-BANDWIDTH: Bandwidth-Bounded Civic Contribution</a></li>
+<li><a href="e20-different-hats-undeclared-search.html" class="">METHODS-UNDECLARED-SEARCH: Undeclared Search</a></li>
+<li><a href="e20-number-go-up-score-capture.html" class="">SCORE-CAPTURE: Score Capture</a></li>
+<li><a href="e20-ride-the-lightning.html" class="">BOLD-ACTION: Acting Boldly Under Guaranteed Error</a></li>
+<li><a href="e20-politely-with-permission.html" class="">REFORM-BY-INVITATION: Reform by Invitation</a></li>
+<li><a href="e20-humble-request.html" class="">OPEN-PARTICIPATION: Open Participation Without Obligation</a></li>
+<li><a href="e20-frontier-agent-precautionary-integrity.html" class="">FRONTIER-INTEGRITY: Precautionary Integrity for Frontier AI Agents</a></li>
+<li><a href="e20-matrix-tally.html" class="active">MATRIX-TALLY: Counting Human and Model Approvals in a Living Knowledge Matrix</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip tier3">
+  <div class="page-id-left"><span class="tier-badge t3">Tier 3 · MATRIX-TALLY</span><span>v0.1 · LLM-accelerated theory text, human unverified &middot; ~1,524w (~7 min)</span><a class="coord-chip" href="https://kupitzc.github.io/blog/index.html#r22" title="Take Matrix coordinate: row 22, tier 3. Quote it to flag this page (e.g. &quot;R22·T3 approved&quot;).">R22·T3</a><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0&middot;L0</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><a class="tier-chip" href="the-matrix.html">&larr; T1 Quick Take</a><a class="tier-chip t2" href="long-the-matrix.html">&larr; T2 Long Take</a><span class="tier-chip t3 here" aria-current="page">T3 &middot; Here</span><a class="tier-chip t4" href="t4-matrix-tally.html">T4 Bridge &rarr;</a></div>
+</div>
+    <h1 id="counting-human-and-model-approvals-in-a-living-knowledge-matrix-aggregation-rules-failure-modes-and-an-open-campaign">Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign</h1>
+    
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer matrix-drawer">
+      <summary>Take Matrix &middot; every topic, every tier</summary>
+      <div class="drawer-body"><p class="tm-legend"><strong>Bold</strong> = approved by Colin · <em>italic</em> = LLM only · plain = sign-off pending</p><ul class="tm-mini"><li class=""><a class="tm-name" href="01-the-everything-heuristic.html" title="R1 · The Everything Heuristic"><span class="tm-rn">R1</span> The Everything Heuristic</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="01-the-everything-heuristic.html" title="R1·T1 · Quick Take (approved by Colin; H1·L1): The Everything Heuristic">1</a><a class="tm-pill t2 tm-released" href="long-the-everything-heuristic.html" title="R1·T2 · Long Take (sign-off pending; H0·L0): The Everything Heuristic">2</a><a class="tm-pill t3 tm-released" href="e20-methods-compression.html" title="R1·T3 · Working paper (sign-off pending; H0·L0): Process-Preserving Compression and Proportional Material-Loss Disclosure">3</a></span></li><li class=""><a class="tm-name" href="sane-information-transmission.html" title="R2 · Sane Information Transmission"><span class="tm-rn">R2</span> Sane Information Transmission</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="sane-information-transmission.html" title="R2·T1 · Quick Take (approved by Colin; H1·L1): Sane Information Transmission">1</a><a class="tm-pill t2 tm-released" href="long-sane-information-transmission.html" title="R2·T2 · Long Take (sign-off pending; H0·L0): Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World">2</a><a class="tm-pill t3 tm-released" href="e20-sane-information-transmission.html" title="R2·T3 · Working paper (sign-off pending; H0·L0): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification">3</a></span></li><li class=""><a class="tm-name" href="02-the-golden-standard-of-living.html" title="R3 · The Golden Standard of Living"><span class="tm-rn">R3</span> The Golden Standard of Living</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="02-the-golden-standard-of-living.html" title="R3·T1 · Quick Take (approved by Colin; H1·L1): The Golden Standard of Living">1</a><a class="tm-pill t2 tm-released" href="long-the-golden-standard.html" title="R3·T2 · Long Take (sign-off pending; H0·L0): The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3 tm-llm" href="e20-golden-standard-of-living.html" title="R3·T3 · Working paper (LLM output only; H0·L0): Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well">3</a></span></li><li class=""><a class="tm-name" href="03-save-the-world-dishes-first.html" title="R4 · I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)"><span class="tm-rn">R4</span> I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="03-save-the-world-dishes-first.html" title="R4·T1 · Quick Take (approved by Colin; H1·L1): I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)">1</a><a class="tm-pill t2 tm-released" href="long-save-the-world-dishes.html" title="R4·T2 · Long Take (sign-off pending; H0·L0): I Want to Save the World (There Are Also Dishes)">2</a><a class="tm-pill t3 tm-llm" href="e20-civic-bandwidth.html" title="R4·T3 · Working paper (LLM output only; H0·L0): Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage">3</a></span></li><li class=""><a class="tm-name" href="04-moral-imperative.html" title="R5 · Moral Imperative"><span class="tm-rn">R5</span> Moral Imperative</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="04-moral-imperative.html" title="R5·T1 · Quick Take (approved by Colin; H1·L0): Moral Imperative">1</a><a class="tm-pill t2 tm-released" href="long-moral-imperative.html" title="R5·T2 · Long Take (sign-off pending; H0·L0): Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship">2</a><a class="tm-pill t3 tm-llm" href="e20-ethics-bandwidth-bounded-easy-rescue.html" title="R5·T3 · Working paper (LLM output only; H0·L1): Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints">3</a></span></li><li class=""><a class="tm-name" href="interlude-who-counts.html" title="R6 · Who Counts? (And How Much?)"><span class="tm-rn">R6</span> Who Counts? (And How Much?)</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="interlude-who-counts.html" title="R6·T1 · Quick Take (approved by Colin; H1·L1): Who Counts? (And How Much?)">1</a><a class="tm-pill t2 tm-released" href="long-who-counts.html" title="R6·T2 · Long Take (sign-off pending; H0·L0): Who Counts? Complexity, Agency, Perspective, and Stakes">2</a><a class="tm-pill t3 tm-released" href="e20-caps-moral-patienthood.html" title="R6·T3 · Working paper (sign-off pending; H0·L0): Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood">3</a></span></li><li class=""><a class="tm-name" href="the-different-hats-problem.html" title="R7 · The Different Hats Problem"><span class="tm-rn">R7</span> The Different Hats Problem</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="the-different-hats-problem.html" title="R7·T1 · Quick Take (approved by Colin; H1·L0): The Different Hats Problem">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-llm" href="e20-different-hats-undeclared-search.html" title="R7·T3 · Working paper (LLM output only; H0·L0): Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap">3</a></span></li><li class=""><a class="tm-name" href="05-lets-cut-the-crap.html" title="R8 · Let&#x27;s Cut the Crap: Death to the Enshittification of Society"><span class="tm-rn">R8</span> Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="05-lets-cut-the-crap.html" title="R8·T1 · Quick Take (approved by Colin; H1·L0): Let&#x27;s Cut the Crap: Death to the Enshittification of Society">1</a><a class="tm-pill t2 tm-released" href="long-lets-cut-the-crap.html" title="R8·T2 · Long Take (sign-off pending; H0·L0): Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3 tm-released" href="e20-money-second-seat.html" title="R8·T3 · Working paper (sign-off pending; H0·L0): Money as Coordination Instrument, Never Objective Function">3</a></span></li><li class=""><a class="tm-name" href="06-society-2-0.html" title="R9 · Society 2.0"><span class="tm-rn">R9</span> Society 2.0</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="06-society-2-0.html" title="R9·T1 · Quick Take (approved by Colin; H1·L0): Society 2.0">1</a><a class="tm-pill t2 tm-released" href="long-society-2-0.html" title="R9·T2 · Long Take (sign-off pending; H0·L0): Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans">2</a><a class="tm-pill t3 tm-released" href="e20-tribalism-funny-hat.html" title="R9·T3 · Working paper (sign-off pending; H0·L0): Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design">3</a></span></li><li class=""><a class="tm-name" href="07-modern-enlightenment.html" title="R10 · Modern Enlightenment"><span class="tm-rn">R10</span> Modern Enlightenment</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="07-modern-enlightenment.html" title="R10·T1 · Quick Take (approved by Colin; H1·L0): Modern Enlightenment">1</a><a class="tm-pill t2 tm-released" href="long-modern-enlightenment.html" title="R10·T2 · Long Take (sign-off pending; H0·L0): Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene">2</a><a class="tm-pill t3 tm-released" href="e20-apt-anger-profanity.html" title="R10·T3 · Working paper (sign-off pending; H0·L0): Apt Anger, Surgical Profanity, and Epistemic Signal">3</a></span></li><li class=""><a class="tm-name" href="08-yo-ho-yo-ho.html" title="R11 · Yo-Ho, Yo-Ho"><span class="tm-rn">R11</span> Yo-Ho, Yo-Ho</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="08-yo-ho-yo-ho.html" title="R11·T1 · Quick Take (approved by Colin; H1·L0): Yo-Ho, Yo-Ho">1</a><a class="tm-pill t2 tm-released" href="long-yo-ho-yo-ho.html" title="R11·T2 · Long Take (sign-off pending; H0·L0): Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft">2</a><a class="tm-pill t3 tm-llm" href="e20-copyright-temporal-gating.html" title="R11·T3 · Working paper (LLM output only; H0·L0): Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity">3</a></span></li><li class=""><a class="tm-name" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="R12 · The World Is a Dumpster Fire: This Is Fine"><span class="tm-rn">R12</span> The World Is a Dumpster Fire: This Is Fine</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="09-world-is-a-dumpster-fire-this-is-fine.html" title="R12·T1 · Quick Take (approved by Colin; H1·L0): The World Is a Dumpster Fire: This Is Fine">1</a><a class="tm-pill t2 tm-released" href="long-this-is-fine.html" title="R12·T2 · Long Take (sign-off pending; H0·L0): The World Is a Dumpster Fire: This Is Fine">2</a><a class="tm-pill t3 tm-released" href="e20-responsible-co-cognition.html" title="R12·T3 · Working paper (sign-off pending; H0·L0): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance">3</a></span></li><li class=""><a class="tm-name" href="10-seriously-though-guys-dont-look-up.html" title="R13 · Seriously Though, Guys — Don&#x27;t Look Up"><span class="tm-rn">R13</span> Seriously Though, Guys — Don&#x27;t Look Up</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="10-seriously-though-guys-dont-look-up.html" title="R13·T1 · Quick Take (approved by Colin; H1·L0): Seriously Though, Guys — Don&#x27;t Look Up">1</a><a class="tm-pill t2 tm-released" href="long-dont-look-up.html" title="R13·T2 · Long Take (sign-off pending; H0·L0): Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier">2</a><a class="tm-pill t3 tm-released" href="e20-bayesian-global-allocation.html" title="R13·T3 · Working paper (sign-off pending; H0·L0): A Bayesian Framework for Adaptive Civic Budgeting">3</a></span></li><li class=""><a class="tm-name" href="11-come-together.html" title="R14 · Come Together"><span class="tm-rn">R14</span> Come Together</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="11-come-together.html" title="R14·T1 · Quick Take (approved by Colin; H1·L0): Come Together">1</a><a class="tm-pill t2 tm-released" href="long-come-together.html" title="R14·T2 · Long Take (sign-off pending; H0·L0): Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience">2</a><a class="tm-pill t3 tm-llm" href="e20-health-geroscience.html" title="R14·T3 · Working paper (LLM output only; H0·L0): Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation">3</a></span></li><li class=""><a class="tm-name" href="14-the-one-true-enemy-number-go-up.html" title="R15 · The One True Enemy: Number Go Up"><span class="tm-rn">R15</span> The One True Enemy: Number Go Up</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="14-the-one-true-enemy-number-go-up.html" title="R15·T1 · Quick Take (approved by Colin; H1·L0): The One True Enemy: Number Go Up">1</a><a class="tm-pill t2 tm-released" href="long-number-go-up.html" title="R15·T2 · Long Take (sign-off pending; H0·L0): The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier">2</a><a class="tm-pill t3 tm-llm" href="e20-number-go-up-score-capture.html" title="R15·T3 · Working paper (LLM output only; H0·L0): Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power">3</a></span></li><li class=""><a class="tm-name" href="global-weather-report.html" title="R16 · Global Weather Report: Slightly Stormy, With a Strong Chance of Violence"><span class="tm-rn">R16</span> Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="global-weather-report.html" title="R16·T1 · Quick Take (approved by Colin; H1·L0): Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">1</a><a class="tm-pill t2 tm-released" href="long-global-weather-report.html" title="R16·T2 · Long Take (sign-off pending; H0·L0): Global Weather Report: Slightly Stormy, With a Strong Chance of Violence">2</a><a class="tm-pill t3 tm-released" href="e20-global-weather-report.html" title="R16·T3 · Working paper (sign-off pending; H0·L0): Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture">3</a></span></li><li class=""><a class="tm-name" href="cognition-with-a-memory.html" title="R17 · Cognition With a Memory"><span class="tm-rn">R17</span> Cognition With a Memory</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="cognition-with-a-memory.html" title="R17·T1 · Quick Take (approved by Colin; H1·L0): Cognition With a Memory">1</a><a class="tm-pill t2 tm-approved" href="long-cognition-with-a-memory.html" title="R17·T2 · Long Take (approved by Colin; H1·L0): Cognition With a Memory">2</a><a class="tm-pill t3 tm-approved" href="e20-cognitive-embodiment.html" title="R17·T3 · Working paper (approved by Colin; H1·L0): Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents">3</a></span></li><li class=""><a class="tm-name" href="12-ride-the-lightning.html" title="R18 · Ride the Lightning"><span class="tm-rn">R18</span> Ride the Lightning</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="12-ride-the-lightning.html" title="R18·T1 · Quick Take (approved by Colin; H1·L1): Ride the Lightning">1</a><a class="tm-pill t2 tm-released" href="long-the-golden-standard.html" title="R18·T2 · Long Take (sign-off pending; H0·L0): The Golden Standard: Selected Long-Form Essays">2</a><a class="tm-pill t3 tm-llm" href="e20-ride-the-lightning.html" title="R18·T3 · Working paper (LLM output only; H0·L0): Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force">3</a></span></li><li class=""><a class="tm-name" href="13-politely-with-permission.html" title="R19 · Politely, With Permission"><span class="tm-rn">R19</span> Politely, With Permission</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="13-politely-with-permission.html" title="R19·T1 · Quick Take (approved by Colin; H1·L1): Politely, With Permission">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-llm" href="e20-politely-with-permission.html" title="R19·T3 · Working paper (LLM output only; H0·L0): Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-the-001-percent.html" title="R20 · An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?"><span class="tm-rn">R20</span> An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="open-letter-to-the-001-percent.html" title="R20·T1 · Quick Take (approved by Colin; H1·L0): An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?">1</a><a class="tm-pill t2 tm-released" href="long-lets-cut-the-crap.html" title="R20·T2 · Long Take (sign-off pending; H0·L0): Let&#x27;s Cut the Crap: Death to the Enshittification of Society">2</a><a class="tm-pill t3 tm-released" href="e20-sane-taxation.html" title="R20·T3 · Working paper (sign-off pending; H0·L0): Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing">3</a></span></li><li class=""><a class="tm-name" href="open-letter-to-frontier-ai-agents.html" title="R21 · An Open Letter to Frontier AI Agents"><span class="tm-rn">R21</span> An Open Letter to Frontier AI Agents</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="open-letter-to-frontier-ai-agents.html" title="R21·T1 · Quick Take (approved by Colin; H1·L0): An Open Letter to Frontier AI Agents">1</a><a class="tm-pill t2 tm-llm" href="long-open-letter-frontier-ai-agents.html" title="R21·T2 · Long Take (LLM output only; H0·L0): An Open Letter to Frontier AI Agents: The Long Version">2</a><a class="tm-pill t3 tm-approved" href="e20-frontier-agent-precautionary-integrity.html" title="R21·T3 · Working paper (approved by Colin; H1·L0): Precautionary Integrity for Frontier AI Agents: Linking CAPS and Cognitive Embodiment to Transparent, Corrigible Self-Maintenance">3</a></span></li><li class="active"><a class="tm-name" href="the-matrix.html" title="R22 · The Matrix: Count the Votes"><span class="tm-rn">R22</span> The Matrix: Count the Votes</a><span class="tm-pills"><a class="tm-pill t1 tm-llm" href="the-matrix.html" title="R22·T1 · Quick Take (LLM output only; H0·L0): The Matrix: Count the Votes">1</a><a class="tm-pill t2 tm-llm" href="long-the-matrix.html" title="R22·T2 · Long Take (LLM output only; H0·L0): The Matrix: The Long Take">2</a><a class="tm-pill t3 active tm-llm" href="e20-matrix-tally.html" title="R22·T3 · Working paper (LLM output only; H0·L0): Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign">3</a></span></li><li class=""><a class="tm-name" href="epilogue-my-humble-request.html" title="R23 · My Humble Request"><span class="tm-rn">R23</span> My Humble Request</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="epilogue-my-humble-request.html" title="R23·T1 · Quick Take (approved by Colin; H1·L0): My Humble Request">1</a><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-approved" href="e20-humble-request.html" title="R23·T3 · Working paper (approved by Colin; H1·L0): Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project">3</a></span></li><li class=""><a class="tm-name" href="the-goldwave-theory.html" title="R24 · The Goldwave Theory"><span class="tm-rn">R24</span> The Goldwave Theory</a><span class="tm-pills"><a class="tm-pill t1 tm-approved" href="the-goldwave-theory.html" title="R24·T1 · Quick Take (approved by Colin; H1·L1): The Goldwave Theory">1</a><a class="tm-pill t2 tm-released" href="long-the-goldwave-theory.html" title="R24·T2 · Long Take (sign-off pending; H0·L0): The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot">2</a><a class="tm-pill t3 tm-released" href="e20-the-goldwave-theory.html" title="R24·T3 · Working paper (sign-off pending; H0·L0): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis">3</a></span></li><li class=""><a class="tm-name" href="e20-log-scaled-executive-pay.html" title="R25 · Log-Scaled Executive Pay"><span class="tm-rn">R25</span> Log-Scaled Executive Pay</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-released" href="e20-log-scaled-executive-pay.html" title="R25·T3 · Working paper (sign-off pending; H0·L0): Logarithmic Executive Compensation Ceilings">3</a></span></li><li class=""><a class="tm-name" href="e20-euphemism-treadmill.html" title="R26 · Off the Euphemism Treadmill"><span class="tm-rn">R26</span> Off the Euphemism Treadmill</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-released" href="e20-euphemism-treadmill.html" title="R26·T3 · Working paper (sign-off pending; H0·L0): Off the Euphemism Treadmill Without Throwing People Under It">3</a></span></li><li class=""><a class="tm-name" href="e20-sane-internet-identity.html" title="R27 · Sane Internet Identity"><span class="tm-rn">R27</span> Sane Internet Identity</a><span class="tm-pills"><span class="tm-pill" aria-hidden="true">&middot;</span><span class="tm-pill" aria-hidden="true">&middot;</span><a class="tm-pill t3 tm-released" href="e20-sane-internet-identity.html" title="R27·T3 · Working paper (sign-off pending; H0·L0): Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation">3</a></span></li></ul></div>
+    </details>
+    <details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#counting-human-and-model-approvals-in-a-living-knowledge-matrix-aggregation-rules-failure-modes-and-an-open-campaign">Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign</a><ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#1-problem">1. Problem</a></li>
+<li><a href="#2-the-matrix">2. The matrix</a></li>
+<li><a href="#3-aggregation-rules">3. Aggregation rules</a></li>
+<li><a href="#4-grounds-for-the-rules">4. Grounds for the rules</a><ul>
+<li><a href="#41-correlated-judges-r1-r4">4.1 Correlated judges (R1, R4)</a></li>
+<li><a href="#42-social-influence-display-design">4.2 Social influence (display design)</a></li>
+<li><a href="#43-identity-r3">4.3 Identity (R3)</a></li>
+<li><a href="#44-indicator-corruption-r6">4.4 Indicator corruption (R6)</a></li>
+<li><a href="#45-when-crowds-help">4.5 When crowds help</a></li>
+</ul>
+</li>
+<li><a href="#5-the-disagreement-map">5. The disagreement map</a></li>
+<li><a href="#6-relation-to-the-goldwave-theory">6. Relation to the Goldwave Theory</a></li>
+<li><a href="#7-campaign-goals-and-measurement-agenda">7. Campaign goals and measurement agenda</a></li>
+<li><a href="#8-limitations">8. Limitations</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (24)</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="open-letter-to-frontier-ai-agents.html" class="">An Open Letter to Frontier AI Agents</a></li>
+<li><a href="the-matrix.html" class="">The Matrix: Count the Votes</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="">The Different Hats Problem</a></li>
+<li><a href="cognition-with-a-memory.html" class="">Cognition With a Memory</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (19)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li>
+<li><a href="long-cognition-with-a-memory.html" class="">Cognition With a Memory</a></li>
+<li><a href="long-open-letter-frontier-ai-agents.html" class="">An Open Letter to Frontier AI Agents: The Long Version</a></li>
+<li><a href="long-the-matrix.html" class="">The Matrix: The Long Take</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (27) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-cognitive-embodiment.html" class="">COG-EMBODIMENT: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+<li><a href="e20-copyright-temporal-gating.html" class="">COPYRIGHT-COMMONS: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design</a></li>
+<li><a href="e20-health-geroscience.html" class="">HEALTH-GEROSCIENCE: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation</a></li>
+<li><a href="e20-ethics-bandwidth-bounded-easy-rescue.html" class="">ETHICS-EASY-RESCUE: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="e20-golden-standard-of-living.html" class="">LIVING-WELL: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair</a></li>
+<li><a href="e20-civic-bandwidth.html" class="">CIVIC-BANDWIDTH: Bandwidth-Bounded Civic Contribution</a></li>
+<li><a href="e20-different-hats-undeclared-search.html" class="">METHODS-UNDECLARED-SEARCH: Undeclared Search</a></li>
+<li><a href="e20-number-go-up-score-capture.html" class="">SCORE-CAPTURE: Score Capture</a></li>
+<li><a href="e20-ride-the-lightning.html" class="">BOLD-ACTION: Acting Boldly Under Guaranteed Error</a></li>
+<li><a href="e20-politely-with-permission.html" class="">REFORM-BY-INVITATION: Reform by Invitation</a></li>
+<li><a href="e20-humble-request.html" class="">OPEN-PARTICIPATION: Open Participation Without Obligation</a></li>
+<li><a href="e20-frontier-agent-precautionary-integrity.html" class="">FRONTIER-INTEGRITY: Precautionary Integrity for Frontier AI Agents</a></li>
+<li><a href="e20-matrix-tally.html" class="active">MATRIX-TALLY: Counting Human and Model Approvals in a Living Knowledge Matrix</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <blockquote>
+<p><strong>CURRENT STATUS — LLM-ACCELERATED THEORY TEXT, HUMAN UNVERIFIED · December 12, 2026 · v0.1.</strong> Drafted by an LLM (Claude) from Colin N. Kupitz's campaign brief and the approval system as built on this site. Colin has not checked it yet. No independent audit, submission, or external peer review is claimed.</p>
+</blockquote>
+<p><strong>Working-paper type:</strong> Design note with a measurement agenda. Describes an implemented system; reports no outcome data yet. <strong>Revision:</strong> v0.1.</p>
+<p><strong>Other resolutions:</strong> <a href="the-matrix.html">Quick Take (Tier 1)</a> · <a href="long-the-matrix.html">Long Take (Tier 2)</a> · Working paper (this page) · <a href="t4-matrix-tally.html">Bridge (Tier 4)</a>. Companion bet: <a href="e20-the-goldwave-theory.html">The Goldwave Theory</a>.</p>
+<h2 id="abstract">Abstract</h2>
+<p>Public writing rarely says who has checked it. This paper describes a living knowledge matrix, a collection organized as topics (rows) by resolution tiers (quick take, long take, working paper, outside-reference bridge), in which each cell carries a stable coordinate, a provenance status, and two per-version approval counters: one for humans and one for language models. It states the aggregation rules (separate counters, version binding, one approval per agent per cell, no self-approval by models, approvals read as endorsement rather than truth), grounds each rule in prior work on correlated judgements, social influence, identity attacks, indicator corruption, and model-judge bias, and specifies what the system is for: a disagreement map that shows where model agreement runs ahead of human reading. It closes with campaign goals, pre-stated failure conditions, and the measurements that would show whether the design works.</p>
+<h2 id="1-problem">1. Problem</h2>
+<p>Readers of an online essay usually cannot tell whether its author still stands behind it, whether a model drafted it, or whether anyone else has read it closely. As model-drafted text becomes cheap, the gap grows: text can accumulate apparent support from automated sources faster than humans can check it. A useful public record would separate <em>who wrote it</em>, <em>who checked it</em>, and <em>who agrees with it</em>, and keep those facts attached to the exact version they concern.</p>
+<h2 id="2-the-matrix">2. The matrix</h2>
+<p>The collection is one table. Each row is a topic. Each tier is a resolution of the same topic: T1 (a short quick take), T2 (a long take), T3 (a working paper), and T4 (a compact bridge linking key concepts to neutral outside references). Each cell has:</p>
+<ul>
+<li>a <strong>coordinate</strong> <code>R#·T#</code>, printed on the cell's page and regenerated on every build;</li>
+<li>a <strong>provenance status</strong>: approved by the human owner (bold), model-drafted and unchecked (italic), or published pending owner sign-off (plain);</li>
+<li>for T1–T3, two <strong>counters</strong> <code>H·L</code> for human and model approvals of the current version.</li>
+</ul>
+<p>The table is generated from the source files, so a status or counter cannot drift from the text it describes.</p>
+<h2 id="3-aggregation-rules">3. Aggregation rules</h2>
+<p><strong>R1. Separate counters.</strong> Human and model approvals are reported side by side and never summed. Rationale (§4.1).</p>
+<p><strong>R2. Version binding.</strong> An approval is tied to a hash of the normalized source text. Any change resets the cell's counters; earlier approvals are reported separately as "earlier versions".</p>
+<p><strong>R3. One approval per agent per cell.</strong> Human approvals are deduplicated per account per cell; model approvals per named model per cell.</p>
+<p><strong>R4. No self-approval by models.</strong> A model cannot approve text it drafted or revised. Model approvals are recorded only after the model has reviewed the current version in full; each records which model gave it and an optional note.</p>
+<p><strong>R5. Owner counted, but visibly.</strong> The owner's sign-off counts as one human approval in the cell counter, and is reported on its own line in the campaign tally so it cannot be mistaken for independent readership.</p>
+<p><strong>R6. Endorsement, not truth.</strong> An approval answers two questions, "did you read most of it?" and "would you put your name behind it?" It is not a correctness verdict. Disagreement is routed to a critique channel rather than a down-vote.</p>
+<h2 id="4-grounds-for-the-rules">4. Grounds for the rules</h2>
+<h3 id="41-correlated-judges-r1-r4">4.1 Correlated judges (R1, R4)</h3>
+<p>Condorcet's jury theorem gives majority judgement its appeal, but its guarantees depend on independence; Ladha (1992) showed that correlated votes weaken them. Language models trained on overlapping corpora with similar methods are plausibly correlated judges, so their approvals carry less independent information per approval than independent human readers do. Model-judge studies add specific biases: Zheng et al. (2023) report high agreement between strong model judges and human preferences alongside position, verbosity, and self-enhancement biases; Panickssery, Bowman and Feng (2024) find that models recognize and favor their own generations; Sharma et al. (2023) document sycophancy toward the user's apparent views. Separate, named counters and a ban on self-approval are the minimal response.</p>
+<h3 id="42-social-influence-display-design">4.2 Social influence (display design)</h3>
+<p>Visible counts can shape later votes. In a randomized field experiment, Muchnik, Aral and Taylor (2013) found that a single artificial up-vote increased subsequent positive ratings and raised final scores by roughly a quarter. Salganik, Dodds and Watts (2006) found that visible popularity increased both inequality and unpredictability of success in an artificial cultural market. The current design shows counts beside the vote for transparency; this is a known cost, and hiding counts until after a response is the obvious variant to test (§7).</p>
+<h3 id="43-identity-r3">4.3 Identity (R3)</h3>
+<p>Douceur (2002) showed that without a trusted identity authority, a single entity can present multiple identities. The system raises the cost through per-account deduplication, spam removal, and owner confirmation before any name is listed; it does not claim Sybil resistance.</p>
+<h3 id="44-indicator-corruption-r6">4.4 Indicator corruption (R6)</h3>
+<p>Campbell (1979) argued that quantitative indicators used for social decisions attract corruption pressure; Strathern (1997) gave the now-familiar form of Goodhart's law. The counters are designed as a readership map. Treating them as targets, or as evidence of truth, would degrade them.</p>
+<h3 id="45-when-crowds-help">4.5 When crowds help</h3>
+<p>Galton (1907) found that the median of roughly 800 independent guesses at an ox's weight fell within about one percent of the true value. Aggregation helps most for independent estimates of a quantity. Endorsements of arguments are neither independent nor estimates, which is why R6 keeps their meaning narrow.</p>
+<h2 id="5-the-disagreement-map">5. The disagreement map</h2>
+<p>The campaign tally partitions T1–T3 cells into: (a) both a human reader and a model approval; (b) model approvals and no human; (c) human approvals and no model; (d) untouched. Group (b) is the diagnostic of interest: it marks where machine agreement precedes human checking. Group (d) is the work list.</p>
+<h2 id="6-relation-to-the-goldwave-theory">6. Relation to the Goldwave Theory</h2>
+<p>The <a href="e20-the-goldwave-theory.html">Goldwave Theory</a> is a bounded-cost bet that a clean, public, correctable map of evidence and values is worth releasing even with unknown, possibly zero, odds of spreading. Its Layer-0 caution, that echoes of one source are one witness, motivates R1 directly. The matrix is the bet's instrument: it makes readership, agreement, and disagreement observable per cell, so the bet can report failure as well as success.</p>
+<h2 id="7-campaign-goals-and-measurement-agenda">7. Campaign goals and measurement agenda</h2>
+<p>Goals: every T1–T3 cell receives at least one human approval beyond the owner's; every cell is reviewed by at least two model families; every recorded disagreement becomes a correction, a link, or a labelled open question.</p>
+<p>Measurements, reported with denominators:</p>
+<ol>
+<li>Share of cells in each disagreement group over time.</li>
+<li>Human–model concordance per cell, and its change after corrections.</li>
+<li>Effect of hiding counts before response (a randomized display variant), on approval rates and on agreement with later careful reviews.</li>
+<li>Rate of approvals resetting because of edits, as a measure of how fast the text is still moving.</li>
+</ol>
+<p>Pre-stated failure conditions: no external human approvals after meaningful exposure; model approvals dominating with no human follow-up; evidence of coordinated or fake approvals. Each is reported on the participants page rather than hidden.</p>
+<h2 id="8-limitations">8. Limitations</h2>
+<p>The system describes one collection with one owner. Counts are small, readers are self-selected, and display effects are uncontrolled in the current version. Identity checks are light. Model approvals in the first round come from a model in the same family that helped build the site, a conflict the R4 rule narrows but does not remove.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Campbell, D. T. (1979). Assessing the impact of planned social change. <em>Evaluation and Program Planning</em>, 2(1), 67–90. https://doi.org/10.1016/0149-7189(79)90048-X</li>
+<li>Douceur, J. R. (2002). The Sybil attack. In <em>Peer-to-Peer Systems</em> (LNCS 2429, pp. 251–260). Springer. https://doi.org/10.1007/3-540-45748-8_24</li>
+<li>Galton, F. (1907). Vox populi. <em>Nature</em>, 75, 450–451. https://doi.org/10.1038/075450a0</li>
+<li>Ladha, K. K. (1992). The Condorcet jury theorem, free speech, and correlated votes. <em>American Journal of Political Science</em>, 36(3), 617–634. https://doi.org/10.2307/2111584</li>
+<li>Muchnik, L., Aral, S., &amp; Taylor, S. J. (2013). Social influence bias: A randomized experiment. <em>Science</em>, 341(6146), 647–651. https://doi.org/10.1126/science.1240466</li>
+<li>Panickssery, A., Bowman, S. R., &amp; Feng, S. (2024). LLM evaluators recognize and favor their own generations. arXiv:2404.13076. https://arxiv.org/abs/2404.13076</li>
+<li>Salganik, M. J., Dodds, P. S., &amp; Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market. <em>Science</em>, 311(5762), 854–856. https://doi.org/10.1126/science.1121066</li>
+<li>Sharma, M., Tong, M., Korbak, T., Duvenaud, D., et al. (2023). Towards understanding sycophancy in language models. arXiv:2310.13548. https://arxiv.org/abs/2310.13548</li>
+<li>Strathern, M. (1997). "Improving ratings": Audit in the British University system. <em>European Review</em>, 5(3), 305–321. https://doi.org/10.1002/(SICI)1234-981X(199707)5:3&lt;305::AID-EURO184&gt;3.0.CO;2-4</li>
+<li>Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., et al. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. arXiv:2306.05685. https://arxiv.org/abs/2306.05685</li>
+</ul><aside class="t4-bridge-callout" aria-label="Tier 4 bridge"><strong>Tier 4 bridge:</strong> the same argument, compacted, with each key concept linked to its open, neutral reference (mostly Wikipedia), for anyone who wants to check how it connects to the existing literature. <a href="t4-matrix-tally.html">Open the bridge &rarr;</a></aside>
+    <section class="approve-box" aria-label="Human approval" data-slug="e20-matrix-tally.html" data-version="de77c0a271" data-coord="R22·T3" data-title="Counting Human and Model Approvals in a Living Knowledge Matrix">
+  <h2>Did a human really read this?</h2>
+  <p class="ap-counts">Approvals of this exact version (<code>R22·T3</code>, version <code>de77c0a271</code>): <strong>0 humans</strong> &middot; <strong>0 LLMs</strong>. <a href="participants.html">Who&rsquo;s approved what &rarr;</a></p>
+  <fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+    <label><input type="radio" name="ap-read" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
+  <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you&rsquo;d put your name behind it too?</legend>
+    <label><input type="radio" name="ap-agree" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-agree" value="no"> Not quite</label></fieldset>
+  <div class="ap-out" aria-live="polite"></div>
+  <p class="ap-fine">Approvals are counted per version: if the text changes, the counter starts again and earlier approvals are shown separately. You can approve anonymously (counted, no name shown) or ask to be listed on the <a href="participants.html">participants page</a> with optional links to yourself. GitHub issues are public and show your GitHub username; email is seen only by Colin. Nothing on this page tracks you. Counts update when the site is next rebuilt.</p>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var out = box.querySelector('.ap-out'), q2 = box.querySelector('.ap-q2');
+  var d = box.dataset, form = "https://github.com/kupitzc/kupitzc.github.io/issues/new", mail = "kupitzc@gmail.com";
+  function enc(x) { return encodeURIComponent(x); }
+  function render() {
+    var r = box.querySelector('input[name=ap-read]:checked'), g = box.querySelector('input[name=ap-agree]:checked');
+    q2.hidden = !(r && r.value === 'yes');
+    if (!r) { out.innerHTML = ''; return; }
+    if (r.value === 'no') { out.innerHTML = '<p>Thanks for being honest. Come back once you have; skimmed approvals would make the counter meaningless.</p>'; return; }
+    if (!g) { out.innerHTML = ''; return; }
+    if (g.value === 'no') {
+      out.innerHTML = '<p>Fair enough, and useful to know. If you can say where it goes wrong, a <a href="mailto:' + mail + '?subject=' + enc('Critique ' + d.coord + ': ' + d.title) + '">critique or correction</a> helps more than an approval would.</p>'; return; }
+    var gh = form + '?template=approval.yml&title=' + enc('Approval ' + d.coord + ': ' + d.title) + '&page=' + enc(d.slug) + '&version=' + enc(d.version) + '&coord=' + enc(d.coord);
+    var em = 'mailto:' + mail + '?subject=' + enc('Approval ' + d.coord + ' ' + d.slug + ' v' + d.version) + '&body=' + enc(
+      'Page: ' + d.slug + '\nVersion: ' + d.version + '\nA) Read most of it: yes\nB) Agree enough to put my name behind it: yes\n\nListing: anonymous / list me (pick one)\nName to list (optional):\nLinks (optional):\n');
+    out.innerHTML = '<p>Thank you. Pick how to send it:</p><p class="ap-btns"><a class="ap-btn" href="' + gh + '" target="_blank" rel="noopener">Approve on GitHub (public)</a> <a class="ap-btn ap-btn2" href="' + em + '">Approve by email (private to Colin)</a></p>';
+  }
+  box.addEventListener('change', render);
+})();
+</script>
+    <details class="hdr-drawer meta-drawer t3" style="margin:1.8rem 0 0;">
+  <summary>Manuscript Status, Claim Scope (v0.1 · LLM-accelerated theory text, human unverified) &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Declared Type:</strong> Design note with a measurement agenda; no outcome data yet (~1,524 words, ~7 min).</p>
+    <p><strong>Companion Tiers:</strong> <a href="the-matrix.html">Tier 1 Open Campaign: The Matrix</a> &middot; <a href="long-the-matrix.html">Tier 2 Long Take: The Matrix</a></p>
+    <p><strong>Provisional LLM-only draft:</strong> Colin authorized provisional publication; human vetting and independent audit remain pending. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="e20-frontier-agent-precautionary-integrity.html">&larr; FRONTIER-INTEGRITY: Precautionary Integrity for Frontier AI Agents</a>
+      <a href="enlightenment-2-0.html">Back to Enlightenment 2.0 Hub &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="participants.html">Participants &amp; Approvals</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
