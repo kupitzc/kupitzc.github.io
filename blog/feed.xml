@@ -13,6 +13,30 @@
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
   <entry>
+    <title>Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T17:58:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Separating billing compression from context-hygiene gains in HarnessMM and specifying the harmonizer.guarded_run.v1 abstain-to-escalate receipt schema. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html</id>
+    <link href="https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T17:58:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Calibrating HarnessMM&#x27;s 87.9% DeepSeek vs. 29.5% Codex savings, separating token compression from context hygiene, and designing auditable guarded fast-paths. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Stop Asking the Model What It Already Decided (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/guarded-agent-harnesses.html</id>
+    <link href="https://kupitzc.github.io/blog/guarded-agent-harnesses.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T17:58:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Why HarnessMM cuts agent token costs by 30–88%, why context hygiene beats raw chatter, and how guarded abstain-to-escalate pipelines keep decisions auditable. Drafted by Neon, unchecked by Colin. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
     <title>P versus NP with the Formula in Plain Sight (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-p-vs-np.html</id>
     <link href="https://kupitzc.github.io/blog/e20-p-vs-np.html" rel="alternate" type="text/html"/>

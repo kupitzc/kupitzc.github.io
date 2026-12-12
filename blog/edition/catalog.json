@@ -1415,5 +1415,48 @@
     "tip": "Approvals of the current version: 0 human, 0 LLM"
    }
   ]
+ },
+ {
+  "id": "r35",
+  "title": "Guarded Agent Harnesses",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "guarded-agent-harnesses.html",
+    "title": "Stop Asking the Model What It Already Decided",
+    "name": "Guarded Agent Harnesses",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-guarded-agent-harnesses.html",
+    "title": "Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene",
+    "name": "Guarded Agent Harnesses",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-guarded-agent-harnesses.html",
+    "title": "Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts",
+    "name": "Guarded Fast-Paths",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-guarded-agent-harnesses.html",
+    "title": "Source Trail: Guarded Agent Harnesses",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

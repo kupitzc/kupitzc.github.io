@@ -255,12 +255,12 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Working paper: P versus NP with the Formula in Plain Sight](https://kupitzc.github.io/blog/e20-p-vs-np.html): AI-drafted, not yet checked by Colin
 - [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_P_vs_NP.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_P_vs_NP_checks.zip)
 
-### R35: Guarded Agent Harnesses (AI Infrastructure & Verification)
+### R35: Guarded Agent Harnesses (Measurement, Choice & Possibility)
 
-- [Quick Take: Stop Asking the Model What It Already Decided](https://kupitzc.github.io/blog/guarded-agent-harnesses.html): AI-drafted by Neon, not yet checked by Colin
-- [Long Take: Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene](https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html): AI-drafted by Neon, not yet checked by Colin
-- [Working paper: Guarded Deterministic Fast-Paths in Multi-Agent Harnesses](https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html): AI-drafted by Neon, not yet checked by Colin
-- [Source Trail: Guarded Agent Harnesses](https://kupitzc.github.io/blog/t4-guarded-agent-harnesses.html): AI-drafted by Neon, not yet checked by Colin
+- [Quick Take: Stop Asking the Model What It Already Decided](https://kupitzc.github.io/blog/guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Long Take: Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene](https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Working paper: Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts](https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Source Trail: Guarded Agent Harnesses](https://kupitzc.github.io/blog/t4-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
 
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
