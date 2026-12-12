@@ -13,6 +13,30 @@
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
   <entry>
+    <title>Algebraic Independence with One Adjustable Parameter (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-one-knob.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-one-knob.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T20:01:41Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">One distance generates arbitrarily many algebraically independent amplitudes in an ideal waveguide. A frequency change gives a two-parameter control. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>I Can Hide a Second Knob (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-one-knob.html</id>
+    <link href="https://kupitzc.github.io/blog/long-one-knob.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T20:01:41Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Try the waveguide experiment. Predict two hidden readings, change the frequency and see how to catch me cheating. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>How Many Knobs Did I Turn? (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/one-knob.html</id>
+    <link href="https://kupitzc.github.io/blog/one-knob.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T20:01:41Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">I gave you three exact numbers. A theorem says they’re algebraically independent. Cover the last two and I’ll tell you what they say. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
     <title>Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html</id>
     <link href="https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html" rel="alternate" type="text/html"/>

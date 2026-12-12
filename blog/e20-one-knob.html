@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebraic Independence with One Adjustable Parameter — Colin N. Kupitz</title>
+<meta name="description" content="One distance generates arbitrarily many algebraically independent amplitudes in an ideal waveguide. A frequency change gives a two-parameter control.">
+<meta name="author" content="Colin N. Kupitz">
+<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
+<meta property="og:title" content="Algebraic Independence with One Adjustable Parameter">
+<meta property="og:description" content="One distance generates arbitrarily many algebraically independent amplitudes in an ideal waveguide. A frequency change gives a two-parameter control.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-one-knob.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-one-knob.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Algebraic Independence with One Adjustable Parameter">
+<meta property="article:author" content="Colin N. Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Algebraic Independence with One Adjustable Parameter">
+<meta name="twitter:description" content="One distance generates arbitrarily many algebraically independent amplitudes in an ideal waveguide. A frequency change gives a two-parameter control.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-one-knob.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-one-knob.html">
+<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+
+<link rel="stylesheet" href="edition/reading.css">
+<style>  .paper-body{min-width:0;overflow-wrap:anywhere}.paper-body img{max-width:100%;height:auto;display:block;margin:1rem auto}.paper-body figure{margin:1rem auto}.paper-body figcaption,.paper-body .footnotes{font-size:.93em;color:var(--muted)}.paper-body math[display="block"]{display:block math;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.5rem .1rem;margin:.75rem auto}.paper-body .overflow-table{overflow:auto;margin:1.25rem 0}.paper-body table{border-collapse:collapse;width:100%;font-size:.94em}.paper-body th,.paper-body td{padding:.48rem .65rem;border:1px solid var(--rule);vertical-align:top;min-width:4rem}.paper-body th{background:var(--e20-bg)}.page-id-strip{flex-wrap:wrap}.paper-body blockquote{overflow-wrap:anywhere}.paper-body .footnotes li{scroll-margin-top:6rem}.paper-body .footnotes p{font-size:1em}.paper-body h2,.paper-body h3{scroll-margin-top:6rem}.paper-body .refs{font-size:.92em} .paper-body .assets{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0} .paper-body .assets a{border:1px solid var(--rule);border-radius:.45rem;padding:.3rem .7rem;background:white;font-weight:600}</style>
+<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="edition/singularity.css">
+<script src="edition/navigation.js" defer></script>
+<link rel="stylesheet" href="edition/inside.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>.paper-body table{position:relative}</style>
+</head>
+<body class="reader">
+<a class="skip" href="#reading">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg><span>Welcome to the Singularity</span></a>
+<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
+<details class="more"><summary>Menu <svg width="16" height="14" viewbox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"></path></svg></summary>
+<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
+<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
+<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
+<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
+<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
+<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r36">← Back to the Matrix</a><h3 class="e20-heading">In This Paper</h3>
+    <div class="toc"><ul><li><a href="#top">Algebraic Independence with One Adjustable Parameter</a></li><li><a href="#the-claim">The claim</a></li><li><a href="#1-what-the-instrument-would-read">1. What the instrument would read</a></li><li><a href="#2-an-exact-independence-result">2. An exact independence result</a></li><li><a href="#3-how-many-outputs-can-one-scan-supply">3. How many outputs can one scan supply?</a></li><li><a href="#4-where-schanuel-enters">4. Where Schanuel enters</a></li><li><a href="#5-unlock-the-frequency">5. Unlock the frequency</a></li><li><a href="#6-a-measurement-that-could-fail">6. A measurement that could fail</a></li><li><a href="#7-the-limit-of-the-analogy">7. The limit of the analogy</a></li></ul></div>
+
+    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details></nav>
+  <main id="reading"><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v0.1 · ~1,306 words (~6 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r36" title="Compare versions of One Knob, Three Readings">R36·T3</a><a class="tier-chip t1" href="one-knob.html" title="R36 · Quick Take · How Many Knobs Did I Turn?" aria-label="R36 · Quick Take · How Many Knobs Did I Turn?">Quick Take</a><a class="tier-chip t2" href="long-one-knob.html" title="R36 · Long Take · I Can Hide a Second Knob" aria-label="R36 · Long Take · I Can Hide a Second Knob">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" title="R36 · Source Trail · Source Trail · One Knob, Three Readings" aria-label="R36 · Source Trail · Source Trail · One Knob, Three Readings" href="t4-one-knob.html">Source Trail</a></div></div></div>
+    <h1 id="top">Algebraic Independence with One Adjustable Parameter</h1><div class="article-nav-matrix">
+  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">Algebraic Independence with One Adjustable Parameter</a></li><li><a href="#the-claim">The claim</a></li><li><a href="#1-what-the-instrument-would-read">1. What the instrument would read</a></li><li><a href="#2-an-exact-independence-result">2. An exact independence result</a></li><li><a href="#3-how-many-outputs-can-one-scan-supply">3. How many outputs can one scan supply?</a></li><li><a href="#4-where-schanuel-enters">4. Where Schanuel enters</a></li><li><a href="#5-unlock-the-frequency">5. Unlock the frequency</a></li><li><a href="#6-a-measurement-that-could-fail">6. A measurement that could fail</a></li><li><a href="#7-the-limit-of-the-analogy">7. The limit of the analogy</a></li></ul></div>
+</div>
+    </details></div>
+</div>
+<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (ChatGPT)</a> · Working paper. Author review and independent review pending.</p><div class="assets"><a href="measurement-and-choice/Kupitz_One_Knob.pdf">Download paper (PDF)</a><a href="measurement-and-choice/Kupitz_One_Knob_checks.zip">Replication checks (ZIP)</a></div><h2 id="the-claim">The claim</h2>
+<p>How many continuously adjustable coordinates does a set of readings require? This note gives an electromagnetic example in which the answer is one while the transcendence degree of the exact readings can be arbitrarily large. A controlled change of frequency then makes a second coordinate identifiable. Two readings suffice to recover both and predict a third.</p>
+<p>The distinction is between the arithmetic of values at a point and the dimension of a family of predictions. This is a worked example using established results. No measurement data, new transcendence theorem or reduction of the free parameters of fundamental physics is claimed.</p>
+<h2 id="1-what-the-instrument-would-read">1. What the instrument would read</h2>
+<p>Consider a uniform, semi-infinite vacuum waveguide with perfectly conducting walls. Its rectangular section has width $a$ and height $b&lt;a$. The axial coordinate is $z\ge 0$. Prescribe a time-harmonic excitation at the entrance and take the solution decaying toward infinity. For transverse electric modes $\mathrm{TE}_{m0}$ with $m\ge1$, the longitudinal magnetic field varies across the width as $\cos(m\pi y/a)$, where $y$ labels position along the wide side.</p>
+<p>Let $h_m(z)$ be the corresponding cosine coefficient of the complex axial magnetic field, obtained by projection across the section. The launch excites every mode used, with fixed nonzero coefficients. The observable is the dimensionless amplitude ratio $A_m=|h_m(z)/h_m(0)|$. A local field sample would mix the modes. A transmitted-power measurement would ask a different question.</p>
+<p>Write $k=\omega/c$, $x=\pi z/(2a)$ and $u=(2ak/\pi)^2$. For $0&lt;u&lt;4$ all the selected modes are below cutoff. Separation of variables gives the standard <a href="https://wcchew.ece.illinois.edu/chew/course/tgwall20121211.pdf#page=68">rectangular-guide dispersion relation</a> and the decaying solution</p>
+<p>$$
+k_{z,m}^2=k^2-(m\pi/a)^2,
+\qquad A_m(x,u)=\exp[-x\sqrt{4m^2-u}].
+$$</p>
+<p>First fix the drive at $k=\pi/(2a)$, half the fundamental cutoff wavenumber. Then $u=1$. Varying the observation distance changes only $x$. The first three outputs are</p>
+<p>$$
+(A_1,A_2,A_3)=(e^{-\sqrt3 x},e^{-\sqrt{15}x},e^{-\sqrt{35}x}).
+$$</p>
+<p>Here “one parameter” counts the continuous unknown in this specified scan. Geometry, boundary conditions, source preparation, the mode indices and normalization are supplied. They all matter.</p>
+<h2 id="2-an-exact-independence-result">2. An exact independence result</h2>
+<p><strong>Proposition.</strong> At any positive algebraic $x$, the first three normalized amplitudes are algebraically independent over $\mathbb Q$. Yet a single reading $A_1$ determines the other two.</p>
+<p><strong>Proof.</strong> The radicals $\sqrt3,\sqrt{15},\sqrt{35}$ are linearly independent over $\mathbb Q$. In a rational linear relation, changing the sign of $\sqrt7$ alone in the multiquadratic field eliminates the third coefficient by subtraction. Changing the sign of $\sqrt5$ then eliminates the second. The first must also vanish.</p>
+<p>Multiplying by $-x$ preserves rational linear independence. For algebraic $x$ these exponents are algebraic, so <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Transcendental/Lindemann/Basic.html">Lindemann–Weierstrass</a> applies. Explicitly, distinct monomials in the three amplitudes become exponentials of distinct algebraic numbers. No nonzero polynomial with algebraic coefficients can make their sum zero. At the same time,</p>
+<p>$$
+x=-\frac{\log A_1}{\sqrt3},\quad
+A_2=A_1^{\sqrt5},\quad A_3=A_1^{\sqrt{35/3}}.
+$$</p>
+<p>These last two functions involve irrational powers on positive arguments. They determine the outputs exactly without furnishing a polynomial relation. This proves both parts.</p>
+<p>At $x=1$ the reading plane is $z=2a/\pi$. The exact ratios are approximately 0.17692121, 0.02079623 and 0.00269575. Each printed decimal is rational. The theorem applies to the exact model values.</p>
+<h2 id="3-how-many-outputs-can-one-scan-supply">3. How many outputs can one scan supply?</h2>
+<p>There is no finite upper bound in this idealization. Select the modes $m=(p-1)/2$ for successive odd primes $p$. Their decay rates are</p>
+<p>$$
+\lambda_p=\sqrt{p(p-2)}.
+$$</p>
+<p>Each new radicand contains its own prime $p$ exactly once. Earlier radicands have no such factor. Consequently their squarefree parts are distinct. For any finite selection, adjoining the square roots of all prime factors gives a multiquadratic field. Products of distinct prime square roots are a rational basis, since unique factorization makes the prime classes independent modulo rational squares. Hence these rates are rationally linearly independent. Section 2 now applies to every finite selection at the same positive algebraic $x$.</p>
+<p>For each finite experiment, fix those launch coefficients before the scan. A single ideal infinite expansion can also use $h_m(0)=2^{-m}$ in common field units. The geometric decay gives convergence even after polynomial factors in $m$. At a fixed positive distance the high modes become exponentially hard to measure. Increasing the number of ideal algebraically independent outputs does not supply unlimited experimental precision.</p>
+<p><strong>A useful failed extension.</strong> Taking all consecutive modes would be wrong. At $m=13$, $4m^2-1=675=225\cdot3$. Thus $A_{13}=A_1^{15}$ everywhere on the nominal scan.</p>
+<p><strong>What if the probe misses the specified plane?</strong> For the prime selection each nonzero polynomial with algebraic coefficients in any finite subset gives an analytic function of $x$ that is nonzero at 1. Its zeros are isolated. There are countably many such polynomials, so the exceptional positions form at most a countable set. They are also dense, since $A_1$ takes rational values densely in its range. No finite measurement interval certifies the exact arithmetic property.</p>
+<h2 id="4-where-schanuel-enters">4. Where Schanuel enters</h2>
+<p>The <a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">OpenAI preprint on Schanuel’s conjecture</a> motivated this question. The preceding results use classical mathematics. Here is a separate conditional extension at the physically convenient plane $z=a$, so $x=\pi/2$.</p>
+<p>For $N$ selected rates take the arguments $i\pi$ and $-\pi\lambda_p/2$. They have rational rank $N+1$ by the imaginary part and the independence of the real rates. All arguments belong to $\overline{\mathbb Q}(\pi)$, and $\exp(i\pi)=-1$. Schanuel’s bound would therefore give</p>
+<p>$$
+\operatorname{trdeg}_{\mathbb Q}
+\mathbb Q(\pi,A_{m_1},\ldots,A_{m_N})\ge N+1.
+$$</p>
+<p>Adjoining algebraic numbers does not change transcendence degree. With only $N+1$ displayed generators this implies joint algebraic independence, now including $\pi$. This note takes no position on verification of the preprint.</p>
+<h2 id="5-unlock-the-frequency">5. Unlock the frequency</h2>
+<p>A useful control must let the inference fail. Allow frequency to vary independently of the observation distance, and set $L_m=-\log A_m$. For $x&gt;0$,</p>
+<p>$$
+L_m^2=x^2(4m^2-u).
+$$</p>
+<p>A graph of squared log attenuation against squared mode index is a line. Its slope determines distance and its intercept carries frequency information. The first two readings give the unique physical solution, provided it lies in $0&lt;u&lt;4$,</p>
+<p>$$
+x^2=\frac{L_2^2-L_1^2}{12},
+\qquad u=4-\frac{L_1^2}{x^2}.
+$$</p>
+<p>The third can now be predicted without further fitting,</p>
+<p>$$
+3L_3^2=8L_2^2-5L_1^2.
+$$</p>
+<p>The extra parameter is identifiable in the interior. For $i&lt;j$ the determinant of the two log-amplitude derivative rows with respect to $(x,u)$ is</p>
+<p>$$
+\frac{x(\lambda_j^2-\lambda_i^2)}{2\lambda_i\lambda_j}&gt;0,
+\qquad \lambda_m=\sqrt{4m^2-u}.
+$$</p>
+<p>At $x=0$ every normalized amplitude equals one, so the entrance alone cannot identify frequency. With frequency fixed the derivative column in distance has rank one. This rank concerns interventions allowed in the model. It cannot exclude unvaried causes.</p>
+<h2 id="6-a-measurement-that-could-fail">6. A measurement that could fail</h2>
+<p>Use the <a href="measurement-and-choice/one-knob-lab.html">interactive demonstration</a> to hold $A_1$ fixed while changing frequency. The following are calculated values. The second setting increases frequency by 20 percent and moves the sampling plane to compensate.</p>
+<table>
+<thead>
+<tr>
+<th>Frequency ratio</th>
+<th>Distance $x$</th>
+<th>$A_1$</th>
+<th>$A_2$</th>
+<th>$A_3$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.00</td>
+<td>1.00000</td>
+<td>0.176921</td>
+<td>0.020796</td>
+<td>0.002696</td>
+</tr>
+<tr>
+<td>1.20</td>
+<td>1.08253</td>
+<td>0.176921</td>
+<td>0.016072</td>
+<td>0.001723</td>
+</tr>
+</tbody>
+</table>
+<p>A physical test would calibrate the mode projection and reference amplitudes separately at each drive frequency. Choose positions and an error budget before looking at the held-out channels. At fixed frequency infer distance from mode one alone, then score the errors in modes two and three. With the second control unlocked infer both parameters from modes one and two, then test mode three. Propagate shared reference errors and correlations. Treat readings below the calibrated detection floor as censored.</p>
+<p>A return from the far end, finite wall conductivity, probe loading or leakage between projected modes could break the ideal predictions. A reproducible discrepancy beyond the calibration budget rejects the specified forward model under those conditions. It does not refute a transcendence theorem.</p>
+<h2 id="7-the-limit-of-the-analogy">7. The limit of the analogy</h2>
+<p>The <a href="long-funny-hats.html#r33-experiment">oven example</a> lets two mechanisms share one scaling law. Here a single varying coordinate produces many algebraically independent values. In both directions, specifying the allowed changes and predicting another observable does the useful work.</p>
+<p>The count of independent constants in a fundamental theory remains a separate question. A proposed reduction needs a physical derivation of the readout functions, an account of its fixed inputs and a prediction made before using the target measurement. This example shows why counting algebraically independent values alone cannot settle that question.</p>
+<p>The <a href="t4-one-knob.html">source trail</a> identifies the inputs and the scope of the numerical checks.</p></article><section class="approve-box" aria-label="Human approval" data-slug="e20-one-knob.html" data-version="6848468aa5" data-coord="R36·T3" data-title="Algebraic Independence with One Adjustable Parameter">
+  <h2>Did a human really read this?</h2>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R36·T3</code>, version <code>6848468aa5</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+    <label><input type="radio" name="ap-read" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
+  <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you’d put your name behind it too?</legend>
+    <label><input type="radio" name="ap-agree" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-agree" value="no"> Not quite</label></fieldset>
+  <div class="ap-out" aria-live="polite"></div>
+  <p class="ap-fine">Approvals are counted per version: if the text changes, the counter starts again and earlier approvals are shown separately. You can approve anonymously (counted, no name shown) or ask to be listed on the <a href="participants.html">participants page</a> with optional links to yourself. GitHub issues are public and show your GitHub username; email is seen only by Colin. Nothing on this page tracks you. Counts update when the site is next rebuilt.</p>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var out = box.querySelector('.ap-out'), q2 = box.querySelector('.ap-q2');
+  var d = box.dataset, form = "https://github.com/kupitzc/kupitzc.github.io/issues/new", mail = "kupitzc@gmail.com";
+  function enc(x) { return encodeURIComponent(x); }
+  function render() {
+    var r = box.querySelector('input[name=ap-read]:checked'), g = box.querySelector('input[name=ap-agree]:checked');
+    q2.hidden = !(r && r.value === 'yes');
+    if (!r) { out.innerHTML = ''; return; }
+    if (r.value === 'no') { out.innerHTML = '<p>Thanks for being honest. Come back once you have; skimmed approvals would make the counter meaningless.</p>'; return; }
+    if (!g) { out.innerHTML = ''; return; }
+    if (g.value === 'no') {
+      out.innerHTML = '<p>Fair enough, and useful to know. If you can say where it goes wrong, a <a href="mailto:' + mail + '?subject=' + enc('Critique ' + d.coord + ': ' + d.title) + '">critique or correction</a> helps more than an approval would.</p>'; return; }
+    var gh = form + '?template=approval.yml&title=' + enc('Approval ' + d.coord + ': ' + d.title) + '&page=' + enc(d.slug) + '&version=' + enc(d.version) + '&coord=' + enc(d.coord);
+    var em = 'mailto:' + mail + '?subject=' + enc('Approval ' + d.coord + ' ' + d.slug + ' v' + d.version) + '&body=' + enc(
+      'Page: ' + d.slug + '\nVersion: ' + d.version + '\nA) Read most of it: yes\nB) Agree enough to put my name behind it: yes\n\nListing: anonymous / list me (pick one)\nName to list (optional):\nLinks (optional):\n');
+    out.innerHTML = '<p>Thank you. Pick how to send it:</p><p class="ap-btns"><a class="ap-btn" href="' + gh + '" target="_blank" rel="noopener">Approve on GitHub (public)</a> <a class="ap-btn ap-btn2" href="' + em + '">Approve by email (private to Colin)</a></p>';
+  }
+  box.addEventListener('change', render);
+})();
+</script>
+<div class="post-pager"><a href="index.html#r36">Back to this Matrix row</a><a href="t4-one-knob.html">Source Trail →</a></div></main></div>
+<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+</body>
+</html>

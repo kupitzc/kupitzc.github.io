@@ -1458,5 +1458,48 @@
     "tip": ""
    }
   ]
+ },
+ {
+  "id": "r36",
+  "title": "One Knob, Three Readings",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "one-knob.html",
+    "title": "How Many Knobs Did I Turn?",
+    "name": "How Many Knobs?",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-one-knob.html",
+    "title": "I Can Hide a Second Knob",
+    "name": "Hide a Second Knob",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-one-knob.html",
+    "title": "Algebraic Independence with One Adjustable Parameter",
+    "name": "Algebraic Independence",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-one-knob.html",
+    "title": "Source Trail · One Knob, Three Readings",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

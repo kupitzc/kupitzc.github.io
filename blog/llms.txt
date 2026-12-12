@@ -262,6 +262,14 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Working paper: Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts](https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
 - [Source Trail: Guarded Agent Harnesses](https://kupitzc.github.io/blog/t4-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
 
+### R36: One Knob, Three Readings (Measurement, Choice & Possibility)
+
+- [Quick Take: How Many Knobs Did I Turn?](https://kupitzc.github.io/blog/one-knob.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Long Take: I Can Hide a Second Knob](https://kupitzc.github.io/blog/long-one-knob.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Working paper: Algebraic Independence with One Adjustable Parameter](https://kupitzc.github.io/blog/e20-one-knob.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Source Trail: Source Trail · One Knob, Three Readings](https://kupitzc.github.io/blog/t4-one-knob.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_One_Knob.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_One_Knob_checks.zip)
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.
