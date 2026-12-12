@@ -257,10 +257,10 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 
 ### R35: Guarded Agent Harnesses (Measurement, Choice & Possibility)
 
-- [Quick Take: Stop Asking the Model What It Already Decided](https://kupitzc.github.io/blog/guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
-- [Long Take: Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene](https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
-- [Working paper: Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts](https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
-- [Source Trail: Guarded Agent Harnesses](https://kupitzc.github.io/blog/t4-guarded-agent-harnesses.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Quick Take: Stop Asking the Model What It Already Decided](https://kupitzc.github.io/blog/guarded-agent-harnesses.html): Drafted with Neon (Gemini), revised by Codex, author sign-off pending
+- [Long Take: When Does a Coding Agent Need Another Turn?](https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html): Drafted with Neon (Gemini), revised by Codex, author sign-off pending
+- [Working paper: Guarded Decision Reuse in Coding Agents](https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html): Drafted with Neon (Gemini), revised by Codex, author sign-off pending
+- [Source Trail: Guarded Agent Harnesses](https://kupitzc.github.io/blog/t4-guarded-agent-harnesses.html): Drafted with Neon (Gemini), revised by Codex, author sign-off pending
 
 ### R36: One Knob, Three Readings (Measurement, Choice & Possibility)
 

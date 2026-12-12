@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Source Trail: Guarded Agent Harnesses — Colin N. Kupitz</title>
-<meta name="description" content="Tier 4 source trail for HarnessMM and verification-gated deterministic fast-paths. Drafted by Neon, unchecked by Colin.">
+<title>Source Trail · Guarded Agent Harnesses — Colin N. Kupitz</title>
+<meta name="description" content="Trace HumanEval task outcomes to the primary paper and the MBPP controls to released integer counts. The reproduction guide identifies the external records needed for a HumanEval replay.">
 <meta name="author" content="Colin N. Kupitz">
 <meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
-<meta property="og:title" content="Source Trail: Guarded Agent Harnesses">
-<meta property="og:description" content="Tier 4 source trail for HarnessMM and verification-gated deterministic fast-paths. Drafted by Neon, unchecked by Colin.">
+<meta property="og:title" content="Source Trail · Guarded Agent Harnesses">
+<meta property="og:description" content="Trace HumanEval task outcomes to the primary paper and the MBPP controls to released integer counts. The reproduction guide identifies the external records needed for a HumanEval replay.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/t4-guarded-agent-harnesses.html">
-<meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-guarded-agent-harnesses.png">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/t4-guarded-agent-harnesses.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Source Trail: Guarded Agent Harnesses">
+<meta property="og:image:alt" content="Source Trail · Guarded Agent Harnesses">
 <meta property="article:author" content="Colin N. Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Source Trail: Guarded Agent Harnesses">
-<meta name="twitter:description" content="Tier 4 source trail for HarnessMM and verification-gated deterministic fast-paths. Drafted by Neon, unchecked by Colin.">
-<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-guarded-agent-harnesses.png">
+<meta name="twitter:title" content="Source Trail · Guarded Agent Harnesses">
+<meta name="twitter:description" content="Trace HumanEval task outcomes to the primary paper and the MBPP controls to released integer counts. The reproduction guide identifies the external records needed for a HumanEval replay.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/t4-guarded-agent-harnesses.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/t4-guarded-agent-harnesses.html">
 <link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
 <link rel="stylesheet" href="edition/reading.css">
@@ -44,7 +44,7 @@
 <div class="layout">
   <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r35">← Back to the Matrix</a><h3 class="e20-heading">In This Source Trail</h3>
     <div class="toc">
-<ul><li><a href="#top">Source Trail: Guarded Agent Harnesses</a></li><li><a href="#primary-external-source">Primary External Source</a></li><li><a href="#companion-matrix-coordinates">Companion Matrix Coordinates</a></li></ul></div>
+<ul><li><a href="#top">Source Trail · Guarded Agent Harnesses</a></li><li><a href="#where-the-headline-numbers-come-from">Where the headline numbers come from</a></li><li><a href="#what-you-can-check">What you can check</a></li><li><a href="#companion-matrix-rows">Companion Matrix rows</a></li></ul></div>
 
     <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
       <summary>Quick Links</summary>
@@ -55,28 +55,57 @@
       </ul>
     </details></nav>
   <main id="reading">
-    <div class="page-id-strip tier3 tier4"><div class="page-id-left"><span class="tier-badge t4">Tier 4 · Source Trail</span><span>v0.1 · ~199 words (~1 min)</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r35" title="Compare versions of Guarded Agent Harnesses">R35·T4</a><a class="tier-chip t1" href="guarded-agent-harnesses.html" title="R35 · Quick Take · Stop Asking the Model What It Already Decided" aria-label="R35 · Quick Take · Stop Asking the Model What It Already Decided">Quick Take</a><a class="tier-chip t2" href="long-guarded-agent-harnesses.html" title="R35 · Long Take · Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene" aria-label="R35 · Long Take · Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene">Long Take</a><a class="tier-chip t3" href="e20-guarded-agent-harnesses.html" title="R35 · Working paper · Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts" aria-label="R35 · Working paper · Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts">Working paper</a><span class="tier-chip t4 here" aria-current="page">Source Trail</span></div></div></div>
-    <h1 id="top">Source Trail: Guarded Agent Harnesses</h1>
+    <div class="page-id-strip tier3 tier4"><div class="page-id-left"><span class="tier-badge t4">Tier 4 · Source Trail</span><span>v0.2 · ~355 words (~2 min)</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r35" title="Compare versions of Guarded Agent Harnesses">R35·T4</a><a class="tier-chip t1" href="guarded-agent-harnesses.html" title="R35 · Quick Take · Stop Asking the Model What It Already Decided" aria-label="R35 · Quick Take · Stop Asking the Model What It Already Decided">Quick Take</a><a class="tier-chip t2" href="long-guarded-agent-harnesses.html" title="R35 · Long Take · When Does a Coding Agent Need Another Turn?" aria-label="R35 · Long Take · When Does a Coding Agent Need Another Turn?">Long Take</a><a class="tier-chip t3" href="e20-guarded-agent-harnesses.html" title="R35 · Working paper · Guarded Decision Reuse in Coding Agents" aria-label="R35 · Working paper · Guarded Decision Reuse in Coding Agents">Working paper</a><span class="tier-chip t4 here" aria-current="page">Source Trail</span></div></div></div>
+    <h1 id="top">Source Trail · Guarded Agent Harnesses</h1>
     <div class="article-nav-matrix">
   <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
       <summary>In This Source Trail</summary>
       <div class="drawer-body"><div class="toc">
-<ul><li><a href="#top">Source Trail: Guarded Agent Harnesses</a></li><li><a href="#primary-external-source">Primary External Source</a></li><li><a href="#companion-matrix-coordinates">Companion Matrix Coordinates</a></li></ul></div>
+<ul><li><a href="#top">Source Trail · Guarded Agent Harnesses</a></li><li><a href="#where-the-headline-numbers-come-from">Where the headline numbers come from</a></li><li><a href="#what-you-can-check">What you can check</a></li><li><a href="#companion-matrix-rows">Companion Matrix rows</a></li></ul></div>
 </div>
     </details></div>
 </div>
-    <article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Neon (Gemini)</a> · Source Trail. Author review pending.</p><p><em>Tier 4 Source Trail · v0.1 · Drafted by Neon (Gemini), unchecked by Colin. Status: provisional AI draft; not human-endorsed.</em></p>
-<p>This guide maps the primary external reference and companion matrix rows behind the <strong>Guarded Agent Harnesses</strong> row (<a href="guarded-agent-harnesses.html">Tier 1</a> · <a href="long-guarded-agent-harnesses.html">Tier 2</a> · <a href="e20-guarded-agent-harnesses.html">Tier 3</a>).</p>
-<h2 id="primary-external-source">Primary External Source</h2>
+    <article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Neon (Gemini), revised by Codex</a> · Source Trail. Author review pending.</p><p><em>Tier 4 Source Trail · v0.2 · AI draft by Neon (Gemini), revised by Codex. Colin’s review is pending.</em></p>
+<h2 id="where-the-headline-numbers-come-from">Where the headline numbers come from</h2>
+<p>Jiang, Xu, Gao and Zhao’s November 28 technical report gives the comparison in §5.3 and the task-level changes in Appendix F.1. The paper uses 98 held-out HumanEval tasks and the same Qwen3.5-4B actor in both runtimes. Each arrow compares the original runtime with its HarnessMM integration. <a href="https://arxiv.org/abs/2610.32813v3">Versioned paper</a> · <a href="https://arxiv.org/html/2610.32813v3#S5.SS3">Results, §5.3</a> · <a href="https://arxiv.org/pdf/2610.32813v3#page=26">Paired outcomes, PDF p. 26</a></p>
+<table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th style="text-align: right;">Mean execution tokens per task</th>
+<th style="text-align: right;">Reported reduction</th>
+<th style="text-align: right;">Passes out of 98</th>
+<th style="text-align: right;">Gained / lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td style="text-align: right;">66.72k → 47.02k</td>
+<td style="text-align: right;">29.54%</td>
+<td style="text-align: right;">89 → 89</td>
+<td style="text-align: right;">5 / 5</td>
+</tr>
+<tr>
+<td>DeepSeek Harness</td>
+<td style="text-align: right;">96.28k → 11.62k</td>
+<td style="text-align: right;">87.93%</td>
+<td style="text-align: right;">70 → 84</td>
+<td style="text-align: right;">22 / 8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-you-can-check">What you can check</h2>
 <ul>
-<li><strong>HarnessMM (<code>microsoft/HarnessMinusMinus</code>)</strong> — Microsoft Research Asia &amp; Tsinghua University framework introducing Executable Decision Graphs (EDGs), Guarded Decision Reuse (GDR), Certified Callback Substitution (CCS), and validation-gated harness RSI. Public repository: <a href="https://github.com/microsoft/HarnessMinusMinus">github.com/microsoft/HarnessMinusMinus</a>.</li>
-<li><em>Key reported HumanEval results:</em> DeepSeek Harness <code>96.28k</code> to <code>11.62k</code> tokens (<code>87.93%</code> savings) and <code>71.43%</code> to <code>85.71%</code> pass rate; Codex <code>66.72k</code> to <code>47.02k</code> tokens (<code>29.54%</code> savings) with <code>90.82%</code> pass rate preserved.</li>
-<li><em>Verification status:</em> Secondary/summary figures checked via web search of Microsoft and repository summaries; direct PDF audit of full benchmark tables and ablation controls remains open before promoting claim status beyond provisional draft.</li>
+<li><strong>Units and precision.</strong> The released results file lists the means, the actor and the accounting boundary. Execution tokens include model inputs and outputs on all attempts, including failures. The authors report development and validation separately and compute savings from unrounded totals. <a href="https://github.com/microsoft/HarnessMinusMinus/blob/main/docs/assets/readme/results.json">Machine-readable results</a></li>
+<li><strong>Mechanism.</strong> The HumanEval integrations combine decision reuse, context management and finalization. To inspect a direct test of graph persistence and callback removal, use the separate four-arm MBPP experiment. Section 5.5 gives its design. The integer counts for 257 tasks per arm appear under <code>ablation</code> in the results file. <a href="https://arxiv.org/html/2610.32813v3#S5.SS5">MBPP ablation</a> · <a href="https://github.com/microsoft/HarnessMinusMinus/blob/main/docs/assets/readme/results.json">Ablation counts</a></li>
+<li><strong>Review and replication.</strong> The December 12 source check confirmed the four reported HumanEval token means and both aggregate pass comparisons against the primary paper. The paired outcome arithmetic and MBPP aggregate contrasts can be checked from the released numbers. The reproduction guide says that replaying the HumanEval results requires external evaluation and metering records. This review did not rerun those tasks. <a href="https://github.com/microsoft/HarnessMinusMinus/blob/main/REPRODUCE.md">Official reproduction guide</a></li>
 </ul>
-<h2 id="companion-matrix-coordinates">Companion Matrix Coordinates</h2>
+<h2 id="companion-matrix-rows">Companion Matrix rows</h2>
 <ul>
-<li><strong>Real Recursive Self-Improvement (<code>R28</code>):</strong> <a href="real-recursive-self-improvement.html">Quick Take</a> · <a href="long-real-recursive-self-improvement.html">Long Take</a> · <a href="e20-recursive-learning-value.html">Working Paper</a> — why verifiable near-term self-improvement operates at the verifier/harness boundary via held-out validation gates.</li>
-<li><strong>The Singularity Is Clearly Kicking Off, FINALLY! (<code>R29</code>):</strong> <a href="the-singularity-is-kicking-off.html">Quick Take</a> · <a href="long-the-singularity-is-kicking-off.html">Long Take</a> · <a href="e20-informational-singularity.html">Working Paper</a> — reorganizing information into dual-usable human and AI formats while respecting every boundary honestly.</li>
+<li><strong>R28 · Real Recursive Self-Improvement.</strong> For the distinction between training a rule, choosing a configuration and testing it. <a href="real-recursive-self-improvement.html">Quick Take</a> · <a href="long-real-recursive-self-improvement.html">Long Take</a> · <a href="e20-recursive-learning-value.html">Working Paper</a></li>
+<li><strong>R29 · The Singularity Is Clearly Kicking Off, FINALLY!</strong> For the broader argument about formats people and machines can both use. <a href="the-singularity-is-kicking-off.html">Quick Take</a> · <a href="long-the-singularity-is-kicking-off.html">Long Take</a> · <a href="e20-informational-singularity.html">Working Paper</a></li>
+<li><strong>R35 · Guarded Agent Harnesses.</strong> <a href="guarded-agent-harnesses.html">Quick Take</a> · <a href="long-guarded-agent-harnesses.html">Long Take</a> · <a href="e20-guarded-agent-harnesses.html">Working Paper</a></li>
 </ul></article><div class="post-pager">
       <a href="index.html#r35">Back to this Matrix row</a>
       <a href="e20-guarded-agent-harnesses.html">Working paper</a>

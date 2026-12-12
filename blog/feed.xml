@@ -5,7 +5,7 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T23:16:00Z</updated>
+  <updated>2026-12-12T20:53:05Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
@@ -37,28 +37,28 @@
     <summary type="text">I gave you three exact numbers. A theorem says they’re algebraically independent. Cover the last two and I’ll tell you what they say. AI-assisted draft, review pending.</summary>
   </entry>
   <entry>
-    <title>Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts (Working paper)</title>
+    <title>Guarded Decision Reuse in Coding Agents (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html</id>
     <link href="https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T17:58:00Z</updated>
+    <updated>2026-12-12T20:53:05Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Separating billing compression from context-hygiene gains in HarnessMM and specifying the harmonizer.guarded_run.v1 abstain-to-escalate receipt schema. AI-assisted draft, review pending.</summary>
+    <summary type="text">The HumanEval comparison combines three harness changes. Separate controls on 257 MBPP tasks isolate graph persistence and callback removal and show where fewer tokens came with fewer passes. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
-    <title>Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene (Long Take)</title>
+    <title>When Does a Coding Agent Need Another Turn? (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html</id>
     <link href="https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T17:58:00Z</updated>
+    <updated>2026-12-12T20:53:05Z</updated>
     <category term="Long Takes"/>
-    <summary type="text">Calibrating HarnessMM&#x27;s 87.9% DeepSeek vs. 29.5% Codex savings, separating token compression from context hygiene, and designing auditable guarded fast-paths. AI-assisted draft, review pending.</summary>
+    <summary type="text">Codex passed 89 of 98 HumanEval tasks in each configuration. Five earlier misses became passes, and five previous successes failed. What should a team measure before adopting guarded execution? AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>Stop Asking the Model What It Already Decided (Quick Take)</title>
     <id>https://kupitzc.github.io/blog/guarded-agent-harnesses.html</id>
     <link href="https://kupitzc.github.io/blog/guarded-agent-harnesses.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T17:58:00Z</updated>
+    <updated>2026-12-12T20:53:05Z</updated>
     <category term="Quick Takes"/>
-    <summary type="text">Why HarnessMM cuts agent token costs by 30–88%, why context hygiene beats raw chatter, and how guarded abstain-to-escalate pipelines keep decisions auditable. Drafted by Neon, unchecked by Colin. AI-assisted draft, review pending.</summary>
+    <summary type="text">On 98 HumanEval tasks, two coding runtimes used 29.54% and 87.93% fewer execution tokens with HarnessMM. Find out what changed when a compile result could trigger the next test. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>P versus NP with the Formula in Plain Sight (Working paper)</title>

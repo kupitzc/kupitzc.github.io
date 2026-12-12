@@ -1427,30 +1427,30 @@
     "name": "Guarded Agent Harnesses",
     "status": "tm-llm",
     "time": "2 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Codex (independent reviewer))"
    },
    {
     "url": "long-guarded-agent-harnesses.html",
-    "title": "Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene",
+    "title": "When Does a Coding Agent Need Another Turn?",
     "name": "Guarded Agent Harnesses",
     "status": "tm-llm",
-    "time": "4 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "time": "3 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Codex (independent reviewer))"
    },
    {
     "url": "e20-guarded-agent-harnesses.html",
-    "title": "Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts",
+    "title": "Guarded Decision Reuse in Coding Agents",
     "name": "Guarded Fast-Paths",
     "status": "tm-llm",
-    "time": "4 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "time": "5 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Codex (independent reviewer))"
    },
    {
     "url": "t4-guarded-agent-harnesses.html",
-    "title": "Source Trail: Guarded Agent Harnesses",
+    "title": "Source Trail · Guarded Agent Harnesses",
     "name": "+ T4",
     "status": "tm-llm",
     "time": "",

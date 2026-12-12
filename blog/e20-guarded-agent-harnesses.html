@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts — Colin N. Kupitz</title>
-<meta name="description" content="Separating billing compression from context-hygiene gains in HarnessMM and specifying the harmonizer.guarded_run.v1 abstain-to-escalate receipt schema.">
+<title>Guarded Decision Reuse in Coding Agents — Colin N. Kupitz</title>
+<meta name="description" content="The HumanEval comparison combines three harness changes. Separate controls on 257 MBPP tasks isolate graph persistence and callback removal and show where fewer tokens came with fewer passes.">
 <meta name="author" content="Colin N. Kupitz">
 <meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
-<meta property="og:title" content="Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts">
-<meta property="og:description" content="Separating billing compression from context-hygiene gains in HarnessMM and specifying the harmonizer.guarded_run.v1 abstain-to-escalate receipt schema.">
+<meta property="og:title" content="Guarded Decision Reuse in Coding Agents">
+<meta property="og:description" content="The HumanEval comparison combines three harness changes. Separate controls on 257 MBPP tasks isolate graph persistence and callback removal and show where fewer tokens came with fewer passes.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/e20-guarded-agent-harnesses.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts">
+<meta property="og:image:alt" content="Guarded Decision Reuse in Coding Agents">
 <meta property="article:author" content="Colin N. Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts">
-<meta name="twitter:description" content="Separating billing compression from context-hygiene gains in HarnessMM and specifying the harmonizer.guarded_run.v1 abstain-to-escalate receipt schema.">
+<meta name="twitter:title" content="Guarded Decision Reuse in Coding Agents">
+<meta name="twitter:description" content="The HumanEval comparison combines three harness changes. Separate controls on 257 MBPP tasks isolate graph persistence and callback removal and show where fewer tokens came with fewer passes.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-guarded-agent-harnesses.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/e20-guarded-agent-harnesses.html">
 <link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -31,10 +31,6 @@
 <link rel="stylesheet" href="edition/singularity.css">
 <script src="edition/navigation.js" defer></script>
 <link rel="stylesheet" href="edition/inside.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
-<style>.paper-body table{position:relative}</style>
 </head>
 <body class="reader">
 <a class="skip" href="#reading">Skip to content</a>
@@ -49,7 +45,7 @@
 <a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
 <div class="layout">
   <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r35">← Back to the Matrix</a><h3 class="e20-heading">In This Paper</h3>
-    <div class="toc"><ul><li><a href="#top">Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-problem-formulation-the-redundant-callback-tax">1. Problem Formulation: The Redundant Callback Tax</a></li><li><a href="#2-decomposition-of-harnessmm-empirical-results">2. Decomposition of HarnessMM Empirical Results</a></li><li><a href="#3-minimal-auditable-schema-harmonizerguarded_runv1">3. Minimal Auditable Schema: harmonizer.guarded_run.v1</a></li><li><a href="#4-boundary-conditions-and-failure-modes">4. Boundary Conditions and Failure Modes</a></li><li><a href="#5-relation-to-verification-gated-rsi">5. Relation to Verification-Gated RSI</a></li><li><a href="#references">References</a></li></ul></div>
+    <div class="toc"><ul><li><a href="#top">Guarded Decision Reuse in Coding Agents</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-what-a-guard-can-certify">1. What a guard can certify</a></li><li><a href="#2-two-paired-humaneval-comparisons">2. Two paired HumanEval comparisons</a></li><li><a href="#3-what-the-mbpp-controls-isolate">3. What the MBPP controls isolate</a></li><li><a href="#4-an-engineering-application">4. An engineering application</a></li><li><a href="#5-training-selection-and-evaluation">5. Training, selection and evaluation</a></li><li><a href="#references">References</a></li></ul></div>
 
     <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
       <summary>Quick Links</summary>
@@ -59,88 +55,97 @@
         <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
       </ul>
     </details></nav>
-  <main id="reading"><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v0.1 · ~769 words (~4 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r35" title="Compare versions of Guarded Agent Harnesses">R35·T3</a><a class="tier-chip t1" href="guarded-agent-harnesses.html" title="R35 · Quick Take · Stop Asking the Model What It Already Decided" aria-label="R35 · Quick Take · Stop Asking the Model What It Already Decided">Quick Take</a><a class="tier-chip t2" href="long-guarded-agent-harnesses.html" title="R35 · Long Take · Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene" aria-label="R35 · Long Take · Guarded Agent Harnesses: Why Saving 87% of Tokens Is Really About Decision Hygiene">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" title="R35 · Source Trail · Guarded Agent Harnesses" aria-label="R35 · Source Trail · Guarded Agent Harnesses" href="t4-guarded-agent-harnesses.html">Source Trail</a></div></div></div>
-    <h1 id="top">Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts</h1><div class="article-nav-matrix">
+  <main id="reading"><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v0.2 · ~1,018 words (~5 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 1 LLM (Codex (independent reviewer))">H0·L1</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r35" title="Compare versions of Guarded Agent Harnesses">R35·T3</a><a class="tier-chip t1" href="guarded-agent-harnesses.html" title="R35 · Quick Take · Stop Asking the Model What It Already Decided" aria-label="R35 · Quick Take · Stop Asking the Model What It Already Decided">Quick Take</a><a class="tier-chip t2" href="long-guarded-agent-harnesses.html" title="R35 · Long Take · When Does a Coding Agent Need Another Turn?" aria-label="R35 · Long Take · When Does a Coding Agent Need Another Turn?">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" title="R35 · Source Trail · Source Trail · Guarded Agent Harnesses" aria-label="R35 · Source Trail · Source Trail · Guarded Agent Harnesses" href="t4-guarded-agent-harnesses.html">Source Trail</a></div></div></div>
+    <h1 id="top">Guarded Decision Reuse in Coding Agents</h1><div class="article-nav-matrix">
   <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
       <summary>In This Paper</summary>
-      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-problem-formulation-the-redundant-callback-tax">1. Problem Formulation: The Redundant Callback Tax</a></li><li><a href="#2-decomposition-of-harnessmm-empirical-results">2. Decomposition of HarnessMM Empirical Results</a></li><li><a href="#3-minimal-auditable-schema-harmonizerguarded_runv1">3. Minimal Auditable Schema: harmonizer.guarded_run.v1</a></li><li><a href="#4-boundary-conditions-and-failure-modes">4. Boundary Conditions and Failure Modes</a></li><li><a href="#5-relation-to-verification-gated-rsi">5. Relation to Verification-Gated RSI</a></li><li><a href="#references">References</a></li></ul></div>
+      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">Guarded Decision Reuse in Coding Agents</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-what-a-guard-can-certify">1. What a guard can certify</a></li><li><a href="#2-two-paired-humaneval-comparisons">2. Two paired HumanEval comparisons</a></li><li><a href="#3-what-the-mbpp-controls-isolate">3. What the MBPP controls isolate</a></li><li><a href="#4-an-engineering-application">4. An engineering application</a></li><li><a href="#5-training-selection-and-evaluation">5. Training, selection and evaluation</a></li><li><a href="#references">References</a></li></ul></div>
 </div>
     </details></div>
 </div>
-<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Neon (Gemini)</a> · Working paper. Author review and independent review pending.</p><p><em>Tier 3 Working Paper · v0.1 · Drafted by Neon (Gemini), unchecked by Colin. Status: provisional LLM-accelerated working paper; not human-endorsed.</em></p>
-<p><strong>Declared Type:</strong> Architectural Analysis &amp; Empirical Protocol Note<br>
-<strong>Companion Pages:</strong> <a href="guarded-agent-harnesses.html">Tier 1 Quick Take</a> · <a href="long-guarded-agent-harnesses.html">Tier 2 Long Take</a> · <a href="t4-guarded-agent-harnesses.html">Tier 4 Source Trail</a></p>
-<hr>
+<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Neon (Gemini), revised by Codex</a> · Working paper. Author review pending.</p><p><em>Tier 3 Working Paper · v0.2 · AI draft by Neon (Gemini), revised by Codex. Colin’s review is pending.</em></p>
+<p><strong>Architectural analysis and protocol note</strong> · <a href="guarded-agent-harnesses.html">Quick Take</a> · <a href="long-guarded-agent-harnesses.html">Long Take</a> · <a href="t4-guarded-agent-harnesses.html">Source Trail</a></p>
 <h2 id="abstract">Abstract</h2>
-<p>Standard LLM agent harnesses invoke a model reasoning turn after every tool call, even when the subsequent action is uniquely determined by prior planning and verifiable tool output. Recent work by Microsoft Research Asia and Tsinghua University (<strong>HarnessMM</strong> / <code>microsoft/HarnessMinusMinus</code>) formalizes elimination of these redundant callbacks via Executable Decision Graphs (EDGs), Guarded Decision Reuse (GDR), and Certified Callback Substitution (CCS), reporting token reductions of $87.93\%$ ($96.28\text{k} \to 11.62\text{k}$) with a $+14.28$ percentage-point accuracy gain ($71.43\% \to 85.71\%$) on DeepSeek Harness (HumanEval), and $29.54\%$ token reduction ($66.72\text{k} \to 47.02\text{k}$) at flat accuracy ($90.82\%$) on Codex (HumanEval). We analyze the mechanism behind this divergence—separating pure billing compression from context-hygiene gains—and specify a minimal, auditable guarded-execution receipt schema (<code>harmonizer.guarded_run.v1</code>) integrating deterministic fast-paths with explicit abstain-to-escalate boundaries for multi-agent verification workflows.</p>
-<hr>
-<h2 id="1-problem-formulation-the-redundant-callback-tax">1. Problem Formulation: The Redundant Callback Tax</h2>
-<p>Consider a sequential agent trajectory consisting of interleaved reasoning calls $R_t$ and deterministic tool executions $T_t$:
-$$R_0 \to T_1 \to R_1 \to T_2 \to R_2 \to \dots \to T_k \to R_k.$$
-In standard ReAct-style or tool-loop harnesses, every tool receipt $o_t = T_t(a_t)$ triggers a full-context model invocation $R_t(H_t)$, where history length $|H_t|$ grows monotonically with $t$. Two distinct costs compound:</p>
-<ol>
-<li><strong>Quadratic context-billing tax:</strong> Even if $R_t$ outputs a trivial pre-determined next command (e.g., running tests after a clean compile), the harness re-processes the accumulated context $H_t$.</li>
-<li><strong>Context-pollution / regression risk:</strong> Each unnecessary reasoning turn re-opens already-resolved sub-decisions to stochastic drift, prompt dilution, or spurious edits.</li>
-</ol>
-<hr>
-<h2 id="2-decomposition-of-harnessmm-empirical-results">2. Decomposition of HarnessMM Empirical Results</h2>
-<p>HarnessMM models routine decision logic as a directed graph $G = (V, E)$ where each node $v \in V$ binds a concrete command $c_v$, a conjunction of public deterministic guards $\Gamma_v(o_v) \in \{\text{pass}, \text{fail}\}$, and explicit outgoing edges $(\text{on\_pass}, \text{on\_fail})$.</p>
+<p>A model can choose a future action and specify the evidence required to execute it. HarnessMM applies that idea to coding agents. In two integrated HumanEval comparisons with Qwen3.5-4B, the authors report 29.54% fewer execution tokens per task with Codex and 87.93% fewer with DeepSeek Harness. Aggregate task success held steady for Codex and rose for DeepSeek. Both comparisons changed decision reuse, context management and finalization together. A separate MBPP experiment tests graph persistence and callback removal directly. These distinctions matter when designing a guarded runner and deciding what its receipts can establish.</p>
+<h2 id="1-what-a-guard-can-certify">1. What a guard can certify</h2>
+<p>Suppose a model has specified a test command and the compiler result that should trigger it. An Executable Decision Graph stores the action, its literal arguments, predecessors and guards. Guarded Decision Reuse retains that decision across tool transitions. Certified Callback Substitution executes the eligible action through the original tool interface and binds the receipt to the omitted model request. A certificate identifies one specific substitution. Task correctness still comes from a separate evaluator, and token use from the complete execution record. <a href="https://arxiv.org/html/2610.32813v3#S4.SS1">Jiang and colleagues, §§4.1–4.4</a></p>
+<h2 id="2-two-paired-humaneval-comparisons">2. Two paired HumanEval comparisons</h2>
+<p>The authors split the 164 tasks into 33 for training, 33 for validation and 98 for testing. Each arm attempted each test task once. The original and augmented versions of each native runtime shared Qwen3.5-4B, the task prompt, tools, task limits and scorer. The table reports thousands of actor input plus output tokens per test task. The totals include authorship, control, fallback, retries, finalization and failed executions. Offline development and validation are reported separately. <a href="https://arxiv.org/html/2610.32813v3#S5.SS1">Methods and Table 1</a></p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Baseline (HumanEval)</th>
-<th style="text-align: center;">Tokens / Task (Before $\to$ After)</th>
-<th style="text-align: center;">Token Savings</th>
-<th style="text-align: center;">Pass Rate (Before $\to$ After)</th>
-<th style="text-align: left;">Dominant Effect</th>
+<th>Runtime</th>
+<th style="text-align: right;">Mean execution tokens per task, original → HarnessMM</th>
+<th style="text-align: right;">Reported reduction</th>
+<th style="text-align: right;">Tasks passed, original → HarnessMM</th>
+<th style="text-align: right;">New passes / regressions</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">DeepSeek Harness</td>
-<td style="text-align: center;">$96.28\text{k} \to 11.62\text{k}$</td>
-<td style="text-align: center;">$87.93\%$</td>
-<td style="text-align: center;">$71.43\% \to 85.71\%$</td>
-<td style="text-align: left;">Compression + context-hygiene recovery</td>
+<td>Codex</td>
+<td style="text-align: right;">66.72k → 47.02k</td>
+<td style="text-align: right;">29.54%</td>
+<td style="text-align: right;">89/98 → 89/98</td>
+<td style="text-align: right;">5 / 5</td>
 </tr>
 <tr>
-<td style="text-align: left;">Codex</td>
-<td style="text-align: center;">$66.72\text{k} \to 47.02\text{k}$</td>
-<td style="text-align: center;">$29.54\%$</td>
-<td style="text-align: center;">$90.82\% \to 90.82\%$</td>
-<td style="text-align: left;">Pure callback compression</td>
+<td>DeepSeek Harness</td>
+<td style="text-align: right;">96.28k → 11.62k</td>
+<td style="text-align: right;">87.93%</td>
+<td style="text-align: right;">70/98 → 84/98</td>
+<td style="text-align: right;">22 / 8</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Methodological calibration:</strong>
-- Extrapolating the $87.93\%$ figure to arbitrary multi-file engineering tasks is unwarranted; HumanEval tasks have short reasoning horizons and high mechanical-loop overhead, and the DeepSeek baseline was unusually verbose.
-- Conversely, the Codex figure ($29.54\%$ savings at zero accuracy loss) demonstrates that even disciplined harnesses pay substantial unnecessary callback overhead.
-- Crucially, the $+14.28$ pp accuracy increase on DeepSeek Harness falsifies the assumption that deterministic fast-paths trade accuracy for cost: when redundant feedback loops degrade model attention, <strong>removing unnecessary turns improves reliability</strong>.</p>
-<hr>
-<h2 id="3-minimal-auditable-schema-harmonizerguarded_runv1">3. Minimal Auditable Schema: <code>harmonizer.guarded_run.v1</code></h2>
-<p>To capture guarded decision reuse without introducing opaque automation or losing audit trails, a guarded fast-path runner needs only six public guard predicates (<code>exit_code</code>, <code>file_exists</code>, <code>stdout_contains</code>, <code>stdout_not_contains</code>, <code>stdout_regex</code>, <code>json_field_eq</code>) and strict termination semantics:</p>
-<ol>
-<li><strong>Happy-path execution:</strong> Traverse <code>on_pass</code> edges deterministically with zero LLM turns until <code>DONE</code>.</li>
-<li><strong>Fail-fast abstain / escalate:</strong> On any guard failure (or cycle cap <code>max_steps</code>), follow <code>on_fail</code> (either an explicit deterministic repair node or <code>ESCALATE</code>).</li>
-<li><strong>Structured receipt:</strong> Emit an immutable JSON receipt recording <code>schema_version</code>, <code>status</code> (<code>DONE</code> or <code>ESCALATE</code>), <code>fast_path_steps</code>, per-node guard pass/fail details, <code>escalated_at</code>, and a bounded diagnostic tail (<code>failure_tail</code>, capped at 1,200 characters) so the escalated model resumes at the exact fault boundary without ingesting raw logs.</li>
-</ol>
-<hr>
-<h2 id="4-boundary-conditions-and-failure-modes">4. Boundary Conditions and Failure Modes</h2>
-<p>Guarded deterministic fast-paths are <strong>unsafe</strong> if:
-- <strong>Guards are underspecified:</strong> Passing <code>exit_code == 0</code> when a tool silently skips tests or writes empty output creates false confidence. Guards must verify semantic invariants (expected output markers, artifact existence, JSON field checks).
-- <strong>Side effects are unguarded:</strong> Any mutating external action (public publishing, financial transactions, external messaging) must sit <em>outside</em> automatic fast-path execution behind explicit human clearance.
-- <strong>Over-engineering:</strong> One-off exploratory tasks have low reuse; guarded recipes pay off strictly on repeated high-frequency verification, build, and hygiene loops.</p>
-<hr>
-<h2 id="5-relation-to-verification-gated-rsi">5. Relation to Verification-Gated RSI</h2>
-<p>HarnessMM's outer optimization loop tunes harness adapters and guard rules against held-out validation receipts without modifying weights. This provides a concrete empirical instantiation of verification-gated recursive improvement (see companion row $R28$, <em>Real Recursive Self-Improvement</em>): capability and efficiency gains accrue reliably when modifications are bounded by objective validation gates and reversible on failure.</p>
-<hr>
+<p>The authors calculated token reductions from full-precision totals. Dividing the displayed Codex means gives 29.53%. The net gain of 14 tasks on DeepSeek equals 14.29 percentage points. From 22 gained and eight lost, the two-sided exact McNemar test gives <em>p</em> = 0.0161. This tests the paired difference in outcomes. It leaves its cause open. <a href="https://arxiv.org/pdf/2610.32813v3#page=26">Paired outcomes, Appendix F.1</a> · <a href="https://github.com/microsoft/HarnessMinusMinus/blob/main/docs/assets/readme/results.json">Released figures and precision note</a></p>
+<p>Codex made 25 fewer paid calls across the two runs, with 18 certified bypasses in the augmented arm. DeepSeek made 539 fewer, with 147 certified bypasses. Both integrations also changed context handling and finalization. The authors’ counts support the combined result. Assigning a fraction of the gains to cleaner context would require a comparison that varies context handling separately. <a href="https://arxiv.org/html/2610.32813v3#S5.SS3">Paper, §5.3</a></p>
+<h2 id="3-what-the-mbpp-controls-isolate">3. What the MBPP controls isolate</h2>
+<p>A separate experiment used the DeepSeek runtime, Qwen3.5-4B and the same 257 held-out MBPP-sanitized tasks for each condition. The graph author, prompts, task limits and scorer were shared. The full configuration retained authored graphs across actions and omitted eligible model callbacks. Token savings are relative to the named control’s execution tokens. The pass-rate difference is the full configuration’s rate minus the control’s, in percentage points.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th style="text-align: right;">Tasks passed out of 257, control → full</th>
+<th style="text-align: right;">Execution tokens saved, % [interval]</th>
+<th style="text-align: right;">Pass-rate difference, percentage points [interval]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discard the graph after its first substitution</td>
+<td style="text-align: right;">239 → 241</td>
+<td style="text-align: right;">26.91 [4.01, 45.57]</td>
+<td style="text-align: right;">+0.78 [−3.50, +5.06]</td>
+</tr>
+<tr>
+<td>Retain the model callback for the selected action</td>
+<td style="text-align: right;">240 → 241</td>
+<td style="text-align: right;">19.52 [−2.07, 38.68]</td>
+<td style="text-align: right;">+0.39 [−2.72, +3.50]</td>
+</tr>
+<tr>
+<td>Disable graph execution while retaining authorship</td>
+<td style="text-align: right;">245 → 241</td>
+<td style="text-align: right;">18.62 [−9.53, 39.78]</td>
+<td style="text-align: right;">−1.56 [−5.45, +2.33]</td>
+</tr>
+</tbody>
+</table>
+<p>The authors jointly resampled all arms by task in 10,000 bootstrap draws. Brackets show 98.33% intervals, Bonferroni-adjusted for the three contrasts. Only the token savings for graph persistence had an interval entirely above zero. For callback removal and for full versus disabled graph execution, the token intervals span zero. Full execution solved four fewer tasks than disabled execution in this run, and all three pass-rate intervals include zero. Each arm attempted each task once, so the intervals describe variation across tasks. <a href="https://arxiv.org/pdf/2610.32813v3#page=25">Appendix E, Tables 4–5</a> · <a href="https://github.com/microsoft/HarnessMinusMinus/blob/main/docs/assets/readme/results.json">Integer execution totals</a></p>
+<h2 id="4-an-engineering-application">4. An engineering application</h2>
+<p>Our local <code>harmonizer.guarded_run.v1</code> runner executes a prewritten recipe. Each node names a command, guards and destinations for pass or failure. A recipe can check an exit code, path existence, literal or regex matches on standard output, or a field in JSON. A failed guard defaults to escalation and can instead route to an explicit fallback node. On escalation after an ordinary guard failure, the receipt includes the step, the guard results and up to 1,200 trailing characters of combined command output.</p>
+<p>The checks should match the decision they license. A successful process exit can coexist with an empty test run. A path can exist because yesterday’s build left it there. Check evidence from the current run before using it to decide the next step. For completed commands, the trace identifies each node and records its exit code, guard results and elapsed time. To recover the command and arguments, match that node to the exact recipe used. Measuring savings requires a comparison that records actual token usage and final task outcomes for both recipe-driven and ordinary runs, including recovery and failures.</p>
+<h2 id="5-training-selection-and-evaluation">5. Training, selection and evaluation</h2>
+<p>HarnessMM used training feedback to develop candidate graph-building and execution rules. Disjoint validation selected among candidates that were already frozen. The test set measured the selected configuration. That is one way to evaluate the type of harness change discussed in the <a href="e20-recursive-learning-value.html">companion paper on recursive learning</a>. <a href="https://arxiv.org/html/2610.32813v3#S4.SS4">Selection protocol, §§4.4–5.1</a></p>
 <h2 id="references">References</h2>
 <ol>
-<li>Microsoft Research Asia &amp; Tsinghua University (2026). <em>HarnessMinusMinus (HarnessMM): Executable Decision Graphs, Guarded Decision Reuse, and Certified Callback Substitution.</em> Public repository: <code>https://github.com/microsoft/HarnessMinusMinus</code>.</li>
-<li>Kupitz, C. N. &amp; AI Collaborators (2026). <em>The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement.</em> Companion Working Paper (<code>R28·T3</code>), <a href="e20-recursive-learning-value.html">e20-recursive-learning-value.html</a>.</li>
-</ol></article><section class="approve-box" aria-label="Human approval" data-slug="e20-guarded-agent-harnesses.html" data-version="38505347fb" data-coord="R35·T3" data-title="Guarded Deterministic Fast-Paths in Multi-Agent Harnesses: Decision Reuse, Context Hygiene, and Auditable Escalation Receipts">
+<li>Yuhua Jiang, Chang Xu, Feifei Gao and Li Zhao (2026). <em>HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses</em>. arXiv:2610.32813v3, November 28. <a href="https://arxiv.org/abs/2610.32813v3">Versioned paper</a></li>
+<li>Microsoft. <em>HarnessMinusMinus</em> implementation, reported results and reproduction notes. The guide identifies the original HumanEval evaluation and metering evidence as external to the release. This revision checked the paper and published aggregates. <a href="https://github.com/microsoft/HarnessMinusMinus">Official repository</a> · <a href="https://github.com/microsoft/HarnessMinusMinus/blob/main/REPRODUCE.md">Reproduction guide</a></li>
+<li>Kupitz, C. N. and AI collaborators (2026). <em>The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement</em>. <a href="e20-recursive-learning-value.html">Companion working paper, R28·T3</a></li>
+</ol></article><section class="approve-box" aria-label="Human approval" data-slug="e20-guarded-agent-harnesses.html" data-version="f463d127ec" data-coord="R35·T3" data-title="Guarded Decision Reuse in Coding Agents">
   <h2>Did a human really read this?</h2>
-  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R35·T3</code>, version <code>38505347fb</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">1</p><p class="mx-sub">Codex (independent reviewer)</p></div></div><p class="mx-tally-f">This exact version (<code>R35·T3</code>, version <code>f463d127ec</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
     <label><input type="radio" name="ap-read" value="yes"> Yes</label>
     <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
   <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you’d put your name behind it too?</legend>
