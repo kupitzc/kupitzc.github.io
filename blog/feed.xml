@@ -5,7 +5,7 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T21:59:10Z</updated>
+  <updated>2026-12-12T22:26:16Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
@@ -65,27 +65,27 @@
     <id>https://kupitzc.github.io/blog/e20-p-vs-np.html</id>
     <link href="https://kupitzc.github.io/blog/e20-p-vs-np.html" rel="alternate" type="text/html"/>
     <published>2026-12-12T17:26:54Z</published>
-    <updated>2026-12-12T21:59:10Z</updated>
+    <updated>2026-12-12T22:26:16Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Four-variable SAT has a checked circuit of 56 gates and a certified lower bound of 43. Includes both replays and the original research program for P versus NP. AI-assisted draft, author review pending.</summary>
+    <summary type="text">Four-variable SAT needs 45–56 counted gates. Includes the exact 16-gate ladder, the proof excluding 44, and an independent certificate replay. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>What I’d Do With a Very Large Computer (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-p-vs-np.html</id>
     <link href="https://kupitzc.github.io/blog/long-p-vs-np.html" rel="alternate" type="text/html"/>
     <published>2026-12-12T17:26:54Z</published>
-    <updated>2026-12-12T21:59:10Z</updated>
+    <updated>2026-12-12T22:26:16Z</updated>
     <category term="Long Takes"/>
-    <summary type="text">Pairing corners of a four-dimensional cube saves eight gates. A certificate explains why every correct circuit needs at least 43. AI-assisted draft, author review pending.</summary>
+    <summary type="text">Six corners of the cube cost exactly 16 gates once their outside signals are supplied. The proof raises the full cube’s minimum to at least 45. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>I Think P ≠ NP. Give Them the Formula. (Quick Take)</title>
     <id>https://kupitzc.github.io/blog/p-vs-np.html</id>
     <link href="https://kupitzc.github.io/blog/p-vs-np.html" rel="alternate" type="text/html"/>
     <published>2026-12-12T17:26:54Z</published>
-    <updated>2026-12-12T21:59:10Z</updated>
+    <updated>2026-12-12T22:26:16Z</updated>
     <category term="Quick Takes"/>
-    <summary type="text">Four switches, 32 possible rules, and a guess of 42 gates. The smallest circuit that always answers correctly takes between 43 and 56. AI-assisted draft, author review pending.</summary>
+    <summary type="text">Four switches and 32 possible rules. How small a box can tell whether any setting survives? We built one with 56 gates and proved it needs at least 45. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>What Can an Entropy Exponent Tell Us About Dimension? (Working paper)</title>

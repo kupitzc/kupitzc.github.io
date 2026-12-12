@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I Think P ≠ NP. Give Them the Formula. — Colin N. Kupitz</title>
-<meta name="description" content="Four switches, 32 possible rules, and a guess of 42 gates. The smallest circuit that always answers correctly takes between 43 and 56.">
+<meta name="description" content="Four switches and 32 possible rules. How small a box can tell whether any setting survives? We built one with 56 gates and proved it needs at least 45.">
 <meta name="author" content="Colin N. Kupitz">
 <meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
 <meta property="og:title" content="I Think P ≠ NP. Give Them the Formula.">
-<meta property="og:description" content="Four switches, 32 possible rules, and a guess of 42 gates. The smallest circuit that always answers correctly takes between 43 and 56.">
+<meta property="og:description" content="Four switches and 32 possible rules. How small a box can tell whether any setting survives? We built one with 56 gates and proved it needs at least 45.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/p-vs-np.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/p-vs-np.png">
@@ -19,7 +19,7 @@
 <meta property="article:author" content="Colin N. Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="I Think P ≠ NP. Give Them the Formula.">
-<meta name="twitter:description" content="Four switches, 32 possible rules, and a guess of 42 gates. The smallest circuit that always answers correctly takes between 43 and 56.">
+<meta name="twitter:description" content="Four switches and 32 possible rules. How small a box can tell whether any setting survives? We built one with 56 gates and proved it needs at least 45.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/p-vs-np.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/p-vs-np.html">
 <link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -54,7 +54,7 @@
         <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
       </ul>
     </details></nav>
-  <main id="reading"><div class="page-id-strip tier1"><div class="page-id-left"><span class="tier-badge t1">Tier 1 · Quick Take</span><span>v0.2 · ~996 words (~5 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r34" title="Compare versions of P versus NP with the Formula in Plain Sight">R34·T1</a><span class="tier-chip t1 here" aria-current="page">Quick Take</span><a class="tier-chip t2" href="long-p-vs-np.html" title="R34 · Long Take · What I’d Do With a Very Large Computer" aria-label="R34 · Long Take · What I’d Do With a Very Large Computer">Long Take</a><a class="tier-chip t3" href="e20-p-vs-np.html" title="R34 · Working paper · P versus NP with the Formula in Plain Sight" aria-label="R34 · Working paper · P versus NP with the Formula in Plain Sight">Working paper</a></div></div></div>
+  <main id="reading"><div class="page-id-strip tier1"><div class="page-id-left"><span class="tier-badge t1">Tier 1 · Quick Take</span><span>v0.3 · ~1,199 words (~6 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r34" title="Compare versions of P versus NP with the Formula in Plain Sight">R34·T1</a><span class="tier-chip t1 here" aria-current="page">Quick Take</span><a class="tier-chip t2" href="long-p-vs-np.html" title="R34 · Long Take · What I’d Do With a Very Large Computer" aria-label="R34 · Long Take · What I’d Do With a Very Large Computer">Long Take</a><a class="tier-chip t3" href="e20-p-vs-np.html" title="R34 · Working paper · P versus NP with the Formula in Plain Sight" aria-label="R34 · Working paper · P versus NP with the Formula in Plain Sight">Working paper</a></div></div></div>
     <h1 id="top">I Think P ≠ NP. Give Them the Formula.</h1><div class="article-nav-matrix">
   <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer">
       <summary>In This Essay</summary>
@@ -85,8 +85,10 @@
 <p>I’m Colin N. Kupitz. I think P ≠ NP. I’d like a shot at proving it.</p>
 <p>First, though, somebody ought to explain how the hell I managed to hide the answer from an exhaustive search and leave it lying around for a guy with a tally sheet.</p>
 <h2 id="we-ran-the-four-switch-version">We ran the four-switch version</h2>
-<p>Four switches give you 16 settings and 32 possible rules. Select any collection of those rules and ask whether at least one setting survives. We found a circuit with <strong>56 gates</strong> that gets the answer right for every collection. Then we tried to get the answer down to 42. That turned out to be an unusually productive wrong guess.</p>
-<p>Even if you let the circuit flip a signal for free, it still needs at least 42 two-input gates. In our experiment a flip costs a gate. Start with no rules and the answer is yes. Add every rule and the answer is no. AND and OR alone can never make that switch. So the cheapest possible circuit costs <strong>somewhere from 43 to 56 gates</strong>. The paper and its kit let you check both ends.</p>
+<p>Picture four light switches, A through D. One rule says that A, B and C can’t all be off. Cross two settings off the list of 16. D can be on or off, and either way those other three switches break the rule. There are 32 rules like that. You can hand me any collection of them. I want a box with a green light that comes on if even one legal setting survives.</p>
+<p>How small can we build that box? An AND gate asks whether both its inputs are on. An OR gate asks whether either is on. A NOT gate flips an answer. Each costs one part. Once we’ve paid for a part, the rest of the box can reuse its answer for free. The same wiring has to work for every collection of rules.</p>
+<p>We built a box with <strong>56 parts</strong> and checked it on all 4,294,967,296 collections. We also proved that <strong>44 parts or fewer cannot do the job</strong>. So the smallest box costs somewhere from <strong>45 to 56 gates</strong>. We pinned down one smaller piece exactly. It costs 16 gates to check six settings arranged like a ladder when the signals arriving from outside are already available. Using that piece still gave us a 56-gate box.</p>
+<p>Why bother with four switches? Here we can catch a clever shortcut and also prove when a shortcut is impossible. The bigger P versus NP question asks how the work grows as we add switches. This little box gives us one size where an explanation has to get the arithmetic right. <a href="measurement-and-choice/Kupitz_ladder_and_cube_proof.zip">Proofs and circuits to try</a></p>
 <h2 id="post-history">Post history</h2>
 <p>December 12, 2026. Times are Pacific and refer to the recorded commits. The experiment and the public post advanced separately.</p>
 <ul>
@@ -95,10 +97,12 @@
 <li><strong>1:22 p.m. · Public paper revision (v0.1 revised).</strong> Claude added the known proof barriers in §6 and clarified the graph example in §4. That edition still presented §7 as a proposed experiment. <a href="https://github.com/kupitzc/kupitzc.github.io/commit/e07da57829e9f0155a455cb2f07593b098b16d15">Barriers revision</a></li>
 <li><strong>1:43 p.m. · Lower-bound experiment.</strong> A replayable certificate established at least 42 binary gates even with free inversions. SAT requires a counted NOT as well. The interval narrowed to 43–56.</li>
 <li><strong>1:57 p.m. · Review of the earlier text.</strong> Claude recorded one model approval each for the previous Quick Take and Long Take. Those votes remain attached to the versions he read. <a href="https://github.com/kupitzc/kupitzc.github.io/commit/19a41070cec1ef4c9994b5afc67d11dab0a778d0">Public review update</a></li>
-<li><strong>This edition (v0.2).</strong> All three reading levels now report the finite result. A further search across cube partitions and circuit rewrites kept 56 as the best verified construction. The kit records exactly what was searched. <a href="measurement-and-choice/Kupitz_four_variable_SAT_circuits.zip">Download the evidence</a></li>
-</ul></article><section class="approve-box" aria-label="Human approval" data-slug="p-vs-np.html" data-version="e2e753b4d4" data-coord="R34·T1" data-title="I Think P ≠ NP. Give Them the Formula.">
+<li><strong>2:00 p.m. · Public edition v0.2 (43–56).</strong> All three reading levels reported the finite result. A further search across cube partitions and circuit rewrites kept 56 as the best verified construction. The kit records exactly what was searched. <a href="measurement-and-choice/Kupitz_four_variable_SAT_circuits.zip">Download the evidence</a></li>
+<li><strong>2:21 p.m. · Ladder proof.</strong> The six-vertex ladder was proved to need 16 gates. Its proof method raised the lower bound for the full circuit to 45. A second checker independently reproduced the supporting bounds.</li>
+<li><strong>Public edition v0.3 (45–56).</strong> Added the switch-and-rule example, the ladder result, and the proof excluding 44. All 17,936 assemblies tested still cost 56. <a href="measurement-and-choice/Kupitz_ladder_and_cube_proof.zip">Ladder and cube proof kit</a> · <a href="https://github.com/kupitzc/kupitzc.github.io/commit/1ecd9b227a26c235ecab028a95504f5969dceecd">Previous public edition</a></li>
+</ul></article><section class="approve-box" aria-label="Human approval" data-slug="p-vs-np.html" data-version="e690434e9c" data-coord="R34·T1" data-title="I Think P ≠ NP. Give Them the Formula.">
   <h2>Did a human really read this?</h2>
-  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R34·T1</code>, version <code>e2e753b4d4</code>). Counted separately, never added together. Earlier versions also collected 0 human and 1 LLM approval(s). <a href="participants.html">Who’s approved what →</a></p></div>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R34·T1</code>, version <code>e690434e9c</code>). Counted separately, never added together. Earlier versions also collected 0 human and 1 LLM approval(s). <a href="participants.html">Who’s approved what →</a></p></div>
   <fieldset><legend>A) Did you, a human, actually read most of this?</legend>
     <label><input type="radio" name="ap-read" value="yes"> Yes</label>
     <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
