@@ -60,7 +60,8 @@
     return {el, group, text};
   });
   const rowById = new Map(rows.map(row => [row.el.id, row.el]));
-  const targets = new Set([directory.id, ...shelves.map(el => el.id), ...rowById.keys()]);
+  const culture = new Map([...document.querySelectorAll('#culture, #culture [id]')].map(el => [el.id, el]));
+  const targets = new Set([directory.id, ...shelves.map(el => el.id), ...rowById.keys(), ...culture.keys()]);
   let shelf = null;
   function render() {
     const terms = words(search.value).split(/\s+/).filter(Boolean);
@@ -97,7 +98,9 @@
   function reveal(fragment, scroll, focus) {
     const id = fragment.replace(/^#/, '').toLowerCase();
     const target = rowById.get(id);
-    shelf = shelves.find(el => el.id === id) || null;
+    // Culture lives below every view. Leave the current shelf and its filters in place.
+    const pick = culture.get(id);
+    if (!pick) shelf = shelves.find(el => el.id === id) || null;
     for (const a of views) {
       if (a.hash === '#' + (shelf || directory).id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -106,7 +109,8 @@
     render();
     if (!scroll || !targets.has(id)) return;
     // Keep the controls available when a reading depth changes, even on mobile.
-    const dest = target || directory;
+    const dest = pick || target || directory;
+    if (pick?.matches('.culture-pick')) pick.querySelector('details').open = true;
     if (focus) {
       if (!dest.hasAttribute('tabindex')) dest.tabIndex = -1;
       dest.focus({preventScroll: true});
