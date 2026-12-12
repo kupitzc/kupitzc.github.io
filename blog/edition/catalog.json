@@ -1169,10 +1169,10 @@
     "url": "real-recursive-self-improvement.html",
     "title": "Real Recursive Self-Improvement",
     "name": "Quick Take",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "5 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-real-recursive-self-improvement.html",
@@ -1221,10 +1221,10 @@
     "url": "long-the-singularity-is-kicking-off.html",
     "title": "The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take",
     "name": "Dual-Usable Reorganization",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "7 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-informational-singularity.html",
