@@ -13,6 +13,30 @@
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
   <entry>
+    <title>When Violation Counts Determine Satisfiability (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-violation-counts.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-violation-counts.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:42:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">When can you count every solution and still have only even odds of producing one? Exact thresholds for a hidden formula, with proofs, four examples and code. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Positive Infinity is the Goal (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-positive-infinity.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-positive-infinity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:42:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">What does a finite person do with an unbounded goal? I distinguish choice from outcome, possible gains from sustained progress, and a mathematical limit from an ethical commitment. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Does Impedance Matching Change Gravity or Inertia? (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-gravity-and-impedance.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-gravity-and-impedance.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T15:42:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">I checked the arithmetic on a proposed way to change gravity, then gave it an exact frequency match. What would it take to show that gravity or inertia had actually changed? AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
     <title>The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html</id>
     <link href="https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html" rel="alternate" type="text/html"/>

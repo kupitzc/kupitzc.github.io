@@ -218,3 +218,15 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Long Take (deep dive): The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take](https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html): AI-drafted, not yet checked by Colin
 - [Working paper: The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators](https://kupitzc.github.io/blog/e20-informational-singularity.html): approved by Colin
 - [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-informational-singularity.html): AI-drafted, not yet checked by Colin
+
+### R30: What Can a Counter Tell You? (Measurement, Choice & Possibility)
+
+- [Working paper: When Violation Counts Determine Satisfiability](https://kupitzc.github.io/blog/e20-violation-counts.html): AI-drafted, not yet checked by Colin
+
+### R31: Positive Infinity is the Goal (Measurement, Choice & Possibility)
+
+- [Working paper: Positive Infinity is the Goal](https://kupitzc.github.io/blog/e20-positive-infinity.html): AI-drafted, not yet checked by Colin
+
+### R32: Can We Turn Gravity Down? (Measurement, Choice & Possibility)
+
+- [Working paper: Does Impedance Matching Change Gravity or Inertia?](https://kupitzc.github.io/blog/e20-gravity-and-impedance.html): AI-drafted, not yet checked by Colin
