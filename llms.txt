@@ -1,0 +1,74 @@
+# Colin N. Kupitz, Ph.D.
+
+> Cognitive scientist and Bayesian methodologist (Ph.D., Cognitive Sciences, UC Irvine, 2020; former ORISE postdoctoral scholar, AFRL 711th Human Performance Wing) based in Reno, NV. This site holds his open-source AI-evaluation research (MIDAS hierarchical Bayesian measurement), interactive demos, a living essay collection (Honestly Auditing Modern Society), and open working papers (Enlightenment 2.0).
+
+Base URL: https://kupitzc.github.io/
+
+How to read the status labels on this site:
+
+- "Internal audit" means AI-assisted adversarial review run inside the author's own workflow. It is not external peer review.
+- Unless a paper says otherwise below, no working paper here has been externally peer reviewed or accepted by a journal.
+- Peer-reviewed publications are listed separately, near the end of this file.
+- Errors are corrected in public: see the Citations & Corrections policy. A shorter version of a claim is not meant to be stronger than the working paper behind it.
+- Everything listed here is free to read. Paid items are marked "paid".
+- Please respect robots.txt. Some sections are intentionally left out of this file.
+
+## Start here
+
+- [Research home (MIDAS and AI evaluation)](https://kupitzc.github.io/): Overview of the research, consulting offer, CV and peer-reviewed record.
+- [Honestly Auditing Modern Society](https://kupitzc.github.io/blog/): The essay collection, in three reading levels: Quick Takes, book-length Long Takes, and working papers.
+- [Start Here (by topic)](https://kupitzc.github.io/blog/start-here.html): Topic-by-topic entry points into the essays.
+- [Enlightenment 2.0 working papers](https://kupitzc.github.io/blog/enlightenment-2-0.html): Hub for the academic working papers, with each paper's version and review status.
+- [Gen AI Use & Disclosure](https://kupitzc.github.io/genai-disclosure.html): How the author uses generative AI, with addenda written by his AI assistants. He takes personal responsibility for every claim.
+- [Citations & Corrections policy](https://kupitzc.github.io/blog/citations-and-corrections.html): Sourcing rules, AI-drafting disclosure, and public errata.
+
+## AI evaluation research and demos
+
+- [midas-eval on GitHub](https://github.com/kupitzc/midas-eval): Apache-2.0 PyMC + nutpie framework for sparse AI-agent evaluations, scaffold contrasts, censored compute, and judge-bias calibration. Interesting because it reports where pooling helps (held-out tasks from known families) and where it stops helping (unseen task families).
+- [Would You Ship It?](https://kupitzc.github.io/would-you-ship-it.html): A five-minute playable simulator. Try to make the weaker model win a leaderboard, then see the true generating process.
+- [Three AI reviewers agree. How much should you believe them?](https://kupitzc.github.io/three-reviewers.html): Interactive Bayesian example of correlated AI reviews. Three yeses that share sources are worth less than three independent ones.
+- [Sample release-decision dossier](https://kupitzc.github.io/sample-dossier.html): A worked MIDAS diagnostic on real SWE-bench Verified logs with per-instance API costs.
+- [DAIRA-20 Amendment v1.1](https://kupitzc.github.io/daira20-amendment-1.1.html): Amendment to a preregistered 20-domain stress test of MIDAS. Interesting because the original majority-gain hypothesis was not demonstrated, and the page says so.
+- [Not a Magic Bullet (MLB case study)](https://kupitzc.github.io/mlb-market-midas.html): MIDAS applied to 12,148 MLB games and real betting lines. It ends in a "don't deploy capital" verdict, reached before any money was at risk.
+- [The Optimistic Builder & the Adversarial Bouncer](https://kupitzc.github.io/optimistic-builder-adversarial-bouncer.html): A workflow note on pairing fast exploratory modeling with an immediate adversarial reviewer.
+- [Harmonizer Protocol on GitHub](https://github.com/kupitzc/harmonizer-protocol): Apache-2.0 draft (v0.1) with JSON Schemas and a read-only `hzm check` CLI that rejects workspace layouts that would route a private source into a public project. It does not sandbox agents or route model calls.
+
+## Selected essays
+
+- [The Different Hats Problem](https://kupitzc.github.io/blog/the-different-hats-problem.html): Three unrelated claims share one bug: nobody counted the tries. Three plain questions to ask of any impressive result.
+- [Sane Information Transmission](https://kupitzc.github.io/blog/sane-information-transmission.html): Why one-size-fits-all writing fails, and the three-level publishing design this site uses. The design is provisional.
+- [Modern Enlightenment](https://kupitzc.github.io/blog/07-modern-enlightenment.html): Why spreading true information well is foundational, and why platforms and AI should work more like public utilities.
+- [Who Counts? (And How Much?)](https://kupitzc.github.io/blog/interlude-who-counts.html): A functionalist take on moral standing for animals, androids and LLMs, using the CAPS framework.
+- [The Everything Heuristic](https://kupitzc.github.io/blog/01-the-everything-heuristic.html): The collection's core argument: widening human agency and choice is the best overall measure available.
+- [Cognition With a Memory](https://kupitzc.github.io/blog/cognition-with-a-memory.html): Continuity, consciousness and authority in AI systems with memory. Labeled provisional and LLM-only by the author.
+
+## Working papers (Enlightenment 2.0)
+
+- [CAPS: Complexity, Agency, Perspective, and Stakes](https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html): A functionalist framework for moral patienthood, including precaution for LLMs. Status: v1.6, four or more internal audit rounds. A journal submission is recorded. No external review or acceptance is confirmed, and the submitted file is not assumed identical to the displayed revision.
+- [Responsible Co-Cognition](https://kupitzc.github.io/blog/e20-responsible-co-cognition.html): A proposed five-outcome criterion for whether people keep oversight and unaided skill under sustained LLM assistance. Status: v1.4, multi-round internal audit. Not externally peer reviewed. Its effects are untested.
+- [Process-Preserving Compression (METHODS)](https://kupitzc.github.io/blog/e20-methods-compression.html): Two Wiener diffusion models with identical accuracy and mean response time that differ sharply in deadline misses, and a disclosure card for what a summary loses. Status: v1.0, one internal audit pass. Not submitted or externally peer reviewed.
+- [Successive Refinement for Human Knowledge Transmission (INFO-TIER)](https://kupitzc.github.io/blog/e20-sane-information-transmission.html): The formal paper behind the three-level publishing design, with a live cross-tier erratum. Status: v1.0, internal audit with later patches. Not submitted or externally peer reviewed.
+- [The Goldwave Hypothesis (GOLDWAVE)](https://kupitzc.github.io/blog/e20-the-goldwave-theory.html): Complex-contagion modeling of how high-coherence ideas spread, with a stylized simulation. Status: v0.9, repairs applied, independent re-check pending. Not submitted or externally peer reviewed.
+- [Sane Internet Identity (ID-GATE)](https://kupitzc.github.io/blog/e20-sane-internet-identity.html): A policy and technical proposal for attribute-minimized identity proofs. Status: v0.9, repairs applied, independent re-check pending. Not submitted or externally peer reviewed.
+- [Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents](https://kupitzc.github.io/blog/e20-cognitive-embodiment.html): A conceptual proposal with a factorial design. Status: v0.1, LLM-only draft, not yet reviewed by the author, not audited or submitted. No empirical results.
+
+## Skills and tools for agents
+
+- [Functionalism](https://kupitzc.github.io/functionalism.html): Plain-text skill for scientific process, statistical rigor and positive skepticism in LLM-assisted research. Free on Agensi, and stated to stay free.
+- [Agensi creator page](https://www.agensi.io/creators/colin-kupitz): All of the author's skill listings. Functionalism is free; the others, including the Human-AI Cockpit suite and Mira Bouncer, are paid.
+- [Mira Bouncer](https://kupitzc.github.io/mira-bouncer/): Instruction-only scientific review plugin. Public download withdrawn December 10, 2026; now distributed privately and as a paid listing. It is a review aid, not peer review or certification.
+
+## Publications (peer-reviewed, plus dissertation)
+
+- Kupitz, C. N., et al. (2021). Toward Undifferentiated Cognitive Models. Proceedings of ICCM 2021, 157–162.
+- Kupitz, C. N. (2020). Applications of Hierarchical Bayesian Cognitive Modeling. Ph.D. dissertation, UC Irvine.
+- Dutilh, G., et al., including Kupitz, C. N. (2019). The quality of response time data inference. Psychonomic Bulletin & Review, 26, 1051–1069.
+- Shafer-Skelton, A., Kupitz, C. N., & Golomb, J. D. (2017). Object-location binding across a saccade. Attention, Perception, & Psychophysics, 79(3), 765–781.
+- Golomb, J. D., Kupitz, C. N., & Thiemann, C. T. (2014). The influence of object location on identity: A spatial congruency bias. Journal of Experimental Psychology: General, 143(6), 2262–2278.
+
+## Optional
+
+- [All other working papers](https://kupitzc.github.io/blog/enlightenment-2-0.html): Economics, civic budgeting, taxation, discourse and conflict-risk papers, each with its status label.
+- [Free books and downloads](https://kupitzc.github.io/blog/downloads.html): DRM-free EPUB and PDF editions of the collection and the Long Take dossiers.
+- [Atom feed](https://kupitzc.github.io/blog/feed.xml): New essays and papers.
+- [CV (PDF)](https://kupitzc.github.io/assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf)
