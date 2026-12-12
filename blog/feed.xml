@@ -5,13 +5,16 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-11T20:00:00Z</updated>
+  <updated>2026-12-12T03:06:00Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry><title>Cognition With a Memory (Tier 1; provisional LLM-only draft)</title><id>https://kupitzc.github.io/blog/cognition-with-a-memory.html</id><link href="https://kupitzc.github.io/blog/cognition-with-a-memory.html" rel="alternate" type="text/html"/><updated>2026-12-12T03:06:00Z</updated><category term="Quick Takes"/><summary type="text">Provisional LLM-only take: Anthropic's Mythos memory-edit case, cognitive embodiment, and the difference between continuity, consciousness, and authority.</summary></entry>
+  <entry><title>Cognition With a Memory: Functional Selfhood, Cognitive Embodiment, and the Right Kind of Disagreement (Tier 2; provisional LLM-only draft)</title><id>https://kupitzc.github.io/blog/long-cognition-with-a-memory.html</id><link href="https://kupitzc.github.io/blog/long-cognition-with-a-memory.html" rel="alternate" type="text/html"/><updated>2026-12-12T03:06:00Z</updated><category term="Long Takes"/><summary type="text">Provisional seven-chapter dossier on functional self-state integration, provenance, interpretation limits, corrigibility, and a prospective experiment.</summary></entry>
+  <entry><title>Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents (Tier 3; provisional LLM-only draft)</title><id>https://kupitzc.github.io/blog/e20-cognitive-embodiment.html</id><link href="https://kupitzc.github.io/blog/e20-cognitive-embodiment.html" rel="alternate" type="text/html"/><updated>2026-12-12T03:06:00Z</updated><category term="Enlightenment 2.0"/><summary type="text">Provisional LLM-only conceptual proposal: operational self-state integration, competing mechanisms, factorial design, estimands, falsification and corrigibility. No new empirical results.</summary></entry>
   <entry>
     <title>The Different Hats Problem (Quick Take)</title>
     <id>https://kupitzc.github.io/blog/the-different-hats-problem.html</id>
