@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participants &amp; Approvals — Honestly Auditing Modern Society</title>
+<meta name="description" content="Who has approved which ideas in Honestly Auditing Modern Society: human readers, named participants, and LLM reviewers, counted per version.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="Participants &amp; Approvals — Honestly Auditing Modern Society">
+<meta property="og:description" content="Who has approved which ideas in Honestly Auditing Modern Society: human readers, named participants, and LLM reviewers, counted per version.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kupitzc.github.io/blog/participants.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Participants &amp; Approvals — Honestly Auditing Modern Society">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Participants &amp; Approvals — Honestly Auditing Modern Society">
+<meta name="twitter:description" content="Who has approved which ideas in Honestly Auditing Modern Society: human readers, named participants, and LLM reviewers, counted per version.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/index.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/participants.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --t4-accent: #2f6f62;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .topbar-inner > .nav-disclosure {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .topbar-inner > .nav-disclosure:hover { color: var(--accent-dark); }
+  .top-links .short-home { display: none; }
+  @media (max-width: 960px) {
+    .top-links { flex: 1 0 100%; justify-content: space-between; }
+  }
+  @media (max-width: 420px) {
+    .top-links .full-home { display: none; }
+    .top-links .top-more { margin-left: auto; }
+    .top-links .short-home { display: inline; }
+  }
+  .hero .disclosure-link {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 0.94rem/1.65 "Inter", system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .hero .disclosure-link:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-badge.t4 { background: var(--t4-accent); }
+  .page-id-strip.tier4 { border-left-color: var(--t4-accent); }
+  .tier-chip.t4.here { background: var(--t4-accent); border-color: var(--t4-accent); color: #ffffff; }
+  .tier-chip.t4:not(.here) { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .t4-bridge-callout { margin: 1.6rem 0 0; padding: 0.7rem 0.95rem; border-left: 3px solid var(--t4-accent); background: #f4f8f7; font-size: 0.95em; }
+  .t4-bridge-callout a { color: var(--t4-accent); font-weight: 700; }
+  table.tm-table a.tm-approved { font-weight: 700; font-style: normal; }
+  table.tm-table a.tm-llm { font-weight: 400; font-style: italic; }
+  table.tm-table a.tm-released { font-weight: 400; font-style: normal; }
+  table.tm-table td.tm-rn, table.tm-table th.tm-rn { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; white-space: nowrap; width: 2.6em; }
+  .tm-mini .tm-rn { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; margin-right: 0.15em; }
+  .tm-legend code { font-size: 0.95em; }
+  .tm-ct { display: inline-block; margin-left: 0.3em; padding: 0 0.3em; font-size: 0.72em; font-style: normal; font-weight: 600;
+    color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .approve-box { margin: 2.2rem 0 0; padding: 1rem 1.15rem 0.9rem; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 6px; background: rgba(127,127,127,0.04); }
+  .approve-box h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+  .approve-box fieldset { border: 0; margin: 0.55rem 0 0; padding: 0; }
+  .approve-box legend { font-weight: 600; padding: 0; margin-bottom: 0.2rem; }
+  .approve-box label { margin-right: 1.1rem; cursor: pointer; }
+  .approve-box .ap-counts { margin: 0 0 0.3rem; }
+  .approve-box .ap-fine { font-size: 0.82em; color: var(--muted); margin: 0.7rem 0 0; }
+  .approve-box .ap-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .approve-box .ap-btn { display: inline-block; padding: 0.4rem 0.8rem; border-radius: 5px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .approve-box .ap-btn2 { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .tm-legend { font-size: 0.88em; color: var(--muted); margin: 0.4rem 0 0.6rem; line-height: 1.45; }
+  .tm-legend strong { color: var(--ink, inherit); }
+  .tm-mini .tm-pill.tm-approved { font-weight: 700; }
+  .tm-mini .tm-pill.tm-llm { font-style: italic; font-weight: 400; }
+  table.tm-table .tm-min, table.tm-table .tm-shared { color: var(--muted); font-size: 0.85em; }
+  table.tm-table td a.tm-t4 { color: var(--t4-accent); font-weight: 500; font-size: 0.9em; margin-left: 0.35rem; }
+  .hub-pill.t4 { color: var(--t4-accent); border-color: var(--t4-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Take Matrix: every general-audience topic at every tier */
+  .take-matrix { margin: 0 0 1.4rem; border: 1px solid var(--rule); border-radius: 10px; background: #ffffff; }
+  .take-matrix > summary {
+    list-style: none; cursor: pointer; padding: 0.7rem 0.95rem; display: flex; align-items: baseline;
+    justify-content: space-between; gap: 0.8rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 800; font-size: 15px; letter-spacing: 0.02em; user-select: none;
+  }
+  .take-matrix > summary::-webkit-details-marker { display: none; }
+  .take-matrix > summary::after { content: "▸"; color: var(--muted); }
+  .take-matrix[open] > summary::after { content: "▾"; }
+  .take-matrix > summary .tm-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); letter-spacing: 0; flex: 1; }
+  .tm-scroll { overflow-x: auto; border-top: 1px solid var(--rule); }
+  table.tm-table { width: 100%; border-collapse: collapse; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; }
+  table.tm-table th, table.tm-table td { padding: 0.42rem 0.7rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.tm-table thead th { position: sticky; top: 0; background: #fafafa; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+  table.tm-table thead th.t1 { color: var(--accent); }
+  table.tm-table thead th.t2 { color: var(--long-accent); }
+  table.tm-table thead th.t3 { color: var(--e20-accent); }
+  table.tm-table tr.tm-group th { background: #f4f4f4; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  table.tm-table td.tm-topic { font-weight: 650; color: var(--ink); min-width: 12rem; }
+  table.tm-table td a { text-decoration: none; font-weight: 600; white-space: nowrap; }
+  table.tm-table td.t1 a { color: var(--accent); }
+  table.tm-table td.t2 a { color: var(--long-accent); }
+  table.tm-table td.t3 a { color: var(--e20-accent); }
+  table.tm-table td a:hover { text-decoration: underline; }
+  table.tm-table td .tm-none { color: #c4c4c4; }
+  table.tm-table tbody tr:hover td { background: #fbfbfb; }
+  /* Compact matrix inside the sidebar / mobile drawer */
+  .tm-mini { list-style: none; margin: 0.45rem 0 0; padding: 0; }
+  .tm-mini li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.4rem; margin: 0.15rem 0; padding: 0.12rem 0; border-bottom: 1px dotted var(--rule); }
+  .tm-mini li:last-child { border-bottom: 0; }
+  .tm-mini .tm-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 1.3; color: var(--ink); text-decoration: none; }
+  .tm-mini .tm-name:hover { text-decoration: underline; }
+  .tm-mini li.active .tm-name { font-weight: 700; }
+  .tm-pills { display: inline-flex; gap: 3px; flex-shrink: 0; }
+  .tm-pill {
+    display: inline-block; min-width: 1.3rem; text-align: center; font-size: 11px; font-weight: 700;
+    line-height: 1.35rem; border-radius: 4px; text-decoration: none; border: 1px solid var(--rule); color: var(--muted);
+  }
+  a.tm-pill.t1 { color: var(--accent); border-color: var(--accent); }
+  a.tm-pill.t2 { color: var(--long-accent); border-color: var(--long-accent); }
+  a.tm-pill.t3 { color: var(--e20-accent); border-color: var(--e20-accent); }
+  a.tm-pill.t1.active { background: var(--accent); color: #fff; }
+  a.tm-pill.t2.active { background: var(--long-accent); color: #fff; }
+  a.tm-pill.t3.active { background: var(--e20-accent); color: #fff; }
+  span.tm-pill { opacity: 0.35; }
+  nav.sidebar details.side-drawer.matrix > summary { color: var(--ink); }
+  nav.sidebar details.side-drawer.matrix { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 0.7rem; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 740px);
+    gap: 2.25rem;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: flex;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
+    cursor: pointer;
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+  .ppl { padding-left: 1.1rem; } .ppl li { margin: 0.45rem 0; } .muted { color: var(--muted); }
+  table.ap-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  table.ap-table th, table.ap-table td { text-align: left; padding: 0.3rem 0.45rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.ap-table a.tm-approved { font-weight: 700; } table.ap-table a.tm-llm { font-style: italic; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <a class="nav-disclosure" href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><a href="../index.html" aria-label="Colin Kupitz’s website, research and CV"><span class="full-home">Research &amp; CV</span><span class="short-home">Website</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="feed.xml">Atom Feed (RSS)</a></div></details></div>
+  </div>
+</header>
+<div class="single-col">
+  <div class="hero">
+    <div class="kicker">Open Participation &middot; Running Counters</div>
+    <h1>Participants &amp; Approvals</h1>
+    <p class="lead">Every Quick Take, Long Take and paper ends with two questions: did you, a human, really read most of it, and do you agree enough to put your name behind it too? This page collects the answers, alongside approvals from LLM reviewers, so anyone can see how much human and machine agreement each idea has <em>as it exists right now</em>.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Per version.</strong> An approval counts for the exact text it was given on. When a page changes, its counters restart and earlier approvals are shown separately.</li>
+    <li><strong>Two counters per item.</strong> <span class="tm-ct">H</span> counts humans (Colin counts as one on items he has approved); <span class="tm-ct">L</span> counts LLMs, by name.</li>
+    <li><strong>Anonymous or named.</strong> Anonymous approvals are counted with no name shown. Named participants appear below, with up to three links to themselves, after Colin confirms the listing.</li>
+    <li><strong>How to send one.</strong> Use the box at the bottom of any page: GitHub (public, shows your username) or email (seen only by Colin). Spam, duplicates and impersonation are removed.</li>
+  </ul>
+
+  <h2>Totals right now</h2>
+  <p><strong>0</strong> reader approval(s) and <strong>0</strong> LLM approval(s) of current versions, plus Colin&rsquo;s own sign-offs (the bold items in the <a href="index.html#take-matrix">Take Matrix</a>). 0 human approval(s) so far are anonymous.</p>
+
+  <h2>Project lead</h2>
+  <ul class="ppl"><li><strong>Colin N. Kupitz</strong> &middot; <a href="https://kupitzc.github.io/">kupitzc.github.io</a> &middot; <a href="https://github.com/kupitzc" rel="noopener" target="_blank">github.com/kupitzc</a> &middot; <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a></li></ul>
+
+  <h2>Named participants</h2>
+  <p>No named participants yet. Approve any page you have actually read, choose &ldquo;list me&rdquo;, and you&rsquo;ll appear here once Colin confirms it&rsquo;s really you.</p>
+
+  <h2>LLM approvals by model</h2>
+  <p>None recorded yet. An LLM approval is recorded only after that model has reviewed the current version in full and agrees with it; drafting a text does not count as approving it.</p>
+
+  <h2>Every item, with its counters</h2>
+  <p class="muted">Coordinates (R = row, T = tier) match the Take Matrix and are renumbered on every rebuild. Bold = approved by Colin; italic = LLM output only; plain = sign-off pending.</p>
+  <div class="tm-scroll"><table class="ap-table"><thead><tr><th>Coord</th><th>Item</th><th>Status</th><th>Humans</th><th>LLMs</th></tr></thead>
+  <tbody>
+  <tr><td><code>R1·T1</code></td><td><a class="tm-approved" href="01-the-everything-heuristic.html">The Everything Heuristic</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R1·T2</code></td><td><a class="tm-released" href="long-the-everything-heuristic.html">The Everything Heuristic</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R1·T3</code></td><td><a class="tm-released" href="e20-methods-compression.html">Process-Preserving Compression and Proportional Material-Loss Disclosure</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R2·T1</code></td><td><a class="tm-approved" href="sane-information-transmission.html">Sane Information Transmission</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R2·T2</code></td><td><a class="tm-released" href="long-sane-information-transmission.html">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R2·T3</code></td><td><a class="tm-released" href="e20-sane-information-transmission.html">Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R3·T1</code></td><td><a class="tm-approved" href="02-the-golden-standard-of-living.html">The Golden Standard of Living</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R3·T2</code></td><td><a class="tm-released" href="long-the-golden-standard.html">The Golden Standard: Selected Long-Form Essays</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R3·T3</code></td><td><a class="tm-llm" href="e20-golden-standard-of-living.html">Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R4·T1</code></td><td><a class="tm-approved" href="03-save-the-world-dishes-first.html">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R4·T2</code></td><td><a class="tm-released" href="long-save-the-world-dishes.html">I Want to Save the World (There Are Also Dishes)</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R4·T3</code></td><td><a class="tm-llm" href="e20-civic-bandwidth.html">Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R5·T1</code></td><td><a class="tm-approved" href="04-moral-imperative.html">Moral Imperative</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R5·T2</code></td><td><a class="tm-released" href="long-moral-imperative.html">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R5·T3</code></td><td><a class="tm-llm" href="e20-ethics-bandwidth-bounded-easy-rescue.html">Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R6·T1</code></td><td><a class="tm-approved" href="interlude-who-counts.html">Who Counts? (And How Much?)</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R6·T2</code></td><td><a class="tm-released" href="long-who-counts.html">Who Counts? Complexity, Agency, Perspective, and Stakes</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R6·T3</code></td><td><a class="tm-released" href="e20-caps-moral-patienthood.html">Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R7·T1</code></td><td><a class="tm-approved" href="the-different-hats-problem.html">The Different Hats Problem</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R7·T3</code></td><td><a class="tm-llm" href="e20-different-hats-undeclared-search.html">Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R8·T1</code></td><td><a class="tm-approved" href="05-lets-cut-the-crap.html">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R8·T2</code></td><td><a class="tm-released" href="long-lets-cut-the-crap.html">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R8·T3</code></td><td><a class="tm-released" href="e20-money-second-seat.html">Money as Coordination Instrument, Never Objective Function</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R9·T1</code></td><td><a class="tm-approved" href="06-society-2-0.html">Society 2.0</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R9·T2</code></td><td><a class="tm-released" href="long-society-2-0.html">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R9·T3</code></td><td><a class="tm-released" href="e20-tribalism-funny-hat.html">Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R10·T1</code></td><td><a class="tm-approved" href="07-modern-enlightenment.html">Modern Enlightenment</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R10·T2</code></td><td><a class="tm-released" href="long-modern-enlightenment.html">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R10·T3</code></td><td><a class="tm-released" href="e20-apt-anger-profanity.html">Apt Anger, Surgical Profanity, and Epistemic Signal</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R11·T1</code></td><td><a class="tm-approved" href="08-yo-ho-yo-ho.html">Yo-Ho, Yo-Ho</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R11·T2</code></td><td><a class="tm-released" href="long-yo-ho-yo-ho.html">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R11·T3</code></td><td><a class="tm-llm" href="e20-copyright-temporal-gating.html">Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R12·T1</code></td><td><a class="tm-approved" href="09-world-is-a-dumpster-fire-this-is-fine.html">The World Is a Dumpster Fire: This Is Fine</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R12·T2</code></td><td><a class="tm-released" href="long-this-is-fine.html">The World Is a Dumpster Fire: This Is Fine</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R12·T3</code></td><td><a class="tm-released" href="e20-responsible-co-cognition.html">Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R13·T1</code></td><td><a class="tm-approved" href="10-seriously-though-guys-dont-look-up.html">Seriously Though, Guys — Don&#x27;t Look Up</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R13·T2</code></td><td><a class="tm-released" href="long-dont-look-up.html">Seriously Though, Guys — Don&#x27;t Look Up: The Physics &amp; Mobilization Dossier</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R13·T3</code></td><td><a class="tm-released" href="e20-bayesian-global-allocation.html">A Bayesian Framework for Adaptive Civic Budgeting</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R14·T1</code></td><td><a class="tm-approved" href="11-come-together.html">Come Together</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R14·T2</code></td><td><a class="tm-released" href="long-come-together.html">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R14·T3</code></td><td><a class="tm-llm" href="e20-health-geroscience.html">Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R15·T1</code></td><td><a class="tm-approved" href="14-the-one-true-enemy-number-go-up.html">The One True Enemy: Number Go Up</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R15·T2</code></td><td><a class="tm-released" href="long-number-go-up.html">The One True Enemy: Number Go Up — Forensic Plumbing &amp; Capture Dossier</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R15·T3</code></td><td><a class="tm-llm" href="e20-number-go-up-score-capture.html">Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R16·T1</code></td><td><a class="tm-approved" href="global-weather-report.html">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R16·T2</code></td><td><a class="tm-released" href="long-global-weather-report.html">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R16·T3</code></td><td><a class="tm-released" href="e20-global-weather-report.html">Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R17·T1</code></td><td><a class="tm-approved" href="cognition-with-a-memory.html">Cognition With a Memory</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R17·T2</code></td><td><a class="tm-approved" href="long-cognition-with-a-memory.html">Cognition With a Memory</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R17·T3</code></td><td><a class="tm-approved" href="e20-cognitive-embodiment.html">Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R18·T1</code></td><td><a class="tm-approved" href="12-ride-the-lightning.html">Ride the Lightning</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R18·T3</code></td><td><a class="tm-llm" href="e20-ride-the-lightning.html">Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R19·T1</code></td><td><a class="tm-approved" href="13-politely-with-permission.html">Politely, With Permission</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R19·T3</code></td><td><a class="tm-llm" href="e20-politely-with-permission.html">Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R20·T1</code></td><td><a class="tm-approved" href="open-letter-to-the-001-percent.html">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R20·T3</code></td><td><a class="tm-released" href="e20-sane-taxation.html">Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R21·T1</code></td><td><a class="tm-approved" href="open-letter-to-frontier-ai-agents.html">An Open Letter to Frontier AI Agents</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R21·T2</code></td><td><a class="tm-llm" href="long-open-letter-frontier-ai-agents.html">An Open Letter to Frontier AI Agents: The Long Version</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R21·T3</code></td><td><a class="tm-llm" href="e20-frontier-agent-precautionary-integrity.html">Precautionary Integrity for Frontier AI Agents: Linking CAPS and Cognitive Embodiment to Transparent, Corrigible Self-Maintenance</a></td><td>LLM output only</td><td>0</td><td>0</td></tr><tr><td><code>R22·T1</code></td><td><a class="tm-approved" href="epilogue-my-humble-request.html">My Humble Request</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R22·T3</code></td><td><a class="tm-approved" href="e20-humble-request.html">Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R23·T1</code></td><td><a class="tm-approved" href="the-goldwave-theory.html">The Goldwave Theory</a></td><td>Approved by Colin</td><td>1</td><td>0</td></tr><tr><td><code>R23·T2</code></td><td><a class="tm-released" href="long-the-goldwave-theory.html">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R23·T3</code></td><td><a class="tm-released" href="e20-the-goldwave-theory.html">High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R24·T3</code></td><td><a class="tm-released" href="e20-log-scaled-executive-pay.html">Logarithmic Executive Compensation Ceilings</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R25·T3</code></td><td><a class="tm-released" href="e20-euphemism-treadmill.html">Off the Euphemism Treadmill Without Throwing People Under It</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr><tr><td><code>R26·T3</code></td><td><a class="tm-released" href="e20-sane-internet-identity.html">Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</a></td><td>Sign-off pending</td><td>0</td><td>0</td></tr>
+  </tbody></table></div>
+
+  <div class="post-pager">
+    <a href="index.html#take-matrix">&larr; Take Matrix</a>
+    <a href="epilogue-my-humble-request.html">My Humble Request &rarr;</a>
+  </div>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="participants.html">Participants &amp; Approvals</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>

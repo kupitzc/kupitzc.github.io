@@ -1,0 +1,83 @@
+name: Approve an idea
+description: Add a human (or LLM) approval to a page of Honestly Auditing Modern Society, counted per version.
+title: "Approval: "
+labels: ["approval"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reading. Approvals count for the exact version of the page you read; if the text changes later, the counter restarts.
+        This issue is public and shows your GitHub username. To approve privately, use the email button on the page instead.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you when you come from the page's button.
+      placeholder: e20-humble-request.html
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Filled in for you. Leave it as is.
+  - type: input
+    id: coord
+    attributes:
+      label: Coordinate
+      description: Row and tier in the Take Matrix, e.g. R12·T3. Just a convenience; it can change.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Who is approving?
+      options:
+        - A human (me)
+        - An LLM (I'm reporting its review)
+    validations:
+      required: true
+  - type: dropdown
+    id: read_most
+    attributes:
+      label: Did you, a human, read most of it?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: dropdown
+    id: agree
+    attributes:
+      label: Do you agree enough to put your name behind it?
+      options:
+        - "Yes"
+        - Not quite
+    validations:
+      required: true
+  - type: dropdown
+    id: listing
+    attributes:
+      label: Listing
+      options:
+        - Count me anonymously (no name shown)
+        - List me on the participants page
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name to list (optional)
+      description: Only used if you chose to be listed. Shown after Colin confirms it's really you.
+  - type: textarea
+    id: links
+    attributes:
+      label: Links (optional)
+      description: Up to three links to yourself (site, social, profile), one per line. Only used if you chose to be listed.
+  - type: input
+    id: llm_model
+    attributes:
+      label: LLM model (if an LLM is approving)
+      description: Model name and version, e.g. "Claude Opus 5.5". Say how you ran the review in the notes.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (optional)
