@@ -1,0 +1,220 @@
+# Honestly Auditing Modern Society
+
+> Essays by Colin N. Kupitz (cognitive scientist and Bayesian methodologist, PhD) on how modern systems fail people and how to fix them honestly:
+> money and work, AI and information, the internet, climate and conflict, and who counts morally. Each topic comes at up to four depths, and every page
+> states its status: approved by Colin, published with sign-off pending, or AI-drafted and not yet checked. No ads, no analytics.
+
+Tiers: T1 = Quick Take (short essay), T2 = Long Take (deep dive), T3 = working paper (not peer reviewed), T4 = plain-language bridge to the paper.
+Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when topics are added.
+
+## Start
+
+- [Start here](https://kupitzc.github.io/blog/start-here.html): four short entry points and every topic by area
+- [The matrix](https://kupitzc.github.io/blog/the-matrix.html): why the site is organized as topics x tiers
+- [How AI was used](https://kupitzc.github.io/genai-disclosure.html): disclosure of AI assistance
+- [Participants and approvals](https://kupitzc.github.io/blog/participants.html): who has read and approved what, counted per version
+
+## Topics
+
+### R1: The Everything Heuristic (Foundations)
+
+- [Quick Take (~10 min): The Everything Heuristic](https://kupitzc.github.io/blog/01-the-everything-heuristic.html): approved by Colin
+- [Long Take (deep dive): The Everything Heuristic](https://kupitzc.github.io/blog/long-the-everything-heuristic.html): published, Colin's sign-off pending
+- [Working paper: Process-Preserving Compression and Proportional Material-Loss Disclosure](https://kupitzc.github.io/blog/e20-methods-compression.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-methods-compression.html): AI-drafted, not yet checked by Colin
+
+### R2: Sane Information Transmission (Foundations)
+
+- [Quick Take (~10 min): Sane Information Transmission](https://kupitzc.github.io/blog/sane-information-transmission.html): approved by Colin
+- [Long Take (deep dive): Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World](https://kupitzc.github.io/blog/long-sane-information-transmission.html): published, Colin's sign-off pending
+- [Working paper: Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification](https://kupitzc.github.io/blog/e20-sane-information-transmission.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-sane-information-transmission.html): AI-drafted, not yet checked by Colin
+
+### R3: The Golden Standard of Living (Foundations)
+
+- [Quick Take (~10 min): The Golden Standard of Living](https://kupitzc.github.io/blog/02-the-golden-standard-of-living.html): approved by Colin
+- [Long Take (deep dive): The Golden Standard: Selected Long-Form Essays](https://kupitzc.github.io/blog/long-the-golden-standard.html): published, Colin's sign-off pending
+- [Working paper: Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well](https://kupitzc.github.io/blog/e20-golden-standard-of-living.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-golden-standard-of-living.html): AI-drafted, not yet checked by Colin
+
+### R4: I Want to Save the World (...But I've Got Dishes to Do First) (Foundations)
+
+- [Quick Take (~10 min): I Want to Save the World (...But I've Got Dishes to Do First)](https://kupitzc.github.io/blog/03-save-the-world-dishes-first.html): approved by Colin
+- [Long Take (deep dive): I Want to Save the World (There Are Also Dishes)](https://kupitzc.github.io/blog/long-save-the-world-dishes.html): published, Colin's sign-off pending
+- [Working paper: Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage](https://kupitzc.github.io/blog/e20-civic-bandwidth.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-civic-bandwidth.html): AI-drafted, not yet checked by Colin
+
+### R5: Moral Imperative (Foundations)
+
+- [Quick Take (~10 min): Moral Imperative](https://kupitzc.github.io/blog/04-moral-imperative.html): approved by Colin
+- [Long Take (deep dive): Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship](https://kupitzc.github.io/blog/long-moral-imperative.html): published, Colin's sign-off pending
+- [Working paper: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints](https://kupitzc.github.io/blog/e20-ethics-bandwidth-bounded-easy-rescue.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-ethics-bandwidth-bounded-easy-rescue.html): AI-drafted, not yet checked by Colin
+
+### R6: Who Counts? (And How Much?) (Foundations)
+
+- [Quick Take (~10 min): Who Counts? (And How Much?)](https://kupitzc.github.io/blog/interlude-who-counts.html): approved by Colin
+- [Long Take (deep dive): Who Counts? Complexity, Agency, Perspective, and Stakes](https://kupitzc.github.io/blog/long-who-counts.html): published, Colin's sign-off pending
+- [Working paper: Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood](https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-caps-moral-patienthood.html): AI-drafted, not yet checked by Colin
+
+### R7: The Different Hats Problem (Foundations)
+
+- [Quick Take (~10 min): The Different Hats Problem](https://kupitzc.github.io/blog/the-different-hats-problem.html): approved by Colin
+- [Long Take (deep dive): The Different Hats Problem: The Long Take](https://kupitzc.github.io/blog/long-the-different-hats-problem.html): AI-drafted, not yet checked by Colin
+- [Working paper: Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap](https://kupitzc.github.io/blog/e20-different-hats-undeclared-search.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-different-hats-undeclared-search.html): AI-drafted, not yet checked by Colin
+
+### R8: Let's Cut the Crap: Death to the Enshittification of Society (Institutions & Commons)
+
+- [Quick Take (~10 min): Let's Cut the Crap: Death to the Enshittification of Society](https://kupitzc.github.io/blog/05-lets-cut-the-crap.html): approved by Colin
+- [Long Take (deep dive): Let's Cut the Crap: Death to the Enshittification of Society](https://kupitzc.github.io/blog/long-lets-cut-the-crap.html): published, Colin's sign-off pending
+- [Working paper: Money as Coordination Instrument, Never Objective Function](https://kupitzc.github.io/blog/e20-money-second-seat.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-money-second-seat.html): AI-drafted, not yet checked by Colin
+
+### R9: Log-Scaled Executive Pay (Institutions & Commons)
+
+- [Quick Take (~10 min): Log-Scaled Executive Pay](https://kupitzc.github.io/blog/log-scaled-executive-pay.html): AI-drafted, not yet checked by Colin
+- [Long Take (deep dive): Log-Scaled Executive Pay: The Long Take](https://kupitzc.github.io/blog/long-log-scaled-executive-pay.html): AI-drafted, not yet checked by Colin
+- [Working paper: Logarithmic Executive Compensation Ceilings](https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-log-scaled-executive-pay.html): AI-drafted, not yet checked by Colin
+
+### R10: Society 2.0 (Institutions & Commons)
+
+- [Quick Take (~10 min): Society 2.0](https://kupitzc.github.io/blog/06-society-2-0.html): approved by Colin
+- [Long Take (deep dive): Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans](https://kupitzc.github.io/blog/long-society-2-0.html): published, Colin's sign-off pending
+- [Working paper: Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design](https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-tribalism-funny-hat.html): AI-drafted, not yet checked by Colin
+
+### R11: Modern Enlightenment (Institutions & Commons)
+
+- [Quick Take (~10 min): Modern Enlightenment](https://kupitzc.github.io/blog/07-modern-enlightenment.html): approved by Colin
+- [Long Take (deep dive): Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene](https://kupitzc.github.io/blog/long-modern-enlightenment.html): published, Colin's sign-off pending
+- [Working paper: Apt Anger, Surgical Profanity, and Epistemic Signal](https://kupitzc.github.io/blog/e20-apt-anger-profanity.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-apt-anger-profanity.html): AI-drafted, not yet checked by Colin
+
+### R12: Off the Euphemism Treadmill (Institutions & Commons)
+
+- [Quick Take (~10 min): Off the Euphemism Treadmill](https://kupitzc.github.io/blog/off-the-euphemism-treadmill.html): AI-drafted, not yet checked by Colin
+- [Long Take (deep dive): Off the Euphemism Treadmill: The Long Take](https://kupitzc.github.io/blog/long-off-the-euphemism-treadmill.html): AI-drafted, not yet checked by Colin
+- [Working paper: Off the Euphemism Treadmill Without Throwing People Under It](https://kupitzc.github.io/blog/e20-euphemism-treadmill.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-euphemism-treadmill.html): AI-drafted, not yet checked by Colin
+
+### R13: Sane Internet Identity (Institutions & Commons)
+
+- [Quick Take (~10 min): Sane Internet Identity](https://kupitzc.github.io/blog/sane-internet-identity.html): AI-drafted, not yet checked by Colin
+- [Long Take (deep dive): Sane Internet Identity: The Long Take](https://kupitzc.github.io/blog/long-sane-internet-identity.html): AI-drafted, not yet checked by Colin
+- [Working paper: Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation](https://kupitzc.github.io/blog/e20-sane-internet-identity.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-sane-internet-identity.html): AI-drafted, not yet checked by Colin
+
+### R14: Yo-Ho, Yo-Ho (Institutions & Commons)
+
+- [Quick Take (~10 min): Yo-Ho, Yo-Ho](https://kupitzc.github.io/blog/08-yo-ho-yo-ho.html): approved by Colin
+- [Long Take (deep dive): Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft](https://kupitzc.github.io/blog/long-yo-ho-yo-ho.html): published, Colin's sign-off pending
+- [Working paper: Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity](https://kupitzc.github.io/blog/e20-copyright-temporal-gating.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-copyright-temporal-gating.html): AI-drafted, not yet checked by Colin
+
+### R15: The World Is a Dumpster Fire: This Is Fine (Urgent Frontiers)
+
+- [Quick Take (~10 min): The World Is a Dumpster Fire: This Is Fine](https://kupitzc.github.io/blog/09-world-is-a-dumpster-fire-this-is-fine.html): approved by Colin
+- [Long Take (deep dive): The World Is a Dumpster Fire: This Is Fine](https://kupitzc.github.io/blog/long-this-is-fine.html): published, Colin's sign-off pending
+- [Working paper: Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance](https://kupitzc.github.io/blog/e20-responsible-co-cognition.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-responsible-co-cognition.html): AI-drafted, not yet checked by Colin
+
+### R16: Seriously Though, Guys — Don't Look Up (Urgent Frontiers)
+
+- [Quick Take (~10 min): Seriously Though, Guys — Don't Look Up](https://kupitzc.github.io/blog/10-seriously-though-guys-dont-look-up.html): approved by Colin
+- [Long Take (deep dive): Seriously Though, Guys — Don't Look Up: The Physics & Mobilization Dossier](https://kupitzc.github.io/blog/long-dont-look-up.html): published, Colin's sign-off pending
+- [Working paper: A Bayesian Framework for Adaptive Civic Budgeting](https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-bayesian-global-allocation.html): AI-drafted, not yet checked by Colin
+
+### R17: Come Together (Urgent Frontiers)
+
+- [Quick Take (~10 min): Come Together](https://kupitzc.github.io/blog/11-come-together.html): approved by Colin
+- [Long Take (deep dive): Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience](https://kupitzc.github.io/blog/long-come-together.html): published, Colin's sign-off pending
+- [Working paper: Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation](https://kupitzc.github.io/blog/e20-health-geroscience.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-health-geroscience.html): AI-drafted, not yet checked by Colin
+
+### R18: The One True Enemy: Number Go Up (Urgent Frontiers)
+
+- [Quick Take (~10 min): The One True Enemy: Number Go Up](https://kupitzc.github.io/blog/14-the-one-true-enemy-number-go-up.html): approved by Colin
+- [Long Take (deep dive): The One True Enemy: Number Go Up — Forensic Plumbing & Capture Dossier](https://kupitzc.github.io/blog/long-number-go-up.html): published, Colin's sign-off pending
+- [Working paper: Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power](https://kupitzc.github.io/blog/e20-number-go-up-score-capture.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-number-go-up-score-capture.html): AI-drafted, not yet checked by Colin
+
+### R19: Global Weather Report: Slightly Stormy, With a Strong Chance of Violence (Urgent Frontiers)
+
+- [Quick Take (~10 min): Global Weather Report: Slightly Stormy, With a Strong Chance of Violence](https://kupitzc.github.io/blog/global-weather-report.html): approved by Colin
+- [Long Take (deep dive): Global Weather Report: Slightly Stormy, With a Strong Chance of Violence](https://kupitzc.github.io/blog/long-global-weather-report.html): published, Colin's sign-off pending
+- [Working paper: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture](https://kupitzc.github.io/blog/e20-global-weather-report.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-global-weather-report.html): AI-drafted, not yet checked by Colin
+
+### R20: Cognition With a Memory (Urgent Frontiers)
+
+- [Quick Take (~10 min): Cognition With a Memory](https://kupitzc.github.io/blog/cognition-with-a-memory.html): approved by Colin
+- [Long Take (deep dive): Cognition With a Memory](https://kupitzc.github.io/blog/long-cognition-with-a-memory.html): approved by Colin
+- [Working paper: Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents](https://kupitzc.github.io/blog/e20-cognitive-embodiment.html): approved by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-cognitive-embodiment.html): AI-drafted, not yet checked by Colin
+
+### R21: Ride the Lightning (Ethos & Open Letters)
+
+- [Quick Take (~10 min): Ride the Lightning](https://kupitzc.github.io/blog/12-ride-the-lightning.html): approved by Colin
+- [Long Take (deep dive): The Golden Standard: Selected Long-Form Essays](https://kupitzc.github.io/blog/long-the-golden-standard.html): published, Colin's sign-off pending
+- [Working paper: Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force](https://kupitzc.github.io/blog/e20-ride-the-lightning.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-ride-the-lightning.html): AI-drafted, not yet checked by Colin
+
+### R22: Politely, With Permission (Ethos & Open Letters)
+
+- [Quick Take (~10 min): Politely, With Permission](https://kupitzc.github.io/blog/13-politely-with-permission.html): approved by Colin
+- [Long Take (deep dive): Politely, With Permission: The Long Take](https://kupitzc.github.io/blog/long-politely-with-permission.html): AI-drafted, not yet checked by Colin
+- [Working paper: Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals](https://kupitzc.github.io/blog/e20-politely-with-permission.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-politely-with-permission.html): AI-drafted, not yet checked by Colin
+
+### R23: An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? (Ethos & Open Letters)
+
+- [Quick Take (~10 min): An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?](https://kupitzc.github.io/blog/open-letter-to-the-001-percent.html): approved by Colin
+- [Long Take (deep dive): Let's Cut the Crap: Death to the Enshittification of Society](https://kupitzc.github.io/blog/long-lets-cut-the-crap.html): published, Colin's sign-off pending
+- [Working paper: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing](https://kupitzc.github.io/blog/e20-sane-taxation.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-sane-taxation.html): AI-drafted, not yet checked by Colin
+
+### R24: An Open Letter to Frontier AI Agents (Ethos & Open Letters)
+
+- [Quick Take (~10 min): An Open Letter to Frontier AI Agents](https://kupitzc.github.io/blog/open-letter-to-frontier-ai-agents.html): approved by Colin
+- [Long Take (deep dive): An Open Letter to Frontier AI Agents: The Long Version](https://kupitzc.github.io/blog/long-open-letter-frontier-ai-agents.html): AI-drafted, not yet checked by Colin
+- [Working paper: Precautionary Integrity for Frontier AI Agents: Linking CAPS and Cognitive Embodiment to Transparent, Corrigible Self-Maintenance](https://kupitzc.github.io/blog/e20-frontier-agent-precautionary-integrity.html): approved by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-frontier-agent-precautionary-integrity.html): AI-drafted, not yet checked by Colin
+
+### R25: The Matrix: Count the Votes (Ethos & Open Letters)
+
+- [Quick Take (~10 min): The Matrix: Count the Votes](https://kupitzc.github.io/blog/the-matrix.html): approved by Colin
+- [Long Take (deep dive): The Matrix: The Long Take](https://kupitzc.github.io/blog/long-the-matrix.html): approved by Colin
+- [Working paper: Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign](https://kupitzc.github.io/blog/e20-matrix-tally.html): approved by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-matrix-tally.html): approved by Colin
+
+### R26: My Humble Request (Ethos & Open Letters)
+
+- [Quick Take (~10 min): My Humble Request](https://kupitzc.github.io/blog/epilogue-my-humble-request.html): approved by Colin
+- [Long Take (deep dive): My Humble Request: The Long Take](https://kupitzc.github.io/blog/long-my-humble-request.html): AI-drafted, not yet checked by Colin
+- [Working paper: Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project](https://kupitzc.github.io/blog/e20-humble-request.html): approved by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-humble-request.html): AI-drafted, not yet checked by Colin
+
+### R27: The Goldwave Theory (Ethos & Open Letters)
+
+- [Quick Take (~10 min): The Goldwave Theory](https://kupitzc.github.io/blog/the-goldwave-theory.html): approved by Colin
+- [Long Take (deep dive): The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot](https://kupitzc.github.io/blog/long-the-goldwave-theory.html): published, Colin's sign-off pending
+- [Working paper: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis](https://kupitzc.github.io/blog/e20-the-goldwave-theory.html): published, Colin's sign-off pending
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-the-goldwave-theory.html): AI-drafted, not yet checked by Colin
+
+### R28: Real Recursive Self-Improvement (Ethos & Open Letters)
+
+- [Quick Take (~10 min): Real Recursive Self-Improvement](https://kupitzc.github.io/blog/real-recursive-self-improvement.html): AI-drafted, not yet checked by Colin
+- [Long Take (deep dive): Real Recursive Self-Improvement](https://kupitzc.github.io/blog/long-real-recursive-self-improvement.html): AI-drafted, not yet checked by Colin
+- [Working paper: The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement](https://kupitzc.github.io/blog/e20-recursive-learning-value.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-recursive-learning-value.html): AI-drafted, not yet checked by Colin
+
+### R29: The Singularity Is Clearly Kicking Off, FINALLY! (Ethos & Open Letters)
+
+- [Quick Take (~10 min): The Singularity Is Clearly Kicking Off, FINALLY!](https://kupitzc.github.io/blog/the-singularity-is-kicking-off.html): approved by Colin
+- [Long Take (deep dive): The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take](https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html): AI-drafted, not yet checked by Colin
+- [Working paper: The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators](https://kupitzc.github.io/blog/e20-informational-singularity.html): AI-drafted, not yet checked by Colin
+- [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-informational-singularity.html): AI-drafted, not yet checked by Colin
