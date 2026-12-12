@@ -1,0 +1,41 @@
+"""Check the published reading routes. Run python tools/check_matrix.py in the repo root.
+Requires lxml. Run on a staged export before replacing an existing edition.
+"""
+import json
+from pathlib import Path
+from lxml import html
+from urllib.parse import urlsplit
+root=Path(__file__).resolve().parents[1]/'blog'
+def page(name):
+    return html.fromstring((root/name).read_bytes(),parser=html.HTMLParser(encoding='utf-8',huge_tree=True))
+def expect(value,name):
+    if not value:raise ValueError(name)
+data=json.loads((root/'edition/catalog.json').read_text(encoding='utf8'))
+home=page('index.html')
+expect('Welcome to the Singularity' in ' '.join(home.xpath('//h1')[0].itertext()).replace('  ',' '),'masthead regressed')
+expect(len(data)>=33 and len(home.xpath('//tr[@class="topic"]'))==len(data),'Incomplete Matrix')
+links={}
+for row in data:
+    rid=row['id']
+    dests=[a['url'] for a in row['items']]
+    expect(len(dests) in (3,4),rid)
+    expect(home.xpath('//tr[@id=$r]/td//a/@href',r=rid)==dests,rid)
+    for tier,f in enumerate(dests,1):
+        links.setdefault(f,{})[rid]=(tier,set(dests[:3 if tier<=2 else 4])-{f})
+expect(len(links)>=126,'Missing editions')
+for f,rows in links.items():
+    pg=page(f)
+    expect(pg.xpath('//header[@class="mast"]'),f)
+    lines=pg.xpath('//div[@class="route-line"]')
+    expect(len(lines)==len(rows),f)
+    for line in lines:
+        coord,=line.xpath('a[@class="coord-chip"]')
+        anchor=urlsplit(coord.get('href')).fragment
+        tier,targets=rows[anchor]
+        expect(coord.text==anchor.upper()+'·T'+str(tier),f+' coordinate')
+        expect(set(line.xpath('a[contains(@class,"tier-chip")]/@href'))==targets,f+' siblings')
+        expect(line.xpath('span[@aria-current="page"]'),f+' current level')
+    for p in pg.xpath('//p[strong[starts-with(.,"Companion Tiers")]]'):
+        expect(set(p.xpath('a/@href'))==set().union(*(x[1] for x in rows.values())) & {a['url'] for r in data for a in r['items'][:2]},f+' companion links')
+expect(len(page('participants.html').xpath('//tbody/tr[td//code]'))>=97,'Incomplete approval register')
+print(len(data),'topics,',len(links),'distinct reading pages, all tier routes verified')

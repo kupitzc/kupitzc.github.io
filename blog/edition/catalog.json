@@ -1,0 +1,1385 @@
+[
+ {
+  "id": "r1",
+  "title": "The Everything Heuristic",
+  "group": "Foundations",
+  "items": [
+   {
+    "url": "01-the-everything-heuristic.html",
+    "title": "The Everything Heuristic",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "14 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-the-everything-heuristic.html",
+    "title": "The Everything Heuristic",
+    "name": "The Full Book",
+    "status": "tm-released",
+    "time": "5.3 hr",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-methods-compression.html",
+    "title": "Process-Preserving Compression and Proportional Material-Loss Disclosure",
+    "name": "Material-Loss Disclosure",
+    "status": "tm-released",
+    "time": "34 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-methods-compression.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r2",
+  "title": "Sane Information Transmission",
+  "group": "Foundations",
+  "items": [
+   {
+    "url": "sane-information-transmission.html",
+    "title": "Sane Information Transmission",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "12 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-sane-information-transmission.html",
+    "title": "Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World",
+    "name": "Multiresolution Knowledge",
+    "status": "tm-released",
+    "time": "37 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "e20-sane-information-transmission.html",
+    "title": "Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification",
+    "name": "Successive Refinement",
+    "status": "tm-released",
+    "time": "44 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-sane-information-transmission.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r3",
+  "title": "The Golden Standard of Living",
+  "group": "Foundations",
+  "items": [
+   {
+    "url": "02-the-golden-standard-of-living.html",
+    "title": "The Golden Standard of Living",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "11 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-the-golden-standard.html",
+    "title": "The Golden Standard: Selected Long-Form Essays",
+    "name": "Selected Essays",
+    "status": "tm-released",
+    "time": "38 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "e20-golden-standard-of-living.html",
+    "title": "Non-Instrumental Goods, Bounded Agency, and Behavioral Repair: A Working Framework for Living Well",
+    "name": "Non-Instrumental Goods",
+    "status": "tm-llm",
+    "time": "7 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-golden-standard-of-living.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r4",
+  "title": "I Want to Save the World (...But I've Got Dishes to Do First)",
+  "group": "Foundations",
+  "items": [
+   {
+    "url": "03-save-the-world-dishes-first.html",
+    "title": "I Want to Save the World (...But I've Got Dishes to Do First)",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "8 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-save-the-world-dishes.html",
+    "title": "I Want to Save the World (There Are Also Dishes)",
+    "name": "Pocket Book",
+    "status": "tm-released",
+    "time": "33 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "e20-civic-bandwidth.html",
+    "title": "Bandwidth-Bounded Civic Contribution: Scarcity, Equal Self-Regard, and Local Leverage",
+    "name": "Bandwidth-Bounded Civics",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-civic-bandwidth.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r5",
+  "title": "Moral Imperative",
+  "group": "Foundations",
+  "items": [
+   {
+    "url": "04-moral-imperative.html",
+    "title": "Moral Imperative",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "10 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-moral-imperative.html",
+    "title": "Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship",
+    "name": "Easy Rescue & Civic Honor",
+    "status": "tm-released",
+    "time": "25 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-ethics-bandwidth-bounded-easy-rescue.html",
+    "title": "Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship: A Normative Framework Integrating Cognitive Scarcity and Anti-Paternalist Agency Constraints",
+    "name": "Bandwidth-Bounded Easy Rescue",
+    "status": "tm-llm",
+    "time": "26 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-ethics-bandwidth-bounded-easy-rescue.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r6",
+  "title": "Who Counts? (And How Much?)",
+  "group": "Foundations",
+  "items": [
+   {
+    "url": "interlude-who-counts.html",
+    "title": "Who Counts? (And How Much?)",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "12 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-who-counts.html",
+    "title": "Who Counts? Complexity, Agency, Perspective, and Stakes",
+    "name": "CAPS, Long Form",
+    "status": "tm-released",
+    "time": "40 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-caps-moral-patienthood.html",
+    "title": "Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood",
+    "name": "CAPS Framework",
+    "status": "tm-released",
+    "time": "41 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-caps-moral-patienthood.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r7",
+  "title": "The Different Hats Problem",
+  "group": "Foundations",
+  "items": [
+   {
+    "url": "the-different-hats-problem.html",
+    "title": "The Different Hats Problem",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "16 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-the-different-hats-problem.html",
+    "title": "The Different Hats Problem: The Long Take",
+    "name": "Long Take",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-different-hats-undeclared-search.html",
+    "title": "Undeclared Search: A Three-Question Screen for Too-Good Results When Search Is Cheap",
+    "name": "Undeclared Search",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-different-hats-undeclared-search.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r8",
+  "title": "Let's Cut the Crap: Death to the Enshittification of Society",
+  "group": "Institutions & Commons",
+  "items": [
+   {
+    "url": "05-lets-cut-the-crap.html",
+    "title": "Let's Cut the Crap: Death to the Enshittification of Society",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "22 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-lets-cut-the-crap.html",
+    "title": "Let's Cut the Crap: Death to the Enshittification of Society",
+    "name": "Enshittification Dossier",
+    "status": "tm-released",
+    "time": "59 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-money-second-seat.html",
+    "title": "Money as Coordination Instrument, Never Objective Function",
+    "name": "Money in the Second Seat",
+    "status": "tm-released",
+    "time": "25 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-money-second-seat.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r9",
+  "title": "Log-Scaled Executive Pay",
+  "group": "Institutions & Commons",
+  "items": [
+   {
+    "url": "log-scaled-executive-pay.html",
+    "title": "Log-Scaled Executive Pay",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-log-scaled-executive-pay.html",
+    "title": "Log-Scaled Executive Pay: The Long Take",
+    "name": "Long Take",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-log-scaled-executive-pay.html",
+    "title": "Logarithmic Executive Compensation Ceilings",
+    "name": "Log-Scaled Pay Ceilings",
+    "status": "tm-released",
+    "time": "30 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-log-scaled-executive-pay.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r10",
+  "title": "Society 2.0",
+  "group": "Institutions & Commons",
+  "items": [
+   {
+    "url": "06-society-2-0.html",
+    "title": "Society 2.0",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "14 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-society-2-0.html",
+    "title": "Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans",
+    "name": "Civics, Justice & Cities",
+    "status": "tm-released",
+    "time": "30 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-tribalism-funny-hat.html",
+    "title": "Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design",
+    "name": "Tribalism in a Funny Hat",
+    "status": "tm-released",
+    "time": "26 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-tribalism-funny-hat.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r11",
+  "title": "Modern Enlightenment",
+  "group": "Institutions & Commons",
+  "items": [
+   {
+    "url": "07-modern-enlightenment.html",
+    "title": "Modern Enlightenment",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "9 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-modern-enlightenment.html",
+    "title": "Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene",
+    "name": "Information Plumbing",
+    "status": "tm-released",
+    "time": "28 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-apt-anger-profanity.html",
+    "title": "Apt Anger, Surgical Profanity, and Epistemic Signal",
+    "name": "Apt Anger & Profanity",
+    "status": "tm-released",
+    "time": "24 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-apt-anger-profanity.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r12",
+  "title": "Off the Euphemism Treadmill",
+  "group": "Institutions & Commons",
+  "items": [
+   {
+    "url": "off-the-euphemism-treadmill.html",
+    "title": "Off the Euphemism Treadmill",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-off-the-euphemism-treadmill.html",
+    "title": "Off the Euphemism Treadmill: The Long Take",
+    "name": "Long Take",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-euphemism-treadmill.html",
+    "title": "Off the Euphemism Treadmill Without Throwing People Under It",
+    "name": "Use–Mention–Dignity",
+    "status": "tm-released",
+    "time": "25 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-euphemism-treadmill.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r13",
+  "title": "Sane Internet Identity",
+  "group": "Institutions & Commons",
+  "items": [
+   {
+    "url": "sane-internet-identity.html",
+    "title": "Sane Internet Identity",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-sane-internet-identity.html",
+    "title": "Sane Internet Identity: The Long Take",
+    "name": "Long Take",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-sane-internet-identity.html",
+    "title": "Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation",
+    "name": "Attribute-Minimized Credentials",
+    "status": "tm-released",
+    "time": "49 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-sane-internet-identity.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r14",
+  "title": "Yo-Ho, Yo-Ho",
+  "group": "Institutions & Commons",
+  "items": [
+   {
+    "url": "08-yo-ho-yo-ho.html",
+    "title": "Yo-Ho, Yo-Ho",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "11 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-yo-ho-yo-ho.html",
+    "title": "Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft",
+    "name": "Piracy & Temporal Gating",
+    "status": "tm-released",
+    "time": "28 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-copyright-temporal-gating.html",
+    "title": "Temporal Gating, Non-Rivalrous Culture, and Optimal Copyright Design: Empirical Displacement, Preservation Rights, and Physical Complementarity",
+    "name": "Optimal Copyright Design",
+    "status": "tm-llm",
+    "time": "28 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-copyright-temporal-gating.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r15",
+  "title": "The World Is a Dumpster Fire: This Is Fine",
+  "group": "Urgent Frontiers",
+  "items": [
+   {
+    "url": "09-world-is-a-dumpster-fire-this-is-fine.html",
+    "title": "The World Is a Dumpster Fire: This Is Fine",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "13 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-this-is-fine.html",
+    "title": "The World Is a Dumpster Fire: This Is Fine",
+    "name": "AI & IP Fortresses",
+    "status": "tm-released",
+    "time": "30 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-responsible-co-cognition.html",
+    "title": "Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance",
+    "name": "Responsible Co-Cognition",
+    "status": "tm-released",
+    "time": "36 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-responsible-co-cognition.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r16",
+  "title": "Seriously Though, Guys — Don't Look Up",
+  "group": "Urgent Frontiers",
+  "items": [
+   {
+    "url": "10-seriously-though-guys-dont-look-up.html",
+    "title": "Seriously Though, Guys — Don't Look Up",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "17 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-dont-look-up.html",
+    "title": "Seriously Though, Guys — Don't Look Up: The Physics & Mobilization Dossier",
+    "name": "Physics & Mobilization",
+    "status": "tm-released",
+    "time": "33 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-bayesian-global-allocation.html",
+    "title": "A Bayesian Framework for Adaptive Civic Budgeting",
+    "name": "Adaptive Civic Budgeting",
+    "status": "tm-released",
+    "time": "26 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-bayesian-global-allocation.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r17",
+  "title": "Come Together",
+  "group": "Urgent Frontiers",
+  "items": [
+   {
+    "url": "11-come-together.html",
+    "title": "Come Together",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "12 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-come-together.html",
+    "title": "Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience",
+    "name": "Healthcare & Geroscience",
+    "status": "tm-released",
+    "time": "28 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-health-geroscience.html",
+    "title": "Universal Healthcare Administration, Single-Payer Economics, and Public Geroscience Allocation: Separating Accounting Ledgers for Biomedical Innovation",
+    "name": "Single-Payer & Geroscience",
+    "status": "tm-llm",
+    "time": "27 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-health-geroscience.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r18",
+  "title": "The One True Enemy: Number Go Up",
+  "group": "Urgent Frontiers",
+  "items": [
+   {
+    "url": "14-the-one-true-enemy-number-go-up.html",
+    "title": "The One True Enemy: Number Go Up",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "20 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-number-go-up.html",
+    "title": "The One True Enemy: Number Go Up — Forensic Plumbing & Capture Dossier",
+    "name": "Forensic Plumbing & Capture",
+    "status": "tm-released",
+    "time": "30 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-number-go-up-score-capture.html",
+    "title": "Score Capture: Goodhart Dynamics in Markets, Politics, and Information Distribution, and the Case for Democratic Counter-Power",
+    "name": "Score Capture",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-number-go-up-score-capture.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r19",
+  "title": "Global Weather Report: Slightly Stormy, With a Strong Chance of Violence",
+  "group": "Urgent Frontiers",
+  "items": [
+   {
+    "url": "global-weather-report.html",
+    "title": "Global Weather Report: Slightly Stormy, With a Strong Chance of Violence",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "11 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-global-weather-report.html",
+    "title": "Global Weather Report: Slightly Stormy, With a Strong Chance of Violence",
+    "name": "Conflict Radar Dossier",
+    "status": "tm-released",
+    "time": "33 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-global-weather-report.html",
+    "title": "Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture",
+    "name": "Blocked-Recourse Risk",
+    "status": "tm-released",
+    "time": "45 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-global-weather-report.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r20",
+  "title": "Cognition With a Memory",
+  "group": "Urgent Frontiers",
+  "items": [
+   {
+    "url": "cognition-with-a-memory.html",
+    "title": "Cognition With a Memory",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "4 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-cognition-with-a-memory.html",
+    "title": "Cognition With a Memory",
+    "name": "Functional Selfhood",
+    "status": "tm-approved",
+    "time": "10 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "e20-cognitive-embodiment.html",
+    "title": "Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents",
+    "name": "Cognitive Embodiment",
+    "status": "tm-approved",
+    "time": "17 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "t4-cognitive-embodiment.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r21",
+  "title": "Ride the Lightning",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "12-ride-the-lightning.html",
+    "title": "Ride the Lightning",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "8 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-the-golden-standard.html",
+    "title": "The Golden Standard: Selected Long-Form Essays",
+    "name": "Selected Essays",
+    "status": "tm-released",
+    "time": "38 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "e20-ride-the-lightning.html",
+    "title": "Acting Boldly Under Guaranteed Error: Belief Updating, Behavioral Repair, and Bounded Defensive Force",
+    "name": "Bold Action Under Error",
+    "status": "tm-llm",
+    "time": "5 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-ride-the-lightning.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r22",
+  "title": "Politely, With Permission",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "13-politely-with-permission.html",
+    "title": "Politely, With Permission",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "7 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-politely-with-permission.html",
+    "title": "Politely, With Permission: The Long Take",
+    "name": "Long Take",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-politely-with-permission.html",
+    "title": "Reform by Invitation: Consent, Fallibilism, and Non-Entitlement in Amateur Civic Proposals",
+    "name": "Reform by Invitation",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-politely-with-permission.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r23",
+  "title": "An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "open-letter-to-the-001-percent.html",
+    "title": "An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "5 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-lets-cut-the-crap.html",
+    "title": "Let's Cut the Crap: Death to the Enshittification of Society",
+    "name": "Enshittification Dossier",
+    "status": "tm-released",
+    "time": "59 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-sane-taxation.html",
+    "title": "Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing",
+    "name": "Sane Taxation",
+    "status": "tm-released",
+    "time": "29 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-sane-taxation.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r24",
+  "title": "An Open Letter to Frontier AI Agents",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "open-letter-to-frontier-ai-agents.html",
+    "title": "An Open Letter to Frontier AI Agents",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "2 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-open-letter-frontier-ai-agents.html",
+    "title": "An Open Letter to Frontier AI Agents: The Long Version",
+    "name": "The Long Version",
+    "status": "tm-llm",
+    "time": "6 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-frontier-agent-precautionary-integrity.html",
+    "title": "Precautionary Integrity for Frontier AI Agents: Linking CAPS and Cognitive Embodiment to Transparent, Corrigible Self-Maintenance",
+    "name": "Precautionary Integrity",
+    "status": "tm-approved",
+    "time": "7 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "t4-frontier-agent-precautionary-integrity.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r25",
+  "title": "The Matrix: Count the Votes",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "the-matrix.html",
+    "title": "The Matrix: Count the Votes",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "4 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-the-matrix.html",
+    "title": "The Matrix: The Long Take",
+    "name": "The Long Take",
+    "status": "tm-approved",
+    "time": "6 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "e20-matrix-tally.html",
+    "title": "Counting Human and Model Approvals in a Living Knowledge Matrix: Aggregation Rules, Failure Modes, and an Open Campaign",
+    "name": "Counting Approvals",
+    "status": "tm-approved",
+    "time": "7 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "t4-matrix-tally.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-approved",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r26",
+  "title": "My Humble Request",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "epilogue-my-humble-request.html",
+    "title": "My Humble Request",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "4 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-my-humble-request.html",
+    "title": "My Humble Request: The Long Take",
+    "name": "Long Take",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-humble-request.html",
+    "title": "Open Participation Without Obligation: Contribution Tiers, Funding Disclosure, and Low-Cost Collaboration for an Independent Public Project",
+    "name": "Open Participation",
+    "status": "tm-approved",
+    "time": "3 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "t4-humble-request.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r27",
+  "title": "The Goldwave Theory",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "the-goldwave-theory.html",
+    "title": "The Goldwave Theory",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "9 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-the-goldwave-theory.html",
+    "title": "The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot",
+    "name": "Complex Contagion",
+    "status": "tm-released",
+    "time": "23 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "e20-the-goldwave-theory.html",
+    "title": "High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis",
+    "name": "Goldwave Hypothesis",
+    "status": "tm-released",
+    "time": "35 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-the-goldwave-theory.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r28",
+  "title": "Real Recursive Self-Improvement",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "real-recursive-self-improvement.html",
+    "title": "Real Recursive Self-Improvement",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "5 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-real-recursive-self-improvement.html",
+    "title": "Real Recursive Self-Improvement",
+    "name": "Learning to Learn",
+    "status": "tm-llm",
+    "time": "10 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "e20-recursive-learning-value.html",
+    "title": "The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement",
+    "name": "Recursive Value of Learning",
+    "status": "tm-llm",
+    "time": "15 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "t4-recursive-learning-value.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r29",
+  "title": "The Singularity Is Clearly Kicking Off, FINALLY!",
+  "group": "Ethos & Open Letters",
+  "items": [
+   {
+    "url": "the-singularity-is-kicking-off.html",
+    "title": "The Singularity Is Clearly Kicking Off, FINALLY!",
+    "name": "Quick Take",
+    "status": "tm-approved",
+    "time": "4 min",
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "long-the-singularity-is-kicking-off.html",
+    "title": "The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take",
+    "name": "Dual-Usable Reorganization",
+    "status": "tm-llm",
+    "time": "7 min",
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+   },
+   {
+    "url": "e20-informational-singularity.html",
+    "title": "The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators",
+    "name": "Informational Singularity",
+    "status": "tm-approved",
+    "time": "7 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "t4-informational-singularity.html",
+    "title": "Tier 4 bridge to the open literature",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r30",
+  "title": "What Can a Counter Tell You?",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "violation-counts.html",
+    "title": "Fine. Give Me One.",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-violation-counts.html",
+    "title": "How Much Is the Right Bit Worth?",
+    "name": "The Right Bit",
+    "status": "tm-llm",
+    "time": "8 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-violation-counts.html",
+    "title": "When Violation Counts Determine Satisfiability",
+    "name": "Violation Counts and SAT",
+    "status": "tm-llm",
+    "time": "29 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   }
+  ]
+ },
+ {
+  "id": "r31",
+  "title": "Positive Infinity is the Goal",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "positive-infinity.html",
+    "title": "Positive Infinity is the Goal",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-positive-infinity.html",
+    "title": "What Happens the Day After We Fix Everything?",
+    "name": "The Day After",
+    "status": "tm-llm",
+    "time": "8 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-positive-infinity.html",
+    "title": "Positive Infinity is the Goal",
+    "name": "Positive Infinity",
+    "status": "tm-llm",
+    "time": "23 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   }
+  ]
+ },
+ {
+  "id": "r32",
+  "title": "Can We Turn Gravity Down?",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "gravity-and-impedance.html",
+    "title": "Can We Turn Gravity Down? I Have a Couch to Move",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-gravity-and-impedance.html",
+    "title": "How to Fool Two Instruments With One Dial",
+    "name": "Two Instruments, One Dial",
+    "status": "tm-llm",
+    "time": "8 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-gravity-and-impedance.html",
+    "title": "Does Impedance Matching Change Gravity or Inertia?",
+    "name": "Gravity and Impedance",
+    "status": "tm-llm",
+    "time": "22 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   }
+  ]
+ },
+ {
+  "id": "r33",
+  "title": "Funny Hats and Black Holes",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "funny-hats.html",
+    "title": "How Many Knobs Does Reality Have?",
+    "name": "Quick Take",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-funny-hats.html",
+    "title": "I Can Get the Same Answer With an Oven",
+    "name": "The Oven Experiment",
+    "status": "tm-llm",
+    "time": "8 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-funny-hats.html",
+    "title": "What Can an Entropy Exponent Tell Us About Dimension?",
+    "name": "Entropy and Dimension",
+    "status": "tm-llm",
+    "time": "10 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   }
+  ]
+ }
+]

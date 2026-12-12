@@ -1,6 +1,6 @@
 # Colin N. Kupitz, Ph.D.
 
-> Cognitive scientist and Bayesian methodologist (Ph.D., Cognitive Sciences, UC Irvine, 2020; former ORISE postdoctoral scholar, AFRL 711th Human Performance Wing) based in Reno, NV. This site holds his open-source AI-evaluation research (MIDAS hierarchical Bayesian measurement), interactive demos, a living essay collection (Honestly Auditing Modern Society), and open working papers (Enlightenment 2.0).
+> Cognitive scientist and Bayesian methodologist (Ph.D., Cognitive Sciences, UC Irvine, 2020; former ORISE postdoctoral scholar, AFRL 711th Human Performance Wing) based in Reno, NV. This site holds his open-source AI-evaluation research (MIDAS hierarchical Bayesian measurement), interactive demos, a living essay collection (Welcome to the Singularity), and open working papers (Enlightenment 2.0).
 
 Base URL: https://kupitzc.github.io/
 
@@ -16,7 +16,7 @@ How to read the status labels on this site:
 ## Start here
 
 - [Research home (MIDAS and AI evaluation)](https://kupitzc.github.io/): Overview of the research, consulting offer, CV and peer-reviewed record.
-- [Honestly Auditing Modern Society](https://kupitzc.github.io/blog/): The essay collection, in three reading levels: Quick Takes, book-length Long Takes, and working papers.
+- [Welcome to the Singularity](https://kupitzc.github.io/blog/): The essay collection, in three reading levels: Quick Takes, book-length Long Takes, and working papers.
 - [Start Here (by topic)](https://kupitzc.github.io/blog/start-here.html): Topic-by-topic entry points into the essays.
 - [Enlightenment 2.0 working papers](https://kupitzc.github.io/blog/enlightenment-2-0.html): Hub for the academic working papers, with each paper's version and review status.
 - [Gen AI Use & Disclosure](https://kupitzc.github.io/genai-disclosure.html): How the author uses generative AI, with addenda written by his AI assistants. He takes personal responsibility for every claim.
