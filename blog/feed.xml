@@ -5,13 +5,85 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T21:01:00Z</updated>
+  <updated>2026-12-12T23:08:00Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>Sane Internet Identity: The Long Take (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-sane-internet-identity.html</id>
+    <link href="https://kupitzc.github.io/blog/long-sane-internet-identity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:08:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Seven chapters: two bad options, contextual integrity, the shared default, a federation nobody owns, what the cryptography does and doesn&#x27;t, no profiling by default, and what&#x27;s still open.</summary>
+  </entry>
+  <entry>
+    <title>Off the Euphemism Treadmill: The Long Take (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-off-the-euphemism-treadmill.html</id>
+    <link href="https://kupitzc.github.io/blog/long-off-the-euphemism-treadmill.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:07:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Seven chapters: the false choice, how words go sour, the revivalists&#x27; backwards reading, three kinds of offensive, dignity at low cost, humility, and the protocol and its limits.</summary>
+  </entry>
+  <entry>
+    <title>Log-Scaled Executive Pay: The Long Take (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-log-scaled-executive-pay.html</id>
+    <link href="https://kupitzc.github.io/blog/long-log-scaled-executive-pay.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:06:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Seven chapters: the history, why both familiar rules fail, the log ceiling, the anchor problem, the surcharge, the loopholes the paper found in itself, and the open questions.</summary>
+  </entry>
+  <entry>
+    <title>My Humble Request: The Long Take (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-my-humble-request.html</id>
+    <link href="https://kupitzc.github.io/blog/long-my-humble-request.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:05:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Seven chapters: the ask, why aim high at low cost, a ladder of optional help, money without strings, conditional cooperation, and why nobody owes anything.</summary>
+  </entry>
+  <entry>
+    <title>Politely, With Permission: The Long Take (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-politely-with-permission.html</id>
+    <link href="https://kupitzc.github.io/blog/long-politely-with-permission.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:04:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Seven chapters: the honest starting point, why force is off the table, the unrest caveat and its mixed evidence, tools not monuments, asking for help, and non-entitlement.</summary>
+  </entry>
+  <entry>
+    <title>The Different Hats Problem: The Long Take (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-the-different-hats-problem.html</id>
+    <link href="https://kupitzc.github.io/blog/long-the-different-hats-problem.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:03:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Seven chapters: the three questions, the sharpshooter and forking paths, each hat in turn, the dumb control, what honest reporting looks like, and why free search raises the stakes.</summary>
+  </entry>
+  <entry>
+    <title>Sane Internet Identity (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/sane-internet-identity.html</id>
+    <link href="https://kupitzc.github.io/blog/sane-internet-identity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:02:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Prove one fact, not who you are: narrow age proofs, an open default for everyone, a federation nobody owns, and no commercial profiling by default. LLM-drafted from Colin&#x27;s working paper; unchecked by Colin.</summary>
+  </entry>
+  <entry>
+    <title>Off the Euphemism Treadmill (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/off-the-euphemism-treadmill.html</id>
+    <link href="https://kupitzc.github.io/blog/off-the-euphemism-treadmill.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:01:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Swear at broken systems, not at people: why renaming alone fails, why reviving slurs feeds the treadmill, and three kinds of &#x27;offensive.&#x27; LLM-drafted from Colin&#x27;s working paper; unchecked by Colin.</summary>
+  </entry>
+  <entry>
+    <title>Log-Scaled Executive Pay (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/log-scaled-executive-pay.html</id>
+    <link href="https://kupitzc.github.io/blog/log-scaled-executive-pay.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T23:00:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">A soft pay ceiling that stays flat for small firms and grows slowly with size, anchored to the lower half of the workforce and enforced by a surcharge, with the loopholes the paper found in itself. LLM-drafted from Colin&#x27;s working paper; unchecked by Colin.</summary>
+  </entry>
   <entry>
     <title>The Matrix: The Long Take (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-the-matrix.html</id>

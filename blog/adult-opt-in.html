@@ -407,16 +407,16 @@
   nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
   .mobile-only-nav { display: none; }
   /* Take Matrix: every general-audience topic at every tier */
-  .take-matrix { margin: 0 0 1.4rem; border: 1px solid var(--rule); border-radius: 10px; background: #ffffff; }
+  .take-matrix { margin: 0 0 1.4rem; border: 1.5px solid var(--ink, #222); border-radius: 12px; background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
   .take-matrix > summary {
-    list-style: none; cursor: pointer; padding: 0.7rem 0.95rem; display: flex; align-items: baseline;
+    list-style: none; cursor: pointer; padding: 0.84rem 1.14rem; display: flex; align-items: baseline;
     justify-content: space-between; gap: 0.8rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-weight: 800; font-size: 15px; letter-spacing: 0.02em; user-select: none;
+    font-weight: 800; font-size: 18px; letter-spacing: 0.02em; user-select: none;
   }
   .take-matrix > summary::-webkit-details-marker { display: none; }
   .take-matrix > summary::after { content: "▸"; color: var(--muted); }
   .take-matrix[open] > summary::after { content: "▾"; }
-  .take-matrix > summary .tm-sub { font-weight: 500; font-size: 12.5px; color: var(--muted); letter-spacing: 0; flex: 1; }
+  .take-matrix > summary .tm-sub { font-weight: 500; font-size: 15px; color: var(--muted); letter-spacing: 0; flex: 1; }
   .tm-scroll { overflow-x: auto; border-top: 1px solid var(--rule); }
   table.tm-table { width: 100%; border-collapse: collapse; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; }
   table.tm-table th, table.tm-table td { padding: 0.42rem 0.7rem; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
