@@ -1232,8 +1232,8 @@
     "name": "Informational Singularity",
     "status": "tm-approved",
     "time": "7 min",
-    "count": "H1·L0",
-    "tip": "Approvals of the current version: 1 human, 0 LLM"
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "t4-informational-singularity.html",
@@ -1257,8 +1257,8 @@
     "name": "Quick Take",
     "status": "tm-llm",
     "time": "3 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-violation-counts.html",
@@ -1266,8 +1266,8 @@
     "name": "The Right Bit",
     "status": "tm-llm",
     "time": "8 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-violation-counts.html",
@@ -1275,8 +1275,8 @@
     "name": "Violation Counts and SAT",
     "status": "tm-llm",
     "time": "29 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    }
   ]
  },
@@ -1291,8 +1291,8 @@
     "name": "Quick Take",
     "status": "tm-llm",
     "time": "3 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-positive-infinity.html",
@@ -1300,8 +1300,8 @@
     "name": "The Day After",
     "status": "tm-llm",
     "time": "8 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-positive-infinity.html",
@@ -1309,8 +1309,8 @@
     "name": "Positive Infinity",
     "status": "tm-llm",
     "time": "23 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    }
   ]
  },
@@ -1325,8 +1325,8 @@
     "name": "Quick Take",
     "status": "tm-llm",
     "time": "3 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-gravity-and-impedance.html",
@@ -1334,8 +1334,8 @@
     "name": "Two Instruments, One Dial",
     "status": "tm-llm",
     "time": "8 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-gravity-and-impedance.html",
@@ -1343,8 +1343,8 @@
     "name": "Gravity and Impedance",
     "status": "tm-llm",
     "time": "22 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    }
   ]
  },
@@ -1359,8 +1359,8 @@
     "name": "Quick Take",
     "status": "tm-llm",
     "time": "2 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-funny-hats.html",
@@ -1368,8 +1368,8 @@
     "name": "The Oven Experiment",
     "status": "tm-llm",
     "time": "8 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-funny-hats.html",
@@ -1377,8 +1377,8 @@
     "name": "Entropy and Dimension",
     "status": "tm-llm",
     "time": "10 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    }
   ]
  },
@@ -1393,8 +1393,8 @@
     "name": "I Think P ≠ NP",
     "status": "tm-llm",
     "time": "3 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-p-vs-np.html",
@@ -1402,8 +1402,8 @@
     "name": "Give Them the Formula",
     "status": "tm-llm",
     "time": "7 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-p-vs-np.html",
@@ -1427,8 +1427,8 @@
     "name": "Guarded Agent Harnesses",
     "status": "tm-llm",
     "time": "2 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Codex (independent reviewer))"
+    "count": "H0·L2",
+    "tip": "Approvals of the current version: 0 human, 2 LLM (Claude (Opus 5.5), Codex (independent reviewer))"
    },
    {
     "url": "long-guarded-agent-harnesses.html",
@@ -1436,8 +1436,8 @@
     "name": "Guarded Agent Harnesses",
     "status": "tm-llm",
     "time": "3 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Codex (independent reviewer))"
+    "count": "H0·L2",
+    "tip": "Approvals of the current version: 0 human, 2 LLM (Claude (Opus 5.5), Codex (independent reviewer))"
    },
    {
     "url": "e20-guarded-agent-harnesses.html",
@@ -1445,8 +1445,8 @@
     "name": "Guarded Fast-Paths",
     "status": "tm-llm",
     "time": "5 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Codex (independent reviewer))"
+    "count": "H0·L2",
+    "tip": "Approvals of the current version: 0 human, 2 LLM (Claude (Opus 5.5), Codex (independent reviewer))"
    },
    {
     "url": "t4-guarded-agent-harnesses.html",
@@ -1470,8 +1470,8 @@
     "name": "How Many Knobs?",
     "status": "tm-llm",
     "time": "2 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-one-knob.html",
@@ -1479,8 +1479,8 @@
     "name": "Hide a Second Knob",
     "status": "tm-llm",
     "time": "6 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-one-knob.html",
@@ -1488,8 +1488,8 @@
     "name": "Algebraic Independence",
     "status": "tm-llm",
     "time": "6 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H0·L1",
+    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "t4-one-knob.html",
