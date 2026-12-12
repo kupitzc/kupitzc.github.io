@@ -216,5 +216,5 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 
 - [Quick Take (~10 min): The Singularity Is Clearly Kicking Off, FINALLY!](https://kupitzc.github.io/blog/the-singularity-is-kicking-off.html): approved by Colin
 - [Long Take (deep dive): The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take](https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html): AI-drafted, not yet checked by Colin
-- [Working paper: The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators](https://kupitzc.github.io/blog/e20-informational-singularity.html): AI-drafted, not yet checked by Colin
+- [Working paper: The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators](https://kupitzc.github.io/blog/e20-informational-singularity.html): approved by Colin
 - [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-informational-singularity.html): AI-drafted, not yet checked by Colin
