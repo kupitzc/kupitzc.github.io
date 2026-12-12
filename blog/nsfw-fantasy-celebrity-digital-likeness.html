@@ -417,12 +417,14 @@
   table.tm-table tbody tr:hover td { background: #fbfbfb; }
   /* Compact matrix inside the sidebar / mobile drawer */
   .tm-mini { list-style: none; margin: 0.45rem 0 0; padding: 0; }
-  .tm-mini li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem; margin: 0.2rem 0; }
-  .tm-mini .tm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--ink); }
+  .tm-mini li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.4rem; margin: 0.15rem 0; padding: 0.12rem 0; border-bottom: 1px dotted var(--rule); }
+  .tm-mini li:last-child { border-bottom: 0; }
+  .tm-mini .tm-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 1.3; color: var(--ink); text-decoration: none; }
+  .tm-mini .tm-name:hover { text-decoration: underline; }
   .tm-mini li.active .tm-name { font-weight: 700; }
-  .tm-pills { display: inline-flex; gap: 3px; }
+  .tm-pills { display: inline-flex; gap: 3px; flex-shrink: 0; }
   .tm-pill {
-    display: inline-block; min-width: 1.35rem; text-align: center; font-size: 11px; font-weight: 700;
+    display: inline-block; min-width: 1.3rem; text-align: center; font-size: 11px; font-weight: 700;
     line-height: 1.35rem; border-radius: 4px; text-decoration: none; border: 1px solid var(--rule); color: var(--muted);
   }
   a.tm-pill.t1 { color: var(--accent); border-color: var(--accent); }
@@ -464,9 +466,9 @@
   }
   .layout {
     display: grid;
-    grid-template-columns: 270px minmax(0, 740px);
-    gap: 2.5rem;
-    max-width: 1120px;
+    grid-template-columns: 310px minmax(0, 740px);
+    gap: 2.25rem;
+    max-width: 1150px;
     margin: 0 auto;
     padding: 2.2rem 1.5rem 4.5rem;
   }
