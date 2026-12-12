@@ -1178,10 +1178,10 @@
     "url": "long-real-recursive-self-improvement.html",
     "title": "Real Recursive Self-Improvement",
     "name": "Learning to Learn",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "10 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "e20-recursive-learning-value.html",

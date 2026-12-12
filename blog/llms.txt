@@ -213,7 +213,7 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 ### R28: Real Recursive Self-Improvement (Ethos & Open Letters)
 
 - [Quick Take (~10 min): Real Recursive Self-Improvement](https://kupitzc.github.io/blog/real-recursive-self-improvement.html): approved by Colin
-- [Long Take (deep dive): Real Recursive Self-Improvement](https://kupitzc.github.io/blog/long-real-recursive-self-improvement.html): AI-drafted, not yet checked by Colin
+- [Long Take (deep dive): Real Recursive Self-Improvement](https://kupitzc.github.io/blog/long-real-recursive-self-improvement.html): approved by Colin
 - [Working paper: The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement](https://kupitzc.github.io/blog/e20-recursive-learning-value.html): AI-drafted, not yet checked by Colin
 - [Bridge (plain-language summary of the paper)](https://kupitzc.github.io/blog/t4-recursive-learning-value.html): AI-drafted, not yet checked by Colin
 
