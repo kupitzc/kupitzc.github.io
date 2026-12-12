@@ -1357,10 +1357,10 @@
     "url": "funny-hats.html",
     "title": "How Many Knobs Does Reality Have?",
     "name": "Quick Take",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "2 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+    "count": "H1·L1",
+    "tip": "Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))"
    },
    {
     "url": "long-funny-hats.html",

@@ -244,7 +244,7 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 
 ### R33: Funny Hats and Black Holes (Measurement, Choice & Possibility)
 
-- [Quick Take: How Many Knobs Does Reality Have?](https://kupitzc.github.io/blog/funny-hats.html): AI-drafted, not yet checked by Colin
+- [Quick Take: How Many Knobs Does Reality Have?](https://kupitzc.github.io/blog/funny-hats.html): approved by Colin
 - [Long Take: I Can Get the Same Answer With an Oven](https://kupitzc.github.io/blog/long-funny-hats.html): AI-drafted, not yet checked by Colin
 - [Working paper: What Can an Entropy Exponent Tell Us About Dimension?](https://kupitzc.github.io/blog/e20-funny-hats.html): AI-drafted, not yet checked by Colin
 

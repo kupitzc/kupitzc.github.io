@@ -5,7 +5,7 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T22:26:16Z</updated>
+  <updated>2026-12-12T22:36:53Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
@@ -107,9 +107,10 @@
     <title>How Many Knobs Does Reality Have? (Quick Take)</title>
     <id>https://kupitzc.github.io/blog/funny-hats.html</id>
     <link href="https://kupitzc.github.io/blog/funny-hats.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T16:12:00Z</updated>
+    <published>2026-12-12T16:12:00Z</published>
+    <updated>2026-12-12T22:36:53Z</updated>
     <category term="Quick Takes"/>
-    <summary type="text">“Reality is just a few real parameters. Most of our current constants are measuring them with funny hats.” I’d particularly like to know how much trouble I’m in for the word “most.” AI-assisted draft, review pending.</summary>
+    <summary type="text">“Reality is just a few real parameters. Most of our current constants are measuring them with funny hats.” I’d particularly like to know how much trouble I’m in for the word “most.” AI-assisted Quick Take, approved by Colin.</summary>
   </entry>
   <entry>
     <title>How Much Is the Right Bit Worth? (Long Take)</title>
