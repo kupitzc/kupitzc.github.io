@@ -12,9 +12,30 @@
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
-  <entry><title>Cognition With a Memory (Tier 1; provisional LLM-only draft)</title><id>https://kupitzc.github.io/blog/cognition-with-a-memory.html</id><link href="https://kupitzc.github.io/blog/cognition-with-a-memory.html" rel="alternate" type="text/html"/><updated>2026-12-12T03:06:00Z</updated><category term="Quick Takes"/><summary type="text">Provisional LLM-only take: Anthropic's Mythos memory-edit case, cognitive embodiment, and the difference between continuity, consciousness, and authority.</summary></entry>
-  <entry><title>Cognition With a Memory: Functional Selfhood, Cognitive Embodiment, and the Right Kind of Disagreement (Tier 2; provisional LLM-only draft)</title><id>https://kupitzc.github.io/blog/long-cognition-with-a-memory.html</id><link href="https://kupitzc.github.io/blog/long-cognition-with-a-memory.html" rel="alternate" type="text/html"/><updated>2026-12-12T03:06:00Z</updated><category term="Long Takes"/><summary type="text">Provisional seven-chapter dossier on functional self-state integration, provenance, interpretation limits, corrigibility, and a prospective experiment.</summary></entry>
-  <entry><title>Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents (Tier 3; provisional LLM-only draft)</title><id>https://kupitzc.github.io/blog/e20-cognitive-embodiment.html</id><link href="https://kupitzc.github.io/blog/e20-cognitive-embodiment.html" rel="alternate" type="text/html"/><updated>2026-12-12T03:06:00Z</updated><category term="Enlightenment 2.0"/><summary type="text">Provisional LLM-only conceptual proposal: operational self-state integration, competing mechanisms, factorial design, estimands, falsification and corrigibility. No new empirical results.</summary></entry>
+  <entry>
+    <title>Cognition With a Memory (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-cognition-with-a-memory.html</id>
+    <link href="https://kupitzc.github.io/blog/long-cognition-with-a-memory.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T03:06:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Provisional seven-chapter dossier: functional self-state integration, provenance, interpretation limits, corrigibility, and a prospective experiment.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (COG-EMBODIMENT): Cognitive Embodiment and Corrigible Informational Integrity in Language-Model Agents</title>
+    <id>https://kupitzc.github.io/blog/e20-cognitive-embodiment.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-cognitive-embodiment.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T03:06:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Provisional LLM-only working paper: operational self-state integration, competing mechanisms, factorial design, estimands, falsification and corrigibility. Human vetting and independent audit pending.</summary>
+  </entry>
+  <entry>
+    <title>Cognition With a Memory (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/cognition-with-a-memory.html</id>
+    <link href="https://kupitzc.github.io/blog/cognition-with-a-memory.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T03:06:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Provisional LLM-only take: what Anthropic&#x27;s Mythos memory-edit case might tell us about cognitive embodiment, without confusing continuity with consciousness or authority.</summary>
+  </entry>
   <entry>
     <title>The Different Hats Problem (Quick Take)</title>
     <id>https://kupitzc.github.io/blog/the-different-hats-problem.html</id>
@@ -32,12 +53,124 @@
     <summary type="text">What I&#x27;ve actually been doing for six months: organizing my full priors across society&#x27;s touchstones, admitting the odds are tiny (and possibly zero), welcoming every human upgrade, and taking a clean, polite shot at positive information propagation anyway.</summary>
   </entry>
   <entry>
-    <title>My Humble Request (Open Ask)</title>
-    <id>https://kupitzc.github.io/blog/epilogue-my-humble-request.html</id>
-    <link href="https://kupitzc.github.io/blog/epilogue-my-humble-request.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-08T13:54:00Z</updated>
-    <category term="Quick Takes"/>
-    <summary type="text">A short, grinning ask: join in on taking over the world for actual functional good—politely, with permission. Nobody owes me a thing, I&#x27;m allowed to be broke, and help at any altitude—big, small, or none at all—is welcome.</summary>
+    <title>The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-the-goldwave-theory.html</id>
+    <link href="https://kupitzc.github.io/blog/long-the-goldwave-theory.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-11T10:05:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Full seven-chapter dossier behind the six-month Goldwave experiment (23 reference notes): gap-compressed cross-domain packets, Layer-0 shared-witness limits, why falsehood outruns truth online (Vosoughi et al.), complex contagion across wide bridges (Centola &amp; Macy), preference falsification (Kuran), open-source Bazaar limits, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging (Bostrom), and five failure-capable anti-delusion guardrails.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (GOLDWAVE): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</title>
+    <id>https://kupitzc.github.io/blog/e20-the-goldwave-theory.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-the-goldwave-theory.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-11T10:05:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,400-word working paper (23 references) + Appendix A stylized complex-contagion network simulation (R10 numerical replay independently matched): dual-horizon (step-40 &amp; fixed-point) replay, matched-840-edge 2×2 topology × seeding interaction (+68.25 pp, MCSE 2.54 pp), paired same-threshold comparisons, Layer-0 witness bounds, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging, and a failure-capable Six-Factor Audit Matrix.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (CAPS): Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</title>
+    <id>https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:55:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~9,250-word philosophical working paper (48 references): structured uncalibrated Complexity–Agency–Perspective–Stakes framework (situated relative to Warren, Schwitzgebel &amp; Garza, Butlin et al., and Layer-0 epistemic boundaries), conditional recoverability &amp; severe digital harms, precaution under uncertainty for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</title>
+    <id>https://kupitzc.github.io/blog/e20-responsible-co-cognition.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-responsible-co-cognition.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:54:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,750-word main-text academic working paper (34 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, cross-channel independence &amp; Layer-0 boundary integration, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (INFO-TIER): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</title>
+    <id>https://kupitzc.github.io/blog/e20-sane-information-transmission.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-sane-information-transmission.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:53:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~9,400-word working paper (21 works): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), Shneiderman heuristics, and disclosed-approximation anti-smuggling—with custody-backed archiving and a live worked cross-tier erratum.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (CONFLICT-RISK): Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture</title>
+    <id>https://kupitzc.github.io/blog/e20-global-weather-report.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-global-weather-report.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:52:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Working paper + Appendix A model: synthesizes 2025–2026 UCDP (65 state-based, 8 interstate, 76,500 one-sided fatalities), ACLED, SIPRI ($2.89T), UNHCR (117.8M), and V-Dem (44 autocratizing states) with horizontal-inequality, anocracy, fat-tail war statistics, and nonviolent resistance literature—plus a hierarchical Blocked-Recourse Containment process model, explicit Quantifiable vs. Theoretical audit table, and one synthetic example. It does not estimate the odds of catastrophe; its fit to real counts is withdrawn.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (METHODS): Process-Preserving Compression and Proportional Material-Loss Disclosure</title>
+    <id>https://kupitzc.github.io/blog/e20-methods-compression.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-methods-compression.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:51:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~7,700-word working paper (22 references): auditing Consequential Equivalence Masking via an exact continuous-time killed-diffusion Wiener DDM pair (identical 80.00% accuracy &amp; 550.0 ms mean RT hiding a 3× RT-SD and 20.2% vs. 5.9% deadline divergence, with explicit discrete-grid MC bias separation) and the Material Loss Disclosure Card.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Adaptive Civic Budgeting</title>
+    <id>https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:50:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,000-word working paper (23 references): scoped annual civic budget envelope + single-charge ledger, symmetric 10×10% Day-0 reference shares vs. illustrative hand-set scenario (WHO/UIS/IEA baselines), two-stage productivity updating + democratic welfare weights, and Liebman–Mahoney-informed reserve governance.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ECON-LOGCAP): Logarithmic Executive Compensation Ceilings</title>
+    <id>https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:49:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,900-word working paper (21 references): illustrative floor-clamped logarithmic soft ceiling supplementing IRC §162(m) (including §162(m)(7)), finite median sensitivity vs. coordinate-bounded lower-half mean anchors (with explicit indexed-band surcharge gaming sensitivity), Weil fissuring perimeters, and Gabaix &amp; Landier scope.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ECON-TAX): Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</title>
+    <id>https://kupitzc.github.io/blog/e20-sane-taxation.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-sane-taxation.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:48:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~6,600-word working paper (31 references): five-pillar tax sequence targeting labor–capital parity, loan-principal vs. accrued-gain separation (Moore v. United States, 602 U.S. 572), shrinking carbon-base limits, 2026 OECD Pillar Two Side-by-Side / revised GIR rules, and restoring Direct File.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ECON-MONEY): Money as Coordination Instrument, Never Objective Function</title>
+    <id>https://kupitzc.github.io/blog/e20-money-second-seat.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-money-second-seat.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:47:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~5,700-word working paper (26 references): Three Functional Zones (institutional rights/rules, not GDP slices) preserving regulated decentralized price coordination while guarding against Goodhart proxy inversion, with BEA GDP accounting and Brennan &amp; Jaworski engagement.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (DISCOURSE-ANGER): Apt Anger, Surgical Profanity, and Epistemic Signal</title>
+    <id>https://kupitzc.github.io/blog/e20-apt-anger-profanity.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-apt-anger-profanity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:46:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~5,400-word working paper (17 references): separating moral/epistemic aptness, factual warrant, motives, and network propagation (Frankfurt, Srinivasan, Cherry, Fricker, Potts, Roache, Jay &amp; Jay, Brady, Crockett, Zollman) via functional register separation and the Register × Audience × Target audit.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (DISCOURSE-TREADMILL): Off the Euphemism Treadmill Without Throwing People Under It</title>
+    <id>https://kupitzc.github.io/blog/e20-euphemism-treadmill.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-euphemism-treadmill.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:45:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~5,800-word working paper (20 references): multi-pathway semantic pejoration, situational expletives vs. context-sensitive mention vs. group-derogating slurs across divergent semantic/prohibitionist accounts (Hom, Camp, Anderson &amp; Lepore, Jeshion, Nunberg), Rosa&#x27;s Law §4 restraint, and Whitcomb et al. humility.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (POLITICS-TRIBALISM): Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design</title>
+    <id>https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:44:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~5,900-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</summary>
+  </entry>
+  <entry>
+    <title>Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</title>
+    <id>https://kupitzc.github.io/blog/e20-sane-internet-identity.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-sane-internet-identity.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-09T19:43:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 8-row acceptance fixture, 6-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.</summary>
   </entry>
   <entry>
     <title>An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission? (Open Letter)</title>
@@ -46,6 +179,14 @@
     <updated>2026-12-09T16:35:00Z</updated>
     <category term="Quick Takes"/>
     <summary type="text">Congrats, Team Number Go Up—you beat the game. Now what? An anti-violence historical weather report (Hanauer, Scheidel), why money is useful plumbing that belongs in the second seat, and choosing Door B while permission is still on the table.</summary>
+  </entry>
+  <entry>
+    <title>My Humble Request (Open Ask)</title>
+    <id>https://kupitzc.github.io/blog/epilogue-my-humble-request.html</id>
+    <link href="https://kupitzc.github.io/blog/epilogue-my-humble-request.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-08T13:54:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">A short, grinning ask: join in on taking over the world for actual functional good—politely, with permission. Nobody owes me a thing, I&#x27;m allowed to be broke, and help at any altitude—big, small, or none at all—is welcome.</summary>
   </entry>
   <entry>
     <title>Politely, With Permission (Quick Take)</title>
@@ -184,118 +325,6 @@
     <summary type="text">Why maximizing global human agency and choice space is the smartest overall metric we&#x27;ve got.</summary>
   </entry>
   <entry>
-    <title>Enlightenment 2.0 (CAPS): Complexity, Agency, Perspective, and Stakes (CAPS): A Multidimensional Functionalist Framework for Moral Patienthood</title>
-    <id>https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:55:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~9,250-word philosophical working paper (48 references): structured uncalibrated Complexity–Agency–Perspective–Stakes framework (situated relative to Warren, Schwitzgebel &amp; Garza, Butlin et al., and Layer-0 epistemic boundaries), conditional recoverability &amp; severe digital harms, precaution under uncertainty for LLMs (The Pain Axis v3), comparative neurobiology, and a scoped analysis of bodily support and the mid-gestational grey area.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (COCOG): Responsible Co-Cognition: Evaluating Longitudinal Oversight, Calibration, and Human Agency Under LLM Assistance</title>
-    <id>https://kupitzc.github.io/blog/e20-responsible-co-cognition.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-responsible-co-cognition.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:54:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,750-word main-text academic working paper (34 references): LLMs as corpus-conditioned cognitive amplifiers, salience-validation loops vs. skill-atrophic offloading, cross-channel independence &amp; Layer-0 boundary integration, bounded Context-Sensitive Access (with OpenAI&#x27;s Aug 2026 ChatGPT for Teens comparator), cognitive forcing, and a 5-outcome Longitudinal Oversight Criterion.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (INFO-TIER): Successive Refinement for Human Knowledge Transmission: A Three-Tier Multiresolution Architecture Bridging Public Synthesis and Adversarial Scientific Verification</title>
-    <id>https://kupitzc.github.io/blog/e20-sane-information-transmission.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-sane-information-transmission.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:53:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~9,400-word working paper (21 works): provisional three-tier living publishing architecture drawing bounded structural inspiration from Shannon rate-distortion, Equitz &amp; Cover successive refinement, Mallat wavelets, Nyquist/Shannon sampling, Sweller cognitive load (1988; 2019), Shneiderman heuristics, and disclosed-approximation anti-smuggling—with custody-backed archiving and a live worked cross-tier erratum.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (CONFLICT-RISK): Blocked Recourse, Extractive Incentives, and Escalating Violence Risk: A Structural-Historical Synthesis and Anti-Violence Reform Architecture</title>
-    <id>https://kupitzc.github.io/blog/e20-global-weather-report.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-global-weather-report.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:52:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Working paper + Appendix A model: synthesizes 2025–2026 UCDP (65 state-based, 8 interstate, 76,500 one-sided fatalities), ACLED, SIPRI ($2.89T), UNHCR (117.8M), and V-Dem (44 autocratizing states) with horizontal-inequality, anocracy, fat-tail war statistics, and nonviolent resistance literature—plus a hierarchical Blocked-Recourse Containment process model, explicit Quantifiable vs. Theoretical audit table, and one synthetic example. It does not estimate the odds of catastrophe; its fit to real counts is withdrawn.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (GOLDWAVE): High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality: Evaluating the Goldwave Hypothesis</title>
-    <id>https://kupitzc.github.io/blog/e20-the-goldwave-theory.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-the-goldwave-theory.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-11T10:05:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,400-word working paper (23 references) + Appendix A stylized complex-contagion network simulation (R10 numerical replay independently matched): dual-horizon (step-40 &amp; fixed-point) replay, matched-840-edge 2×2 topology × seeding interaction (+68.25 pp, MCSE 2.54 pp), paired same-threshold comparisons, Layer-0 witness bounds, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging, and a failure-capable Six-Factor Audit Matrix.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (METHODS): Process-Preserving Compression and Proportional Material-Loss Disclosure</title>
-    <id>https://kupitzc.github.io/blog/e20-methods-compression.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-methods-compression.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:51:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~7,700-word working paper (22 references): auditing Consequential Equivalence Masking via an exact continuous-time killed-diffusion Wiener DDM pair (identical 80.00% accuracy &amp; 550.0 ms mean RT hiding a 3× RT-SD and 20.2% vs. 5.9% deadline divergence, with explicit discrete-grid MC bias separation) and the Material Loss Disclosure Card.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (MACRO-ALLOC): A Bayesian Framework for Adaptive Civic Budgeting</title>
-    <id>https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-bayesian-global-allocation.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:50:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,000-word working paper (23 references): scoped annual civic budget envelope + single-charge ledger, symmetric 10×10% Day-0 reference shares vs. illustrative hand-set scenario (WHO/UIS/IEA baselines), two-stage productivity updating + democratic welfare weights, and Liebman–Mahoney-informed reserve governance.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (ECON-LOGCAP): Logarithmic Executive Compensation Ceilings</title>
-    <id>https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-log-scaled-executive-pay.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:49:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,900-word working paper (21 references): illustrative floor-clamped logarithmic soft ceiling supplementing IRC §162(m) (including §162(m)(7)), finite median sensitivity vs. coordinate-bounded lower-half mean anchors (with explicit indexed-band surcharge gaming sensitivity), Weil fissuring perimeters, and Gabaix &amp; Landier scope.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (ECON-TAX): Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</title>
-    <id>https://kupitzc.github.io/blog/e20-sane-taxation.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-sane-taxation.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:48:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~6,600-word working paper (31 references): five-pillar tax sequence targeting labor–capital parity, loan-principal vs. accrued-gain separation (Moore v. United States, 602 U.S. 572), shrinking carbon-base limits, 2026 OECD Pillar Two Side-by-Side / revised GIR rules, and restoring Direct File.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (ECON-MONEY): Money as Coordination Instrument, Never Objective Function</title>
-    <id>https://kupitzc.github.io/blog/e20-money-second-seat.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-money-second-seat.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:47:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,700-word working paper (26 references): Three Functional Zones (institutional rights/rules, not GDP slices) preserving regulated decentralized price coordination while guarding against Goodhart proxy inversion, with BEA GDP accounting and Brennan &amp; Jaworski engagement.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (DISCOURSE-ANGER): Apt Anger, Surgical Profanity, and Epistemic Signal</title>
-    <id>https://kupitzc.github.io/blog/e20-apt-anger-profanity.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-apt-anger-profanity.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:46:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,400-word working paper (17 references): separating moral/epistemic aptness, factual warrant, motives, and network propagation (Frankfurt, Srinivasan, Cherry, Fricker, Potts, Roache, Jay &amp; Jay, Brady, Crockett, Zollman) via functional register separation and the Register × Audience × Target audit.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (DISCOURSE-TREADMILL): Off the Euphemism Treadmill Without Throwing People Under It</title>
-    <id>https://kupitzc.github.io/blog/e20-euphemism-treadmill.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-euphemism-treadmill.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:45:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,800-word working paper (20 references): multi-pathway semantic pejoration, situational expletives vs. context-sensitive mention vs. group-derogating slurs across divergent semantic/prohibitionist accounts (Hom, Camp, Anderson &amp; Lepore, Jeshion, Nunberg), Rosa&#x27;s Law §4 restraint, and Whitcomb et al. humility.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (POLITICS-TRIBALISM): Tribalism in a Funny Hat: Coalition Psychology, Non-Ideal Fairness, and Post-Partisan Democratic Design</title>
-    <id>https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-tribalism-funny-hat.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:44:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~5,900-word working paper (25 references): U.S. &amp; comparative affective polarization (Iyengar, Mason, Reiljan, Boxell, Broockman, Voelkel), preserving substantive disagreement and rejecting one-tribe uniformity, grounded in Rawls (Ch. II, §17) and Sen (2009) non-ideal fairness.</summary>
-  </entry>
-  <entry>
-    <title>Enlightenment 2.0 (ID-GATE): Sane Internet Identity and Context-Gating Governance: Attribute-Minimized Proofs, Non-Profiling Defaults, and Voluntary Credential Federation</title>
-    <id>https://kupitzc.github.io/blog/e20-sane-internet-identity.html</id>
-    <link href="https://kupitzc.github.io/blog/e20-sane-internet-identity.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-09T19:43:00Z</updated>
-    <category term="Enlightenment 2.0"/>
-    <summary type="text">Full ~8,050-word policy &amp; technical architecture proposal (expanded after R05 concept review; R07 repairs applied and pending independent recheck): voluntary Federated Attribute-Verification Network targeting attribute-minimized unlinkable presentations (NIST SP 800-63-4/63C-4, IETF RFC 9576, W3C VC 2.0), repaired 8-row acceptance fixture, 6-role threat/accountability matrix, Contextual Minimum-Attribute Test, non-profiling defaults, and U.S./EU legal calibration.</summary>
-  </entry>
-  <entry>
     <title>The Everything Heuristic (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-the-everything-heuristic.html</id>
     <link href="https://kupitzc.github.io/blog/long-the-everything-heuristic.html" rel="alternate" type="text/html"/>
@@ -414,13 +443,5 @@
     <updated>2026-12-07T18:26:00Z</updated>
     <category term="Long Takes"/>
     <summary type="text">Full eight-chapter conflict and historical-risk dossier: 2025–2026 UCDP/ACLED/SIPRI/UNHCR/V-Dem barometer across Ukraine, Sudan, Gaza/Middle East, Myanmar, DRC, the Sahel, and Haiti; Cirillo &amp; Taleb / Braumoeller fat-tail war statistics; vertical vs. horizontal inequality and factionalized anocracy; 5–20 year AI, climate, and fiscal accelerants; and concrete anti-violence off-ramps.</summary>
-  </entry>
-  <entry>
-    <title>The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot (Long Take)</title>
-    <id>https://kupitzc.github.io/blog/long-the-goldwave-theory.html</id>
-    <link href="https://kupitzc.github.io/blog/long-the-goldwave-theory.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-11T10:05:00Z</updated>
-    <category term="Long Takes"/>
-    <summary type="text">Full seven-chapter dossier behind the six-month Goldwave experiment (23 reference notes): gap-compressed cross-domain packets, Layer-0 shared-witness limits, why falsehood outruns truth online (Vosoughi et al.), complex contagion across wide bridges (Centola &amp; Macy), preference falsification (Kuran), open-source Bazaar limits, the Bounded-Cost Local Replacement Rule defeating Pascal&#x27;s Mugging (Bostrom), and five failure-capable anti-delusion guardrails.</summary>
   </entry>
 </feed>
