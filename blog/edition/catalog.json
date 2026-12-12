@@ -1392,25 +1392,25 @@
     "title": "I Think P ≠ NP. Give Them the Formula.",
     "name": "I Think P ≠ NP",
     "status": "tm-llm",
-    "time": "3 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+    "time": "5 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
    },
    {
     "url": "long-p-vs-np.html",
     "title": "What I’d Do With a Very Large Computer",
     "name": "Give Them the Formula",
     "status": "tm-llm",
-    "time": "7 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+    "time": "9 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
    },
    {
     "url": "e20-p-vs-np.html",
     "title": "P versus NP with the Formula in Plain Sight",
     "name": "P ≠ NP · Proof Program",
     "status": "tm-llm",
-    "time": "12 min",
+    "time": "15 min",
     "count": "H0·L0",
     "tip": "Approvals of the current version: 0 human, 0 LLM"
    }

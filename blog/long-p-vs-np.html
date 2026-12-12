@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What I’d Do With a Very Large Computer — Colin N. Kupitz</title>
-<meta name="description" content="A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial.">
+<meta name="description" content="Pairing corners of a four-dimensional cube saves eight gates. A certificate explains why every correct circuit needs at least 43.">
 <meta name="author" content="Colin N. Kupitz">
 <meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
 <meta property="og:title" content="What I’d Do With a Very Large Computer">
-<meta property="og:description" content="A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial.">
+<meta property="og:description" content="Pairing corners of a four-dimensional cube saves eight gates. A certificate explains why every correct circuit needs at least 43.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/long-p-vs-np.html">
-<meta property="og:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/long-p-vs-np.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Colin N. Kupitz · Essays and working papers">
+<meta property="og:image:alt" content="What I’d Do With a Very Large Computer">
 <meta property="article:author" content="Colin N. Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What I’d Do With a Very Large Computer">
-<meta name="twitter:description" content="A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial.">
-<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta name="twitter:description" content="Pairing corners of a four-dimensional cube saves eight gates. A certificate explains why every correct circuit needs at least 43.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-p-vs-np.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/long-p-vs-np.html">
 <link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
 <link rel="stylesheet" href="edition/reading.css">
@@ -44,7 +44,7 @@
 <a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
 <div class="layout">
   <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r34">← Back to the Matrix</a><h3 class="long-heading">Chapters &amp; Sections</h3>
-    <div class="toc"><ul><li><a href="#top">What I’d Do With a Very Large Computer</a></li><li><a href="#1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</a></li><li><a href="#2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</a></li><li><a href="#3-give-the-statistician-a-really-bad-afternoon">3. Give the statistician a really bad afternoon</a></li><li><a href="#4-now-im-ready-for-the-computer">4. Now I’m ready for the computer</a></li><li><a href="#5-the-receipt-im-waiting-for">5. The receipt I’m waiting for</a></li></ul></div>
+    <div class="toc"><ul><li><a href="#top">What I’d Do With a Very Large Computer</a></li><li><a href="#1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</a></li><li><a href="#2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</a></li><li><a href="#3-give-the-statistician-a-really-bad-afternoon">3. Give the statistician a really bad afternoon</a></li><li><a href="#4-now-im-ready-for-the-computer">4. Now I’m ready for the computer</a></li><li><a href="#5-the-receipt-im-waiting-for">5. The receipt I’m waiting for</a></li><li><a href="#6-what-the-computer-brought-back">6. What the computer brought back</a></li><li><a href="#post-history">Post history</a></li></ul></div>
 
     <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
       <summary>Quick Links</summary>
@@ -54,15 +54,15 @@
         <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
       </ul>
     </details></nav>
-  <main id="reading"><div class="page-id-strip tier2"><div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>v0.1 · ~1,530 words (~7 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))">H0·L1</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r34" title="Compare versions of P versus NP with the Formula in Plain Sight">R34·T2</a><a class="tier-chip t1" href="p-vs-np.html" title="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula." aria-label="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula.">Quick Take</a><span class="tier-chip t2 here" aria-current="page">Long Take</span><a class="tier-chip t3" href="e20-p-vs-np.html" title="R34 · Working paper · P versus NP with the Formula in Plain Sight" aria-label="R34 · Working paper · P versus NP with the Formula in Plain Sight">Working paper</a></div></div></div>
+  <main id="reading"><div class="page-id-strip tier2"><div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>v0.2 · ~1,928 words (~9 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r34" title="Compare versions of P versus NP with the Formula in Plain Sight">R34·T2</a><a class="tier-chip t1" href="p-vs-np.html" title="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula." aria-label="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula.">Quick Take</a><span class="tier-chip t2 here" aria-current="page">Long Take</span><a class="tier-chip t3" href="e20-p-vs-np.html" title="R34 · Working paper · P versus NP with the Formula in Plain Sight" aria-label="R34 · Working paper · P versus NP with the Formula in Plain Sight">Working paper</a></div></div></div>
     <h1 id="top">What I’d Do With a Very Large Computer</h1><div class="article-nav-matrix">
   <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t2">
       <summary>In This Long Take (Chapters &amp; Sections)</summary>
-      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">What I’d Do With a Very Large Computer</a></li><li><a href="#1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</a></li><li><a href="#2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</a></li><li><a href="#3-give-the-statistician-a-really-bad-afternoon">3. Give the statistician a really bad afternoon</a></li><li><a href="#4-now-im-ready-for-the-computer">4. Now I’m ready for the computer</a></li><li><a href="#5-the-receipt-im-waiting-for">5. The receipt I’m waiting for</a></li></ul></div>
+      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">What I’d Do With a Very Large Computer</a></li><li><a href="#1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</a></li><li><a href="#2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</a></li><li><a href="#3-give-the-statistician-a-really-bad-afternoon">3. Give the statistician a really bad afternoon</a></li><li><a href="#4-now-im-ready-for-the-computer">4. Now I’m ready for the computer</a></li><li><a href="#5-the-receipt-im-waiting-for">5. The receipt I’m waiting for</a></li><li><a href="#6-what-the-computer-brought-back">6. What the computer brought back</a></li><li><a href="#post-history">Post history</a></li></ul></div>
 </div>
     </details></div>
 </div>
-<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (ChatGPT)</a> · AI-drafted in Colin’s voice. Author review pending.</p><p>Suppose somebody offered me a substantial amount of computing time to work on P versus NP. I’d be delighted. I would also very much like to keep the first several dollars of the grant so I could buy a couple of pencils.</p>
+<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (ChatGPT)</a> · AI-drafted in Colin’s voice. Author review pending. · <a href="#post-history">Post history</a></p><p>Suppose somebody offered me a substantial amount of computing time to work on P versus NP. I’d be delighted. I would also very much like to keep the first several dollars of the grant so I could buy a couple of pencils.</p>
 <p>Here’s what I’d do with them.</p>
 <h2 id="1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</h2>
 <p>I’ve got ten switches. A rule says something like “at least one of switches 1, 3 and 4 has to be up.” Put all three down and you’ve broken that rule. Other rules can ask for some switches to be down instead. You get a whole stack of these little bastards and you’d like to know whether there’s a way to satisfy all of them simultaneously.</p>
@@ -73,7 +73,7 @@
 <p>On the first stack you get minus 128 for each of the first two switches and zero for everything else. On the second you get plus 124 for each of those two and zero for everything else.</p>
 <p>I have some concerns about the subtlety of my construction.</p>
 <p>If you know you’re getting one of these two stacks, a glance at the totals tells you which one. Even if I change the names of the switches, reverse a bunch of them and shuffle the pages, I’ve still got to explain the difference between 128 and 124. Pick whichever direction got more votes on each switch. On the first stack you’ve got yourself a solution.</p>
-<p>You’re welcome to check the arithmetic in the <a href="measurement-and-choice/Kupitz_P_vs_NP_checks.zip">replication kit</a>. We repeated variants of that trick 352 times, with up to 66 switches. I’d give quite a bit more weight to the two lines of algebra explaining why it works than to the 352 successes. They’re all exploiting the same mistake.</p>
+<p>You’re welcome to check the arithmetic in the <a href="measurement-and-choice/Kupitz_P_vs_NP_checks.zip">replication kit</a>. We repeated variants of that trick 352 times, with up to 66 switches. I’d give quite a bit more weight to the two lines of algebra explaining why it works than to those 352 trials. They’re all exploiting the same mistake.</p>
 <h2 id="2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</h2>
 <p>Right. I have now learned my lesson. Both directions of every switch get exactly the same number of votes.</p>
 <p>In fact, I’ll be considerably more generous. Choose any three switches that occur together in a rule. I’ll collect the little list of forbidden settings for that triple. Each switch on that list has to be up as often as it’s down. I don’t want you getting any useful information out of a pair of switches either, so I’ll require each pair to show up equally often in all four possible configurations on that list.</p>
@@ -105,9 +105,24 @@
 <p>The latter is the part I can’t order by the GPU-hour.</p>
 <p>I’m putting my name on this direction because I think the original question about the cost of extracting a useful distinction is worth following after the first few attractive answers have gone down in flames. I’d like the people picking this up to have the benefit of the wreckage.</p>
 <p>If you have a better way to calculate the damn thing, please send it. If your algorithm works on ordinary SAT in polynomial time, you will have done something considerably more interesting than help me finish my proof.</p>
-<p>You’ll have proved me wrong.</p></article><section class="approve-box" aria-label="Human approval" data-slug="long-p-vs-np.html" data-version="f0dce757ee" data-coord="R34·T2" data-title="What I’d Do With a Very Large Computer">
+<p>You’ll have proved me wrong.</p>
+<h2 id="6-what-the-computer-brought-back">6. What the computer brought back</h2>
+<p>Picture the 16 settings as the corners of a four-dimensional cube. Each three-switch rule rules out two corners that differ only in the switch the rule leaves out. That makes each rule an edge. Select your edges. If they cover every corner, the formula has no solution.</p>
+<p>Take two neighboring corners. Their shared edge can cover both in one go. If that edge is missing, each corner needs one of its other three edges. Applying that observation to eight disjoint pairs takes eight gates out of the 64-gate first draft. The resulting <strong>56-gate circuit</strong> got every one of the four billion answers right.</p>
+<p>Working up from below gave a different kind of receipt. An independently replayed certificate shows that even free signal inversions leave at least 42 binary gates to pay for. The final yes/no question needs at least one inversion somewhere. With each inversion charged, the interval is <strong>43–56 gates</strong>. We still have fourteen integer possibilities, and one input size tells us nothing conclusive about the growth rate.</p>
+<h2 id="post-history">Post history</h2>
+<p>December 12, 2026. Times are Pacific and refer to the recorded commits. The experiment and the public post advanced separately.</p>
+<ul>
+<li><strong>9:44 a.m. · First public post (v0.1).</strong> R34 proposed measuring the cost of four-variable SAT. The original paper included checks on earlier examples and left the circuit experiment open. <a href="https://github.com/kupitzc/kupitzc.github.io/commit/1fce93ffb729a2a7a55576e89e3db4e979a9bdcd">Original edition</a></li>
+<li><strong>1:15 p.m. · First experiment.</strong> A 64-gate construction fell to 56 by pairing adjacent cube vertices. Both circuits matched the SAT definition on every one of the 4,294,967,296 masks. The first bounds were 32–56.</li>
+<li><strong>1:22 p.m. · Public paper revision (v0.1 revised).</strong> Claude added the known proof barriers in §6 and clarified the graph example in §4. That edition still presented §7 as a proposed experiment. <a href="https://github.com/kupitzc/kupitzc.github.io/commit/e07da57829e9f0155a455cb2f07593b098b16d15">Barriers revision</a></li>
+<li><strong>1:43 p.m. · Lower-bound experiment.</strong> A replayable certificate established at least 42 binary gates even with free inversions. SAT requires a counted NOT as well. The interval narrowed to 43–56.</li>
+<li><strong>1:57 p.m. · Review of the earlier text.</strong> Claude recorded one model approval each for the previous Quick Take and Long Take. Those votes remain attached to the versions he read. <a href="https://github.com/kupitzc/kupitzc.github.io/commit/19a41070cec1ef4c9994b5afc67d11dab0a778d0">Public review update</a></li>
+<li><strong>This edition (v0.2).</strong> All three reading levels now report the finite result. A further search across cube partitions and circuit rewrites kept 56 as the best verified construction. The kit records exactly what was searched. <a href="measurement-and-choice/Kupitz_four_variable_SAT_circuits.zip">Download the evidence</a></li>
+</ul></article><section class="approve-box" aria-label="Human approval" data-slug="long-p-vs-np.html" data-version="c4d164d719" data-coord="R34·T2" data-title="What I’d Do With a Very Large Computer">
   <h2>Did a human really read this?</h2>
-  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">1</p><p class="mx-sub">Claude (Opus 5.5)</p></div></div><p class="mx-tally-f">This exact version (<code>R34·T2</code>, version <code>f0dce757ee</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R34·T2</code>, version <code>c4d164d719</code>). Counted separately, never added together. Earlier versions also collected 0 human and 1 LLM approval(s). <a href="participants.html">Who’s approved what →</a></p></div>
+  <fieldset><legend>A) Did you, a human, actually read most of this?</legend>
     <label><input type="radio" name="ap-read" value="yes"> Yes</label>
     <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
   <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you’d put your name behind it too?</legend>

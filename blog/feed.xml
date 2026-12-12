@@ -5,7 +5,7 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T20:53:05Z</updated>
+  <updated>2026-12-12T21:59:10Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
@@ -64,25 +64,28 @@
     <title>P versus NP with the Formula in Plain Sight (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-p-vs-np.html</id>
     <link href="https://kupitzc.github.io/blog/e20-p-vs-np.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T17:26:54Z</updated>
+    <published>2026-12-12T17:26:54Z</published>
+    <updated>2026-12-12T21:59:10Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">Colin N. Kupitz’s research program for explicit 3-SAT. Two counterexamples, a conditional route to a lower bound, and experiments that could rule it out. P versus NP remains open. AI-assisted draft, review pending.</summary>
+    <summary type="text">Four-variable SAT has a checked circuit of 56 gates and a certified lower bound of 43. Includes both replays and the original research program for P versus NP. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>What I’d Do With a Very Large Computer (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-p-vs-np.html</id>
     <link href="https://kupitzc.github.io/blog/long-p-vs-np.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T17:26:54Z</updated>
+    <published>2026-12-12T17:26:54Z</published>
+    <updated>2026-12-12T21:59:10Z</updated>
     <category term="Long Takes"/>
-    <summary type="text">A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial. AI-assisted draft, review pending.</summary>
+    <summary type="text">Pairing corners of a four-dimensional cube saves eight gates. A certificate explains why every correct circuit needs at least 43. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>I Think P ≠ NP. Give Them the Formula. (Quick Take)</title>
     <id>https://kupitzc.github.io/blog/p-vs-np.html</id>
     <link href="https://kupitzc.github.io/blog/p-vs-np.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-12T17:26:54Z</updated>
+    <published>2026-12-12T17:26:54Z</published>
+    <updated>2026-12-12T21:59:10Z</updated>
     <category term="Quick Takes"/>
-    <summary type="text">I think P and NP are different. Here’s the first thing I would do to try to break my own argument. AI-assisted draft, review pending.</summary>
+    <summary type="text">Four switches, 32 possible rules, and a guess of 42 gates. The smallest circuit that always answers correctly takes between 43 and 56. AI-assisted draft, author review pending.</summary>
   </entry>
   <entry>
     <title>What Can an Entropy Exponent Tell Us About Dimension? (Working paper)</title>
