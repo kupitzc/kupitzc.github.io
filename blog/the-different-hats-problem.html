@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Different Hats Problem — Honestly Auditing Modern Society</title>
+<meta name="description" content="A physics preprint, a Platonic-geometry paper, and an AI memory system walk into my feed with the same bug: nobody counted the darts. Three boring questions about what you scaled, what you measured against, and how many tries it took.">
+<meta name="author" content="Colin Kupitz">
+<meta property="og:site_name" content="Honestly Auditing Modern Society — Colin Kupitz">
+<meta property="og:title" content="The Different Hats Problem — Honestly Auditing Modern Society">
+<meta property="og:description" content="A physics preprint, a Platonic-geometry paper, and an AI memory system walk into my feed with the same bug: nobody counted the darts. Three boring questions about what you scaled, what you measured against, and how many tries it took.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/the-different-hats-problem.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/the-different-hats-problem.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="The Different Hats Problem — Honestly Auditing Modern Society">
+<meta property="article:author" content="Colin Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Different Hats Problem — Honestly Auditing Modern Society">
+<meta name="twitter:description" content="A physics preprint, a Platonic-geometry paper, and an AI memory system walk into my feed with the same bug: nobody counted the darts. Three boring questions about what you scaled, what you measured against, and how many tries it took.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/the-different-hats-problem.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/the-different-hats-problem.html">
+<link rel="alternate" type="application/atom+xml" title="Honestly Auditing Modern Society (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #161b22;
+    --muted: #525d66;
+    --accent: #005f60;
+    --accent-dark: #004546;
+    --accent-mid: #008083;
+    --orange: #fd5901;
+    --gold: #c96200;
+    --long-accent: #5e35b1;
+    --long-mid: #7e57c2;
+    --long-bg: #f4f0fa;
+    --long-border: #dcd2f0;
+    --e20-accent: #1d4e89;
+    --e20-bg: #eff5fb;
+    --e20-border: #c5daf0;
+    --nsfw-accent: #9b1c31;
+    --nsfw-dark: #751324;
+    --nsfw-bg: #fdf2f4;
+    --nsfw-border: #efc2ca;
+    --rule: #e1ded6;
+    --panel: #f2f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 18px;
+    line-height: 1.68;
+  }
+  header.topbar {
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 0.62rem 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--accent); }
+  .brand .brand-ext { color: var(--ink); font-weight: 600; }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .top-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .top-links a:hover, .brand:hover { color: var(--accent); }
+  .topbar-inner > .nav-disclosure {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .topbar-inner > .nav-disclosure:hover { color: var(--accent-dark); }
+  .top-links .short-home { display: none; }
+  @media (max-width: 960px) {
+    .top-links { flex: 1 0 100%; justify-content: space-between; }
+  }
+  @media (max-width: 420px) {
+    .top-links .full-home { display: none; }
+    .top-links .top-more { margin-left: auto; }
+    .top-links .short-home { display: inline; }
+  }
+  .hero .disclosure-link {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 0.94rem/1.65 "Inter", system-ui, sans-serif;
+    text-decoration: none;
+  }
+  .hero .disclosure-link:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .top-more {
+    position: relative;
+    display: inline-block;
+  }
+  .top-more > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.24rem 0.58rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .top-more > summary::-webkit-details-marker { display: none; }
+  .top-more > summary::after { content: " ▾"; font-size: 0.8em; color: var(--muted); }
+  .top-more[open] > summary { border-color: var(--accent); color: var(--accent); }
+  .top-more-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(22, 27, 34, 0.12);
+    padding: 0.35rem 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-more-menu a {
+    display: block;
+    padding: 0.48rem 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-bottom: 1px solid #f2f1ec;
+  }
+  .top-more-menu a:last-child { border-bottom: 0; }
+  .top-more-menu a:hover { background: var(--panel); color: var(--accent); }
+  /* Compact 1-line page identity & companion tier switcher */
+  .page-id-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin: 0 0 0.65rem;
+    padding: 0.38rem 0.65rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .page-id-strip.tier2 { border-left-color: var(--long-accent); background: var(--long-bg); border-color: var(--long-border); }
+  .page-id-strip.tier3 { border-left-color: var(--e20-accent); background: var(--e20-bg); border-color: var(--e20-border); }
+  .page-id-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .tier-badge {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: var(--accent);
+  }
+  .tier-badge.t2 { background: var(--long-accent); }
+  .tier-badge.t3 { background: var(--e20-accent); }
+  .tier-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .tier-chip {
+    display: inline-block;
+    padding: 0.12rem 0.46rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .tier-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tier-chip.here { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .tier-chip.t2.here { background: var(--long-accent); border-color: var(--long-accent); color: #ffffff; }
+  .tier-chip.t3.here { background: var(--e20-accent); border-color: var(--e20-accent); color: #ffffff; }
+  .tier-chip.t2:not(.here) { color: var(--long-accent); border-color: var(--long-border); }
+  .tier-chip.t3:not(.here) { color: var(--e20-accent); border-color: var(--e20-border); }
+  /* Article subtitle tightening */
+  main h2.article-subtitle {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  /* Collapsed-first expandable header matrix (directly under H1) */
+  .article-nav-matrix {
+    margin: 0.55rem 0 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+  .hdr-drawer {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  .hdr-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.48rem 0.72rem;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .hdr-drawer > summary::-webkit-details-marker { display: none; }
+  .hdr-drawer > summary::after {
+    content: "▸";
+    font-size: 0.9em;
+    color: var(--muted);
+    transition: transform 0.14s ease;
+  }
+  .hdr-drawer[open] > summary::after { transform: rotate(90deg); color: var(--accent); }
+  .hdr-drawer[open] > summary { border-bottom: 1px solid var(--rule); }
+  .hdr-drawer .drawer-body {
+    padding: 0.65rem 0.8rem;
+    background: #ffffff;
+    border-radius: 0 0 6px 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    line-height: 1.48;
+  }
+  .hdr-drawer .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .hdr-drawer .drawer-body ul ul { padding-left: 0.85rem; margin-top: 0.18rem; }
+  .hdr-drawer .drawer-body li { margin: 0.28rem 0; }
+  .hdr-drawer .drawer-body a { color: var(--ink); text-decoration: none; }
+  .hdr-drawer .drawer-body a:hover, .hdr-drawer .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .hdr-drawer .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  .hdr-drawer.toc-drawer { border-left: 3.5px solid var(--accent); }
+  .hdr-drawer.toc-drawer.t2 { border-left-color: var(--long-accent); }
+  .hdr-drawer.toc-drawer.t3 { border-left-color: var(--e20-accent); }
+  .hdr-drawer.meta-drawer { background: #fbfaf7; }
+  .hdr-drawer.meta-drawer.t2 { background: var(--long-bg); border-color: var(--long-border); }
+  .hdr-drawer.meta-drawer.t3 { background: var(--e20-bg); border-color: var(--e20-border); }
+  .hdr-drawer.meta-drawer .drawer-body p { margin: 0 0 0.55rem; font-size: 13.5px; color: var(--ink); }
+  .hdr-drawer.meta-drawer .drawer-body p:last-child { margin-bottom: 0; }
+  .hdr-drawer.meta-drawer .drawer-body a { color: var(--accent); text-decoration: underline; font-weight: 600; }
+  .tier-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .tier-matrix details {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .tier-matrix details[open] { grid-column: 1 / -1; }
+  .tier-matrix details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.42rem 0.5rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+  }
+  .tier-matrix details > summary::-webkit-details-marker { display: none; }
+  .tier-matrix details > summary::before { content: "▸ "; font-size: 0.85em; }
+  .tier-matrix details[open] > summary { text-align: left; padding-left: 0.72rem; border-bottom: 1px solid var(--rule); }
+  .tier-matrix details[open] > summary::before { content: "▾ "; }
+  .tier-matrix details.t1 { border-top: 2.5px solid var(--accent); }
+  .tier-matrix details.t1 > summary { color: var(--accent); }
+  .tier-matrix details.t2 { border-top: 2.5px solid var(--long-accent); }
+  .tier-matrix details.t2 > summary { color: var(--long-accent); }
+  .tier-matrix details.t3 { border-top: 2.5px solid var(--e20-accent); }
+  .tier-matrix details.t3 > summary { color: var(--e20-accent); }
+  .tier-matrix .drawer-body {
+    padding: 0.55rem 0.75rem;
+    max-height: 46vh;
+    overflow-y: auto;
+    line-height: 1.46;
+  }
+  .tier-matrix .drawer-body ul { list-style: none; margin: 0; padding-left: 0; }
+  .tier-matrix .drawer-body li { margin: 0.28rem 0; }
+  .tier-matrix .drawer-body a { color: var(--ink); text-decoration: none; }
+  .tier-matrix .drawer-body a:hover, .tier-matrix .drawer-body a.active { color: var(--accent); font-weight: 700; }
+  .tier-matrix .drawer-body a.long-active { color: var(--long-accent); font-weight: 700; }
+  /* Desktop sidebar collapsible tier drawers */
+  nav.sidebar details.side-drawer {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+  nav.sidebar details.side-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  nav.sidebar details.side-drawer > summary::-webkit-details-marker { display: none; }
+  nav.sidebar details.side-drawer > summary::after { content: "▸"; font-size: 0.95em; color: var(--muted); }
+  nav.sidebar details.side-drawer[open] > summary::after { content: "▾"; }
+  nav.sidebar details.side-drawer.t2 > summary { color: var(--long-accent); }
+  nav.sidebar details.side-drawer.t3 > summary { color: var(--e20-accent); }
+  nav.sidebar details.side-drawer.muted > summary { color: var(--muted); }
+  nav.sidebar details.side-drawer > ul { margin-top: 0.45rem; }
+  .mobile-only-nav { display: none; }
+  /* Compact hub strip & expandable overview drawer */
+  .hub-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.75rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .hub-pill {
+    display: inline-block;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .hub-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .hub-pill.t1 { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hub-pill.t1:hover { background: var(--accent-dark); color: #ffffff; }
+  .hub-pill.t2 { background: var(--long-bg); border-color: var(--long-border); color: var(--long-accent); }
+  .hub-pill.t3 { background: var(--e20-bg); border-color: var(--e20-border); color: var(--e20-accent); }
+  .hub-drawer {
+    margin: 0 0 1.25rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 740px);
+    gap: 2.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4.5rem;
+  }
+  .single-col {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4.5rem;
+  }
+  nav.sidebar {
+    position: sticky;
+    top: 1.4rem;
+    align-self: start;
+    max-height: calc(100vh - 2.8rem);
+    overflow-y: auto;
+    padding: 1.05rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  nav.sidebar h3 {
+    margin: 0 0 0.65rem;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  nav.sidebar h3.long-heading { color: var(--long-accent); }
+  nav.sidebar ul { list-style: none; margin: 0; padding-left: 0; }
+  nav.sidebar ul ul { padding-left: 0.85rem; margin-top: 0.2rem; }
+  nav.sidebar li { margin: 0.28rem 0; }
+  nav.sidebar a { color: var(--ink); text-decoration: none; }
+  nav.sidebar a:hover, nav.sidebar a.active { color: var(--accent); font-weight: 600; }
+  nav.sidebar a.long-active { color: var(--long-accent); font-weight: 600; }
+  .series-nav-box {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  main { min-width: 0; }
+  main a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent-dark); }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.55rem; letter-spacing: -0.015em; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.25rem; margin-bottom: 0.7rem; }
+  h3 { font-size: 1.14rem; margin-top: 1.5rem; margin-bottom: 0.45rem; color: #2b2926; }
+  p { margin: 0 0 1.05rem; }
+  p.part-opening {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  blockquote {
+    margin: 0.95rem 0;
+    padding: 0.68rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.45rem; }
+  li { margin-bottom: 0.38rem; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.9rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4rem 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fdfcf9; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  sup { font-size: 0.72em; line-height: 0; }
+  sup a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+  .long-take-callout {
+    margin: 1.3rem 0 1.6rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-callout .lt-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.3rem;
+  }
+  .long-take-callout p { margin: 0 0 0.55rem; }
+  .long-take-callout p:last-child { margin-bottom: 0; }
+  .long-take-callout a.lt-link {
+    display: inline-block;
+    color: var(--long-accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--long-accent);
+  }
+  .long-take-callout a.lt-link:hover { color: var(--accent); border-color: var(--accent); }
+  .support-callout {
+    margin: 1.5rem 0 1.7rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff9f2;
+    border: 1px solid #f0dac2;
+    border-left: 4px solid var(--orange);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--ink);
+  }
+  .support-callout .sup-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .support-callout p { margin: 0 0 0.7rem; }
+  .support-callout p:last-child { margin-bottom: 0; }
+  .support-callout a.sup-btn {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+  .support-callout a.sup-btn:hover { background: var(--accent-dark); color: #ffffff; }
+  .long-take-banner {
+    margin: 0 0 1.8rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--long-bg);
+    border: 1px solid var(--long-border);
+    border-top: 4px solid var(--long-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #242130;
+  }
+  .long-take-banner .lt-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.35rem;
+  }
+  .long-take-banner .lt-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .long-take-banner .lt-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .long-take-banner .lt-btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #b9c6d0;
+    border-radius: 5px;
+    color: var(--long-accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .long-take-banner .lt-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .note-entry, .bibliography-entry {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .bibliography-entry {
+    padding-left: 1.4rem;
+    text-indent: -1.4rem;
+  }
+  .footnote {
+    margin-top: 1.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footnote hr { display: none; }
+  .footnote ol { padding-left: 1.45rem; }
+  .footnote li { margin-bottom: 0.42rem; }
+  .footnote-backref { color: var(--accent); text-decoration: none; margin-left: 4px; }
+  .post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--rule);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+  }
+  .post-pager a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.65rem 0.95rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    max-width: 48%;
+  }
+  .post-pager a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2rem;
+  }
+  .hero h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-top: 0.6rem;
+  }
+  .hero .kicker {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .act-label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 0.6rem;
+  }
+  .act-label.long-section {
+    color: var(--long-accent);
+    margin-top: 2.8rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule);
+  }
+  .section-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.55;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .post-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .post-card.long-card {
+    border-left-color: var(--long-accent);
+    background: #fbf9fe;
+  }
+  .post-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 95, 96, 0.08);
+  }
+  .post-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .post-card.long-card .meta { color: var(--long-accent); }
+  .lt-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--long-bg);
+    color: var(--long-accent);
+    border: 1px solid var(--long-border);
+    font-weight: 700;
+  }
+  .post-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+  .post-card p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .title-art {
+    margin: 1.2rem 0 1.8rem;
+    padding: 0.75rem;
+    background: #0d2122;
+    border-radius: 10px;
+    border: 2px solid var(--accent-mid);
+  }
+  .title-art svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .title-art figcaption {
+    margin-top: 0.6rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    color: #e6d8c3;
+    text-align: center;
+  }
+  footer.blog-footer {
+    border-top: 1px solid var(--rule);
+    background: var(--panel);
+    padding: 1.25rem 1.5rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .blog-footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .blog-footer a { color: var(--ink); text-decoration: none; }
+  .blog-footer a:hover { color: var(--accent); text-decoration: underline; }
+  .top-links a.nav-pill {
+    display: inline-block;
+    padding: 0.24rem 0.65rem;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 0;
+  }
+  .top-links a.nav-pill:hover { background: var(--accent-dark); color: #ffffff; }
+  .top-links a.nav-active { color: var(--accent); font-weight: 700; }
+  .start-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .start-banner-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .btn-inline {
+    display: inline-block;
+    padding: 0.44rem 0.85rem;
+    border-radius: 5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-inline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-inline.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-inline.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+  }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+  }
+  .topic-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; color: var(--ink); }
+  .topic-card p { margin: 0 0 0.65rem; font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+  .topic-card ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; line-height: 1.5; }
+  .topic-card li { margin-bottom: 0.3rem; }
+  .topic-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .topic-card a:hover { text-decoration: underline; }
+  .topic-card a.lt-ref { color: var(--long-accent); }
+  .download-card {
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--long-accent);
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 0.95rem;
+  }
+  .download-card.featured { border-left-color: var(--accent); background: #fffdfa; }
+  .download-card .meta {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--long-accent);
+    margin-bottom: 0.25rem;
+  }
+  .download-card.featured .meta { color: var(--accent); }
+  .download-card h2 { margin: 0 0 0.3rem; font-size: 1.26rem; }
+  .download-card p { margin: 0 0 0.8rem; font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .policy-box {
+    margin: 1.2rem 0 1.6rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--long-accent);
+    border-radius: 6px;
+    font-size: 0.96rem;
+  }
+  .act-label.e20-section {
+    color: var(--e20-accent);
+    border-bottom-color: var(--e20-border);
+  }
+  .post-card.e20-card {
+    border-left: 4px solid var(--e20-accent);
+    background: #fcfdff;
+  }
+  .post-card.e20-card .meta { color: var(--e20-accent); }
+  .post-card.e20-card .lt-pill {
+    background: var(--e20-bg);
+    color: var(--e20-accent);
+    border-color: var(--e20-border);
+  }
+  .e20-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--e20-bg);
+    border: 1px solid var(--e20-border);
+    border-left: 4px solid var(--e20-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .e20-banner a { color: var(--e20-accent); font-weight: 600; }
+  .disclosure-strip {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .disclosure-strip a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .disclosure-strip a:hover { text-decoration: underline; }
+  nav.sidebar h3.e20-heading { color: var(--e20-accent); }
+  .topic-card a.e20-ref { color: var(--e20-accent); }
+  .act-label.nsfw-section {
+    color: var(--nsfw-accent);
+    border-bottom-color: var(--nsfw-border);
+  }
+  .nsfw-section-notice {
+    margin: 0 0 1rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 5px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .nsfw-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    border: 1px solid var(--nsfw-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 0.3rem;
+  }
+  .post-card.nsfw-card {
+    border-left: 5px solid var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .post-card.nsfw-card .meta { color: var(--nsfw-accent); }
+  .download-card.nsfw-download {
+    border-left-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .download-card.nsfw-download .meta { color: var(--nsfw-accent); }
+  .topic-card.nsfw-topic-card {
+    border-top-color: var(--nsfw-accent);
+    background: #fffafb;
+  }
+  .topic-card.nsfw-topic-card a { color: var(--nsfw-accent); }
+  .nsfw-gate-panel {
+    margin: 0.5rem 0 1.8rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--nsfw-bg);
+    border: 2px solid var(--nsfw-accent);
+    border-radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+  }
+  .nsfw-gate-panel .nsfw-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nsfw-accent);
+    margin-bottom: 0.45rem;
+  }
+  .nsfw-gate-panel h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.38rem;
+    color: var(--nsfw-dark);
+    font-family: Georgia, serif;
+  }
+  .nsfw-gate-panel p {
+    margin: 0 0 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .nsfw-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0 0.75rem;
+  }
+  .nsfw-btn-enter {
+    cursor: pointer;
+    padding: 0.6rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--nsfw-dark);
+    background: var(--nsfw-accent);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .nsfw-btn-enter:hover { background: var(--nsfw-dark); }
+  .nsfw-btn-leave {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nsfw-btn-leave:hover { border-color: var(--accent); color: var(--accent); }
+  .nsfw-gate-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .nsfw-unlocked-strip {
+    display: flex;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 1rem;
+    background: var(--nsfw-bg);
+    border: 1px solid var(--nsfw-border);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 6px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nsfw-unlocked-strip button,
+  .nsfw-unlocked-strip a.relock-link {
+    cursor: pointer;
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid var(--nsfw-border);
+    background: #ffffff;
+    color: var(--nsfw-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nsfw-unlocked-strip button:hover,
+  .nsfw-unlocked-strip a.relock-link:hover { background: var(--nsfw-accent); color: #ffffff; }
+  .nsfw-btn-enter { text-decoration: none; display: inline-block; }
+  [hidden] { display: none !important; }
+  .adult-disclosure > summary { cursor: pointer; }
+  .adult-disclosure[open] > summary { margin-bottom: 1rem; }
+  .adult-neutral-entry {
+    margin: 1.8rem 0 0;
+    padding: 1.05rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--nsfw-accent);
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .adult-neutral-entry h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .adult-neutral-entry p { margin: 0 0 0.7rem; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 900px) {
+    header.topbar { padding: 0.52rem 0.85rem; font-size: 13px; }
+    .top-links { gap: 0.52rem; }
+    .layout { grid-template-columns: 1fr; padding: 0.85rem 1rem 3rem; gap: 0; }
+    nav.sidebar { display: none; }
+    .mobile-only-nav { display: flex; flex-direction: column; gap: 0.4rem; }
+    .single-col { padding: 1.05rem 1rem 3rem; }
+    h1 { font-size: 1.65rem; line-height: 1.18; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.32rem; margin-top: 1.75rem; }
+    main h2.article-subtitle { font-size: 1rem; margin: 0.15rem 0 0.55rem; }
+    .hero { padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .hero p.lead { font-size: 0.98rem; margin: 0.45rem 0 0; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .post-pager { flex-direction: column; }
+    .post-pager a { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, .layout > main { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    header.topbar { padding: 0.48rem 0.7rem; font-size: 12px; }
+    .topbar-inner { gap: 0.35rem; }
+    .brand { font-size: 13px; }
+    .brand .brand-ext { display: none; }
+    .top-links { gap: 0.4rem; }
+    .top-links a.nav-pill { padding: 0.2rem 0.48rem; font-size: 12px; }
+    .top-more > summary { padding: 0.18rem 0.44rem; font-size: 12px; }
+    .top-links .e20-full { display: none; }
+    .top-links .e20-short { display: inline; }
+    .tier-matrix { gap: 0.3rem; }
+    .tier-matrix details > summary { padding: 0.38rem 0.25rem; font-size: 11.5px; }
+  }
+  @media (min-width: 601px) {
+    .top-links .e20-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span>Honestly Auditing</span><span class="brand-ext"> Modern Society</span></a>
+    <a class="nav-disclosure" href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a>
+    <div class="top-links"><a href="start-here.html" class="nav-pill">Start Here</a><a href="index.html">Essays</a><a href="enlightenment-2-0.html"><span class="e20-full">Enlightenment 2.0</span><span class="e20-short">E2.0</span></a><a href="../index.html" aria-label="Colin Kupitz’s website, research and CV"><span class="full-home">Research &amp; CV</span><span class="short-home">Website</span></a><details class="top-more"><summary>More</summary><div class="top-more-menu"><a href="index.html#long-takes">Long Takes (Tier 2)</a><a href="downloads.html">Books (EPUB &amp; PDF)</a><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a><a href="feed.xml">Atom Feed (RSS)</a></div></details></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Page and tier navigation">
+    <h3>In This Essay</h3>
+    <div class="toc">
+<ul>
+<li><a href="#the-different-hats-problem">The Different Hats Problem</a><ul>
+<li><a href="#same-trick-new-costume-why-three-very-different-too-good-results-crossed-my-feed-this-month-with-the-exact-same-bug">Same Trick, New Costume: Why Three Very Different Too-Good Results Crossed My Feed This Month With the Exact Same Bug</a></li>
+<li><a href="#1-the-dart-and-the-bullseye">1. The Dart and the Bullseye</a></li>
+<li><a href="#2-hat-one-the-physicist">2. Hat One: The Physicist</a></li>
+<li><a href="#3-hat-two-the-geometer">3. Hat Two: The Geometer</a></li>
+<li><a href="#4-hat-three-the-engineer">4. Hat Three: The Engineer</a></li>
+<li><a href="#5-what-it-looks-like-when-somebody-gets-it-right">5. What It Looks Like When Somebody Gets It Right</a></li>
+<li><a href="#6-why-this-matters-more-every-month">6. Why This Matters More Every Month</a><ul>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+    <details class="side-drawer t1">
+      <summary>Tier 1 &middot; Quick Takes (21)</summary>
+      <ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="active">The Different Hats Problem</a></li></ul>
+    </details>
+    <details class="side-drawer t2">
+      <summary>Tier 2 &middot; Long Takes (16)</summary>
+      <ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li></ul>
+    </details>
+    <details class="side-drawer t3">
+      <summary>Tier 3 &middot; Enlightenment 2.0 (14)</summary>
+      <ul>
+        <li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li>
+        <li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li>
+      </ul>
+    </details>
+    <details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <div class="page-id-strip">
+  <div class="page-id-left"><span class="tier-badge">Tier 1 · Quick Take</span><span>~2,151w (~9 min) &middot; 11 reference notes</span></div>
+  <div class="tier-switcher" aria-label="Tier switcher"><span class="tier-chip here" aria-current="page">T1 &middot; Here</span></div>
+</div>
+    <h1 id="the-different-hats-problem">The Different Hats Problem</h1>
+    <h2 id="same-trick-new-costume-why-three-very-different-too-good-results-crossed-my-feed-this-month-with-the-exact-same-bug" class="article-subtitle">Same Trick, New Costume: Why Three Very Different Too-Good Results Crossed My Feed This Month With the Exact Same Bug</h2>
+    <div class="article-nav-matrix">
+  <div class="mobile-only-nav">
+    <details class="hdr-drawer toc-drawer">
+      <summary>In This Essay</summary>
+      <div class="drawer-body"><div class="toc">
+<ul>
+<li><a href="#the-different-hats-problem">The Different Hats Problem</a><ul>
+<li><a href="#same-trick-new-costume-why-three-very-different-too-good-results-crossed-my-feed-this-month-with-the-exact-same-bug">Same Trick, New Costume: Why Three Very Different Too-Good Results Crossed My Feed This Month With the Exact Same Bug</a></li>
+<li><a href="#1-the-dart-and-the-bullseye">1. The Dart and the Bullseye</a></li>
+<li><a href="#2-hat-one-the-physicist">2. Hat One: The Physicist</a></li>
+<li><a href="#3-hat-two-the-geometer">3. Hat Two: The Geometer</a></li>
+<li><a href="#4-hat-three-the-engineer">4. Hat Three: The Engineer</a></li>
+<li><a href="#5-what-it-looks-like-when-somebody-gets-it-right">5. What It Looks Like When Somebody Gets It Right</a></li>
+<li><a href="#6-why-this-matters-more-every-month">6. Why This Matters More Every Month</a><ul>
+<li><a href="#references-notes">References &amp; Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    </details>
+    <div class="tier-matrix" aria-label="Browse all tiers">
+      <details class="t1">
+        <summary>Tier 1 (21) &bull;</summary>
+        <div class="drawer-body"><ul><li><a href="01-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="sane-information-transmission.html" class="">Sane Information Transmission</a></li>
+<li><a href="02-the-golden-standard-of-living.html" class="">The Golden Standard of Living</a></li>
+<li><a href="03-save-the-world-dishes-first.html" class="">I Want to Save the World (...But I&#x27;ve Got Dishes to Do First)</a></li>
+<li><a href="04-moral-imperative.html" class="">Moral Imperative</a></li>
+<li><a href="interlude-who-counts.html" class="">Who Counts? (And How Much?)</a></li>
+<li><a href="05-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="06-society-2-0.html" class="">Society 2.0</a></li>
+<li><a href="07-modern-enlightenment.html" class="">Modern Enlightenment</a></li>
+<li><a href="08-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho</a></li>
+<li><a href="09-world-is-a-dumpster-fire-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="10-seriously-though-guys-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up</a></li>
+<li><a href="11-come-together.html" class="">Come Together</a></li>
+<li><a href="14-the-one-true-enemy-number-go-up.html" class="">The One True Enemy: Number Go Up</a></li>
+<li><a href="global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="12-ride-the-lightning.html" class="">Ride the Lightning</a></li>
+<li><a href="13-politely-with-permission.html" class="">Politely, With Permission</a></li>
+<li><a href="open-letter-to-the-001-percent.html" class="">An Open Letter to the 0.01%: Kicking and Screaming, or Politely, With Permission?</a></li>
+<li><a href="epilogue-my-humble-request.html" class="">My Humble Request</a></li>
+<li><a href="the-goldwave-theory.html" class="">The Goldwave Theory</a></li>
+<li><a href="the-different-hats-problem.html" class="active">The Different Hats Problem</a></li></ul></div>
+      </details>
+      <details class="t2">
+        <summary>Tier 2 (16)</summary>
+        <div class="drawer-body"><ul><li><a href="long-the-everything-heuristic.html" class="">The Everything Heuristic</a></li>
+<li><a href="long-sane-information-transmission.html" class="">Sane Information Transmission: Multiresolution Knowledge in an Attention-Limited World</a></li>
+<li><a href="long-the-golden-standard.html" class="">The Golden Standard (Selected Essays)</a></li>
+<li><a href="long-save-the-world-dishes.html" class="">I Want to Save the World (There Are Also Dishes)</a></li>
+<li><a href="long-moral-imperative.html" class="">Moral Imperative: Bandwidth-Bounded Easy Rescue, Civic Honor, and Non-Dominating Stewardship</a></li>
+<li><a href="long-who-counts.html" class="">Who Counts? (CAPS Dossier)</a></li>
+<li><a href="long-lets-cut-the-crap.html" class="">Let&#x27;s Cut the Crap: Death to the Enshittification of Society</a></li>
+<li><a href="long-society-2-0.html" class="">Society 2.0: Civics, Justice, Gun Policy, Digital Commons, and Cities Built for Humans</a></li>
+<li><a href="long-modern-enlightenment.html" class="">Modern Enlightenment: Information Plumbing, Public Digital Commons, and Epistemic Hygiene</a></li>
+<li><a href="long-yo-ho-yo-ho.html" class="">Yo-Ho, Yo-Ho: Empirical Piracy, Short Temporal Gating, and Physical Cultural Craft</a></li>
+<li><a href="long-this-is-fine.html" class="">The World Is a Dumpster Fire: This Is Fine</a></li>
+<li><a href="long-dont-look-up.html" class="">Seriously Though, Guys — Don&#x27;t Look Up (Climate Dossier)</a></li>
+<li><a href="long-come-together.html" class="">Come Together: Universal Healthcare, Embodied Mental Health, and Public Geroscience</a></li>
+<li><a href="long-number-go-up.html" class="">The One True Enemy: Number Go Up (Forensic Dossier)</a></li>
+<li><a href="long-global-weather-report.html" class="">Global Weather Report: Slightly Stormy, With a Strong Chance of Violence</a></li>
+<li><a href="long-the-goldwave-theory.html" class="">The Goldwave Theory: High-Coherence Signals, Complex Contagion, and Taking a Polite Shot</a></li></ul></div>
+      </details>
+      <details class="t3">
+        <summary>Tier 3 (14)</summary>
+        <div class="drawer-body"><ul><li><a href="enlightenment-2-0.html"><strong>Enlightenment 2.0 Hub &rarr;</strong></a></li><li><a href="e20-caps-moral-patienthood.html" class="">CAPS: Complexity, Agency, Perspective, and Stakes (CAPS)</a></li>
+<li><a href="e20-responsible-co-cognition.html" class="">COCOG: Responsible Co-Cognition</a></li>
+<li><a href="e20-sane-information-transmission.html" class="">INFO-TIER: Successive Refinement for Human Knowledge Transmission</a></li>
+<li><a href="e20-global-weather-report.html" class="">CONFLICT-RISK: Blocked Recourse, Extractive Incentives, and Escalating Violence Risk</a></li>
+<li><a href="e20-the-goldwave-theory.html" class="">GOLDWAVE: High-Coherence Epistemic Packets, Complex Contagion, and Bounded-Cost Local Rationality</a></li>
+<li><a href="e20-methods-compression.html" class="">METHODS: Process-Preserving Compression and Proportional Material-Loss Disclosure</a></li>
+<li><a href="e20-bayesian-global-allocation.html" class="">MACRO-ALLOC: A Bayesian Framework for Adaptive Civic Budgeting</a></li>
+<li><a href="e20-log-scaled-executive-pay.html" class="">ECON-LOGCAP: Logarithmic Executive Compensation Ceilings</a></li>
+<li><a href="e20-sane-taxation.html" class="">ECON-TAX: Broad-Base Tax Parity, Constructive Realization, and Anti-Avoidance Sequencing</a></li>
+<li><a href="e20-money-second-seat.html" class="">ECON-MONEY: Money as Coordination Instrument, Never Objective Function</a></li>
+<li><a href="e20-apt-anger-profanity.html" class="">DISCOURSE-ANGER: Apt Anger, Surgical Profanity, and Epistemic Signal</a></li>
+<li><a href="e20-euphemism-treadmill.html" class="">DISCOURSE-TREADMILL: Off the Euphemism Treadmill Without Throwing People Under It</a></li>
+<li><a href="e20-tribalism-funny-hat.html" class="">POLITICS-TRIBALISM: Tribalism in a Funny Hat</a></li>
+<li><a href="e20-sane-internet-identity.html" class="">ID-GATE: Sane Internet Identity and Context-Gating Governance</a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+    <p><em>Working Draft v1.0 (Unsubmitted, Not Externally Peer-Reviewed) · A Living Essay in <strong>Honestly Auditing Modern Society</strong> · Tier 1 (Quick Take)</em></p>
+<hr />
+<p>In the span of about a week, three things landed in my feed that, on the surface, have nothing to do with each other.</p>
+<p>One was a physics preprint claiming that electromagnetism <em>lives on</em> a famous shape from topology, the Poincaré homology sphere, and that the shape spits out the masses of real particles. One was a paper claiming that every language model is secretly discovering the same pre-existing geometry of meaning, which you can build from plain English with zero neural networks. One was an open-source AI memory system dressed up in Greek gods, with benchmark tables reporting perfect scores.</p>
+<p>A physicist&rsquo;s hat, a geometer&rsquo;s hat, an engineer&rsquo;s hat.</p>
+<p>Same head underneath.</p>
+<p>All three have the same problem, and it is not a physics problem or a machine-learning problem. It is a <strong>measurement</strong> problem. Specifically, every one of them fails to answer three boring questions that decide whether a result means anything at all:</p>
+<ol>
+<li><strong>What exactly are you scaling or varying?</strong></li>
+<li><strong>What exactly are you measuring it against, and how sharp is that target?</strong></li>
+<li><strong>How many tries did it take to get the match?</strong></li>
+</ol>
+<p>That&rsquo;s it. That&rsquo;s the whole post. Everything below is just watching the same three questions knock over three very different hats.</p>
+<hr />
+<h2 id="1-the-dart-and-the-bullseye">1. The Dart and the Bullseye</h2>
+<p>Picture a barn wall. A guy fires a rifle at it fifty times, walks up afterward, finds the tightest little cluster of holes, and paints a bullseye around it. &ldquo;Look,&rdquo; he says, &ldquo;dead center.&rdquo;</p>
+<p>That&rsquo;s the <a href="https://en.wikipedia.org/wiki/Texas_sharpshooter_fallacy">Texas sharpshooter fallacy</a>, and it is the oldest trick in the book because it doesn&rsquo;t feel like a trick from the inside. The shooter isn&rsquo;t lying. The holes really are in the circle. The problem is that the circle was drawn <em>after</em> the shooting, around wherever the shots happened to land.</p>
+<p>Statisticians have fancier names for the same thing. Andrew Gelman and Eric Loken call it the <strong>garden of forking paths</strong>: every unrecorded choice about which comparison to run, which data to keep, and which version of the analysis to report quietly widens the target until something hits it.<sup id="fnref:gelman-2014"><a class="footnote-ref" href="#fn:gelman-2014">1</a></sup> Simmons, Nelson, and Simonsohn showed in 2011 that a handful of perfectly ordinary-looking analysis choices can push the false-positive rate of a standard psychology study from the advertised 5% to over 60%.<sup id="fnref:simmons-2011"><a class="footnote-ref" href="#fn:simmons-2011">2</a></sup> Physicists call one version the <strong>look-elsewhere effect</strong>: if you search enough places for a bump, you will find one.</p>
+<p>None of this requires bad faith. It only requires not counting.</p>
+<hr />
+<h2 id="2-hat-one-the-physicist">2. Hat One: The Physicist</h2>
+<p>The physics preprint opens with a genuinely pretty piece of math: a source-free light field that lives on a three-dimensional shape built by folding a sphere by a 120-element symmetry group.<sup id="fnref:zenodo-2026"><a class="footnote-ref" href="#fn:zenodo-2026">3</a></sup> As math, fine. Light fields like that on spheres are known territory.</p>
+<p>Then comes the particle table. Every particle&rsquo;s energy is the same formula:</p>
+<p><strong>E = E* × (1 + 1/x)</strong>, where E* is about 851 MeV (built from the electron mass and the fine-structure constant), and <strong>x is chosen separately for each particle.</strong></p>
+<p>The down quark gets x = −181/180, which works out to E*/181 = 4.704 MeV. Lovely match. The electron gets x = −1 − 4/(675π²). The up quark gets x = −1 − 1/(125π). The menu of ingredients for building each x includes π, the golden ratio, Euler&rsquo;s constant, Catalan&rsquo;s constant, ζ(3), and any rational number you like. Each result is then compared against <em>the nearest mass among every particle in the Particle Data Group tables</em>.</p>
+<p>Run the three questions.</p>
+<ul>
+<li><strong>What&rsquo;s being varied?</strong> One hand-built number per particle, from a menu that can get arbitrarily close to anything. As x slides around, that formula covers every positive energy except E* itself. It constrains nothing until you restrict x, and the paper never says what&rsquo;s off the menu.</li>
+<li><strong>What&rsquo;s the target, and how sharp is it?</strong> Fuzzier than the matches. In recent PDG editions the up quark is listed at about <strong>2.16 MeV, +0.49/−0.26</strong>, a value that depends on the renormalization scheme.<sup id="fnref:pdg-2024"><a class="footnote-ref" href="#fn:pdg-2024">4</a></sup> Matching it to 0.12% is matching noise. The neutrino rows match &ldquo;central masses&rdquo; that have never been measured individually at all; experiments only pin down differences between neutrino masses and upper bounds.</li>
+<li><strong>How many tries?</strong> Unknown. Two searches stacked on each other (pick an x, then pick the closest particle) with no count of either, and no control.</li>
+</ul>
+<p>The control is easy to describe and nobody ran it: <strong>feed the same procedure fake target masses</strong> drawn at random, with the same menu and the same effort, and see how often it &ldquo;hits.&rdquo; If random masses match about as well as real ones, the table is a sharpshooter&rsquo;s barn.</p>
+<p>This hat is old, too. Arthur Eddington, one of the great physicists of the twentieth century, spent years deriving the fine-structure constant from pure reasoning. He got 1/136. When experiments moved toward 1/137, his derivation moved with them.<sup id="fnref:kragh-2003"><a class="footnote-ref" href="#fn:kragh-2003">5</a></sup> A derivation that follows the measurement wherever it goes isn&rsquo;t deriving anything.</p>
+<hr />
+<h2 id="3-hat-two-the-geometer">3. Hat Two: The Geometer</h2>
+<p>The second paper asks a real and interesting question: why do independently trained AI models end up organizing meaning in such similar shapes?<sup id="fnref:sharpe-2026"><a class="footnote-ref" href="#fn:sharpe-2026">6</a></sup> There&rsquo;s serious prior work here (the &ldquo;Platonic Representation Hypothesis&rdquo; is a 2024 ICML paper).<sup id="fnref:huh-2024"><a class="footnote-ref" href="#fn:huh-2024">7</a></sup> This version claims you can build the shared shape from plain English with coupled-oscillator physics, no neural networks at all, rotate it into real models, and hit the right answer &ldquo;in its top ten for 100%&rdquo; of held-out sentences.</p>
+<p>Three questions again.</p>
+<ul>
+<li><strong>What&rsquo;s the target?</strong> &ldquo;Top ten&rdquo; out of <em>how many</em> candidates? Top ten out of twelve is a coin flip with extra steps. Top ten out of a million is a miracle. The headline number is meaningless until the pool size sits right next to it.</li>
+<li><strong>What&rsquo;s being varied, and what would happen anyway?</strong> The geometry is built from which words co-occur in English text. That&rsquo;s <em>distributional semantics</em>, the same raw material every language model eats. Back in 2014, Levy and Goldberg showed the famous word2vec embeddings are secretly factorizing exactly that kind of co-occurrence table.<sup id="fnref:levy-2014"><a class="footnote-ref" href="#fn:levy-2014">8</a></sup> So two things built from the same statistics of the same language lining up is the <em>expected</em> outcome, not evidence of something Platonic out in the universe.</li>
+<li><strong>What&rsquo;s the control?</strong> Build the same map from <strong>shuffled text</strong>, same words but scrambled order, and run the same rotation fit. If that scores nearly as well, the rotation is doing the work, not the geometry.</li>
+</ul>
+<p>The paper also advertises that its math is machine-checked in the Lean proof assistant (209 proven nodes, zero gaps). That&rsquo;s genuinely nice. But a proof checker certifies that your algebra follows from your definitions. It cannot certify that your definitions describe the world. Those are different hats too.</p>
+<hr />
+<h2 id="4-hat-three-the-engineer">4. Hat Three: The Engineer</h2>
+<p>The third one is the friendliest, and I want to be fair to it, because its core instinct is <em>right</em>.<sup id="fnref:resileos-2026"><a class="footnote-ref" href="#fn:resileos-2026">9</a></sup> It&rsquo;s an AI memory system where facts must survive a review gate before being stored, and the system answers <strong>&ldquo;I don&rsquo;t know&rdquo;</strong> when the store doesn&rsquo;t support an answer. The prose-writing part is off by default and only speaks for verified facts. Honestly, the README is more candid about what&rsquo;s beta and untrained than most commercial products manage.</p>
+<p>But look at the benchmarks.</p>
+<ul>
+<li><strong>Exact recall: 1.0 on 3 known facts. Invention rate: 0.0 on 12 unknown questions.</strong> For a lookup table, those are guaranteed by construction. That&rsquo;s the dart landing in a circle the size of the barn.</li>
+<li>One results file is stamped <strong>&ldquo;mechanism confirmed&rdquo;</strong> after <strong>three</strong> random seeds. Across those three runs, the model&rsquo;s loss improved, but accuracy changed by −0.6 points on average (±1.9) and got <em>worse</em> in two of the three. Honest label: &ldquo;loss moved, accuracy didn&rsquo;t, n = 3.&rdquo; &ldquo;Confirmed&rdquo; is a word that should cost more than three seeds.</li>
+<li>And the &ldquo;QAI&rdquo; in the name stands for a quantum backend the project&rsquo;s own roadmap calls &ldquo;speculative,&rdquo; with &ldquo;no quantum speedup claim.&rdquo;</li>
+</ul>
+<p>The interesting test, the one that would actually tell you whether the gating idea works, is the <em>messy</em> one: paraphrased questions, conflicting sources, facts pulled out of real text at scale. That benchmark doesn&rsquo;t exist yet.</p>
+<hr />
+<h2 id="5-what-it-looks-like-when-somebody-gets-it-right">5. What It Looks Like When Somebody Gets It Right</h2>
+<p>So this doesn&rsquo;t read as pure dunking: in the same month, Stanford&rsquo;s Hazy Research lab published <strong>&ldquo;Plato&rsquo;s Key,&rdquo;</strong> a related idea, rotating one model&rsquo;s internal state into another&rsquo;s so it can recall facts.<sup id="fnref:hazy-2026"><a class="footnote-ref" href="#fn:hazy-2026">10</a></sup> Look at how they reported it:</p>
+<ul>
+<li>Transfer accuracy of <strong>41%</strong>, right next to <strong>55%</strong> for the <em>baseline that matters</em>: swapping a model&rsquo;s states with its own.</li>
+<li>So it keeps about <strong>three quarters</strong> of the achievable performance, a number you can actually interpret.</li>
+<li>And they spelled out what they did <em>not</em> test: multi-step reasoning, post-trained chat models, models past 27 billion parameters.</li>
+</ul>
+<p>That&rsquo;s the difference. Not that the result is bigger (it&rsquo;s smaller and messier), but that every number comes with what it&rsquo;s measured against and where it stops.</p>
+<p>And since it would be pretty rich to write this post without pointing the flashlight at myself: when an internal audit of my own conflict-risk paper showed that its fit to real conflict counts wasn&rsquo;t earning its keep, I <strong>withdrew it</strong> and logged the correction publicly.<sup id="fnref:corrections"><a class="footnote-ref" href="#fn:corrections">11</a></sup> It stung a little. It was the right call. <strong>Label the loss.</strong></p>
+<hr />
+<h2 id="6-why-this-matters-more-every-month">6. Why This Matters More Every Month</h2>
+<p>Here&rsquo;s the part that worries me. Generating plausible-looking matches used to be expensive. Eddington had to do his numerology by hand. Today an AI system can try ten thousand constant combinations, a hundred rotation fits, or fifty benchmark variants before lunch, and then write up the winner in confident, beautifully formatted prose with a Lean proof attached.</p>
+<p><strong>Search got free. Counting didn&rsquo;t.</strong></p>
+<p>That&rsquo;s the exact pressure I&rsquo;ve been writing about all year: <a href="01-the-everything-heuristic.html">Goodhart&rsquo;s law</a>, where the measure eats the goal, and <a href="e20-responsible-co-cognition.html#23-coherence-inflation-a-shared-mechanism-upstream-of-both-risk-pathways">coherence inflation</a>, where a polished, internally consistent story feels truer than it is. Different hats again.</p>
+<p>So here&rsquo;s the checklist I&rsquo;d staple to every too-good result, mine included:</p>
+<ol>
+<li><strong>Declare the menu before you look.</strong> What are you allowed to vary? Write it down first.</li>
+<li><strong>Count the tries.</strong> Every fit, seed, variant, and comparison, including the ones that didn&rsquo;t work.</li>
+<li><strong>Run the dumb control.</strong> Random targets, shuffled text, a lookup table, whatever the boring null is for your setup. If the boring version scores nearly as well, you don&rsquo;t have a result.</li>
+<li><strong>Know your target&rsquo;s error bars.</strong> Never claim to match a number more precisely than anyone has measured it.</li>
+<li><strong>Say where it stops.</strong> Name what you didn&rsquo;t test, plainly, right next to the headline.</li>
+</ol>
+<p>None of that requires a PhD, a supercomputer, or a quantum backend. It just requires being fastidious about what you actually measured.</p>
+<p>Wear whatever hat you want. Just tell us how many darts you threw.</p>
+<hr />
+<h3 id="references-notes">References &amp; Notes</h3>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:gelman-2014">
+<p>Andrew Gelman &amp; Eric Loken, <em>&ldquo;The Statistical Crisis in Science,&rdquo;</em> <em>American Scientist</em> 102(6) (2014): 460, https://doi.org/10.1511/2014.111.460.&#160;<a class="footnote-backref" href="#fnref:gelman-2014" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:simmons-2011">
+<p>Joseph P. Simmons, Leif D. Nelson, &amp; Uri Simonsohn, <em>&ldquo;False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant,&rdquo;</em> <em>Psychological Science</em> 22(11) (2011): 1359–1366, https://doi.org/10.1177/0956797611417632.&#160;<a class="footnote-backref" href="#fnref:simmons-2011" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:zenodo-2026">
+<p>Anonymous, <em>&ldquo;The Intrinsic Geometry of Electromagnetism Is the Poincaré Homology Sphere,&rdquo;</em> Zenodo preprint (November 28, 2026), https://zenodo.org/records/24616012. Figures quoted are from its particle table (E* = 851.404967 MeV; down quark row E = 4.703895 MeV at x = −181/180).&#160;<a class="footnote-backref" href="#fnref:zenodo-2026" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pdg-2024">
+<p>S. Navas et al. (Particle Data Group), <em>&ldquo;Review of Particle Physics,&rdquo;</em> <em>Physical Review D</em> 110 (2024): 030001, https://doi.org/10.1103/PhysRevD.110.030001 (light-quark masses in the MS-bar scheme at 2 GeV).&#160;<a class="footnote-backref" href="#fnref:pdg-2024" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:kragh-2003">
+<p>Helge Kragh, <em>&ldquo;Magic Number: A Partial History of the Fine-Structure Constant,&rdquo;</em> <em>Archive for History of Exact Sciences</em> 57 (2003): 395–431, https://doi.org/10.1007/s00407-002-0065-7.&#160;<a class="footnote-backref" href="#fnref:kragh-2003" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:sharpe-2026">
+<p>Michael Sharpe, <em>&ldquo;The Platonic Manifold: Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond Zero-NN Alignment of Language Models&rdquo;</em> (Project 89 / Green Loom Association, December 2026), announced at https://x.com/Promptmethus/status/2131307462527725627. The repository linked in the paper was not publicly available when this was written.&#160;<a class="footnote-backref" href="#fnref:sharpe-2026" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:huh-2024">
+<p>Minyoung Huh, Brian Cheung, Tongzhou Wang, &amp; Phillip Isola, <em>&ldquo;The Platonic Representation Hypothesis,&rdquo;</em> <em>Proceedings of ICML</em> (2024), https://arxiv.org/abs/2405.07987.&#160;<a class="footnote-backref" href="#fnref:huh-2024" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:levy-2014">
+<p>Omer Levy &amp; Yoav Goldberg, <em>&ldquo;Neural Word Embedding as Implicit Matrix Factorization,&rdquo;</em> <em>Advances in Neural Information Processing Systems</em> 27 (2014).&#160;<a class="footnote-backref" href="#fnref:levy-2014" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:resileos-2026">
+<p><em>Resileos-QAI</em>, GitHub repository (Apache-2.0), https://github.com/jackyreaps/Resileos-QAI; benchmark table in the README and <code>artifacts/report_pathb_mini_3seed.json</code> (as of November 14, 2026).&#160;<a class="footnote-backref" href="#fnref:resileos-2026" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:hazy-2026">
+<p>Vivien Cheng, Jerry Liu, Morris Yau, &amp; Christopher Ré, <em>&ldquo;Plato&rsquo;s Key&rdquo;</em> (Hazy Research, Stanford, November 25, 2026), https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key.&#160;<a class="footnote-backref" href="#fnref:hazy-2026" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:corrections">
+<p>See the errata log in <a href="citations-and-corrections.html">Citations &amp; Corrections</a> and the current status of <a href="e20-global-weather-report.html">the conflict-risk working paper</a> (real-count fit withdrawn; Appendix A is a synthetic example only).&#160;<a class="footnote-backref" href="#fnref:corrections" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    <details class="hdr-drawer meta-drawer" style="margin:1.8rem 0 0;">
+  <summary>Essay Status, Provenance &amp; Gen AI Disclosure</summary>
+  <div class="drawer-body">
+    <p><strong>Tier 1 (Quick Take)</strong> &middot; ~2,151w (~9 min) &middot; 11 reference notes.</p>
+    <p><strong>AI Workflow &amp; Accountability:</strong> Produced under Colin Kupitz&#x27;s co-cognitive LLM + adversarial audit workflow. Colin assumes 100% personal responsibility and accountability for all published claims. <a href="../genai-disclosure.html">Read the Gen AI Use &amp; Disclosure &rarr;</a> &middot; <a href="citations-and-corrections.html#audit-versioning">Audit Versioning Standard &rarr;</a></p>
+  </div>
+</details>
+    <div class="post-pager">
+      <a href="the-goldwave-theory.html">&larr; The Goldwave Theory</a>
+      <a href="index.html">Browse Living Index &uarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="blog-footer">
+  <div class="blog-footer-inner">
+    <span>&copy; 2026 Colin Kupitz &middot; Personal essays &amp; working papers &middot; Zero ads, zero tracking cookies</span>
+    <span><a href="start-here.html">Start Here</a> &middot; <a href="index.html">All Essays</a> &middot; <a href="enlightenment-2-0.html">Enlightenment 2.0</a> &middot; <a href="downloads.html">Books (EPUB/PDF)</a> &middot; <a href="citations-and-corrections.html">Citations &amp; Corrections</a> &middot; <a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a> &middot; <a href="feed.xml">Atom Feed</a> &middot; <a href="mailto:kupitzc@gmail.com">Email: kupitzc@gmail.com</a> &middot; <a href="../index.html">Research &amp; MIDAS Portfolio</a></span>
+  </div>
+</footer>
+</body>
+</html>
