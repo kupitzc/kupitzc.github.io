@@ -1486,10 +1486,10 @@
     "url": "e20-one-knob.html",
     "title": "Algebraic Independence with One Adjustable Parameter",
     "name": "Algebraic Independence",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "8 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
    },
    {
     "url": "t4-one-knob.html",
