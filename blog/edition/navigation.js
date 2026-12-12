@@ -110,7 +110,6 @@
     if (!scroll || !targets.has(id)) return;
     // Keep the controls available when a reading depth changes, even on mobile.
     const dest = pick || target || directory;
-    if (pick?.matches('.culture-pick')) pick.querySelector('details').open = true;
     if (focus) {
       if (!dest.hasAttribute('tabindex')) dest.tabIndex = -1;
       dest.focus({preventScroll: true});

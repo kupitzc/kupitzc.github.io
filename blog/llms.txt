@@ -247,3 +247,18 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Quick Take: How Many Knobs Does Reality Have?](https://kupitzc.github.io/blog/funny-hats.html): AI-drafted, not yet checked by Colin
 - [Long Take: I Can Get the Same Answer With an Oven](https://kupitzc.github.io/blog/long-funny-hats.html): AI-drafted, not yet checked by Colin
 - [Working paper: What Can an Entropy Exponent Tell Us About Dimension?](https://kupitzc.github.io/blog/e20-funny-hats.html): AI-drafted, not yet checked by Colin
+
+## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
+
+Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.
+
+- [Rocket League · I would like an assist for what I did to that poor goalie](https://kupitzc.github.io/blog/my-real-take-rocket-league.html)
+- [Helldivers 2 · How far back did you say you dropped the samples?](https://kupitzc.github.io/blog/my-real-take-helldivers-2.html)
+- [Portal 2 · Somebody has very generously provided me with a pit](https://kupitzc.github.io/blog/my-real-take-portal-2.html)
+- [Teamfight Tactics · The team I could have bought](https://kupitzc.github.io/blog/my-real-take-teamfight-tactics.html)
+- [World of Warcraft · I want to be able to miss the train](https://kupitzc.github.io/blog/my-real-take-world-of-warcraft.html)
+- [Bo Burnham · Bo Burnham can heckle himself from the future](https://kupitzc.github.io/blog/my-real-take-bo-burnham.html)
+- [Chappell Roan · Chappell Roan gives her mother the best part of the song](https://kupitzc.github.io/blog/my-real-take-chappell-roan.html)
+- [Taylor Swift · I’ll take the pen click in “Blank Space”](https://kupitzc.github.io/blog/my-real-take-taylor-swift.html)
+- [Airbourne · Airbourne has already hired you to play percussion](https://kupitzc.github.io/blog/my-real-take-airbourne.html)
+- [Eminem · I’d like to nominate the hat in the last verse of “Stan”](https://kupitzc.github.io/blog/my-real-take-eminem.html)
