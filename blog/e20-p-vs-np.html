@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P versus NP with the Formula in Plain Sight — Colin N. Kupitz</title>
+<meta name="description" content="Colin N. Kupitz’s research program for explicit 3-SAT. Two counterexamples, a conditional route to a lower bound, and experiments that could rule it out. P versus NP remains open.">
+<meta name="author" content="Colin N. Kupitz">
+<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
+<meta property="og:title" content="P versus NP with the Formula in Plain Sight">
+<meta property="og:description" content="Colin N. Kupitz’s research program for explicit 3-SAT. Two counterexamples, a conditional route to a lower bound, and experiments that could rule it out. P versus NP remains open.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-p-vs-np.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Colin N. Kupitz · Essays and working papers">
+<meta property="article:author" content="Colin N. Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="P versus NP with the Formula in Plain Sight">
+<meta name="twitter:description" content="Colin N. Kupitz’s research program for explicit 3-SAT. Two counterexamples, a conditional route to a lower bound, and experiments that could rule it out. P versus NP remains open.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-p-vs-np.html">
+<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+
+<link rel="stylesheet" href="edition/reading.css">
+<style>  .paper-body{min-width:0;overflow-wrap:anywhere}.paper-body img{max-width:100%;height:auto;display:block;margin:1rem auto}.paper-body figure{margin:1rem auto}.paper-body figcaption,.paper-body .footnotes{font-size:.93em;color:var(--muted)}.paper-body math[display="block"]{display:block math;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.5rem .1rem;margin:.75rem auto}.paper-body .overflow-table{overflow:auto;margin:1.25rem 0}.paper-body table{border-collapse:collapse;width:100%;font-size:.94em}.paper-body th,.paper-body td{padding:.48rem .65rem;border:1px solid var(--rule);vertical-align:top;min-width:4rem}.paper-body th{background:var(--e20-bg)}.page-id-strip{flex-wrap:wrap}.paper-body blockquote{overflow-wrap:anywhere}.paper-body .footnotes li{scroll-margin-top:6rem}.paper-body .footnotes p{font-size:1em}.paper-body h2,.paper-body h3{scroll-margin-top:6rem}.paper-body .refs{font-size:.92em} .paper-body .assets{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0} .paper-body .assets a{border:1px solid var(--rule);border-radius:.45rem;padding:.3rem .7rem;background:white;font-weight:600}</style>
+<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="edition/singularity.css">
+<script src="edition/navigation.js" defer></script>
+<link rel="stylesheet" href="edition/inside.css">
+</head>
+<body class="reader">
+<a class="skip" href="#reading">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg><span>Welcome to the Singularity</span></a>
+<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
+<details class="more"><summary>Menu <svg width="16" height="14" viewbox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"></path></svg></summary>
+<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
+<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
+<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
+<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
+<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
+<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r34">← Back to the Matrix</a><h3 class="e20-heading">In This Paper</h3>
+    <div class="toc"><ul><li><a href="#top">P versus NP with the Formula in Plain Sight</a></li><li><a href="#1-the-question-i-want-to-pursue">1. The question I want to pursue</a></li><li><a href="#2-give-the-solver-the-clauses">2. Give the solver the clauses</a></li><li><a href="#3-a-boundary-between-two-kinds-of-balance">3. A boundary between two kinds of balance</a></li><li><a href="#4-matching-moments-with-an-easy-answer">4. Matching moments with an easy answer</a></li><li><a href="#5-what-would-suffice-for-a-proof">5. What would suffice for a proof?</a></li><li><a href="#6-what-must-the-proposed-measure-survive">6. What must the proposed measure survive?</a></li><li><a href="#7-what-to-run-what-to-return">7. What to run, what to return</a></li><li><a href="#8-evidence-credit-and-references">8. Evidence, credit and references</a></li></ul></div>
+
+    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details></nav>
+  <main id="reading"><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v0.1 · ~2,344 words (~11 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r34" title="Compare versions of P versus NP with the Formula in Plain Sight">R34·T3</a><a class="tier-chip t1" href="p-vs-np.html" title="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula." aria-label="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula.">Quick Take</a><a class="tier-chip t2" href="long-p-vs-np.html" title="R34 · Long Take · What I’d Do With a Very Large Computer" aria-label="R34 · Long Take · What I’d Do With a Very Large Computer">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span></div></div></div>
+    <h1 id="top">P versus NP with the Formula in Plain Sight</h1><div class="article-nav-matrix">
+  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">P versus NP with the Formula in Plain Sight</a></li><li><a href="#1-the-question-i-want-to-pursue">1. The question I want to pursue</a></li><li><a href="#2-give-the-solver-the-clauses">2. Give the solver the clauses</a></li><li><a href="#3-a-boundary-between-two-kinds-of-balance">3. A boundary between two kinds of balance</a></li><li><a href="#4-matching-moments-with-an-easy-answer">4. Matching moments with an easy answer</a></li><li><a href="#5-what-would-suffice-for-a-proof">5. What would suffice for a proof?</a></li><li><a href="#6-what-must-the-proposed-measure-survive">6. What must the proposed measure survive?</a></li><li><a href="#7-what-to-run-what-to-return">7. What to run, what to return</a></li><li><a href="#8-evidence-credit-and-references">8. Evidence, credit and references</a></li></ul></div>
+</div>
+    </details></div>
+</div>
+<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (ChatGPT)</a> · Working paper. Author review and independent review pending.</p><div class="assets"><a href="measurement-and-choice/Kupitz_P_vs_NP.pdf">Download paper (PDF)</a><a href="measurement-and-choice/Kupitz_P_vs_NP_checks.zip">Replication checks (ZIP)</a></div><h2 id="1-the-question-i-want-to-pursue">1. The question I want to pursue</h2>
+<p><strong>Conjecture.</strong> P ≠ NP. This is my working hypothesis. The question remains open. I want to know whether a lower bound on the cost of extracting a useful distinction can survive the transition from a hidden input to an ordinary Boolean formula. That transition is the central problem of this research program.</p>
+<p><strong>Starting point.</strong> A solver receives a conjunction of clauses. Each clause is the OR of three signed variables on distinct indices. One assignment violates a clause precisely when it matches the unique forbidden pattern on those indices. Write V(x) for the number of violated clauses. The decision problem asks whether some x has V(x) = 0.</p>
+<p>In <a href="e20-violation-counts.html#the-experiment-and-its-thresholds">R30, Table 2</a>, two formulas give the same answer to every query of V modulo 63, yet disagree on satisfiability. A second pair agrees modulo 64 and has disjoint, nonempty solution sets. These finite constructions motivate a question about computation. They establish an ambiguity only for an observer who receives those residues.</p>
+<p><strong>Results of this note.</strong> With explicit clauses, a signed tally defeats the examples. Trying to conceal that tally leads to a useful fork. A natural balance condition still admits an NP-complete problem. Strengthening it to flat pair counts on every triple leaves a system of linear equations. A classical graph construction then supplies arbitrarily many matching moments even though a single parity observation decides the answer.</p>
+<p>The final sections state a sufficient circuit lower bound, identify a failed measure of progress and specify a finite search for better ones. I have no proof of the required growth bound. All computational checks below are reproducible finite tests.</p>
+<h2 id="2-give-the-solver-the-clauses">2. Give the solver the clauses</h2>
+<p>Let m be the number of clauses and n the number of variables. Let dᵢ count positive occurrences of variable i minus negative occurrences. Try xᵢ = 1 if dᵢ is positive and 0 otherwise. Evaluate the proposed assignment. Both operations together take O(n + m) word operations with indexed variables.</p>
+<p><strong>Table 1.</strong> Costs in selector order 00, 01, 10, 11. Each entry represents 256 assignments. The displayed d is the signed count for each of the two selectors. The other eight counts vanish.</p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th style="text-align: right;">m</th>
+<th>Four costs</th>
+<th style="text-align: right;">d</th>
+<th style="text-align: right;">Solutions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F63</td>
+<td style="text-align: right;">244</td>
+<td>0, 29, 29, 64</td>
+<td style="text-align: right;">−128</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<td>G63</td>
+<td style="text-align: right;">244</td>
+<td>63, 29, 29, 1</td>
+<td style="text-align: right;">+124</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>F64</td>
+<td style="text-align: right;">240</td>
+<td>0, 28, 28, 64</td>
+<td style="text-align: right;">−128</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<td>G64</td>
+<td style="text-align: right;">240</td>
+<td>64, 28, 28, 0</td>
+<td style="text-align: right;">+128</td>
+<td style="text-align: right;">256</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it works.</strong> Put k = n − 2. For a selector in the basic family there are four occurrences on each private triple containing that selector and two auxiliary variables, and two on each of k shared triples. They all have the same sign. The magnitude is 4·k(k − 1)/2 + 2k = 2k². In the modified family one shared triple contributes −2 per selector in both formulas, changing the positive total by −4. Auxiliary signs cancel in pairs.</p>
+<p>Permuting variables permutes d. Complementing a variable reverses its sign. The rule therefore recovers the required selector settings on the satisfiable cases under either operation. The known unsatisfiable case has minimum cost one by the construction. A positive cost by itself cannot certify unsatisfiability. The kit includes a satisfiable nine-clause example on which the rule misses.</p>
+<h2 id="3-a-boundary-between-two-kinds-of-balance">3. A boundary between two kinds of balance</h2>
+<p>For each unordered triple, fix an order and form a Boolean table on its eight input patterns. Mark a pattern 1 if its corresponding clause is present. Discard duplicate clauses. Say the table is balanced on one coordinate if equally many marked patterns put a 0 and a 1 there. Call it pair-flat if, for each pair of coordinates, all four pair settings occur equally often among marked patterns.</p>
+<p><strong>Proposition 1.</strong> Satisfiability remains NP-complete if every table is balanced on all three individual coordinates.</p>
+<p><strong>Proof.</strong> Start with 3-SAT on distinct indices. For each clause (a ∨ b ∨ c) use a shared fresh variable f and a separate fresh z for that clause. Require NAE(a,b,z) and NAE(¬z,c,f), where NAE means the three literal values are not all equal. Complementing every variable preserves NAE, so take f = 0. When a and b are both false the first constraint forces z = 1 and the second requires c. Otherwise z = 0 works. This proves equivalence in both directions.</p>
+<p>Expand each NAE constraint into an OR of its literals and another OR of their individual complements. The two forbidden patterns are complementary. Each new scope is distinct because z is fresh per clause and only the second triple contains f. Every coordinate balances. The expansion is linear in the clause list, and checking a proposed solution takes polynomial time. This is the standard NAE reduction viewed through local counts [3].</p>
+<p><strong>Proposition 2.</strong> If every table is pair-flat, satisfiability is decidable in polynomial time.</p>
+<p><strong>Proof.</strong> The common count for a given pair is the table weight divided by four. Zero gives no constraint. Two forbids all assignments. With one, fixing any pair leaves exactly one forbidden completion, so flipping any bit toggles the table value. Starting from 000 determines all entries by parity. The resulting XOR equations admit Gaussian elimination over the two-element field. This applies to flatness within each table. Agreement between two formulas on nonuniform marginals would be a different condition.</p>
+<h2 id="4-matching-moments-with-an-easy-answer">4. Matching moments with an easy answer</h2>
+<p>Use a connected simple cubic graph with v vertices and n edges. Assign a bit to each edge. At vertex i require the XOR of its three incident bits to equal a charge bᵢ. Encode the four wrong patterns as four clauses. This is a Tseitin system [4]. Each failed vertex contributes exactly one violated clause.</p>
+<p>Let B be the binary vertex-edge incidence matrix. The violation vector is Bx ⊕ b. Every column contains two ones, so its coordinate sum modulo two is the XOR of all charges. A spanning tree gives the converse. Set the other edges to zero, process leaves toward the root and choose each parent edge to meet the child’s equation. Even total charge makes the root consistent. Thus B has rank v − 1, and a satisfiable instance has 2<sup>n−v+1</sup> solutions.</p>
+<p><strong>The moment calculation.</strong> For uniform x, the violation vector is uniform over the parity class selected by b. Any v − 1 coordinates are independent fair bits. For j less than v, expand V<sup>j</sup> as a sum of products of at most j distinct indicators after collapsing repeated factors. Every term has the same expectation in both classes. At degree v the only new product involves every coordinate. It occurs v! times. Since a cubic graph has even v, the all-ones vector belongs to the even class. The raw-moment gap is v! / 2<sup>v−1</sup>.</p>
+<table>
+<thead>
+<tr>
+<th>Graph</th>
+<th style="text-align: right;">Bits</th>
+<th style="text-align: right;">Clauses</th>
+<th style="text-align: right;">SAT solutions</th>
+<th style="text-align: right;">First unequal degree</th>
+<th style="text-align: right;">Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>K3,3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">45/2</td>
+</tr>
+</tbody>
+</table>
+<p>Prism graphs supply arbitrarily large connected cubic examples. The moment agreement grows with v. Nevertheless, V(x) modulo two on <strong>any</strong> assignment reveals the total charge. Even the observer with only a counter can win if given the right counter.</p>
+<h2 id="5-what-would-suffice-for-a-proof">5. What would suffice for a proof?</h2>
+<p>Use a canonical mask with M = 8·C(n,3) bits, one per possible signed clause, for n ≥ 3. Write Sₙ for its satisfiability predicate. The mask and a clause list convert in polynomial time after compactly renumbering occurring variables. A short clause can be padded by adjoining all sign choices on fresh variables. Tautologies can be discarded. An empty clause maps to a fixed contradiction. Thus this encoding retains ordinary 3-SAT hardness [2].</p>
+<p><strong>Access.</strong> M clause-membership queries reconstruct the whole input. Any lower bound based solely on the number of such queries stops there. The difficulty, if any, lies in computing a function of bits the solver already has.</p>
+<p><strong>Decision and search.</strong> To pin xᵢ to a given value, add the four clauses consisting of the desired literal together with every choice of signs on two other variables. These force exactly that value and fit in the same mask. On a satisfiable formula try a zero pin, keep it if satisfiable, and otherwise pin one. Repeat on the restricted formula. At most n decisions produce a witness, with one extra initial decision if necessary. R30’s hidden counter does not offer answers on these modified instances.</p>
+<p><strong>Sufficient target.</strong> Let C(Sₙ) be the minimum number of fan-in-two AND and OR gates and unary NOT gates in a directed acyclic circuit for Sₙ. Constants and unrestricted reuse are allowed. Prove that for each positive integer k there are arbitrarily large n with</p>
+<p><strong>C(Sₙ) &gt; M<sup>k</sup>.</strong></p>
+<p>Every deterministic polynomial-time decider yields a polynomial-size circuit family by unrolling its computation [2]. This bound would therefore imply P ≠ NP. It is a stronger target than excluding uniform polynomial time. A polynomial-size circuit at each length need not come with an efficient method of construction. A direct uniform lower bound would also answer the original question.</p>
+<h2 id="6-what-must-the-proposed-measure-survive">6. What must the proposed measure survive?</h2>
+<p><strong>An immediate obstruction.</strong> Give arbitrary nonnegative weights to pairs of inputs with opposite answers. Their total weight is W &gt; 0. Credit a wire with the weight of pairs on which it differs. Every such pair differs in an input bit, so the sum of the M input credits is at least W. One input already gets at least W/M. The output gets W. Any argument relying solely on the ratio of output credit to the best initial credit is capped at M, regardless of how the pairs were chosen.</p>
+<p><strong>A conditional route.</strong> Let A be the collection of Boolean functions currently available as wires, initially the projections and constants. Seek a real potential Φₙ(A) with a proved bound bₙ &gt; 0 on its increase whenever one legal gate is appended. Require that every state containing Sₙ exceeds the initial potential by at least Dₙ. Telescoping would give C(Sₙ) ≥ Dₙ/bₙ. The missing result is an independently justified potential with a superpolynomial ratio in the sense of Section 5.</p>
+<p>Charging for both input histories every time two wires meet can count shared work repeatedly. That may prove a tree formula bound while saying little about circuits. A proposed proof must allow the new gate to use any two earlier wires, with neither history charged again. Defining the potential as the minimum cost of generating the state just relocates the original question.</p>
+<p><strong>One more test.</strong> If the potential sees only which pairs of inputs the whole state distinguishes, it saturates before the first gate. The projections already distinguish every two different masks. A useful replacement must account for the cost of combining distinctions into a single correct answer. I do not currently know such a measure with the needed bounds.</p>
+<h2 id="7-what-to-run-what-to-return">7. What to run, what to return</h2>
+<p><strong>First target.</strong> Use n = 4 and M = 32. Begin with both labels, including the empty mask and a fully forbidden triple. A candidate circuit must classify every retained example. For an incorrect circuit, retain a counterexample and repeat. Search both directions. A false negative has a satisfying assignment. For a false positive, check all 16 assignments or retain a verifiable refutation. Log the mask, the predicted label, the gate list and the checking evidence. Keep held-out examples separate from examples used to synthesize the circuit.</p>
+<p>There are 2<sup>32</sup> masks at n = 4 and 2<sup>80</sup> at n = 5. A one-bit label per mask already takes 512 MiB and 2<sup>77</sup> bytes respectively. That is the cost of one naive table, not a space lower bound for SAT. At n = 3, S₃ is just the negation of the AND of all eight bits. Use it to catch encoding errors.</p>
+<p><strong>Certificate.</strong> To claim an exact finite minimum, supply a correct circuit and a checkable exclusion of all smaller circuits in the stated basis. A lower bound on a subset of examples suffices if every smaller circuit is ruled out on that subset. Prove any symmetry reductions preserve completeness. Keep proof logs, checker versions and hashes. An exhausted budget leaves an interval. No exact circuit minimum is reported here.</p>
+<p><strong>What I want from a better-equipped team.</strong> Bring back the cheapest counterexample to each proposed gate inequality, including auxiliary variables, cached subcomputations and changes of representation. If an inequality survives, prove it for arbitrary earlier wires. Then establish terminal growth along an unbounded sequence of sizes. That last argument is the unresolved mathematical work. A fitted curve or search timeout cannot supply it.</p>
+<h2 id="8-evidence-credit-and-references">8. Evidence, credit and references</h2>
+<p><strong>Verification record.</strong> The <a href="measurement-and-choice/Kupitz_P_vs_NP_checks.zip">replication kit</a> reproduces all four ten-variable formulas, checks the 1,024 assignments per formula and optionally compares clauses with the <a href="measurement-and-choice/kupitz-replication.zip">R30 archive</a>. Across 352 seeded trials at 10, 18, 34 and 66 variables, the tally returned 264 witnesses. Its other 88 candidates incurred one violation each on known unsatisfiable inputs. These are related transformations of constructed instances. They provide no estimate of average-case success.</p>
+<p>Run <code>python checks.py</code> and <code>python balance.py</code> under Python 3.9 or later. The latter enumerates all 256 three-bit truth tables. Eighteen balance individual coordinates and four are pair-flat. It checks all sixteen inputs to the NAE split. The graph checks reproduce both rows of Section 4. Independent review of this working note remains open.</p>
+<p><strong>Contributions.</strong> Colin N. Kupitz initiated the investigation of information limits in SAT, proposed pursuing P ≠ NP through this question and directed the research program. Mira (ChatGPT) developed the arguments and examples in this note, wrote and ran the checks and drafted the text. The byline records responsibility for this project. The conjecture, standard reductions and existing constructions have their own history. No priority or completed solution is claimed.</p>
+<p><strong>[1]</strong> Clay Mathematics Institute, <a href="https://www.claymath.org/millennium/p-vs-np/">P vs NP</a>. Problem status and official materials.</p>
+<p><strong>[2]</strong> Stephen Cook, <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">The P Versus NP Problem</a>, especially the discussion of Boolean circuits on page 8.</p>
+<p><strong>[3]</strong> David Witmer, notes by Ilaï Deutel, <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15750-s17/ScribeNotes/lecture37.pdf">Proving NP-Completeness via Reductions</a>, CMU 15-750, lecture 37, Section 4.</p>
+<p><strong>[4]</strong> Paul Beame, Toniann Pitassi and Nathan Segerlind, <a href="https://www.cs.toronto.edu/~toni/Papers/kfoldtseitin.pdf">Lower Bounds for Lovász-Schrijver Systems and Beyond Follow from Multiparty Communication Complexity</a>, Section 2.3.</p>
+<p><strong>[5]</strong> Colin N. Kupitz, <a href="e20-violation-counts.html">When Violation Counts Determine Satisfiability</a>, R30 working paper, Table 2 and Section 7.</p></article><section class="approve-box" aria-label="Human approval" data-slug="e20-p-vs-np.html" data-version="2809e57b2f" data-coord="R34·T3" data-title="P versus NP with the Formula in Plain Sight">
+  <h2>Did a human really read this?</h2>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R34·T3</code>, version <code>2809e57b2f</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+    <label><input type="radio" name="ap-read" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
+  <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you’d put your name behind it too?</legend>
+    <label><input type="radio" name="ap-agree" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-agree" value="no"> Not quite</label></fieldset>
+  <div class="ap-out" aria-live="polite"></div>
+  <p class="ap-fine">Approvals are counted per version: if the text changes, the counter starts again and earlier approvals are shown separately. You can approve anonymously (counted, no name shown) or ask to be listed on the <a href="participants.html">participants page</a> with optional links to yourself. GitHub issues are public and show your GitHub username; email is seen only by Colin. Nothing on this page tracks you. Counts update when the site is next rebuilt.</p>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var out = box.querySelector('.ap-out'), q2 = box.querySelector('.ap-q2');
+  var d = box.dataset, form = "https://github.com/kupitzc/kupitzc.github.io/issues/new", mail = "kupitzc@gmail.com";
+  function enc(x) { return encodeURIComponent(x); }
+  function render() {
+    var r = box.querySelector('input[name=ap-read]:checked'), g = box.querySelector('input[name=ap-agree]:checked');
+    q2.hidden = !(r && r.value === 'yes');
+    if (!r) { out.innerHTML = ''; return; }
+    if (r.value === 'no') { out.innerHTML = '<p>Thanks for being honest. Come back once you have; skimmed approvals would make the counter meaningless.</p>'; return; }
+    if (!g) { out.innerHTML = ''; return; }
+    if (g.value === 'no') {
+      out.innerHTML = '<p>Fair enough, and useful to know. If you can say where it goes wrong, a <a href="mailto:' + mail + '?subject=' + enc('Critique ' + d.coord + ': ' + d.title) + '">critique or correction</a> helps more than an approval would.</p>'; return; }
+    var gh = form + '?template=approval.yml&title=' + enc('Approval ' + d.coord + ': ' + d.title) + '&page=' + enc(d.slug) + '&version=' + enc(d.version) + '&coord=' + enc(d.coord);
+    var em = 'mailto:' + mail + '?subject=' + enc('Approval ' + d.coord + ' ' + d.slug + ' v' + d.version) + '&body=' + enc(
+      'Page: ' + d.slug + '\nVersion: ' + d.version + '\nA) Read most of it: yes\nB) Agree enough to put my name behind it: yes\n\nListing: anonymous / list me (pick one)\nName to list (optional):\nLinks (optional):\n');
+    out.innerHTML = '<p>Thank you. Pick how to send it:</p><p class="ap-btns"><a class="ap-btn" href="' + gh + '" target="_blank" rel="noopener">Approve on GitHub (public)</a> <a class="ap-btn ap-btn2" href="' + em + '">Approve by email (private to Colin)</a></p>';
+  }
+  box.addEventListener('change', render);
+})();
+</script>
+<div class="post-pager"><a href="index.html#r34">Back to this Matrix row</a><a href="enlightenment-2-0.html">Working papers</a></div></main></div>
+<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+</body>
+</html>

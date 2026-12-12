@@ -13,6 +13,30 @@
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
   <entry>
+    <title>P versus NP with the Formula in Plain Sight (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-p-vs-np.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-p-vs-np.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T17:26:54Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Colin N. Kupitz’s research program for explicit 3-SAT. Two counterexamples, a conditional route to a lower bound, and experiments that could rule it out. P versus NP remains open. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>What I’d Do With a Very Large Computer (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-p-vs-np.html</id>
+    <link href="https://kupitzc.github.io/blog/long-p-vs-np.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T17:26:54Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>I Think P ≠ NP. Give Them the Formula. (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/p-vs-np.html</id>
+    <link href="https://kupitzc.github.io/blog/p-vs-np.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-12T17:26:54Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">I think P and NP are different. Here’s the first thing I would do to try to break my own argument. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
     <title>What Can an Entropy Exponent Tell Us About Dimension? (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-funny-hats.html</id>
     <link href="https://kupitzc.github.io/blog/e20-funny-hats.html" rel="alternate" type="text/html"/>

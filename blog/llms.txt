@@ -248,6 +248,13 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Long Take: I Can Get the Same Answer With an Oven](https://kupitzc.github.io/blog/long-funny-hats.html): AI-drafted, not yet checked by Colin
 - [Working paper: What Can an Entropy Exponent Tell Us About Dimension?](https://kupitzc.github.io/blog/e20-funny-hats.html): AI-drafted, not yet checked by Colin
 
+### R34: P versus NP with the Formula in Plain Sight (Measurement, Choice & Possibility)
+
+- [Quick Take: I Think P ≠ NP. Give Them the Formula.](https://kupitzc.github.io/blog/p-vs-np.html): AI-drafted, not yet checked by Colin
+- [Long Take: What I’d Do With a Very Large Computer](https://kupitzc.github.io/blog/long-p-vs-np.html): AI-drafted, not yet checked by Colin
+- [Working paper: P versus NP with the Formula in Plain Sight](https://kupitzc.github.io/blog/e20-p-vs-np.html): AI-drafted, not yet checked by Colin
+- [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_P_vs_NP.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_P_vs_NP_checks.zip)
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.

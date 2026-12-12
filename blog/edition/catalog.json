@@ -1381,5 +1381,39 @@
     "tip": "Approvals of the current version: 0 human, 0 LLM"
    }
   ]
+ },
+ {
+  "id": "r34",
+  "title": "P versus NP with the Formula in Plain Sight",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "p-vs-np.html",
+    "title": "I Think P ≠ NP. Give Them the Formula.",
+    "name": "I Think P ≠ NP",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-p-vs-np.html",
+    "title": "What I’d Do With a Very Large Computer",
+    "name": "Give Them the Formula",
+    "status": "tm-llm",
+    "time": "7 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-p-vs-np.html",
+    "title": "P versus NP with the Formula in Plain Sight",
+    "name": "P ≠ NP · Proof Program",
+    "status": "tm-llm",
+    "time": "11 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   }
+  ]
  }
 ]

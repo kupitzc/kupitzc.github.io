@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I’d Do With a Very Large Computer — Colin N. Kupitz</title>
+<meta name="description" content="A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial.">
+<meta name="author" content="Colin N. Kupitz">
+<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
+<meta property="og:title" content="What I’d Do With a Very Large Computer">
+<meta property="og:description" content="A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/long-p-vs-np.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Colin N. Kupitz · Essays and working papers">
+<meta property="article:author" content="Colin N. Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What I’d Do With a Very Large Computer">
+<meta name="twitter:description" content="A solver can read every clause. Watch how cheaply it beats our favorite example, then put the next proposed shortcut on trial.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/long-p-vs-np.html">
+<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="stylesheet" href="edition/reading.css">
+<style>  .paper-body{min-width:0;overflow-wrap:anywhere}.paper-body img{max-width:100%;height:auto;display:block;margin:1rem auto}.paper-body figure{margin:1rem auto}.paper-body figcaption,.paper-body .footnotes{font-size:.93em;color:var(--muted)}.paper-body math[display="block"]{display:block math;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.5rem .1rem;margin:.75rem auto}.paper-body .overflow-table{overflow:auto;margin:1.25rem 0}.paper-body table{border-collapse:collapse;width:100%;font-size:.94em}.paper-body th,.paper-body td{padding:.48rem .65rem;border:1px solid var(--rule);vertical-align:top;min-width:4rem}.paper-body th{background:var(--e20-bg)}.page-id-strip{flex-wrap:wrap}.paper-body blockquote{overflow-wrap:anywhere}.paper-body .footnotes li{scroll-margin-top:6rem}.paper-body .footnotes p{font-size:1em}.paper-body h2,.paper-body h3{scroll-margin-top:6rem}.paper-body .refs{font-size:.92em} .paper-body .assets{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0} .paper-body .assets a{border:1px solid var(--rule);border-radius:.45rem;padding:.3rem .7rem;background:white;font-weight:600}</style>
+<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="edition/singularity.css">
+<script src="edition/navigation.js" defer></script>
+<link rel="stylesheet" href="edition/inside.css">
+</head>
+<body class="reader">
+<a class="skip" href="#reading">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg><span>Welcome to the Singularity</span></a>
+<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
+<details class="more"><summary>Menu <svg width="16" height="14" viewbox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"></path></svg></summary>
+<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
+<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
+<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
+<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
+<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
+<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r34">← Back to the Matrix</a><h3 class="long-heading">Chapters &amp; Sections</h3>
+    <div class="toc"><ul><li><a href="#top">What I’d Do With a Very Large Computer</a></li><li><a href="#1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</a></li><li><a href="#2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</a></li><li><a href="#3-give-the-statistician-a-really-bad-afternoon">3. Give the statistician a really bad afternoon</a></li><li><a href="#4-now-im-ready-for-the-computer">4. Now I’m ready for the computer</a></li><li><a href="#5-the-receipt-im-waiting-for">5. The receipt I’m waiting for</a></li></ul></div>
+
+    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details></nav>
+  <main id="reading"><div class="page-id-strip tier2"><div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>v0.1 · ~1,530 words (~7 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r34" title="Compare versions of P versus NP with the Formula in Plain Sight">R34·T2</a><a class="tier-chip t1" href="p-vs-np.html" title="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula." aria-label="R34 · Quick Take · I Think P ≠ NP. Give Them the Formula.">Quick Take</a><span class="tier-chip t2 here" aria-current="page">Long Take</span><a class="tier-chip t3" href="e20-p-vs-np.html" title="R34 · Working paper · P versus NP with the Formula in Plain Sight" aria-label="R34 · Working paper · P versus NP with the Formula in Plain Sight">Working paper</a></div></div></div>
+    <h1 id="top">What I’d Do With a Very Large Computer</h1><div class="article-nav-matrix">
+  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t2">
+      <summary>In This Long Take (Chapters &amp; Sections)</summary>
+      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">What I’d Do With a Very Large Computer</a></li><li><a href="#1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</a></li><li><a href="#2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</a></li><li><a href="#3-give-the-statistician-a-really-bad-afternoon">3. Give the statistician a really bad afternoon</a></li><li><a href="#4-now-im-ready-for-the-computer">4. Now I’m ready for the computer</a></li><li><a href="#5-the-receipt-im-waiting-for">5. The receipt I’m waiting for</a></li></ul></div>
+</div>
+    </details></div>
+</div>
+<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 12, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (ChatGPT)</a> · AI-drafted in Colin’s voice. Author review pending.</p><p>Suppose somebody offered me a substantial amount of computing time to work on P versus NP. I’d be delighted. I would also very much like to keep the first several dollars of the grant so I could buy a couple of pencils.</p>
+<p>Here’s what I’d do with them.</p>
+<h2 id="1-let-the-other-guy-read-the-rules">1. Let the other guy read the rules</h2>
+<p>I’ve got ten switches. A rule says something like “at least one of switches 1, 3 and 4 has to be up.” Put all three down and you’ve broken that rule. Other rules can ask for some switches to be down instead. You get a whole stack of these little bastards and you’d like to know whether there’s a way to satisfy all of them simultaneously.</p>
+<p>That’s a version of 3-SAT. If you give me a proposed setting I can check it in one pass through the stack.</p>
+<p>In <a href="long-violation-counts.html">the counter experiment</a> I kept the stack. You got to play with the switches and see a number. We found an exact pair of 244-rule stacks for which you could try every setting and get the same reading on both stacks. One stack was satisfiable. The other wasn’t. We got away with this because your counter rolled over every 63 violations.</p>
+<p>I’m going to keep the very same stacks, hand you the paper and see how much that accomplishment is worth.</p>
+<p>Make two columns. Every time a rule mentions a switch, put a mark in the column for the direction that would satisfy that particular mention. At the end, subtract down from up.</p>
+<p>On the first stack you get minus 128 for each of the first two switches and zero for everything else. On the second you get plus 124 for each of those two and zero for everything else.</p>
+<p>I have some concerns about the subtlety of my construction.</p>
+<p>If you know you’re getting one of these two stacks, a glance at the totals tells you which one. Even if I change the names of the switches, reverse a bunch of them and shuffle the pages, I’ve still got to explain the difference between 128 and 124. Pick whichever direction got more votes on each switch. On the first stack you’ve got yourself a solution.</p>
+<p>You’re welcome to check the arithmetic in the <a href="measurement-and-choice/Kupitz_P_vs_NP_checks.zip">replication kit</a>. We repeated variants of that trick 352 times, with up to 66 switches. I’d give quite a bit more weight to the two lines of algebra explaining why it works than to the 352 successes. They’re all exploiting the same mistake.</p>
+<h2 id="2-how-to-make-it-worse-by-fixing-it">2. How to make it worse by fixing it</h2>
+<p>Right. I have now learned my lesson. Both directions of every switch get exactly the same number of votes.</p>
+<p>In fact, I’ll be considerably more generous. Choose any three switches that occur together in a rule. I’ll collect the little list of forbidden settings for that triple. Each switch on that list has to be up as often as it’s down. I don’t want you getting any useful information out of a pair of switches either, so I’ll require each pair to show up equally often in all four possible configurations on that list.</p>
+<p>Take a minute with that last condition. How many ways do I have left to write the rules?</p>
+<p>Pick two switches and put them both down. The third one can be up or down. If I’ve forbidden neither possibility, my equal-count requirement says I’ve forbidden nothing on the entire triple. If I’ve forbidden both, the whole problem is dead on arrival. So on any interesting triple I’ve forbidden exactly one of the two possibilities.</p>
+<p>Now hold a different pair fixed. Same rule. Every time I flip one switch I change a forbidden setting into an allowed one or vice versa.</p>
+<p>Well, shit. I’ve just invented parity.</p>
+<p>Every interesting rule on the list now says that either an odd or an even number of those three switches must be up. You can solve the whole mess with a system of linear equations over the two-element field. If you’ve ever eliminated a variable by adding two equations together, you’re most of the way through the training program. Here two copies of anything cancel.</p>
+<p>This is my favorite failure in the project so far. I got more demanding about how thoroughly I wanted to conceal the answer. At a particular point my demand became so restrictive that I’d specified the algebra you should use to solve the problem.</p>
+<p>There’s a very important wrinkle. If I stop after requiring balance on each <em>individual</em> switch, the problem can still express general 3-SAT. The paper gives the reduction. That’s a fairly dramatic difference for one additional sentence in the instructions.</p>
+<h2 id="3-give-the-statistician-a-really-bad-afternoon">3. Give the statistician a really bad afternoon</h2>
+<p>Draw a tetrahedron. Put one switch on each of its six edges. At each corner, tell me whether you want an even or odd number of the three incident switches turned on.</p>
+<p>Let’s start with everybody wanting an even number. I can satisfy the whole thing with all the switches off. Now change your mind at exactly one corner. I can tell you immediately you’re out of luck. Every switch I flip changes the parity at two corners. I can chase the problem around the tetrahedron for as long as I like, but there will always be an odd number of pissed-off corners.</p>
+<p>Let’s do some statistics on this thing. Pick a uniformly random setting. Count how many corners are unhappy. Repeat until you know the mean to any precision you like. I’ll even give you the exact mean. Two.</p>
+<p>Which problem did I give you?</p>
+<p>Have the variance too. It’s one in both cases. Take the third raw moment while you’re at it. Still identical. The first difference shows up at the fourth power.</p>
+<p>Here’s how I’d like to negotiate my consulting fee. Give me one observation. Any setting you like. Tell me whether the count is odd.</p>
+<p>There’s the entire answer.</p>
+<p>You can make bigger examples where the number of perfectly matching moments grows without bound and that obnoxious little trick keeps working. The underlying graph construction goes back to Tseitin. It’s a beautiful way to keep a man who enjoys statistical modeling appropriately humble.</p>
+<h2 id="4-now-im-ready-for-the-computer">4. Now I’m ready for the computer</h2>
+<p>What I’d like to buy is a very aggressive search for the things that I’ve accidentally made easy.</p>
+<p>Suppose I give you two collections of formulas. Every formula in one collection has a solution. Every formula in the other lacks one. I’d like you to find a small circuit that tells the collections apart. You get to use AND, OR and NOT. When you make something useful, you can reuse it in as many later calculations as you please.</p>
+<p>Start with a handful of examples. Find the smallest gadget you can that gets the answers right. Now find an example on which the gadget is wrong, put it in the pile and try again. If the gadget happens to be the signed tally we started with, I’ve already put a five-switch counterexample in the kit for you.</p>
+<p>I’d want to see the actual gadgets. I’d also like to know which constraints we imposed to keep the search affordable. Did we cap the depth? Did we insist on calculating a separate copy of an intermediate result every time we used it? How did we establish that the supposed impossible cases were impossible? Can somebody with a different implementation check our work?</p>
+<p>Even a toy version gets ridiculous quickly. With four variables there are 32 distinct signed three-variable clauses. One bit per possible clause gives you over four billion different formulas. With five variables you’re already at 80 bits. It’s worth being clever about which examples you need before asking somebody to pay for the stupid version.</p>
+<p>The next thing I’d ask of a frontier model is a mathematical conjecture about the gadgets it found. Find me a quantity I can put a ceiling on after one additional operation, even if the operation gets to use everything we’ve already calculated. Tell me why getting the right answers on all the formulas requires that quantity to get very large. Then have a different team try to break both statements.</p>
+<h2 id="5-the-receipt-im-waiting-for">5. The receipt I’m waiting for</h2>
+<p>There’s a difference between the cheapest circuit we found and the cheapest circuit that exists. For some small problems you can close that gap by exhaustive search or a checkable certificate. There’s another difference between knowing the exact answer at a dozen input sizes and knowing what must happen as the inputs keep growing.</p>
+<p>The latter is the part I can’t order by the GPU-hour.</p>
+<p>I’m putting my name on this direction because I think the original question about the cost of extracting a useful distinction is worth following after the first few attractive answers have gone down in flames. I’d like the people picking this up to have the benefit of the wreckage.</p>
+<p>If you have a better way to calculate the damn thing, please send it. If your algorithm works on ordinary SAT in polynomial time, you will have done something considerably more interesting than help me finish my proof.</p>
+<p>You’ll have proved me wrong.</p></article><section class="approve-box" aria-label="Human approval" data-slug="long-p-vs-np.html" data-version="f0dce757ee" data-coord="R34·T2" data-title="What I’d Do With a Very Large Computer">
+  <h2>Did a human really read this?</h2>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R34·T2</code>, version <code>f0dce757ee</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+    <label><input type="radio" name="ap-read" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
+  <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you’d put your name behind it too?</legend>
+    <label><input type="radio" name="ap-agree" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-agree" value="no"> Not quite</label></fieldset>
+  <div class="ap-out" aria-live="polite"></div>
+  <p class="ap-fine">Approvals are counted per version: if the text changes, the counter starts again and earlier approvals are shown separately. You can approve anonymously (counted, no name shown) or ask to be listed on the <a href="participants.html">participants page</a> with optional links to yourself. GitHub issues are public and show your GitHub username; email is seen only by Colin. Nothing on this page tracks you. Counts update when the site is next rebuilt.</p>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var out = box.querySelector('.ap-out'), q2 = box.querySelector('.ap-q2');
+  var d = box.dataset, form = "https://github.com/kupitzc/kupitzc.github.io/issues/new", mail = "kupitzc@gmail.com";
+  function enc(x) { return encodeURIComponent(x); }
+  function render() {
+    var r = box.querySelector('input[name=ap-read]:checked'), g = box.querySelector('input[name=ap-agree]:checked');
+    q2.hidden = !(r && r.value === 'yes');
+    if (!r) { out.innerHTML = ''; return; }
+    if (r.value === 'no') { out.innerHTML = '<p>Thanks for being honest. Come back once you have; skimmed approvals would make the counter meaningless.</p>'; return; }
+    if (!g) { out.innerHTML = ''; return; }
+    if (g.value === 'no') {
+      out.innerHTML = '<p>Fair enough, and useful to know. If you can say where it goes wrong, a <a href="mailto:' + mail + '?subject=' + enc('Critique ' + d.coord + ': ' + d.title) + '">critique or correction</a> helps more than an approval would.</p>'; return; }
+    var gh = form + '?template=approval.yml&title=' + enc('Approval ' + d.coord + ': ' + d.title) + '&page=' + enc(d.slug) + '&version=' + enc(d.version) + '&coord=' + enc(d.coord);
+    var em = 'mailto:' + mail + '?subject=' + enc('Approval ' + d.coord + ' ' + d.slug + ' v' + d.version) + '&body=' + enc(
+      'Page: ' + d.slug + '\nVersion: ' + d.version + '\nA) Read most of it: yes\nB) Agree enough to put my name behind it: yes\n\nListing: anonymous / list me (pick one)\nName to list (optional):\nLinks (optional):\n');
+    out.innerHTML = '<p>Thank you. Pick how to send it:</p><p class="ap-btns"><a class="ap-btn" href="' + gh + '" target="_blank" rel="noopener">Approve on GitHub (public)</a> <a class="ap-btn ap-btn2" href="' + em + '">Approve by email (private to Colin)</a></p>';
+  }
+  box.addEventListener('change', render);
+})();
+</script>
+<div class="post-pager"><a href="index.html#r34">Back to this Matrix row</a><a href="e20-p-vs-np.html">Read the full paper</a></div></main></div>
+<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+</body>
+</html>
