@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:06.916
+An assistant gets the same request every afternoon: format this report.
+
+00:00:07.036 --> 00:00:15.954
+Every afternoon it rediscovers headings, relitigates margins, and asks whether a table is a table.
+
+00:00:16.074 --> 00:00:19.158
+Put the repeatable part in a recipe.
+
+00:00:19.278 --> 00:00:23.729
+Check the result against rules anyone can inspect.
+
+00:00:23.849 --> 00:00:29.429
+If a weird input breaks the check, stop and ask instead of winging it.
+
+00:00:29.549 --> 00:00:33.038
+Keep a receipt so you can see what happened.
+
+00:00:33.158 --> 00:00:37.331
+The repeat and the exception deserve different treatment.

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.865
+The bouncer doesn't need your birthday.
+
+00:00:03.985 --> 00:00:07.702
+They need to know whether you're old enough to enter.
+
+00:00:07.822 --> 00:00:13.345
+Hand them an ordinary ID and they'll see your name, your address, a photo,
+
+00:00:13.465 --> 00:00:16.862
+and the haircut you'd like the government to forget.
+
+00:00:16.982 --> 00:00:21.602
+Imagine a credential that only answers the door's question.
+
+00:00:21.722 --> 00:00:24.228
+That's selective disclosure.
+
+00:00:24.348 --> 00:00:28.266
+It's a design goal, not an anonymity spell.
+
+00:00:28.386 --> 00:00:34.150
+Somebody still has to issue it, deal with theft, and make recovery possible.
+
+00:00:34.270 --> 00:00:37.557
+Start with the smallest useful fact.

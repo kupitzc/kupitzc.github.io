@@ -1,0 +1,145 @@
+{
+  "layer": "2b",
+  "editions": [
+    {
+      "row": 4,
+      "seq": 1,
+      "title": "Dishes First",
+      "slug": "r4-dishes-first",
+      "source": "https://kupitzc.github.io/blog/long-save-the-world-dishes.html"
+    },
+    {
+      "row": 33,
+      "seq": 2,
+      "title": "I Can Get the Same Answer With an Oven",
+      "slug": "r33-same-answer-oven",
+      "source": "https://kupitzc.github.io/blog/long-funny-hats.html"
+    },
+    {
+      "row": 8,
+      "seq": 3,
+      "title": "Death to Enshittification",
+      "slug": "r8-death-to-enshittification",
+      "source": "https://kupitzc.github.io/blog/long-lets-cut-the-crap.html"
+    },
+    {
+      "row": 3,
+      "seq": 4,
+      "title": "The Golden Standard of Living",
+      "slug": "r3-golden-standard",
+      "source": "https://kupitzc.github.io/blog/long-the-golden-standard.html"
+    },
+    {
+      "row": 7,
+      "seq": 5,
+      "title": "The Different Hats Problem",
+      "slug": "r7-different-hats",
+      "source": "https://kupitzc.github.io/blog/long-the-different-hats-problem.html"
+    },
+    {
+      "row": 18,
+      "seq": 6,
+      "title": "The One True Enemy: Number Go Up",
+      "slug": "r18-number-go-up",
+      "source": "https://kupitzc.github.io/blog/long-number-go-up.html"
+    },
+    {
+      "row": 20,
+      "seq": 7,
+      "title": "Cognition With a Memory",
+      "slug": "r20-cognition-with-a-memory",
+      "source": "https://kupitzc.github.io/blog/long-cognition-with-a-memory.html"
+    },
+    {
+      "row": 15,
+      "seq": 8,
+      "title": "The World Is a Dumpster Fire",
+      "slug": "r15-dumpster-fire",
+      "source": "https://kupitzc.github.io/blog/long-this-is-fine.html"
+    },
+    {
+      "row": 1,
+      "seq": 9,
+      "title": "The Everything Heuristic",
+      "slug": "r1-everything-heuristic",
+      "source": "https://kupitzc.github.io/blog/long-the-everything-heuristic.html"
+    },
+    {
+      "row": 29,
+      "seq": 10,
+      "title": "Welcome to the Singularity",
+      "slug": "r29-singularity",
+      "source": "https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html"
+    },
+    {
+      "row": 22,
+      "seq": 11,
+      "title": "The Better Yes",
+      "slug": "r22-better-yes",
+      "source": "https://kupitzc.github.io/blog/long-politely-with-permission.html"
+    },
+    {
+      "row": 36,
+      "seq": 12,
+      "title": "Four Ticks, Three Gaps",
+      "slug": "r36-four-ticks",
+      "source": "https://kupitzc.github.io/blog/long-one-knob.html"
+    },
+    {
+      "row": 12,
+      "seq": 13,
+      "title": "The Word Changed. The Bill Didn’t.",
+      "slug": "r12-word-changed",
+      "source": "https://kupitzc.github.io/blog/long-off-the-euphemism-treadmill.html"
+    },
+    {
+      "row": 34,
+      "seq": 14,
+      "title": "Nine Rungs",
+      "slug": "r34-nine-rungs",
+      "source": "https://kupitzc.github.io/blog/long-p-vs-np.html"
+    },
+    {
+      "row": 13,
+      "seq": 15,
+      "title": "The Bouncer Doesn’t Need Your Birthday",
+      "slug": "r13-bouncer",
+      "source": "https://kupitzc.github.io/blog/long-sane-internet-identity.html"
+    },
+    {
+      "row": 35,
+      "seq": 16,
+      "title": "Don’t Ask the Same Question Twice",
+      "slug": "r35-same-question",
+      "source": "https://kupitzc.github.io/blog/long-guarded-agent-harnesses.html"
+    },
+    {
+      "row": 10,
+      "seq": 17,
+      "title": "The Red Button Nobody Wants You to Press",
+      "slug": "r10-red-button",
+      "source": "https://kupitzc.github.io/blog/long-society-2-0.html"
+    },
+    {
+      "row": 28,
+      "seq": 18,
+      "title": "The Machine That Gets Better at Getting Better",
+      "slug": "r28-better-at-learning",
+      "source": "https://kupitzc.github.io/blog/long-real-recursive-self-improvement.html"
+    },
+    {
+      "row": 27,
+      "seq": 19,
+      "title": "The First Three People Who Stand Up",
+      "slug": "r27-three-standing",
+      "source": "https://kupitzc.github.io/blog/long-the-goldwave-theory.html"
+    },
+    {
+      "row": 16,
+      "seq": 20,
+      "title": "The Budget That Can Change Its Mind",
+      "slug": "r16-editable-budget",
+      "source": "https://kupitzc.github.io/blog/long-dont-look-up.html"
+    }
+  ]
+}
