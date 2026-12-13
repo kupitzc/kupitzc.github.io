@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 13-Input Ladder Cover Function Requires Exactly 16 Gates — Colin N. Kupitz</title>
+  <meta name="description" content="A 16-gate construction and a restriction proof for a six-vertex ladder with seven edge selectors and six independent exterior inputs. Includes Python checkers.">
+  <meta name="citation_title" content="The 13-Input Ladder Cover Function Requires Exactly 16 Gates">
+  <meta name="citation_author" content="Kupitz, Colin N.">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_pdf_url" content="https://kupitzc.github.io/proofs/ladder-cover-v1.pdf">
+  <meta property="og:title" content="The 13-Input Ladder Cover Function Requires Exactly 16 Gates">
+  <meta property="og:description" content="A six-vertex graph, an explicit optimal circuit, and a proof you can replay.">
+  <link rel="canonical" href="https://kupitzc.github.io/proofs/ladder-cover.html">
+  <style>
+    @font-face{font-family:Newsreader;src:url(../blog/edition/newsreader-normal.woff2)}
+    @font-face{font-family:Instrument;src:url(../blog/edition/instrument-sans-normal.woff2)}
+    *{box-sizing:border-box}
+    :root{color-scheme:light;--ink:#172929;--teal:#185851;--line:#b6c8bc}
+    body{margin:0;background:#faf9f3;color:var(--ink);font:1.19rem/1.55 Newsreader,Georgia,serif}
+    main,nav{width:min(100% - 2.5rem,49rem);margin:auto}
+    nav,.meta,.actions,figcaption,footer,pre,.figure-label{font-family:Instrument,Arial,sans-serif}
+    nav{display:flex;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+    a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.17em}
+    a:focus-visible{outline:3px solid #b25b27;outline-offset:3px}
+    h1,h2,h3{line-height:1.12;text-wrap:balance} h1{font-size:clamp(2.5rem,6vw,4.15rem);margin:.35em 0 .27em;font-weight:600;letter-spacing:-.04em}
+    h2{font-size:1.85rem;margin:1.5em 0 .45em}h3{font-size:1.25rem;margin:1.1em 0 .35em} p{margin:.65em 0}
+    .meta,footer{font-size:.92rem;color:#405451}.actions{display:flex;gap:1.2em;flex-wrap:wrap;font-size:1rem;margin:1em 0 1.3em}
+    figure{margin:1.3em 0;padding:.65em 1em .8em;border-block:1px solid var(--line)}figure svg{display:block;width:min(100%,27rem);height:auto;margin:0 auto}
+    figcaption{font-size:.91rem;line-height:1.42;margin-top:.4em} .figure-label{font-size:16px;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+    .claim{padding:.4em 1.05em;border-left:4px solid var(--teal);background:#edf2eb}
+    .math{font-family:Georgia,serif}code,pre{font: .88em/1.5 Consolas,monospace}pre{max-width:100%;overflow:auto;padding:.65rem 1rem;background:#eaf0e9}
+    li{margin:.5em 0}footer{margin:2em 0;padding-top:1em;border-top:1px solid var(--line);overflow-wrap:anywhere}
+    @page{size:A4;margin:17mm 19mm 16mm}
+    @media print{
+      body{background:white;color:#101818;font:11pt/1.31 Georgia,serif}main{width:auto}nav,.actions{display:none}
+      h1{font-size:29pt;margin:.1em 0 .3em}h2{font-size:19pt;margin:.6em 0 .35em}h3{font-size:13pt;margin:.7em 0 .2em}
+      .sheet+.sheet{break-before:page}.sheet>h2:first-child{margin-top:0}
+      .meta,figcaption,footer{font-size:9.5pt}figure{margin:.6em 0;padding:.4em .8em}figure svg{width:78mm}
+      h2,h3{break-after:avoid}p,li{orphans:2;widows:2}footer{margin-top:1em}
+      a{color:#184943}pre{white-space:pre-wrap} .claim{background:#f2f4ef}
+    }
+  </style>
+</head>
+<body>
+<nav aria-label="Site"><a href="../">Colin N. Kupitz</a><a href="../blog/p-vs-np.html#post-history">R34 · Research history</a></nav>
+<main>
+<section class="sheet">
+<h1>The 13-Input Ladder Cover Function Requires Exactly 16 Gates</h1>
+<p class="meta">Colin N. Kupitz · Working note v1.0 · December 12, 2026</p>
+<p><strong>Abstract.</strong> Seven Boolean inputs select edges of a six-vertex ladder. Six more inputs can cover the vertices individually. We determine the minimum circuit size for deciding whether every vertex is covered. Pairing vertices across the three rungs gives an eleven-OR, five-AND circuit. A restriction argument rules out every possible first gate of a smaller circuit, even when all complements are free. The proof and its computational checks are given below.</p>
+<div class="actions"><a href="ladder-cover-v1.pdf">Read the PDF</a><a href="ladder-cover-checks-v1.zip">Download the checkers</a><a href="#replay">Replay and cite</a></div>
+<h2 id="model">The function and the gate model</h2>
+<figure>
+<svg viewBox="0 0 420 152" role="img" aria-labelledby="graph-title graph-desc">
+<title id="graph-title">The six-vertex ladder with its matching of three rungs</title>
+<desc id="graph-desc">Top rail 2–0–3, bottom rail 4–1–5. Highlighted vertical rungs join 2 to 4, 0 to 1 and 3 to 5. Each vertex also has its own exterior coverage input.</desc>
+<g stroke="#56665e" stroke-width="3" fill="none"><path d="M60 32H360 M60 120H360"/></g>
+<g stroke="#237063" stroke-width="7"><path d="M60 32V120 M210 32V120 M360 32V120"/></g>
+<g fill="#faf9f3" stroke="#203c38" stroke-width="2"><circle cx="60" cy="32" r="15"/><circle cx="210" cy="32" r="15"/><circle cx="360" cy="32" r="15"/><circle cx="60" cy="120" r="15"/><circle cx="210" cy="120" r="15"/><circle cx="360" cy="120" r="15"/></g>
+<g class="figure-label"><text x="60" y="33">2</text><text x="210" y="33">0</text><text x="360" y="33">3</text><text x="60" y="121">4</text><text x="210" y="121">1</text><text x="360" y="121">5</text></g>
+</svg>
+<figcaption>Figure 1. The seven segments are the seven independent edge selectors. A vertex <i>v</i> is covered if its exterior bit <i>x</i><sub>v</sub> or any incident edge bit is 1. The three vertical rungs pair the six vertices.</figcaption>
+</figure>
+<p class="claim"><strong>Theorem.</strong> The minimum is 16 gates with binary AND, binary OR and unary NOT each costing one. Constants and input wires are free, and a wire may feed arbitrarily many gates. The six exterior bits are supplied as independent inputs.</p>
+<h2 id="construction">A construction with 16 gates</h2>
+<p>Let <i>e</i> be a rung. Let <i>A</i> and <i>B</i> be the two endpoints’ alternative ways to be covered, including their exterior bits. Both endpoints are covered precisely when <span class="math">(<i>e</i> ∨ <i>A</i>) ∧ (<i>e</i> ∨ <i>B</i>) = <i>e</i> ∨ (<i>A</i> ∧ <i>B</i>)</span>.</p>
+<p>Each end rung uses four gates. An OR at each endpoint forms its alternative, and an AND and an OR complete the pair. The middle rung needs two ORs at each endpoint and costs six gates altogether. Two final ANDs join the three rung conditions. The count is 4 + 6 + 4 + 2 = 16. Evaluating the saved circuit on all 8,192 inputs gives exactly the direct coverage predicate, with 4,541 positive assignments.</p>
+</section>
+<section class="sheet">
+<h2 id="lower-bound">Why 15 gates cannot suffice</h2>
+<p>Give every wire a free complement and count only binary gates. This strengthens the circuit model. A lower bound of 16 here also applies when NOT costs a gate. Write <i>B</i>(<i>f</i>) for the minimum in the stronger model. A <em>cofactor</em> is the function left after fixing one input bit.</p>
+<h3>Base bounds for the recursion</h3>
+<p>Write coverage as an AND of positive clauses, one per vertex. After a restriction, remove any clause containing another, and treat the empty clause as false. The variables appearing in the remaining minimal clauses are exactly the essential ones. To see essentiality of a variable in a minimal clause, set the other variables in that clause to 0 and those outside it to 1. The chosen variable now decides the output.</p>
+<p>Connecting <i>n</i> essential inputs to one output takes at least <i>n</i> − 1 binary gates. At equality the output cone is a tree in which each input occurs once. Push complements to the leaves. Each essential literal must have positive sign because the function is monotone. Join two variables in a graph if they occur together in a minimal clause. For a positive read-once tree, AND combines the child graphs by disjoint union. OR joins every vertex on one side to every vertex on the other. Neither operation can produce an induced four-vertex path from children that have no induced four-vertex path, since the path and its complement are both connected. Finding such a path therefore raises the base bound to <i>n</i>.</p>
+<p>For an essential input, each of its two restrictions removes at least one gate. With at least three essential inputs, one of the restrictions removes at least two. If the input has two direct consumers, both simplify. If it has only one, a controlling value fixes that gate and simplifies its successor. A collapse at the output also respects the bound. If the two cofactor lower bounds are <i>m</i> ≤ <i>M</i>, these observations give at least <i>M</i> + 1 gates, and at least <i>m</i> + 2 when <i>n</i> ≥ 3. Recursion gives 15 at the root before the stronger first-gate test.</p>
+<h3>The first-gate restriction</h3>
+<p>Take a minimum circuit stripped of unused gates, constants at gate inputs and duplicated operands. Inessential inputs may be fixed to constants. Up to its output sign, a first gate <i>g</i> is the AND of two literals on distinct inputs <i>x</i> and <i>y</i>. Denote the controlling values that make the literals false by <i>cₓ</i> and <i>cᵧ</i>.</p>
+<p>If <i>x</i> stays essential after fixing <i>y</i> = <i>cᵧ</i>, there must be another direct consumer of <i>x</i>. This restriction makes <i>g</i> constant, yet some path must still carry <i>x</i> to the output. Set <i>k</i> = 2 in this case and <i>k</i> = 1 otherwise. Either value of <i>x</i> simplifies at least <i>k</i> gates.</p>
+<p id="three-deletions"><strong>Fixing <i>x</i> at its controlling value removes at least <i>k</i> + 1 gates.</strong> For <i>k</i> = 1, <i>g</i> becomes constant and a live successor simplifies. For <i>k</i> = 2, three direct consumers suffice immediately. If there are exactly two, call the other one <i>h</i>. Any consumer of <i>g</i> other than <i>h</i> gives the third deletion. Otherwise <i>h</i> consumes both <i>x</i> and <i>g</i>, so both its inputs become fixed. Since <i>h</i> depends only on <i>x</i> and <i>y</i>, it cannot be the output of a function with at least three essential variables. A live successor of <i>h</i> supplies the third deletion.</p>
+</section>
+<section class="sheet">
+<h2 id="certificate">Closing every first-gate case</h2>
+<p>For each possible first gate, try each input as the restricted one and try both values. If a restriction removes at least <i>d</i> gates and the cofactor requires at least <i>K</i> − <i>d</i>, a circuit beginning with that gate requires at least <i>K</i>. One successful restriction suffices for that candidate. To prove the bound for the function, the checker must succeed for <em>every</em> candidate. Recursion removes an essential input at each step and stops when the base bound is sufficient.</p>
+<p>At the root there are 78 pairs of distinct inputs and four signed choices per pair. The checker closes all <strong>312</strong> cases at <i>K</i> = 16. In its deterministic order, 242 witnesses guarantee three deletions, 64 guarantee two and six guarantee one. Thus every circuit needs at least 16 binary gates even with free signs. The construction attains 16 using only AND and OR.</p>
+<p>The exterior bits matter. In a larger graph, producing those six signals may cost gates, and other parts of the circuit may reuse the same work. The theorem measures the ladder function with the stated terminals.</p>
+<h2 id="replay">Replay and cite</h2>
+<p>Unzip the <a href="ladder-cover-checks-v1.zip">v1.0 checker kit</a> and run these commands from its directory with Python 3.10 or later. All three use the standard library.</p>
+<pre><code>python -B check_ladder.py
+python -B check_phased.py
+python -B stress_ladder.py</code></pre>
+<p>The first checks the 16-gate netlist on every assignment and replays the preliminary bounds. The second performs the signed first-gate proof. The third tests the elimination rules against exact small-circuit enumerations. These tests give a reader different ways to inspect the argument.</p>
+<p><strong>Review requested.</strong> Does a published lower bound already imply this exact minimum in the stated basis? In the three-deletion step, does any arrangement of shared successors escape the two-consumer argument? <a href="../#contact">Send Colin a citation or counterexample.</a></p>
+<p><strong>Related methods.</strong> For gate elimination in circuit complexity see Find, Golovnev, Hirsch and Kulikov, <a href="https://doi.org/10.1109/FOCS.2016.19">“A Better-Than-3n Lower Bound for the Circuit Complexity of an Explicit Function”</a> (2016). For structural characterizations of read-once functions see Golumbic, Mintz and Rotics, <a href="https://doi.org/10.1016/j.dam.2008.02.011">“An Improvement on the Complexity of Factoring Read-Once Boolean Functions”</a> (2008). Priority for this particular ladder bound remains open.</p>
+<footer><p><strong>Suggested citation.</strong> Colin N. Kupitz. <cite>The 13-Input Ladder Cover Function Requires Exactly 16 Gates.</cite> Working note v1.0, December 12, 2026. <a href="https://kupitzc.github.io/proofs/ladder-cover-v1.pdf">kupitzc.github.io/proofs/ladder-cover-v1.pdf</a>.</p>
+<p>AI assisted in developing the argument, writing the checkers and drafting this note. The computational replay has been run. Author sign-off on this edition and independent human review are pending. <a href="../genai-disclosure.html">Disclosure</a> · <a href="../blog/e20-p-vs-np.html">R34 working paper</a></p></footer>
+</section>
+</main>
+</body>
+</html>
