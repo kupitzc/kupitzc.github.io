@@ -251,7 +251,7 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 ### R34: P versus NP with the Formula in Plain Sight (Measurement, Choice & Possibility)
 
 - [Quick Take: I Think P ≠ NP. Give Them the Formula.](https://kupitzc.github.io/blog/p-vs-np.html): AI-drafted, not yet checked by Colin
-- [Long Take: What I’d Do With a Very Large Computer](https://kupitzc.github.io/blog/long-p-vs-np.html): AI-drafted, not yet checked by Colin
+- [Long Take: What I’d Do With a Very Large Computer](https://kupitzc.github.io/blog/long-p-vs-np.html): Drafted with Mira (ChatGPT), approved by Colin
 - [Working paper: P versus NP with the Formula in Plain Sight](https://kupitzc.github.io/blog/e20-p-vs-np.html): AI-drafted, not yet checked by Colin
 - [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_P_vs_NP.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_P_vs_NP_checks.zip)
 

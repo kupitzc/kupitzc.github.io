@@ -1400,10 +1400,10 @@
     "url": "long-p-vs-np.html",
     "title": "What I’d Do With a Very Large Computer",
     "name": "Give Them the Formula",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "10 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
    },
    {
     "url": "e20-p-vs-np.html",
