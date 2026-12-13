@@ -29,6 +29,7 @@
 <main>
   <nav><a href="../t4-one-knob.html#mixed-jitter">Back to the mixed-jitter experiment</a></nav>
   <h1>Four or five readings in the same window?</h1>
+  <p><a href="#short-gap">Follow-up · Where to put a short gap with four readings</a></p>
   <p class="result">Across 13,500 simulated traces, four readings with the middle times shifted identified the correct timing law on 23 more traces than five equally spaced readings. The advantage was <strong>0.17 percentage points</strong>, with a paired 95% Monte Carlo interval from <strong>−0.50 to +0.84 points</strong>. Either schedule could lead overall. The study specified no equivalence margin.</p>
 
   <h2>What changed between schedules</h2>
@@ -60,6 +61,9 @@
   <p>The test includes 100 traces in each combination of three spacings, three jitter scales, five noise splits and three true classes. Within each of these 135 groups, the verifier calculates the variance of the paired difference in correctness. It combines those variances to estimate a standard error for the mean and reports the mean plus or minus 1.96 standard errors. The interval describes test-trace sampling variation for these fitted classifiers and this fixed mixture. Each class interval is pointwise, without an adjustment for the three comparisons.</p>
   <h2>Replay the scores</h2>
   <p>Extract the archive and run <code>python verify.py</code> with Python 3.9 or newer. It checks the file digests, matches each synthetic prediction to the revealed scoring key, and recomputes the counts and intervals. <a href="fixed-window-scores-v1.zip" download>Download the scoring data and verifier (ZIP)</a>.</p>
+  <h2 id="short-gap">Follow-up · Where to put the short gap</h2>
+  <p><time datetime="2026-12-12">December 12, 2026</time>. With four readings in the same fixed window, putting the short gap first (1:2:2) beat putting it last (2:2:1) by <strong>1.48 percentage points</strong> in the prespecified comparison. The paired 95% interval was <strong>+1.04 to +1.93 points</strong>. Moving the short gap to the middle (2:1:2) gave 77.00% accuracy, compared with 78.32% for early, 76.84% for late and 77.90% for equal gaps. Early minus equal was +0.41 points, with a multiplicity-adjusted interval from −0.06 to +0.89. Their overall ranking remains open.</p>
+  <p>All four schedules used the same 13,500 fresh simulated trajectories, noisy endpoint readings and common interior noise by reading order. For each of five independent training sets, all arms received 21,600 labeled trajectories. Scoring averaged the five differences within each test trace. The primary interval describes variation in test traces conditional on those five fits. Their early-versus-late gains ranged from +1.19 to +1.71 points. The same operator held both prediction and scoring materials and sealed the predictions before joining the held-out labels. <a href="r36-short-gap-placement-v1.zip" download>Rescore the held-out predictions (ZIP)</a>.</p>
 </main>
 </body>
 </html>
