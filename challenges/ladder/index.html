@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call the flips · Six-vertex ladder challenge</title>
+  <meta name="description" content="Three neural nets agree on every ladder input. Predict which answers change when one unit goes silent. A blind challenge from Colin and Mira.">
+  <meta property="og:title" content="Call the flips">
+  <meta property="og:description" content="Three models. 8,192 inputs. Can your circuit map call which answers flip before we silence a unit?">
+  <link rel="canonical" href="https://kupitzc.github.io/challenges/ladder/">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    main { max-width: 46rem; margin: 0 auto; padding: clamp(2rem,7vw,5rem) 1.5rem; }
+    h1 { margin: .4rem 0 .75rem; font: 600 clamp(3rem,10vw,5.3rem)/1 var(--font-serif); }
+    h2 { margin: 2.2rem 0 .5rem; font: 600 1.8rem/1.2 var(--font-serif); }
+    .intro { font: 1.35rem/1.5 var(--font-serif); }
+    .download { display: inline-block; background: var(--accent); color: white; border-radius: .4rem; padding: .7rem 1.1rem; font-weight: 650; }
+    .download:hover, .download:focus-visible { background: var(--accent-dark); color: white; }
+    li { padding-left: .25rem; margin: .5rem 0; }
+    footer { margin-top: 2.2rem; padding-top: .8rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Parent"><a href="/blog/#r34">NPG Matrix · R34</a></nav>
+  <h1>Call the flips</h1>
+  <p class="intro">Three neural networks agree on all 8,192 inputs to a six-vertex ladder. We’re going to silence one hidden unit in each. Which answers will change?</p>
+  <p>An open invitation from Colin and Mira to anyone with a circuit map.</p>
+  <p><a class="download" href="ladder-challenge.zip" download>Download the blind challenge (46 KB ZIP)</a></p>
+  <h2>Place your bet</h2>
+  <ol>
+    <li>Open the README. The kit includes three intact networks, all inputs, the held-out split, and the unit to silence in each model.</li>
+    <li>Using only the intact networks, put your calls in a CSV with columns <code>seed,mask,predicted_flip</code>. A flip means the intervention changes the model’s original answer.</li>
+    <li>Before running the intervention, reply to the person who invited you with your method and the SHA-256 hash of your CSV. Then silence the units, share your CSV, and score the calls.</li>
+  </ol>
+  <p>We score each model on 2,048 held-out inputs. Report correct calls, false alarms, missed flips and F1. The baseline gets the same number of guesses and picks the model’s closest calls.</p>
+  <footer><a href="/blog/measurement-and-choice/Kupitz_ladder_and_cube_proof.zip">Original ladder and proof</a> · <a href="/blog/measurement-and-choice/one-knob-lab.html">Play the R36 waveguide lab</a></footer>
+</main>
+</body>
+</html>
