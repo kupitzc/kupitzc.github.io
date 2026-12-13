@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the 39 predictions failed · R34 ladder replay</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+main{max-width:48rem;margin:auto;padding:2rem 1.25rem}h1,h2{line-height:1.15}table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.4rem .55rem;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}caption{text-align:left;margin-bottom:.5rem}code{overflow-wrap:anywhere}
+</style></head><body><main>
+<nav><a href="../index.html#r34">Matrix R34</a> · <a href="../e20-p-vs-np.html">Working paper</a> · <a href="/challenges/ladder/">Blind challenge</a></nav>
+<h1>Where the 39 predictions failed</h1>
+<p>Three networks learned the same six-vertex ladder function. For each network we sealed a prediction of which answers would flip when one first-layer unit was silenced. All three used the same 2,048 held-out inputs. Each model and input together count as one case.</p>
+<table><caption>Held-out calls from intact active paths</caption>
+<thead><tr><th>Seed</th><th>Hits</th><th>False alarms</th><th>Misses</th><th>Gate changes</th></tr></thead>
+<tbody><tr><td>41</td><td>161</td><td>8</td><td>12</td><td>852</td></tr>
+<tr><td>42</td><td>54</td><td>17</td><td>0</td><td>802</td></tr>
+<tr><td>43</td><td>120</td><td>2</td><td>0</td><td>399</td></tr></tbody>
+<tfoot><tr><th>Total</th><td>335</td><td>27</td><td>12</td><td>2,053</td></tr></tfoot></table>
+<p>At least one downstream ReLU switched on or off in 2,053 of 6,144 cases. The intact-path approximation still called 2,014 of those cases correctly. In the other 39, allowing the switches moved the predicted output across the classification threshold. All 4,091 calls with unchanged gates were correct.</p>
+<h2>What the correction does</h2>
+<p>Each downstream gate outputs the positive part of its input. Compute its input after subtracting the silenced unit’s contribution, take the positive part again, and pass the difference from the fixed-gate prediction to the output with the frozen weight. This is an exact piecewise-linear calculation for this architecture. The corrected replay matched all 6,144 held-out decisions. This follow-up used the revealed outcomes. The original fixed-gate calls were sealed in advance.</p>
+<p>Grok reported the same forecast SHA-256 and per-seed confusion counts. Our replay from the frozen weights reproduced the counts and checked the corrected decisions against direct silencing. The full forecast CSV contains 1,416 predicted flips over 24,576 model–input pairs. Its SHA-256 is <code>3887deb0160299ad0e9a3d7e92fcfb0b5b086e4f1caea846c0c8c65c5512c06b</code>.</p>
+<p><a href="ladder-gate-replay.zip">Download the frozen models, forecasts, outcomes and replay code</a>. Extract the archive and run <code>python check_gate_residual.py</code> with NumPy. The separate <a href="Kupitz_ladder_and_cube_proof.zip">16-gate proof</a> concerns the reference Boolean ladder. The neural result covers the three fitted networks and specified interventions.</p>
+<footer>R34 experiment companion · December 12, 2026 · Prepared with Mira (ChatGPT). Author review pending.</footer>
+</main></body></html>
