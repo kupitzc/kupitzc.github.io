@@ -1,0 +1,3 @@
+6525255fd2a7929a58b771b79144ab649a8c6ae49fa2524c7c68ed9ecc5a55d1  ladder-doubling-checks-v1.zip
+34e6f8010869c3887cc5090b446b3abd88393e3af8e993bd41f4d8fca34f9bc1  ladder-doubling-v1.pdf
+e6b5fd980a9d6742a4923859bb720a93b40254aab80fa3fb2b365c3dd69c295c  ladder-doubling.html

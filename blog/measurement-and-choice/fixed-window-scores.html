@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four or five readings in the same window? · Measurement and Choice</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    main { max-width: 47rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 2rem) 4rem; }
+    h1, h2 { font-family: var(--font-serif); line-height: 1.12; }
+    h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); margin: 1.25rem 0 .6rem; }
+    h2 { font-size: 1.6rem; margin: 2rem 0 .7rem; }
+    p { margin: .6rem 0 1rem; }
+    .result { font-size: 1.14rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 1rem 0; }
+    caption { text-align: left; color: var(--ink-secondary); margin-bottom: .3rem; }
+    th, td { padding: .5rem .35rem; border-bottom: 1px solid var(--border); vertical-align: top; text-align: right; }
+    th:first-child { text-align: left; }
+    thead { color: var(--accent-dark); }
+    .interval { white-space: nowrap; }
+    @media (max-width: 30rem) {
+      th, td { padding: .45rem .15rem; }
+      table { font-size: .875rem; line-height: 1.4; }
+      .interval { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="../t4-one-knob.html#mixed-jitter">Back to the mixed-jitter experiment</a></nav>
+  <h1>Four or five readings in the same window?</h1>
+  <p class="result">Across 13,500 simulated traces, four readings with the middle times shifted identified the correct timing law on 23 more traces than five equally spaced readings. The advantage was <strong>0.17 percentage points</strong>, with a paired 95% Monte Carlo interval from <strong>−0.50 to +0.84 points</strong>. Either schedule could lead overall. The study specified no equivalence margin.</p>
+
+  <h2>What changed between schedules</h2>
+  <p>For each trace, all three schedules span the same nominal duration, four times a spacing parameter <i>h</i>. The table gives each reading’s position as a fraction of that duration. The four-reading schedule with unequal spacing puts its first interior reading earlier and its second at three-fifths of the window. Moving from this schedule to equal five changes both the count and the timing of the readings.</p>
+  <table>
+    <caption>Correct classifications on the same 13,500 test traces</caption>
+    <thead><tr><th scope="col">Schedule</th><th scope="col">Reading positions</th><th scope="col">Correct</th><th scope="col">Accuracy</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Equal four</th><td>0, ⅓, ⅔, 1</td><td>10,550</td><td>78.15%</td></tr>
+      <tr><th scope="row">Tuned four</th><td>0, ⅕, ⅗, 1</td><td>10,613</td><td>78.61%</td></tr>
+      <tr><th scope="row">Equal five</th><td>0, ¼, ½, ¾, 1</td><td>10,590</td><td>78.44%</td></tr>
+    </tbody>
+  </table>
+  <p>The classifiers learned from 21,600 labeled synthetic traces. Each used ratios of successive readout gaps from its own schedule and knew the spacing parameter. The total jitter scale (σ) and the split between sampling-time and readout noise were hidden during training and prediction. The true test classes were revealed for scoring.</p>
+
+  <h2>Which timing laws favored each schedule?</h2>
+  <p>Tuned four recognized 170 more constant-acceleration traces, while equal five recognized 173 more exponential traces. Tuned four also recognized 26 more coasting traces, bringing its overall lead to 23.</p>
+  <table>
+    <caption>Correct calls per 4,500 traces of each true class. Differences are tuned four minus equal five, in percentage points.</caption>
+    <thead><tr><th scope="col">True class</th><th scope="col">Tuned four</th><th scope="col">Equal five</th><th scope="col">Difference<br> (95% interval)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Constant proper acceleration</th><td>3,011</td><td>2,841</td><td>+3.78<br><span class="interval">(+2.40 to +5.16)</span></td></tr>
+      <tr><th scope="row">Exponential</th><td>3,372</td><td>3,545</td><td>−3.84<br><span class="interval">(−5.14 to −2.55)</span></td></tr>
+      <tr><th scope="row">Coasting</th><td>4,230</td><td>4,204</td><td>+0.58<br><span class="interval">(−0.12 to +1.28)</span></td></tr>
+    </tbody>
+  </table>
+  <h2>How the uncertainty was calculated</h2>
+  <p>The three calls on a trace share the same simulated trajectory and noisy first and last readings. Each schedule draws its own noisy interior readings. Scoring therefore pairs the calls by trace. Tuned four alone was correct on 1,119 traces in the primary comparison. Equal five alone was correct on 1,096.</p>
+  <p>The test includes 100 traces in each combination of three spacings, three jitter scales, five noise splits and three true classes. Within each of these 135 groups, the verifier calculates the variance of the paired difference in correctness. It combines those variances to estimate a standard error for the mean and reports the mean plus or minus 1.96 standard errors. The interval describes test-trace sampling variation for these fitted classifiers and this fixed mixture. Each class interval is pointwise, without an adjustment for the three comparisons.</p>
+  <h2>Replay the scores</h2>
+  <p>Extract the archive and run <code>python verify.py</code> with Python 3.9 or newer. It checks the file digests, matches each synthetic prediction to the revealed scoring key, and recomputes the counts and intervals. <a href="fixed-window-scores-v1.zip" download>Download the scoring data and verifier (ZIP)</a>.</p>
+</main>
+</body>
+</html>

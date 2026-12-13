@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Four-Plus-Four Join in Ladder Edge Cover — Colin N. Kupitz</title>
+<meta name="description" content="Seven rungs require exactly 44 gates and eight require 51. The join of two four-rung blocks is optimal. Nine rungs need 57 or 58.">
+<meta name="citation_title" content="The Four-Plus-Four Join in Ladder Edge Cover">
+<meta name="citation_author" content="Kupitz, Colin N.">
+<meta name="citation_publication_date" content="2026/12/12">
+<meta name="citation_pdf_url" content="https://kupitzc.github.io/proofs/ladder-doubling-v1.pdf">
+<meta property="og:title" content="The Four-Plus-Four Join in Ladder Edge Cover">
+<meta property="og:description" content="Seven rungs require exactly 44 gates and eight require 51. The join of two four-rung blocks is optimal. Nine rungs need 57 or 58.">
+<link rel="canonical" href="https://kupitzc.github.io/proofs/ladder-doubling.html">
+<style>
+@font-face{font-family:Newsreader;src:url(../blog/edition/newsreader-normal.woff2);font-weight:200 800}
+@font-face{font-family:Instrument;src:url(../blog/edition/instrument-sans-normal.woff2);font-weight:400 700}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#faf9f3;color:#182c2a;font:1.18rem/1.52 Newsreader,Georgia,serif}
+main,nav{width:min(calc(100% - 2.4rem),48rem);margin:auto}nav,.meta,.actions,table,figcaption,footer{font-family:Instrument,Arial,sans-serif}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:1rem 0;border-bottom:1px solid #b9c8be;font-size:.92rem}
+a{color:#185d54;text-underline-offset:.14em}a:focus-visible{outline:3px solid #a95926;outline-offset:3px}h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:600;letter-spacing:-.04em;margin:.35em 0 .25em}h2{font-size:1.9rem;margin:1.45em 0 .4em}h3{font-size:1.35rem;margin:1.05em 0 .4em}
+p{margin:.65em 0}.meta,figcaption,footer{font-size:.92rem}.actions{display:flex;flex-wrap:wrap;gap:.45em 1.25em;font-size:.98rem;margin:1.1em 0}
+.theorem{border-left:4px solid #236e60;background:#edf2ec;padding:.45em 1em}.equation{margin:.8em 0;text-align:center;font:1.04em/1.5 Georgia,serif;overflow-wrap:anywhere}
+table{border-collapse:collapse;font-size:.95rem;width:100%;margin:.9em 0;font-variant-numeric:tabular-nums}td,th{padding:.38em .45em;text-align:left;border-bottom:1px solid #bdcac3}thead{background:#e6eee7}
+figure{margin:1em 0;padding:.6em 0;border-block:1px solid #bdcac3}figure svg{display:block;width:min(100%,33rem);height:auto;margin:0 auto .6em}figcaption{line-height:1.4}
+li{margin:.32em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0e9;padding:.7em 1em;font: .85em/1.5 Consolas,monospace}
+footer{border-top:1px solid #bdcac3;margin:2em 0 1.4em;padding-top:.5em;overflow-wrap:anywhere}
+@media(max-width:510px){table{font-size:.84rem}th,td{padding:.35em .2em}.equation{font-size:.95em}}
+@page{size:A4;margin:16mm 19mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt Georgia,serif;color:#354d46}}
+@media print{body{background:white;color:#12201f;font:10.8pt/1.32 Georgia,serif}main{width:auto}nav,.actions{display:none}
+.sheet+.sheet{break-before:page}.sheet>h2:first-child{margin-top:0}h1{font-size:29pt;margin:.08em 0 .24em}h2{font-size:17.5pt;margin:.65em 0 .35em}h3{font-size:13pt;margin:.65em 0 .25em}
+h2,h3{break-after:avoid}p,li{orphans:2;widows:2}table,figure{break-inside:avoid}table{font-size:9.5pt}figure svg{width:91mm}figure{margin:.5em 0}.meta,footer,figcaption{font-size:9pt}footer{margin:.7em 0 0}.equation{margin:.45em 0}pre{padding:.4em .8em}
+.sheet:last-child{font-size:10.5pt;line-height:1.27}.sheet:last-child p{margin:.48em 0}}
+@media print{body,.sheet:last-child{font-size:11.6pt;line-height:1.38}table{font-size:10.4pt}.sheet:last-child p{margin:.55em 0}}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a href="../">Colin N. Kupitz</a><a href="../blog/e20-p-vs-np.html">R34 · Working paper</a></nav>
+<main>
+<section class="sheet">
+<h1>The Four-Plus-Four Join in Ladder Edge Cover</h1>
+<p class="meta">Colin N. Kupitz · Working note v1.0 · December 12, 2026</p>
+<div class="actions"><a href="ladder-doubling-v1.pdf">PDF</a><a href="ladder-doubling-checks-v1.zip">Download the checkers</a><a href="ladder-doubling-sha256-v1.txt">SHA-256 hashes</a><a href="#cite">Citation</a></div>
+<p class="theorem"><strong>Seven rungs require exactly 44 gates and eight require exactly 51.</strong> At eight rungs, two optimal four-rung blocks and their five-gate join cost 23 + 23 + 5 = 51. A lower bound for circuits with unrestricted sharing and free complements shows that crossing the join cannot save a gate. The next width needs 57 or 58 gates.</p>
+<h2 id="model">What the circuit decides</h2>
+<p>Imagine crossing off vertices on a ladder. Turning on an edge crosses off both endpoints. Each vertex also has its own exterior switch, which crosses off that vertex alone. The output is 1 exactly when every vertex is crossed off. In a ladder with <i>k</i> rungs, the <i>k</i> rung bits, the 2(<i>k</i> − 1) rail bits and the 2<i>k</i> exterior bits can all vary independently. There are 5<i>k</i> − 2 input bits.</p>
+<p>We count two-input ANDs and ORs, with each unary NOT costing one gate. A wire can feed any number of gates. The lower bound allows every wire, including the output, to be complemented for free. A circuit using only ANDs and ORs works in either model. Let <i>S</i>(<i>k</i>) be the minimum cost in a fixed one of the two models.</p>
+<h2 id="join">Where the five gates go</h2>
+<p>Start with two ladders end to end. Two new rail bits bridge the gap. On the upper rail, OR its bit into the exterior input of each endpoint, once on the left and once on the right. Do the same on the lower rail. Those four ORs supply the two old circuits with the coverage their endpoints now receive from the join. A fifth gate ANDs the two old outputs. Everything else in the circuits stays usable.</p>
+<table><thead><tr><th scope="col">Rungs</th><th scope="col">Join</th><th scope="col">Construction</th><th scope="col">Minimum</th></tr></thead><tbody>
+<tr><th scope="row">Six</th><td>3 + 3</td><td>16 + 16 + 5 = 37</td><td>37</td></tr>
+<tr><th scope="row">Seven</th><td>4 + 3</td><td>23 + 16 + 5 = 44</td><td>44</td></tr>
+<tr><th scope="row">Eight</th><td>4 + 4</td><td>23 + 23 + 5 = 51</td><td>51</td></tr></tbody></table>
+<p>The <a href="ladder-family.html">earlier through-six note</a> established the first six minima and two extension bounds. Adding one rung costs at least six gates. Once seven was known to take 44, that rule left 50 or 51 at eight. To decide between them, the lower bound must cover circuits that can share work across the middle in ways the five-gate construction never tries.</p>
+</section>
+<section class="sheet">
+<h2 id="lower">Why the smaller circuits fail</h2>
+<p>Set the exterior bit of the upper left corner to 0. That input was essential. For example, turn off the corner’s incident edges and cover every other vertex with its exterior bit. Flipping this one switch then changes the output. Fixing it to 0 in any circuit saves at least one gate, since a gate that uses the bit simplifies and its output can be replaced, including at every place that output was used.</p>
+<p>The restricted seven-rung function still requires at least <strong>43 gates</strong>. A hypothetical 43-gate circuit would leave at most 42 after the pin. At eight rungs, pinning an end private to zero leaves a lower bound of <strong>50 gates</strong>. A hypothetical 50-gate circuit would leave at most 49. These cofactor bounds are the computational part of the proof. They force 44 and 51 on the full functions, exactly the sizes attained by the constructions.</p>
+<h3>What the certificate reader checks</h3>
+<p>A declaration names a smaller coverage function and claims a lower bound on its cost. The reader verifies each declaration from elementary bounds and previously verified declarations. It forms the two restricted functions for each surviving input, keeping the identities of variables even when their clauses simplify. An <i>n</i>-input function depending on every input needs at least <i>n</i> − 1 binary gates. An induced four-vertex path in the graph of variables that share a minimal clause rules out a read-once tree and raises this to <i>n</i>.</p>
+<p>When those tests and ordinary restrictions fall short, consider the first binary gate. Up to complement it is an AND of a pair of signed inputs. Suppose fixing one input at its controlling value still leaves the other essential. That other input must have a use beyond the proposed first gate, which guarantees an extra gate deletion under an appropriate pin. For every signed pair, the reader demands a setting whose restricted cost plus guaranteed deletions meets the claimed bound. The <a href="ladder-cover.html#three-deletions">first-gate proof</a> treats shared successors. The <a href="ladder-family.html#lower">through-six note</a> justifies the reductions and base bounds.</p>
+<p>At eight rungs the search tested all 2,812 signed choices for the first gate of the full function. Its conditional lower bounds were 51 for 479 choices, 52 for 1,789 and 53 for 544. Taking the smallest covers every possible first gate. The search visited 396,581,632 reduced states. A reader can check the resulting certificate without repeating that search.</p>
+<p>From the released kit, an independent Python reader using arbitrary-precision integers checked <strong>8,423 declarations and 129,572 signed choices</strong> at seven rungs and <strong>44,972 declarations and 764,568 signed choices</strong> at eight. These totals include the bounds after setting a corner exterior bit to 1. A declaration can pass by a simpler restriction without running the signed rule.</p>
+<h3>A separate check on the construction</h3>
+<p>The upper checker builds a reduced ordered binary decision diagram for the direct coverage formula and another for the supplied gate list, using the same input order. Matching roots establish equality on all <strong>8,589,934,592</strong> settings of the 33 inputs. Exactly <strong>2,979,053,069</strong> settings cover the seven-rung ladder. Changing any single gate from AND to OR or vice versa makes the resulting circuit disagree somewhere. The certificate supplies the lower bound independently of those mutation tests.</p>
+</section>
+<section class="sheet">
+<h2 id="doubling">What the four-plus-four test can settle</h2>
+<p>Pairing the two vertices of each rung gives a circuit of size 7<i>k</i> − 5. The number of gates an optimal circuit saves over that construction is <i>D</i>(<i>k</i>) = 7<i>k</i> − 5 − <i>S</i>(<i>k</i>). The saving over joining two optimal equal halves is <i>J</i>(<i>k</i>) = 2<i>S</i>(<i>k</i>) + 5 − <i>S</i>(2<i>k</i>). Both are nonnegative. Substitution gives</p>
+<p class="equation"><i>D</i>(2<i>k</i>) = 2<i>D</i>(<i>k</i>) + <i>J</i>(<i>k</i>).</p>
+<p>At width four, <i>S</i>(4) = 23 and <i>D</i>(4) = 0, so <strong><i>D</i>(8) = <i>J</i>(4) = 51 − <i>S</i>(8) = 0</strong>. A valid 50-gate circuit would have saved one gate at width eight and at least two at width 16 by using it twice. The 51-gate lower bound rules out that first saving at eight in both models.</p>
+<p>Nine rungs need <strong>57 or 58 gates</strong> by the six-gate lower and seven-gate upper increment. The next doubled width is 16, for which two eight-rung blocks cost 51 + 51 + 5 = 107. A saving at any width <i>j</i> gives a saving of at least ⌊<i>N</i>/<i>j</i>⌋ at width <i>N</i> by joining copies and filling the remainder. Zero saving at arbitrarily large powers of two would therefore prove the formula at every width.</p>
+<h2 id="pendant">Can one new vertex save the seventh gate?</h2>
+<p>Attach a single new vertex to the lower end of a <i>k</i>-rung ladder with one edge <i>b</i>. Give that vertex its own exterior input <i>v</i>. Write <i>P</i>(<i>k</i>) for the minimum circuit size of this graph. Three extra gates suffice. OR <i>b</i> into the old lower exterior bit, compute <i>v</i> ∨ <i>b</i> for the new vertex, and AND the two coverage tests. At least two extra gates are necessary. Pinning <i>b</i> to 0 leaves <i>v</i> AND the old ladder. Pinning <i>v</i> to 1 recovers the old ladder. Each input is essential at its step.</p>
+<p>Now add a full rung to the original ladder and consider its upper exterior bit <i>u</i>. If <i>u</i> = 0, the <a href="ladder-family.html#extensions">one-rung restriction proof</a>, reflected between rows if necessary, starts with this pin and guarantees at least <i>S</i>(<i>k</i>) + 5 gates still needed. If <i>u</i> = 1, the upper new vertex is covered. Its joining rail then acts as another exterior bit for the old upper vertex. The new rung acts as another exterior bit for the new lower vertex. Replacing each duplicate pair by one input leaves precisely the single-pendant graph. Each pair adds exactly one gate: an OR restores the pair and pinning one member to 0 removes at least one gate. This second cofactor therefore costs <strong><i>P</i>(<i>k</i>) + 2</strong>.</p>
+<p>If <i>P</i>(<i>k</i>) = <i>S</i>(<i>k</i>) + 3, both settings of <i>u</i> leave at least <i>S</i>(<i>k</i>) + 5. One of those settings eliminates at least two gates: with two direct consumers both simplify, and with one consumer its controlling value makes that gate constant and simplifies a successor. The join construction supplies the matching upper bound. Hence <strong>a three-gate pendant forces a seven-gate rung</strong>. A six-gate rung would require a two-gate pendant. Finding a two-gate pendant alone would leave the full rung to be tested.</p>
+</section>
+<section class="sheet">
+<h2 id="replay">Replay and challenge</h2>
+<p>Extract the <a href="ladder-doubling-checks-v1.zip">versioned kit</a>. From its directory, use Python 3 to verify the lower certificate and the two upper circuits. The <a href="ladder-doubling-sha256-v1.txt">SHA-256 manifest</a> identifies the files in this edition.</p>
+<pre><code>python read_proof.py endone6.json.gz --width 6 --lower 37 --corner-one 35
+python read_proof.py endone7.json.gz --width 7 --lower 44 --corner-one 42
+python read_proof.py endone8.json.gz --width 8 --lower 51 --corner-one 49
+python verify_upper.py
+python check_pendant.py</code></pre>
+<p>The corner-one lower bounds in these three certificates are 35, 42 and 49 gates. Subtracting the two duplicate-input ORs gives lower bounds of 33, 40 and 47 for <i>P</i>(5), <i>P</i>(6) and <i>P</i>(7). Each meets the explicit three-gate pendant construction. The boundary checker tests the cofactor identity on all 2,048 settings of the symbolic boundary and checks both branches of the zero-cofactor argument.</p>
+<p>The eight-rung 51-gate circuit agrees with the coverage formula on all 274,877,906,944 assignments to 38 bits. Exactly 84,772,512,089 assignments give output 1, and each of the 51 one-gate mutations changes the function.</p>
+<p><strong>A question for outside readers.</strong> Does attaching just one independently protected vertex to the end of a protected ladder always cost three gates? A proof for every width would establish the seven-gate increment for every rung. A verified two-gate example would expose the width at which this sufficient condition fails. A separate, direct test is to build a 57-gate nine-rung circuit that agrees with the coverage formula. <a href="../#contact">Send a construction, correction or reference</a>.</p>
+<h3>Prior work and scope</h3>
+<p>Lin, Liu and Lu call an edge attached to only one vertex a dangling edge in <a href="https://arxiv.org/abs/1309.6115"><cite>A Simple FPTAS for Counting Edge Covers</cite></a>. Our exterior bits are dangling edges. We measure the cost of deciding coverage for a given selection. The <a href="ladder-family.html#references">through-six note</a> gives the gate-elimination and read-once references. Applying these bounds inside another circuit requires accounting for the gates that supply its exterior signals and where those gates can be shared.</p>
+<footer id="cite"><p><strong>Suggested citation.</strong> Colin N. Kupitz. <cite>The Four-Plus-Four Join in Ladder Edge Cover.</cite> Working note v1.0, December 12, 2026. <a href="https://kupitzc.github.io/proofs/ladder-doubling-v1.pdf">Versioned PDF</a>.</p>
+<p>AI assistants developed the circuits, certificate search and independent checker, and helped draft the note. Author sign-off and independent human review are pending. <a href="../genai-disclosure.html">AI disclosure</a>.</p></footer>
+</section>
+</main>
+</body></html>
