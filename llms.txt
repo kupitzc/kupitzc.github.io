@@ -42,6 +42,19 @@ How to read the status labels on this site:
 - [The Everything Heuristic](https://kupitzc.github.io/blog/01-the-everything-heuristic.html): The collection's core argument: widening human agency and choice is the best overall measure available.
 - [Cognition With a Memory](https://kupitzc.github.io/blog/cognition-with-a-memory.html): Continuity, consciousness and authority in AI systems with memory. Labeled provisional and LLM-only by the author.
 
+## Zenodo preprints, working papers, and replay datasets (CC BY 4.0)
+
+- [Zenodo Community: Colin N. Kupitz — Research & Open Science](https://zenodo.org/communities/colin-kupitz-research): Umbrella open-access archive for all working papers, LaTeX sources, and Python replay kits below (not externally peer reviewed; AI drafting disclosed inside each manuscript).
+- [R34 Preprint: The 13-Input Ladder Cover Function Requires Exactly 16 Gates (v1.0)](https://doi.org/10.5281/zenodo.25167495): Exact 16-gate construction and matching lower bound with LaTeX source, Apache-2.0 checkers, prior-art memo, and benchmark screen.
+- [R34 Working Paper: P versus NP with the Formula in Plain Sight (v0.3)](https://doi.org/10.5281/zenodo.25167562): Explicit 3-SAT tally/balance fork and reproducible finite circuit certificates (P vs. NP remains open).
+- [R34 Dataset: Ladder Circuit Gate-Ablation Replay Dataset (v1.0)](https://doi.org/10.5281/zenodo.25168011): Three 13-input ReLU networks across 8,192 inputs, sealed flip predictions, and permutation-symmetry controls.
+- [R30 Working Paper: When Violation Counts Determine Satisfiability (v0.1)](https://doi.org/10.5281/zenodo.25167399): Exact modular violation-count thresholds for decision, search, and reconstruction, plus Python replication kit.
+- [R32 Working Paper: Does Impedance Matching Change Gravity or Inertia? (v0.1)](https://doi.org/10.5281/zenodo.25167718): Quantitative test of proposed transitional velocities in superconducting disks and prospective experimental test.
+- [R33 Working Paper: What Can an Entropy Exponent Tell Us About Dimension? (v0.1)](https://doi.org/10.5281/zenodo.25167744): SI dimensional analysis, black-hole horizon entropy scaling, and a 3D thermal-radiation cavity counterexample.
+- [R35 Working Paper: Guarded Decision Reuse in Coding Agents (v0.2)](https://doi.org/10.5281/zenodo.25167817): Executable Decision Graphs, certified callback substitution, and receipt boundaries.
+- [R36 Working Paper: Algebraic Independence with One Adjustable Parameter (v0.2)](https://doi.org/10.5281/zenodo.25167893): Rectangular-waveguide identifiability vs. transcendence degree, plus six public timing/noise replay kits (standalone v1 PDF preprint also archived at https://doi.org/10.5281/zenodo.25166765).
+- [R37 Working Paper: Semantic Compression Across Human and AI Relays (v0.1)](https://doi.org/10.5281/zenodo.25167962): Finite-domain witness-checked composition guarantee, drift bound, and fixed-budget relay protocol.
+
 ## Working papers (Enlightenment 2.0)
 
 - [CAPS: Complexity, Agency, Perspective, and Stakes](https://kupitzc.github.io/blog/e20-caps-moral-patienthood.html): A functionalist framework for moral patienthood, including precaution for LLMs. Status: v1.6, four or more internal audit rounds. A journal submission is recorded. No external review or acceptance is confirmed, and the submitted file is not assumed identical to the displayed revision.
