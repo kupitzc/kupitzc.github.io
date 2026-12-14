@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Source Trail · The One True Theory — Colin N. Kupitz</title>
-<meta name="description" content="Replay the two finite-plane checks and follow Einstein’s clock argument to its source.">
+<meta name="description" content="Replay the two finite-plane checks and the clock calculation. Trace the photon example to a single-photon interference experiment.">
 <meta name="author" content="Colin N. Kupitz">
 <meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
 <meta property="og:title" content="Source Trail · The One True Theory">
-<meta property="og:description" content="Replay the two finite-plane checks and follow Einstein’s clock argument to its source.">
+<meta property="og:description" content="Replay the two finite-plane checks and the clock calculation. Trace the photon example to a single-photon interference experiment.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/t4-the-one-true-theory.html">
 <meta property="og:image" content="https://kupitzc.github.io/blog/og/singularity.png">
@@ -19,7 +19,7 @@
 <meta property="article:author" content="Colin N. Kupitz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Source Trail · The One True Theory">
-<meta name="twitter:description" content="Replay the two finite-plane checks and follow Einstein’s clock argument to its source.">
+<meta name="twitter:description" content="Replay the two finite-plane checks and the clock calculation. Trace the photon example to a single-photon interference experiment.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/singularity.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/t4-the-one-true-theory.html">
 <link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
@@ -55,7 +55,7 @@
       </ul>
     </details></nav>
   <main id="reading">
-    <div class="page-id-strip tier3 tier4"><div class="page-id-left"><span class="tier-badge t4">Tier 4 · Source Trail</span><span>v0.1 · ~177 words (~1 min)</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r38" title="Compare versions of The One True Theory">R38·T4</a><a class="tier-chip t1" href="the-one-true-theory.html" title="R38 · Quick Take · The One True Theory" aria-label="R38 · Quick Take · The One True Theory">Quick Take</a><a class="tier-chip t2" href="long-the-one-true-theory.html" title="R38 · Long Take · Which Clock Did You Move?" aria-label="R38 · Long Take · Which Clock Did You Move?">Long Take</a><a class="tier-chip t3" href="e20-the-one-true-theory.html" title="R38 · Working paper · The One True Theory" aria-label="R38 · Working paper · The One True Theory">Working paper</a><span class="tier-chip t4 here" aria-current="page">Source Trail</span></div></div></div>
+    <div class="page-id-strip tier3 tier4"><div class="page-id-left"><span class="tier-badge t4">Tier 4 · Source Trail</span><span>v1.1 · ~235 words (~2 min)</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r38" title="Compare versions of The One True Theory">R38·T4</a><a class="tier-chip t1" href="the-one-true-theory.html" title="R38 · Quick Take · The One True Theory" aria-label="R38 · Quick Take · The One True Theory">Quick Take</a><a class="tier-chip t2" href="long-the-one-true-theory.html" title="R38 · Long Take · Which Clock Did You Move?" aria-label="R38 · Long Take · Which Clock Did You Move?">Long Take</a><a class="tier-chip t3" href="e20-the-one-true-theory.html" title="R38 · Working paper · The One True Theory" aria-label="R38 · Working paper · The One True Theory">Working paper</a><span class="tier-chip t4 here" aria-current="page">Source Trail</span></div></div></div>
     <h1 id="top">Source Trail · The One True Theory</h1>
     <div class="article-nav-matrix">
   <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
@@ -65,13 +65,14 @@
 </div>
     </details></div>
 </div>
-    <article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 14, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (OpenAI Codex)</a> · Source Trail. Author review pending.</p><h2 id="reproduce-the-finite-result">Reproduce the finite result</h2>
+    <article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 13, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (OpenAI Codex)</a> · Approved by Colin N. Kupitz.</p><h2 id="reproduce-the-finite-result">Reproduce the finite result</h2>
 <p>Download the <a href="measurement-and-choice/the-one-true-theory-source.zip">source and checks</a>. With Python 3.10 or later, run <code>python living-point-check.py</code> and then <code>python verify-plane-policy.py</code>. The first program groups six-point sources by their thirty-bit record. The second searches the two-step observation tree with a different ordering of points. The archive contains both expected outputs.</p>
 <h2 id="what-came-from-whom">What came from whom</h2>
 <p>OpenGoat supplied the <a href="https://opengoat.com/papers/note-11">finite plane and closure problem</a>. <a href="https://github.com/open-goat/pequalnp-proofs/discussions/222705">Neon’s public check</a> reproduced the closure counts and located the finite-geometry literature. Colin’s paper asks how many different six-point sources produce exactly the same record, then computes the optimal recovery available after deletions.</p>
 <p>Einstein supplied the <a href="https://doi.org/10.1002/andp.19053221004">1905 clock synchronization and Lorentz-transformation argument</a>. The paper uses it to distinguish a change of coordinates from an intervention on a clock’s path. Its proposal about a fundamental physical resolution is a separate hypothesis.</p>
+<p>Christodoulou, Di Biagio, and Martin-Dussaud give the proper-time experiment behind the clock comparison. Run <code>python grain-check.py</code> for the ideal predicted spin fractions. The two-output photon equation comes from the balanced-interferometer model. Kolenderski and colleagues measured the buildup of fringes from individual detections in a double-slit experiment. <em>Contradoxy</em> is my interpretation of what the two descriptions ask of one process. <a href="https://doi.org/10.22331/q-2022-10-06-826">Proper-time proposal</a> · <a href="https://doi.org/10.1088/0143-0807/37/2/024001">Interferometer model</a> · <a href="https://doi.org/10.1038/srep04685">Single-photon experiment</a></p>
 <h2 id="cite-the-authors-edition">Cite the author’s edition</h2>
-<p><a href="https://doi.org/10.5281/zenodo.25173200">Colin N. Kupitz, <em>The One True Theory: What a Distinction Must Survive</em></a>. The Zenodo record contains the ten-page manuscript, its typesetting source, and both checkers. The release carries Colin’s authorship declaration. External peer review and the proposed cross-domain experiment remain open.</p></article><div class="post-pager">
+<p>Colin N. Kupitz, <a href="https://doi.org/10.5281/zenodo.25174966"><em>The One True Theory: What a Distinction Must Survive</em></a>, v1.1. The 13-page paper comes with its typesetting source and three executable checks. External review remains open. <a href="https://doi.org/10.5281/zenodo.25173200">Original edition, v1.0</a>.</p></article><div class="post-pager">
       <a href="index.html#r38">Back to this Matrix row</a>
       <a href="e20-the-one-true-theory.html">Working paper</a>
     </div>

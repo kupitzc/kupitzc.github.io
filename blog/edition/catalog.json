@@ -1554,26 +1554,26 @@
     "url": "the-one-true-theory.html",
     "title": "The One True Theory",
     "name": "The One True Theory",
-    "status": "tm-llm",
-    "time": "1 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "status": "tm-approved",
+    "time": "2 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
    },
    {
     "url": "long-the-one-true-theory.html",
     "title": "Which Clock Did You Move?",
     "name": "Which Clock Did You Move?",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "2 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
    },
    {
     "url": "e20-the-one-true-theory.html",
     "title": "The One True Theory",
     "name": "What a Distinction Must Survive",
     "status": "tm-approved",
-    "time": "21 min",
+    "time": "26 min",
     "count": "H1·L0",
     "tip": "Approvals of the current version: 1 human, 0 LLM"
    },
@@ -1581,7 +1581,7 @@
     "url": "t4-the-one-true-theory.html",
     "title": "Source Trail · The One True Theory",
     "name": "+ T4",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "",
     "count": "",
     "tip": ""
