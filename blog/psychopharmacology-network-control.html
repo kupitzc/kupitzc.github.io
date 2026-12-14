@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psychopharmacology as Network-State Control — Colin Kupitz</title>
+<meta name="description" content="A speculative, mechanism-first map of common mental-health medicines, from molecular targets to adaptive neural-network dynamics. Not medical advice.">
+<link rel="canonical" href="https://kupitzc.github.io/blog/psychopharmacology-network-control.html">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.article-shell{max-width:940px;margin:0 auto;padding:2.2rem 1.25rem 4rem}
+.article-shell article{max-width:820px;margin:0 auto;line-height:1.72}
+.article-shell h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:.5rem 0 1rem}
+.article-shell h2{margin-top:2.3rem;line-height:1.25}
+.article-shell h3{margin-top:1.6rem}
+.article-shell p,.article-shell li{font-size:1rem}
+.article-shell li{margin:.45rem 0}
+.article-shell blockquote{border-left:3px solid currentColor;padding:.25rem 1rem;opacity:.9}
+.article-shell .status{border:1px solid #9996;border-radius:10px;padding:.8rem 1rem;margin:1rem 0 2rem}
+.article-shell .nav{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.article-shell .nav a{font-size:.92rem}
+.article-shell .meta{opacity:.78;font-size:.92rem}
+.article-shell code{white-space:normal}
+</style></head>
+<body><div class="article-shell">
+<nav class="nav"><a href="../index.html">Research &amp; CV</a><a href="index.html">Blog</a><a href="e20-responsible-co-cognition.html">Responsible Co-Cognition</a></nav>
+<article>
+<h1>Psychopharmacology as Network-State Control</h1>
+<p class="meta">Colin Kupitz · Speculative Working Note v0.1 · December 14, 2026</p>
+<div class="status"><strong>Speculative theory — not externally peer reviewed, not a clinical guideline, and not medical advice.</strong><br>No individual treatment history, medication regimen, dose, response data, or patient case is reported.</div>
+<p><strong>Author:</strong> Colin Kupitz <strong>Affiliation:</strong> Independent Researcher (Ph.D., Cognitive Sciences) <strong>Version:</strong> Speculative Working Note v0.1 — December 14, 2026 <strong>Status:</strong> Public theoretical working note. Not externally peer reviewed; not a clinical guideline; not medical advice. No individual treatment history, medication regimen, dose, response data, or patient case is reported.</p>
+<h3>Abstract</h3>
+<p>Psychiatric medicines are often introduced through a short molecular description: inhibit a transporter, antagonize a receptor, partially activate a receptor, or alter ion-channel activity. Those descriptions identify useful proximal pharmacology, but they do not by themselves explain why a drug changes a complex behavioral syndrome, why response can take weeks, why two drugs with overlapping targets can feel different, or why the same exposure can produce different outcomes across people and states.</p>
+<p>This note proposes a deliberately provisional biophysical framing: many psychotropic medicines can be studied as <strong>state-dependent control inputs to adaptive neural networks</strong>. Their effects unfold across pharmacokinetic exposure, molecular target engagement, intracellular signaling, cellular excitability and plasticity, circuit dynamics, autonomic/interoceptive feedback, and behavior. The proposal does not claim that all psychiatric disorders share one mechanism or that a single “gain” variable explains treatment response. It instead offers a common measurement scaffold for comparing mechanistically diverse agents while preserving their differences.</p>
+<p>The note maps five representative, commonly used medicines in each of eight clinical domains—ADHD, depression, anxiety, bipolar disorder, psychotic disorders, PTSD, OCD, and insomnia. The lists are <strong>not rankings of efficacy</strong>. Particular attention is given to atomoxetine, bupropion, sertraline, propranolol, and trazodone as pharmacological examples, without identifying them as any individual's regimen. Established label-level actions are separated from plausible cellular or network-level interpretations and from genuinely speculative hypotheses. The result is a research agenda, not a prescribing framework.</p>
+<p><strong>Keywords:</strong> psychopharmacology; biophysics; network dynamics; neuromodulation; neuroplasticity; pharmacokinetics; mental health</p>
+<hr>
+<h2>1. The explanatory gap</h2>
+<p>A drug label can tell us that a compound inhibits the serotonin transporter, blocks dopamine D₂ receptors, or antagonizes beta-adrenergic receptors. That is valuable. It does not necessarily tell us which downstream process mediates clinical improvement.</p>
+<p>The gap is not a failure of pharmacology. It is a scale problem. Molecular binding occurs in a system with receptor distributions, endogenous ligands, intracellular cascades, cell types, feedback loops, circuit architecture, developmental history, sleep-wake state, learning history, and changing environmental demands. A receptor-level description is a starting coordinate, not a complete causal account.</p>
+<p>The official prescribing information for several familiar medicines explicitly acknowledges this distinction. Atomoxetine's therapeutic mechanism in ADHD is not fully established, although selective norepinephrine-transporter inhibition is thought to contribute. Bupropion's antidepressant mechanism is unknown, with noradrenergic and/or dopaminergic mechanisms proposed. Trazodone's antidepressant mechanism is not fully understood despite a known mixture of serotonin-transporter inhibition and receptor antagonism. Sertraline's proximal action is much clearer—neuronal serotonin-reuptake inhibition—than the complete chain connecting that action to durable clinical change [1–4].</p>
+<p>Recent psychopharmacology has also begun to question whether sustained receptor occupancy is always the most useful explanatory model. The 2026 discussion of <strong>event-driven pharmacology</strong> distinguishes transient target engagement from longer-lasting downstream plasticity effects, including metaplastic changes that outlast the exposure that initiated them [5]. That is a promising conceptual development, not a universal replacement for occupancy-based pharmacology.</p>
+<p>The central question here is therefore modest:</p>
+<blockquote><p>Can we describe psychiatric medicines as different kinds of perturbations to adaptive biological control systems, then test which network-level consequences actually mediate benefit and harm?</p></blockquote>
+<h2>2. An explicit evidence ladder</h2>
+<p>To avoid turning plausible neuroscience into confident storytelling, claims are separated into four levels.</p>
+<ol>
+<li><strong>Established proximal pharmacology.</strong> Human pharmacokinetics, binding, transporter inhibition, receptor antagonism/agonism, ion-channel effects, and official label statements where known.</li>
+<li><strong>Supported intermediate mechanisms.</strong> Cellular signaling, transmitter release, receptor adaptation, and plasticity findings supported by convergent experimental evidence, while noting species and assay limits.</li>
+<li><strong>Network-level interpretation.</strong> A reasoned mapping from those intermediate effects to circuit dynamics, arousal, learning, salience, or behavioral regulation. Often plausible, but not automatically demonstrated in treated humans.</li>
+<li><strong>Speculative hypothesis.</strong> A new, falsifiable proposal about how the preceding levels interact. This level must never be presented as an established mechanism.</li>
+</ol>
+<p>A clinically useful effect does not validate every proposed mechanism beneath it. Conversely, uncertainty about the therapeutic mediator does not mean that a medicine's clinical efficacy is imaginary.</p>
+<h2>3. A multiscale model</h2>
+<p>Let a medicine's time-varying exposure be (C(t)), its relevant target-engagement state be (R(t)), intracellular and cellular consequences be (X(t)), network state be (Z(t)), and observed behavior or symptoms be (Y(t)). A minimal conceptual chain is:</p>
+<p><code>C(t) → R(t) → X(t) → Z(t) → Y(t)</code></p>
+<p>In practice, this is not a one-way pipeline. Sleep, stress, learning, endocrine state, autonomic feedback, inflammation, concurrent medicines, and environmental contingencies feed back into several levels. A more realistic model is a coupled dynamical system:</p>
+<p><code>Z(t+1) = F[Z(t), X(t), E(t), H(t)]</code></p>
+<p>where (E(t)) represents current environmental demands and (H(t)) represents longer-term history, adaptation, and plasticity. Drug exposure changes some of the inputs and transition rules; it does not simply turn a symptom dial.</p>
+<p>Four candidate dimensions are especially useful to investigate:</p>
+<ul>
+<li><strong>Neuromodulatory gain and signal selection.</strong> Catecholaminergic and serotonergic systems can change how strongly neural populations respond to inputs, how competing signals are weighted, and how feedback influences subsequent processing. “Gain” is a systems-level shorthand, not a claim that every drug has one scalar gain effect.</li>
+<li><strong>Excitability and stability.</strong> Ion-channel modulation and inhibitory/excitatory balance can alter the conditions under which neural activity propagates, persists, or transitions between states.</li>
+<li><strong>Plasticity and metaplasticity.</strong> Some interventions may change not only current activity but the capacity of synapses and circuits to respond to later experience. The timing and context of learning may therefore matter.</li>
+<li><strong>Autonomic and interoceptive coupling.</strong> Peripheral bodily signals—heart rate, tremor, sweating, respiratory sensation, and arousal—can influence attention and threat appraisal. Drugs acting outside the brain may still alter the information available to the brain.</li>
+</ul>
+<p>The framework is intentionally pluralistic. A beta blocker, an SSRI, a stimulant, lithium, and an antipsychotic need not share a primary mechanism to be compared within the same multiscale measurement architecture.</p>
+<h2>4. Representative medicines by clinical domain</h2>
+<p>The following are five representative medicines per domain, selected to cover common clinical use and distinct pharmacological mechanisms. They are <strong>not ranked</strong>, and the list is not a treatment recommendation. Indications, regulatory status, and guideline positions vary by country and patient group.</p>
+<h3>4.1 ADHD</h3>
+<ol>
+<li><strong>Methylphenidate</strong> — inhibits dopamine and norepinephrine transporters, increasing extracellular catecholamine availability.</li>
+<li><strong>Lisdexamfetamine</strong> — a prodrug converted to dextroamphetamine; amphetamine-class agents increase catecholamine signaling through transporter and vesicular mechanisms.</li>
+<li><strong>Atomoxetine</strong> — a selective norepinephrine-transporter inhibitor. Its precise therapeutic mechanism is not fully established; prefrontal catecholamine effects are a plausible bridge between transporter pharmacology and executive-control outcomes [1].</li>
+<li><strong>Guanfacine extended release</strong> — an alpha-2A adrenergic receptor agonist. The proposed functional link includes strengthening prefrontal network regulation, but receptor action should not be confused with a complete account of clinical response.</li>
+<li><strong>Viloxazine extended release</strong> — a norepinephrine-active medicine with additional serotonergic pharmacology; its complete therapeutic mechanism remains incompletely characterized.</li>
+</ol>
+<p>NICE recommends methylphenidate or lisdexamfetamine as first-line pharmacological options for adults, with atomoxetine considered after stimulant intolerance or inadequate response; this is a guideline sequence, not a universal hierarchy for every individual [6].</p>
+<p><strong>Biophysical conjecture:</strong> ADHD medicines may improve task regulation through different routes to a more favorable signal-selection regime. Stimulants and atomoxetine alter catecholamine availability; guanfacine acts through receptor-specific modulation of prefrontal signaling. The testable question is whether changes in response variability, distractor susceptibility, and control-state persistence mediate functional benefit better than symptom totals alone.</p>
+<h3>4.2 Major depressive disorder</h3>
+<ol>
+<li><strong>Sertraline</strong> — selective serotonin-transporter inhibition [2].</li>
+<li><strong>Escitalopram</strong> — selective serotonin-transporter inhibition.</li>
+<li><strong>Fluoxetine</strong> — selective serotonin-transporter inhibition, with a long-lived active metabolite.</li>
+<li><strong>Venlafaxine</strong> — serotonin- and norepinephrine-transporter inhibition, with relative contributions varying by exposure.</li>
+<li><strong>Bupropion</strong> — a relatively weak inhibitor of norepinephrine and dopamine uptake; it does not inhibit serotonin reuptake. Its antidepressant mechanism remains officially described as incompletely understood [3].</li>
+</ol>
+<p>These medicines are not interchangeable simply because several are called antidepressants. They differ in transporter profiles, active metabolites, pharmacokinetics, adverse-effect profiles, and interactions. NICE describes SSRIs as a usual first-choice medication class for many adults when medication is appropriate, while emphasizing shared choice, monitoring, and treatment context [7].</p>
+<p><strong>Biophysical conjecture:</strong> For some patients, antidepressant benefit may involve gradual changes in network flexibility, reward learning, threat processing, or the capacity to update entrenched predictions—not merely a sustained increase in synaptic serotonin. This is compatible with, but not proven by, research on structural plasticity and event-driven pharmacology [5,8].</p>
+<h3>4.3 Anxiety disorders</h3>
+<ol>
+<li><strong>Sertraline</strong> — serotonin-transporter inhibition.</li>
+<li><strong>Escitalopram</strong> — serotonin-transporter inhibition.</li>
+<li><strong>Venlafaxine</strong> — serotonin/norepinephrine-transporter inhibition.</li>
+<li><strong>Duloxetine</strong> — serotonin/norepinephrine-transporter inhibition.</li>
+<li><strong>Buspirone</strong> — principally a serotonin 5-HT₁A partial agonist, with additional pharmacology.</li>
+</ol>
+<p><strong>Pregabalin</strong> is another clinically important option in some jurisdictions and guideline pathways; NICE advises considering it when SSRIs or SNRIs cannot be tolerated. <strong>Propranolol</strong> is a different kind of comparator: a nonselective beta-adrenergic blocker that reduces peripheral beta-adrenergic responses, rather than a first-line treatment for generalized anxiety disorder [9,10].</p>
+<p><strong>Biophysical conjecture:</strong> Some anxiety interventions may reduce the persistence or amplification of threat predictions; others may reduce the bodily feedback that helps sustain an acute arousal loop. These are separable targets. A medicine that reduces tremor and tachycardia need not change threat beliefs, avoidance learning, or generalized worry to the same degree.</p>
+<h3>4.4 Bipolar disorder</h3>
+<ol>
+<li><strong>Lithium</strong> — a multi-target ion with proposed effects involving GSK-3, inositol signaling, intracellular regulation, and homeostatic synaptic plasticity. Its mood-stabilizing mechanism remains unresolved [11].</li>
+<li><strong>Lamotrigine</strong> — proposed inhibition of voltage-sensitive sodium channels and modulation of presynaptic excitatory-amino-acid release; its therapeutic mechanism in bipolar disorder is not established [12].</li>
+<li><strong>Valproate/divalproex</strong> — multiple actions have been proposed, including GABAergic enhancement, ion-channel modulation, and histone-deacetylase inhibition; the relative contribution of these mechanisms to mood stabilization is uncertain [13].</li>
+<li><strong>Quetiapine</strong> — antagonism at dopamine D₂ and serotonin 5-HT₂A receptors, with additional histamine and adrenergic actions that contribute to its broader profile.</li>
+<li><strong>Aripiprazole</strong> — partial agonist activity at dopamine D₂ and serotonin 5-HT₁A receptors and antagonist activity at 5-HT₂A receptors; the official label describes the therapeutic mechanism as not fully established [14].</li>
+</ol>
+<p>Lithium is recommended by NICE as a first-line long-term pharmacological treatment for bipolar disorder; the guideline also emphasizes individualized benefit-risk assessment and monitoring [15]. The list above spans different roles and phases of illness. It does not imply that each medicine treats mania and bipolar depression equally.</p>
+<p><strong>Biophysical conjecture:</strong> Mood stabilization may be better described as reducing the probability of pathological state transitions while preserving ordinary adaptive transitions. This is a hypothesis about dynamical stability, not a claim that bipolar disorder is literally a two-state oscillator or that all mood stabilizers act through one control parameter.</p>
+<h3>4.5 Psychotic disorders, including schizophrenia</h3>
+<ol>
+<li><strong>Risperidone</strong> — dopamine D₂ and serotonin 5-HT₂A antagonism.</li>
+<li><strong>Olanzapine</strong> — dopamine and serotonin receptor antagonism, with additional histamine and muscarinic actions.</li>
+<li><strong>Quetiapine</strong> — dopamine/serotonin antagonism with substantial histamine and adrenergic contributions.</li>
+<li><strong>Aripiprazole</strong> — dopamine D₂ and serotonin 5-HT₁A partial agonism plus 5-HT₂A antagonism [14].</li>
+<li><strong>Clozapine</strong> — a broad, distinctive receptor profile; it remains the best-established medicine for treatment-resistant schizophrenia under specialist supervision.</li>
+</ol>
+<p>The WHO recommends several oral antipsychotics, including these agents, while emphasizing individual benefit, adverse effects, and preference; clozapine is specifically identified for treatment-resistant illness [16]. Antipsychotic pharmacology is not reducible to “sedation.” D₂ antagonism or partial agonism is central to many established medicines, but receptor profiles and clinical outcomes differ. A 2025 review describes both the explanatory power and limitations of the D₂-centered account [17].</p>
+<p>A newer mechanistic comparator is <strong>xanomeline–trospium</strong>, which uses muscarinic M₁/M₄ agonism rather than direct D₂ receptor affinity as its central pharmacological approach. Its arrival makes the field's mechanistic diversity especially visible [17].</p>
+<p><strong>Biophysical conjecture:</strong> Positive symptoms, negative symptoms, and cognitive impairment may reflect partially distinct circuit-level disturbances. A drug's ability to reduce one symptom domain should not be assumed to normalize the others. Network-level measures must therefore be domain-specific.</p>
+<h3>4.6 Post-traumatic stress disorder</h3>
+<ol>
+<li><strong>Sertraline</strong> — serotonin-transporter inhibition.</li>
+<li><strong>Paroxetine</strong> — serotonin-transporter inhibition.</li>
+<li><strong>Venlafaxine</strong> — serotonin/norepinephrine-transporter inhibition.</li>
+<li><strong>Prazosin</strong> — alpha-1 adrenergic receptor antagonism; considered in some guidance specifically for PTSD-associated nightmares, not as a general PTSD cure.</li>
+<li><strong>Mirtazapine</strong> — alpha-2 adrenergic antagonism and serotonin-receptor antagonism, with strong histamine H₁ antagonism; used off-label in some contexts, but not among the best-supported PTSD monotherapies.</li>
+</ol>
+<p>The 2023 VA/DoD guideline gives its strongest medication support to sertraline, paroxetine, and venlafaxine, and distinguishes prazosin for nightmares from treatment of PTSD as a whole. It recommends trauma-focused psychotherapy over medication when feasible [18].</p>
+<p><strong>Biophysical conjecture:</strong> Trauma-related symptoms may involve learned threat associations, autonomic reactivity, sleep disruption, and impaired contextual updating. Different interventions may act on different components; a single neurotransmitter explanation is unlikely to capture the whole syndrome.</p>
+<h3>4.7 Obsessive-compulsive disorder</h3>
+<ol>
+<li><strong>Sertraline</strong></li>
+<li><strong>Fluoxetine</strong></li>
+<li><strong>Fluvoxamine</strong></li>
+<li><strong>Paroxetine</strong></li>
+<li><strong>Clomipramine</strong></li>
+</ol>
+<p>The first four are SSRIs; clomipramine is a tricyclic antidepressant with strong serotonin- and norepinephrine-transporter effects. NICE recommends an SSRI as an initial pharmacological option for adults with OCD and considers clomipramine after an adequate SSRI trial or when clinically appropriate [19].</p>
+<p><strong>Biophysical conjecture:</strong> A useful target may be the stability of recurrent error-monitoring and action-selection loops: how strongly an intrusive signal captures attention, how long uncertainty persists, and how effectively corrective learning updates the next action. This remains a circuit-level proposal, not a validated mechanism of OCD pharmacotherapy.</p>
+<h3>4.8 Chronic insomnia</h3>
+<ol>
+<li><strong>Low-dose doxepin</strong> — predominantly histamine H₁ antagonism at low doses, supporting sleep-maintenance effects.</li>
+<li><strong>Zolpidem</strong> — positive allosteric modulation at GABA-A receptors containing particular subunits.</li>
+<li><strong>Eszopiclone</strong> — positive allosteric modulation of GABA-A receptors.</li>
+<li><strong>Suvorexant</strong> — orexin OX₁/OX₂ receptor antagonism.</li>
+<li><strong>Lemborexant</strong> — orexin OX₁/OX₂ receptor antagonism.</li>
+</ol>
+<p>The 2025 VA/DoD insomnia guideline suggests several of these medicines when pharmacotherapy is chosen, while suggesting against trazodone for chronic insomnia and finding insufficient evidence to recommend for or against ramelteon [20]. <strong>Trazodone</strong> remains a commonly encountered off-label sleep medicine, but its pharmacology is not the same as that of a selective sleep-maintenance drug: it combines serotonin-transporter inhibition with 5-HT₂ antagonism and additional alpha-adrenergic and histamine actions [4].</p>
+<p><strong>Biophysical conjecture:</strong> Sleep medicines differ in whether they dampen broad inhibitory signaling, block wake-promoting orexin signaling, or selectively reduce histamine-mediated arousal. Their effects should be compared using sleep architecture, next-day function, and arousal dynamics—not sleep duration alone.</p>
+<h2>5. Five cross-domain examples</h2>
+<p>The following compounds illustrate why the same multiscale framework is useful across apparently different clinical categories.</p>
+<ul>
+<li><strong>Atomoxetine:</strong> The proximal target is the norepinephrine transporter. CYP2D6 genotype and CYP2D6-inhibiting co-medications can substantially change exposure; the FDA label explicitly flags this pathway [1]. A mechanistic account should therefore model concentration and metabolism before inferring a neural-network effect.</li>
+<li><strong>Sertraline:</strong> The proximal target is serotonin reuptake. The label describes a clear transporter action but does not establish the full therapeutic mediator [2]. A plausible research bridge is slow adaptation in receptor, plasticity, and learning systems.</li>
+<li><strong>Bupropion:</strong> The label describes weak norepinephrine and dopamine uptake inhibition, no serotonin-reuptake inhibition, and an incompletely understood antidepressant mechanism. It also inhibits CYP2D6, creating clinically relevant interaction potential with medicines metabolized through that pathway [3].</li>
+<li><strong>Propranolol:</strong> The proximal action is nonselective beta-adrenergic blockade. Its most straightforward systems-level interpretation is reduced beta-adrenergic expression of peripheral arousal. Any broader effect on memory updating or threat learning requires separate evidence [10].</li>
+<li><strong>Trazodone:</strong> The drug combines serotonin-transporter inhibition with 5-HT₂ antagonism and additional receptor actions. Its sedating profile cannot be attributed to a single “serotonin increase,” and current insomnia guidance does not endorse it as a routine chronic-insomnia treatment [4,20].</li>
+</ul>
+<p>These are examples of pharmacological diversity, not a report of any individual's medication use.</p>
+<h2>6. Interaction is part of the mechanism</h2>
+<p>A medicine is not administered into an empty system. Drug-drug interactions, metabolism, active metabolites, receptor competition, and additive physiological effects are part of the actual biological input.</p>
+<p>Three general principles deserve particular attention:</p>
+<ol>
+<li><strong>Metabolic inhibition can change exposure without changing the prescribed dose.</strong> CYP2D6 is a prominent example: atomoxetine exposure is sensitive to CYP2D6 phenotype and inhibitors, while bupropion inhibits CYP2D6 and can raise concentrations of certain CYP2D6 substrates [1,3].</li>
+<li><strong>Pharmacodynamic effects can add across different targets.</strong> Two medicines may each affect alertness, blood pressure, cardiac conduction, or serotonergic signaling through different proximal mechanisms. The combined system effect is not always the sum of isolated effects.</li>
+<li><strong>Timing matters.</strong> Peak concentration, active-metabolite formation, half-life, receptor adaptation, and the timing of sleep or learning can all change the state in which a drug acts.</li>
+</ol>
+<p>This paper does not evaluate any individual's regimen, recommend a medication change, or infer safety from a list of drug names. A real interaction assessment requires the full medication list, formulations, doses, medical history, laboratory context, and clinician or pharmacist review.</p>
+<h2>7. Falsifiable research agenda</h2>
+<p>The model becomes useful only if it generates tests that could prove it wrong.</p>
+<ol>
+<li><strong>Separate exposure from response.</strong> Measure plasma exposure or validated proxies, relevant pharmacogenetic variation, and time-varying symptom/function outcomes. If exposure explains nearly all response variance, more elaborate network claims may add little.</li>
+<li><strong>Measure intermediate dynamics.</strong> Combine behavioral tasks with EEG/MEG, autonomic measures, actigraphy, and carefully chosen imaging measures. Pre-register which signal should change for each drug class.</li>
+<li><strong>Test state dependence.</strong> Estimate whether sleep, stress, baseline arousal, learning context, and environmental demands moderate pharmacological effects. Avoid treating post hoc subgroup stories as confirmation.</li>
+<li><strong>Distinguish symptom domains.</strong> A medicine may change arousal without changing threat expectancy, positive symptoms without cognitive impairment, or sleep continuity without next-day function. Measure these separately.</li>
+<li><strong>Compare time courses.</strong> Test whether target engagement, early physiological change, later plasticity markers, and clinical improvement occur in the predicted order. A mismatch weakens the proposed causal chain.</li>
+<li><strong>Model combinations explicitly.</strong> Use pharmacokinetic and pharmacodynamic models to test whether interactions are additive, sub-additive, or supra-additive. Do not infer combination safety from monotherapy evidence.</li>
+</ol>
+<h3>Candidate hypotheses</h3>
+<ul>
+<li><strong>H1 — State-dependent gain:</strong> Neuromodulatory medicines change the weighting of task-relevant versus competing signals, with effects moderated by baseline network state.</li>
+<li><strong>H2 — Plasticity window:</strong> Some medicines change the capacity for subsequent learning, so environmental experience after exposure helps determine the durable outcome.</li>
+<li><strong>H3 — Distinct control surfaces:</strong> Peripheral autonomic blockers, central transporter inhibitors, receptor antagonists, and ion-channel modulators can produce superficially similar symptom changes through different causal pathways.</li>
+<li><strong>H4 — Exposure-first individualization:</strong> Pharmacokinetic variability explains a meaningful share of apparent treatment nonresponse and adverse-effect heterogeneity, but does not by itself explain all outcome variance.</li>
+</ul>
+<p>Each hypothesis is provisional. A null result, failed replication, or better competing model should replace it.</p>
+<h2>8. Limits and ethical boundaries</h2>
+<p>This is a theory-building note, not a medication guide. The lists are representative, not exhaustive or ranked. They do not imply that each drug is equally effective, first-line, approved for every indication, or appropriate for every person. The domains themselves are heterogeneous, and medication choice depends on diagnosis, symptom profile, comorbidity, prior response, adverse effects, patient preference, and access to non-pharmacological care.</p>
+<p>The proposed network-control framing is a measurement scaffold, not a claim that mental illness is reducible to control theory. Neural dynamics are only one level of explanation; social context, development, learning, material conditions, and meaning remain consequential. No individual's diagnosis, treatment history, medication dose, response, or private health information is disclosed here.</p>
+<p>The strongest conclusion is also the least glamorous: <strong>we know many proximal drug actions better than we know the full biological path from those actions to durable human outcomes.</strong> A good biophysical theory should make that gap measurable rather than cover it with elegant speculation.</p>
+<h2>References</h2>
+<ol>
+<li>U.S. Food and Drug Administration. (2026). <em>Strattera (atomoxetine) prescribing information</em>. Revised June 2026. https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021411s000lbl.pdf</li>
+<li>U.S. Food and Drug Administration. (2026). <em>Sertraline hydrochloride prescribing information</em>. Clinical Pharmacology, §§12.1–12.2. https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215133s004lbl.pdf</li>
+<li>U.S. Food and Drug Administration. (2025). <em>Bupropion hydrochloride extended-release prescribing information</em>. Clinical Pharmacology and Drug Interactions. https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020358s070lbl.pdf</li>
+<li>U.S. Food and Drug Administration. (2025). <em>Trazodone hydrochloride prescribing information</em>. Clinical Pharmacology, §§12.1–12.2. https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/018207s037lbl.pdf</li>
+<li>Gould, T. D., Mathew, S. J., Fava, M., &amp; Shekhar, A. (2026). Enhancing plasticity to treat depression and other central nervous system diseases using event-driven pharmacology. <em>Journal of Psychopharmacology, 40</em>(7), 1001–1009. https://doi.org/10.1177/02698811261456206</li>
+<li>National Institute for Health and Care Excellence. (2018, updated surveillance as applicable). <em>Attention deficit hyperactivity disorder: diagnosis and management (NG87)</em>. https://www.nice.org.uk/guidance/ng87/chapter/Recommendations</li>
+<li>National Institute for Health and Care Excellence. (2022; last reviewed 2026). <em>Depression in adults: treatment and management (NG222)</em>. https://www.nice.org.uk/guidance/ng222/chapter/recommendations</li>
+<li>Liao, C., Dua, A. N., Wojtasiewicz, C., Liston, C., et al. (2025). Structural neural plasticity evoked by rapid-acting antidepressant interventions. <em>Nature Reviews Neuroscience, 26</em>, 101–114. https://doi.org/10.1038/s41583-024-00876-0</li>
+<li>National Institute for Health and Care Excellence. (2011; amended 2020–2022). <em>Generalised anxiety disorder and panic disorder in adults: management (CG113)</em>. https://www.nice.org.uk/guidance/cg113/chapter/Recommendations</li>
+<li>DailyMed. (2026). <em>Propranolol hydrochloride tablet: prescribing information</em>. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=54154f18-2f15-d247-e063-6294a90a7412</li>
+<li>Valvassori, S. S., et al. (2024). New advances in the pharmacology and toxicology of lithium: A neurobiologically oriented overview. <em>[Review indexed in PubMed]</em>. https://pubmed.ncbi.nlm.nih.gov/38697859/</li>
+<li>DailyMed. (2025). <em>Lamotrigine prescribing information</em>. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12e0be85-0961-4fe0-b973-83251ecf0f65</li>
+<li>PubMed. (2026). <em>Valproic acid: Mechanistic insights into neuronal actions, epigenetic modulation, and clinical risk</em>. https://pubmed.ncbi.nlm.nih.gov/42001774/</li>
+<li>U.S. Food and Drug Administration. (2025). <em>Aripiprazole prescribing information</em>. Clinical Pharmacology, §§12.1–12.2. https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/217006s002lbl.pdf</li>
+<li>National Institute for Health and Care Excellence. (2014; amended 2023–2025). <em>Bipolar disorder: assessment and management (CG185)</em>. https://www.nice.org.uk/guidance/cg185/chapter/recommendations</li>
+<li>World Health Organization. (2023). <em>Antipsychotic medicines for psychotic disorders</em>. https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/psychosis-and-bipolar-disorders/antipsychotic-medicines-for-psychotic-disorders</li>
+<li>Meyer, J. M. (2025). How antipsychotics work in schizophrenia: A primer on mechanisms. <em>CNS Spectrums, 30</em>(1), e6. https://doi.org/10.1017/S1092852924002244</li>
+<li>U.S. Department of Veterans Affairs &amp; Department of Defense. (2023). <em>Clinical practice guideline for management of posttraumatic stress disorder and acute stress disorder</em>. https://www.healthquality.va.gov/healthquality/guidelines/mh/ptsd/va-dod-cpg-ptsd-full-cpg-edited-111624-v5-81825.pdf</li>
+<li>National Institute for Health and Care Excellence. (2005; amended 2020). <em>Obsessive-compulsive disorder and body dysmorphic disorder: treatment (CG31)</em>. https://www.nice.org.uk/guidance/cg31/chapter/Recommendations</li>
+<li>U.S. Department of Veterans Affairs &amp; Department of Defense. (2025). <em>Clinical practice guideline for management of chronic insomnia disorder and obstructive sleep apnea</em>. https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/insomnia/I-OSA-CPG_2025-Guideline_final_20250915.pdf</li>
+</ol>
+<hr>
+<p><strong>Disclosure:</strong> This is a speculative synthesis prepared with AI-assisted research and drafting support. AI systems are not authors; the human author retains responsibility for the selection, interpretation, and verification of claims. This note has not undergone external peer review.</p>
+<p class="meta"><a href="../genai-disclosure.html">AI-use disclosure</a> · <a href="../index.html">Author and research profile</a></p>
+</article></div></body></html>
