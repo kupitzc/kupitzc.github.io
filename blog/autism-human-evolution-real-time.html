@@ -22,7 +22,7 @@
 .article-shell .nav{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
 .article-shell .nav a{font-size:.92rem}
 .article-shell .meta{opacity:.78;font-size:.92rem}
-.article-shell code{white-space:normal}
+.article-shell code{white-space:normal}\n.article-shell .equation{padding:.8rem 1rem;overflow-x:auto;background:rgba(127,127,127,.08);border-radius:8px;font:1rem/1.5 ui-monospace,monospace}
 </style></head>
 <body><div class="article-shell">
 <nav class="nav"><a href="../index.html">Research &amp; CV</a><a href="index.html">Blog</a><a href="psychopharmacology-network-control.html">Psychopharmacology Note</a></nav>
@@ -70,13 +70,13 @@
 <p>Overload is often described as if the environment simply contains too much stimulation. That is incomplete. The same environment can be manageable for one person, exhausting for another, and manageable for the same person at one time but not another.</p>
 <p>A systems account treats overload as a mismatch between cumulative processing demand and currently available regulatory capacity.</p>
 <p>Let total demand at time t be:</p>
-<p>\[ L(t) = \sum_{j=1}^{J} w_j(t)x_j(t) + q(t) + u(t) \]</p>
+<pre class="equation">L(t) = sum[j=1..J] w_j(t) x_j(t) + q(t) + u(t)</pre>
 <p>where x represents input or processing demand in channel j; w represents the effective salience or processing weight assigned to that channel; q represents internally generated demand, such as active thought, memory, or unresolved cognitive work; and u represents additional demand associated with uncertainty, switching, prediction error, or active regulation.</p>
 <p>Let available capacity be C(t), which may vary with fatigue, sleep, health, stress, predictability, recovery, and environmental accommodation.</p>
 <p>A simple overload condition is:</p>
-<p>\[ L(t) &gt; C(t) \]</p>
+<pre class="equation">L(t) &gt; C(t)</pre>
 <p>But a threshold-only model misses accumulation. Repeated demands may remain costly even when no single moment exceeds capacity. A more useful candidate state variable is accumulated load:</p>
-<p>\[ B(t+1) = \max\{0, B(t) + L(t) - C(t) - \rho(t)\} \]</p>
+<pre class="equation">B(t+1) = max(0, B(t) + L(t) - C(t) - rho(t))</pre>
 <p>where B(t) is accumulated burden and rho(t) is recovery or down-regulation during the interval. The equation is a conceptual scaffold, not a fitted physiological law. It predicts that overload risk depends on intensity, duration, recovery opportunity, predictability, and the cost of regulation—not merely on the number of stimuli.</p>
 <p>This model also explains why a person can appear to tolerate an environment for a long time and then abruptly lose the ability to continue. The visible event may be acute; the underlying burden may have accumulated over hours, days, or much longer. A person who has been compensating successfully may be operating close to capacity without observers recognizing the cost.</p>
 <h2>4. Emotional and intellectual bandwidth</h2>
@@ -95,7 +95,7 @@
 <p>Masking or camouflaging can involve consciously or automatically suppressing visible behaviors, rehearsing social responses, monitoring one's presentation, imitating expected interaction patterns, or concealing signs of discomfort. The observable result may be successful participation. The hidden process may involve substantial ongoing work.</p>
 <p>Within the proposed model, masking is not simply a social performance. It can be understood as an additional control process layered over the person's existing signal-processing demands. The individual is not only processing the environment; they are also monitoring and regulating how their processing appears to others.</p>
 <p>This can add a term to the load model:</p>
-<p>\[ L_{total}(t) = L_{ambient}(t) + M(t) \]</p>
+<pre class="equation">L_total(t) = L_ambient(t) + M(t)</pre>
 <p>where M(t) represents the cognitive and regulatory demand associated with camouflaging in a particular context. This term is not necessarily large in every person or situation. It may vary with perceived safety, familiarity, social expectations, and the degree of conscious effort involved.</p>
 <p>A 2025 systematic review of autistic burnout synthesized 48 studies involving approximately 4,000 autistic people. It identified sensory and social overwhelm, camouflaging, stigma, everyday-life challenges, and alexithymia among reported contributors to burnout. The review also described the importance of accurate self-understanding, rest, sensory relief, and support in recovery [5]. The evidence is largely based on the experiences and samples represented in those studies; it does not establish one universal causal pathway.</p>
 <p>The model's practical implication is that successful masking should not be mistaken for absence of support needs. Observable performance is not a direct measurement of internal cost.</p>
