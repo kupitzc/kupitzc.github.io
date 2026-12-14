@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}
-a{color:inherit}
+a{color:inherit}\na:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:4px}\nh1,h2,h3{text-wrap:balance}
 .topbar{height:76px;padding:0 max(5vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(243,239,230,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
 .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .wordmark small{display:block;font:500 9px var(--mono);letter-spacing:.13em;color:var(--muted);margin-top:5px}
