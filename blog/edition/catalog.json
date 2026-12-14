@@ -1587,5 +1587,48 @@
     "tip": ""
    }
   ]
+ },
+ {
+  "id": "r39",
+  "title": "Revealed or Built?",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "revealed-or-built.html",
+    "title": "Revealed or Built?",
+    "name": "Revealed or Built?",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-revealed-or-built.html",
+    "title": "Order Is the Evidence",
+    "name": "Order Is the Evidence",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-revealed-or-built.html",
+    "title": "Commitment Order and the Evidential Value of Joint Findings",
+    "name": "Proofs and Records Test",
+    "status": "tm-llm",
+    "time": "5 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-revealed-or-built.html",
+    "title": "Source Trail: Revealed or Built?",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

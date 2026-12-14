@@ -286,6 +286,14 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Source Trail: Source Trail · The One True Theory](https://kupitzc.github.io/blog/t4-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25174966
 - [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory-source.zip)
 
+### R39: Revealed or Built? (Measurement, Choice & Possibility)
+
+- [Quick Take: Revealed or Built?](https://kupitzc.github.io/blog/revealed-or-built.html): Drafted with Claude (Opus 5.5), not yet checked by Colin
+- [Long Take: Order Is the Evidence](https://kupitzc.github.io/blog/long-revealed-or-built.html): Drafted with Claude (Opus 5.5), not yet checked by Colin
+- [Working paper: Commitment Order and the Evidential Value of Joint Findings](https://kupitzc.github.io/blog/e20-revealed-or-built.html): Drafted with Claude (Opus 5.5), not yet checked by Colin
+- [Source Trail: Revealed or Built?](https://kupitzc.github.io/blog/t4-revealed-or-built.html): Drafted with Claude (Opus 5.5), not yet checked by Colin
+- [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/revealed-or-built-check.zip)
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.

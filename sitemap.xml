@@ -963,4 +963,24 @@
 <url><loc>https://kupitzc.github.io/researchers.html</loc></url>
 <url><loc>https://kupitzc.github.io/cognitive-experts.html</loc></url>
 <url><loc>https://kupitzc.github.io/blog/doi-register.html</loc></url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/revealed-or-built.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/long-revealed-or-built.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/e20-revealed-or-built.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/t4-revealed-or-built.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -5,13 +5,37 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-14T01:59:52Z</updated>
+  <updated>2026-12-14T21:38:36Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>Commitment Order and the Evidential Value of Joint Findings (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-revealed-or-built.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-revealed-or-built.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T21:38:36Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Three small propositions separate a revealed pattern from a constructed one. A proposed test uses existing sealed-prediction and replay records. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Order Is the Evidence (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-revealed-or-built.html</id>
+    <link href="https://kupitzc.github.io/blog/long-revealed-or-built.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T21:38:36Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Any picture can be revealed by a second sheet built after the fact. Only what was fixed first makes a joint finding count. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Revealed or Built? (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/revealed-or-built.html</id>
+    <link href="https://kupitzc.github.io/blog/revealed-or-built.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T21:38:36Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Two sheets of random dots reveal a face. Was it hidden, or was the second sheet made to order? AI-assisted draft, review pending.</summary>
+  </entry>
   <entry>
     <title>The One True Theory (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-the-one-true-theory.html</id>
