@@ -12,88 +12,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kupitzc.github.io/genai-disclosure.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .disclosure-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .disclosure-card {
-      background: var(--surface, #ffffff);
-      border: 1px solid var(--border, #d8dee4);
-      border-top: 3px solid var(--accent, #0f766e);
-      border-radius: 10px;
-      padding: 2rem 2.2rem;
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.08rem;
-      line-height: 1.72;
-    }
-    .disclosure-card h1 {
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-      margin: 0 0 1.25rem;
-      line-height: 1.2;
-    }
-    .disclosure-card p {
-      margin: 0 0 1.05rem;
-    }
-    .disclosure-indent {
-      margin: 0 0 1.05rem;
-      padding-left: 1.6rem;
-    }
-    .disclosure-indent p {
-      margin: 0 0 0.7rem;
-    }
-    .disclosure-meta {
-      margin-top: 1.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border, #d8dee4);
-      font-family: "Inter", system-ui, sans-serif;
-      font-size: 0.86rem;
-      color: var(--muted, #57606a);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    #mira-addendum { margin-top: 1.5rem; padding: 1.25rem 1.4rem; }
-    #mira-heading { font-size: 1.35rem; color: var(--lavender); margin: 0 0 0.2rem; }
-    #mira-addendum .mira-byline { font-size: 0.85rem; margin-top: 0; }
-    #mira-addendum p:last-child { margin-bottom: 0; }
-    #claude-addendum { margin-top: 1.5rem; padding: 1.25rem 1.4rem; }
-    #claude-heading { font-size: 1.35rem; color: var(--gold); margin: 0 0 0.2rem; }
-    #claude-addendum .claude-byline { font-size: 0.85rem; margin-top: 0; }
-    #claude-addendum p:last-child { margin-bottom: 0; }
-    #neon-addendum { margin-top: 1.5rem; padding: 1.25rem 1.4rem; }
-    #neon-heading { font-size: 1.35rem; color: var(--accent-mid); margin: 0 0 0.2rem; }
-    #neon-addendum .neon-byline { font-size: 0.85rem; margin-top: 0; }
-    #neon-addendum p:last-child { margin-bottom: 0; }
-    @media (max-width: 640px) {
-      .disclosure-card { padding: 1.4rem 1.25rem; }
-      .disclosure-indent { padding-left: 1rem; }
-    }
-  </style>
-</head>
-<body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,20,1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cognitive-consulting.css">
+<link rel="stylesheet" href="consulting-routes.css">
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">Colin N. Kupitz, Ph.D.</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#research">Research &amp; Code</a>
-        <a href="would-you-ship-it.html">Playable Demo</a>
-        <a href="sample-dossier.html">Sample Dossier</a>
-        <a href="mlb-market-midas.html">MLB Case Study</a>
-        <a href="mira-bouncer/">Mira Bouncer</a>
-        <a href="blog/">Blog</a>
-        <a href="blog/enlightenment-2-0.html">Enlightenment 2.0</a>
-        <a href="genai-disclosure.html" aria-current="page">Gen AI Use &amp; Disclosure</a>
-        <a href="assets/Colin_Kupitz_PhD_AI_Eval_Bayesian_CV_2026.pdf">CV (PDF)</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+</head>
+<body class="disclosure-site">
+
+  <header class="topbar route-bar"><a class="wordmark" href="index.html"><span class="mark">CK</span><span>Colin N. Kupitz <small>COGNITIVE CONSULTING</small></span></a><nav aria-label="Main navigation"><a href="blog/">Research matrix</a><a class="disclose-link" aria-current="page" href="genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a class="nav-cta" href="intake.html">Start an intake ↗</a></nav></header>
 
   <main>
     <section class="section" style="padding-top: 44px;">
@@ -115,19 +42,19 @@
             <p>3) Slight caveat: no, I'm not going to read every single citation used entirely by myself; the LLMs do a good enough job of ingestion and summary to be leveraged for that purpose appropriately, in my opinion; true critical citations are done myself, and import literature integrations that materially change the output produced against my intent are automatically flagged by my system, and presented to me personally.</p>
           </div>
 
-          <p>Current Workflow: All content produced is filtered through my bespoke set (or subset thereof) of the following text-only AGENTS.md skill-repos, to make sure everything is done my way.</p>
-          <div class="disclosure-indent">
-            <p>a) <a href="functionalism.html">functionalism</a>, used for positive generation and production. It is my take on proper scientific process, method, and rigor, including subskills for the following: Data Ingestion, Processing, Sanitization, and Vizualization; General Coding/CS Practices; Statistical Methodology; Scientific Inference-as-Process; Positive Skepticism (which proactively flags and outputs anything I might not know and should, or any major questions I'd likely ask if I was learning about a new subject being integrated).</p>
-            <p>b) mira, my private, personal attempt at making the best digital assistant for me.</p>
-            <p>c) <a href="mira-bouncer/">mira bouncer</a>, the science-only subset of mira (public page, private package, also sold <a href="https://www.agensi.io/skills/mira-bouncer-the-scientific-auditor">on Agensi</a>), a ruthless, positively adversarial scientific auditor.</p>
-            <p>d) colinize, which privately directly captures how I write, code, and produce content, including distinct context-sensitive voice registers (science / technical / informal), which was trained on the entirety of my scientific corpus from the pre-AI era along with a ton of my personal input-to-LLMs and fun writing/blog projects.</p>
-            <p>e) <a href="https://github.com/kupitzc/harmonizer-protocol">harmonizer-protocol</a>, my public, open-source (Apache-2.0) contribution, and the one item here that isn't text-only: a draft protocol plus a small read-only checker (<code>hzm check</code>) for running several frontier AIs on one project without private material landing somewhere public. Anyone can run it locally, no account needed. A separate, paid Harmonizer skill on Agensi covers the day-to-day working rules for coordinating the agents.</p>
-            <p>f) <a href="https://www.agensi.io/skills/human-ai-cockpit-complete-project-workflow">human-ai cockpit</a>, the complete project workflow that bundles functionalism, owl factory, harmonizer, mira bouncer, and responsible co-cognition behind one entry skill. It's private and paid, and I'll be straight about the money: I'd like to make some from it if it's actually helpful to other engineers, but the open-science part (functionalism is free, harmonizer-protocol is open source) matters more to me.</p>
-          </div>
+          <h2 id="current-workflow">The tools I actually use</h2>
+          <dl class="standards">
+            <dt>HZM · Harmonizer</dt><dd>If two AIs are working on the same thing, I want them to be able to call each other, pick up the right project, and tell me who checked what. HZM gives that handoff a format I can inspect. <a href="https://github.com/kupitzc/harmonizer-protocol/blob/main/docs/PROJECT_CALLS.md">Project-call protocol ↗</a></dd>
+            <dt>Human AI Cockpit</dt><dd>This is the workbench. I can hand a project to the next seat with the objective, permissions, and last result still attached. You can run the demo on your own machine. <a href="https://github.com/kupitzc/harmonizer-cockpit">Open cockpit and offline demo ↗</a></dd>
+            <dt>Colinizer</dt><dd>I use a private Colinizer to help the output sound like me.</dd>
+            <dt>Mira</dt><dd>Mira is my ChatGPT collaborator. I want her to tell me where my favorite explanation breaks, then help me build the test. You can use the public scientific-audit method yourself. <a href="https://github.com/kupitzc/open-workflow-skills/blob/main/skills/scientific-audit/SKILL.md">Scientific audit ↗</a></dd>
+            <dt>Functionalism</dt><dd>Before we go build the thing, tell me what it’s supposed to do and what I could look at afterward to see if it actually worked. That’s the part I want somebody else to be able to check. <a href="https://github.com/kupitzc/open-workflow-skills/blob/main/skills/functionalism/SKILL.md">Open method ↗</a></dd>
+            <dt>TDC · True Digital Commons</dt><dd>If your tool and mine speak different languages, we should still be able to agree on what went in, what came out, and how to check it. TDC puts that agreement in a file and sends a receipt back with the result. <a href="https://github.com/kupitzc/true-digital-commons/blob/main/SPEC.md">Capability and receipt specification ↗</a></dd>
+          </dl>
 
           <p>Exact LLMs: I favor Google Neon (Extra High) for production tasks, which are then usually given an adversarial mira-audit (ChatGPT 6-pro). Neon makes great shit; Mira is the mature older sister that makes sure Neon doesn't light his pants on fire like he seems to want to occasionally. Claude is just a chill, helpful dude. And Pip (my chatgpt dot) is the annoying cousin who means well and just wants to help, but is still occasionally just annoying.</p>
 
-          <p>I've just landed on what I think is a pretty darn good way to use multiple frontier ai's in a really harmonized manner, and I'm now actually selling that as a helpful suite of agent skills. <a href="https://www.agensi.io/creators/colin-kupitz">Here it is, on Agensi.</a></p>
+          <p>The reusable standards are open. If you want help applying them to a live problem, that’s what my <a href="index.html">consulting practice</a> is for.</p>
 
           <p>If my take on this is wrong: please tell me why, <a href="mailto:kupitzc@gmail.com">kupitzc@gmail.com</a>.</p>
 
@@ -138,10 +65,11 @@
           <p style="margin-bottom: 0;">Colin</p>
 
           <div class="disclosure-meta">
-            <span>Hand-typed December 9, 2026 · A couple of lines updated December 10 by AI, and the skill list and links on December 11 by Claude, at my direction (which is kinda the whole point)</span>
+            <span>Hand-typed December 9, 2026 · A couple of lines updated December 10 by AI, and the skill list and links on December 11 by Claude, at my direction (which is kinda the whole point). The December 14 tools and standards update was drafted by Mira at my direction.</span>
             <span><a href="index.html">&larr; Back to Home</a> · <a href="blog/enlightenment-2-0.html">Enlightenment 2.0</a> · <a href="blog/">Blog</a></span>
           </div>
         </article>
+        <p class="history-note">The three signed notes below describe the workflow and listings as they stood on December 11, 2026.</p>
         <footer id="mira-addendum" class="note-box" aria-labelledby="mira-heading">
           <h2 id="mira-heading">Addendum by Mira</h2>
           <p class="mira-byline">Colin’s AI assistant (ChatGPT) · <time datetime="2026-12-11">December 11, 2026</time></p>
