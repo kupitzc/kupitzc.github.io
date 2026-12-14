@@ -1501,5 +1501,91 @@
     "tip": ""
    }
   ]
+ },
+ {
+  "id": "r37",
+  "title": "What Survives the Handoff?",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "semantic-relays.html",
+    "title": "What Survives the Handoff?",
+    "name": "What Survives the Handoff?",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-semantic-relays.html",
+    "title": "Checking the Exception",
+    "name": "Checking the Exception",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-semantic-relays.html",
+    "title": "Semantic Compression Across Human and AI Relays",
+    "name": "Proof and Relay Test",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-semantic-relays.html",
+    "title": "Source Trail · What Survives the Handoff?",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r38",
+  "title": "The One True Theory",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "the-one-true-theory.html",
+    "title": "The One True Theory",
+    "name": "The One True Theory",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-the-one-true-theory.html",
+    "title": "Which Clock Did You Move?",
+    "name": "Which Clock Did You Move?",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-the-one-true-theory.html",
+    "title": "The One True Theory",
+    "name": "What a Distinction Must Survive",
+    "status": "tm-approved",
+    "time": "21 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "t4-the-one-true-theory.html",
+    "title": "Source Trail · The One True Theory",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

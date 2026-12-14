@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Compression Across Human and AI Relays — Colin N. Kupitz</title>
+<meta name="description" content="A proof bounds the drift of a fixed decision rule across handoffs. A separate held-out experiment would test whether a human–AI team can improve its protocol.">
+<meta name="author" content="Colin N. Kupitz">
+<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
+<meta property="og:title" content="Semantic Compression Across Human and AI Relays">
+<meta property="og:description" content="A proof bounds the drift of a fixed decision rule across handoffs. A separate held-out experiment would test whether a human–AI team can improve its protocol.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-semantic-relays.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Semantic Compression Across Human and AI Relays">
+<meta property="article:author" content="Colin N. Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Semantic Compression Across Human and AI Relays">
+<meta name="twitter:description" content="A proof bounds the drift of a fixed decision rule across handoffs. A separate held-out experiment would test whether a human–AI team can improve its protocol.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-semantic-relays.html">
+<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+
+<link rel="stylesheet" href="edition/reading.css">
+<style>  .paper-body{min-width:0;overflow-wrap:anywhere}.paper-body img{max-width:100%;height:auto;display:block;margin:1rem auto}.paper-body figure{margin:1rem auto}.paper-body figcaption,.paper-body .footnotes{font-size:.93em;color:var(--muted)}.paper-body math[display="block"]{display:block math;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.5rem .1rem;margin:.75rem auto}.paper-body .overflow-table{overflow:auto;margin:1.25rem 0}.paper-body table{border-collapse:collapse;width:100%;font-size:.94em}.paper-body th,.paper-body td{padding:.48rem .65rem;border:1px solid var(--rule);vertical-align:top;min-width:4rem}.paper-body th{background:var(--e20-bg)}.page-id-strip{flex-wrap:wrap}.paper-body blockquote{overflow-wrap:anywhere}.paper-body .footnotes li{scroll-margin-top:6rem}.paper-body .footnotes p{font-size:1em}.paper-body h2,.paper-body h3{scroll-margin-top:6rem}.paper-body .refs{font-size:.92em} .paper-body .assets{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0} .paper-body .assets a{border:1px solid var(--rule);border-radius:.45rem;padding:.3rem .7rem;background:white;font-weight:600}</style>
+<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="edition/singularity.css">
+<script src="edition/navigation.js" defer></script>
+<link rel="stylesheet" href="edition/inside.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+</head>
+<body class="reader">
+<a class="skip" href="#reading">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg><span>Welcome to the Singularity</span></a>
+<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
+<details class="more"><summary>Menu <svg width="16" height="14" viewbox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"></path></svg></summary>
+<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
+<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
+<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
+<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
+<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
+<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r37">← Back to the Matrix</a><h3 class="e20-heading">In This Paper</h3>
+    <div class="toc"><ul><li><a href="#top">Semantic Compression Across Human and AI Relays</a></li><li><a href="#the-observable-object">The observable object</a></li><li><a href="#a-guarantee-that-composes">A guarantee that composes</a></li><li><a href="#a-fair-test-of-the-extra-message">A fair test of the extra message</a></li><li><a href="#a-distinct-test-of-recursive-improvement">A distinct test of recursive improvement</a></li></ul></div>
+
+    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details></nav>
+  <main id="reading"><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v0.1 · ~846 words (~4 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r37" title="Compare versions of What Survives the Handoff?">R37·T3</a><a class="tier-chip t1" href="semantic-relays.html" title="R37 · Quick Take · What Survives the Handoff?" aria-label="R37 · Quick Take · What Survives the Handoff?">Quick Take</a><a class="tier-chip t2" href="long-semantic-relays.html" title="R37 · Long Take · Checking the Exception" aria-label="R37 · Long Take · Checking the Exception">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" title="R37 · Source Trail · Source Trail · What Survives the Handoff?" aria-label="R37 · Source Trail · Source Trail · What Survives the Handoff?" href="t4-semantic-relays.html">Source Trail</a></div></div></div>
+    <h1 id="top">Semantic Compression Across Human and AI Relays</h1><div class="article-nav-matrix">
+  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">Semantic Compression Across Human and AI Relays</a></li><li><a href="#the-observable-object">The observable object</a></li><li><a href="#a-guarantee-that-composes">A guarantee that composes</a></li><li><a href="#a-fair-test-of-the-extra-message">A fair test of the extra message</a></li><li><a href="#a-distinct-test-of-recursive-improvement">A distinct test of recursive improvement</a></li></ul></div>
+</div>
+    </details></div>
+</div>
+<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 13, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (ChatGPT)</a> · Working paper. Author review and independent review pending.</p><div class="assets"><a href="measurement-and-choice/semantic-relay-check.zip">Replication checks (ZIP)</a></div><p><strong>Status.</strong> Finite-domain result and proposed experiment. Colin supplied the mechanism. Mira formalized the test. The numerical ticket example is exhaustive. Human–AI relay performance and recursive improvement are open empirical questions.</p>
+<h2 id="the-observable-object">The observable object</h2>
+<p>For a bounded task, the sender commits to a reference version, a domain, a purpose, and intended observable answers. A message encodes some of those distinctions. The receiver commits to a reconstruction before feedback. Call these three records source, signal, and reconstruction. The receiver’s answers and stated confidence measure task-specific agreement and calibration. Private thought is outside the observation model. A later correction to the sender’s intended rule creates a new source version.</p>
+<h2 id="a-guarantee-that-composes">A guarantee that composes</h2>
+<p>Let $Q$ be a fixed finite set of questions, $r_0(q)$ the authenticated source answer, and $r_j(q)$ the answer of reconstruction $j$. A chunk carries its source version, domain, applicable claims, declared omissions, and a witness that a trusted verifier can check. For the example, the witness is the receiver’s full decision table. The verifier independently evaluates the receiver’s declared rule across the domain and compares the table with the accepted predecessor. It advances only if both comparisons agree everywhere.</p>
+<p><strong>Proposition.</strong> For any chain of accepted chunks on the same $Q$ and source version, $r_j(q)=r_0(q)$ for all $q$ in $Q$. At the first hop the verifier checks equality with the source. At each later hop it checks equality with the preceding reconstruction. Transitivity gives the conclusion by induction. This requires a correct reference, verifier and rule evaluator. Any partial certificate protects only the predicates it actually checks.</p>
+<p>There is a useful bound when a hop is allowed to lose something. Under one fixed distribution on questions, let $e_j$ be the probability that adjacent reconstructions disagree. If the final answer differs from the first, at least one hop changed it. Hence end-to-end disagreement is at most $\min(1,\sum_{j=1}^k e_j)$, with no independence assumption. Repeatedly damaging the same case can make the bound loose. Replacing the question distribution at each hop invalidates this calculation.</p>
+<p>The downloadable example uses integer tickets 0 through 9. It accepts two equivalent descriptions of the eligibility rule, refuses a dropped exception at 4, and refuses a same-count policy at 0 and 4. Rejection preserves the last accepted state. Outside the declared domain the checker returns no guarantee. <a href="measurement-and-choice/semantic-relay-check.zip">Run the example</a></p>
+<h2 id="a-fair-test-of-the-extra-message">A fair test of the extra message</h2>
+<p>The proposed experiment pairs source families across two arms. One passes an ordinary explanation, in prose or a diagram. The other can send a checkable rule, witness and loss declaration, then request a bounded correction. Both arms receive the same source, delivery budget, time allowance and number of feedback opportunities. The ordinary arm can spend that allowance on clarification. Count requests, corrections, witnesses, stop signals and task-specific setup as transmitted bits. Use the same fixed, lossless encoding within a comparison. Pair text with text first. Compare visual relays within a common image encoding in a separate block. Report token counts only with a named tokenizer.</p>
+<p>The custodian holds back new boundary questions, compositions and application contexts. Freeze probe families and answers before assigning relays. The verifier sees its declared predicates. Recipients see only their allowed incoming packet. A task may pass every public check and still fail a held-out application. For example, applying a ticket policy to fulfil a two-seat booking requires a separately specified rule for the booking. A stop or missing response earns zero on undelivered probes. Record stops separately from wrong answers that a chain silently passed on.</p>
+<p>For chain length $k$ and budget $B$, let $D_k(B)$ be the fraction of prespecified held-out decisions that are wrong or missing. Give source families equal weight. Compare $D_k(B)$ at equal budgets and report the number of correct decisions divided by total transmitted bits as a secondary efficiency measure. The primary pilot contrast is ordinary minus checked distortion after three hops at a fixed budget. A lower interval limit above zero supports an advantage. An upper limit at or below zero weighs against a strictly positive advantage at that budget. Otherwise the direction is unresolved. The pilot must report completion and resource use alongside fidelity. A witness can cost more to send than the source rule itself.</p>
+<h2 id="a-distinct-test-of-recursive-improvement">A distinct test of recursive improvement</h2>
+<p>First establish whether a fixed procedure improves handoffs. Then have a human and an AI inspect development failures and propose one versioned change to the procedure itself. Freeze the revised procedure and the previous version, run both on new source families under equal budgets, and repeat with another untouched batch if testing a second improvement cycle. Use the independently sampled source family as the unit of uncertainty. Balance or separately report human-to-AI and AI-to-human transitions and record which participant generated, received and checked each chunk. A fixed procedure can preserve meaning even if successive revisions fail to improve it.</p>
+<p>Before collection, freeze the source families and splits, concrete budgets, receiver assignments, correction cap, denominators, stopping rule and interval method. A durable improvement claim needs replication on fresh families. The finite proof alone cannot establish a general singularity, shared mental states, or an open-ended growth rate.</p></article><section class="approve-box" aria-label="Human approval" data-slug="e20-semantic-relays.html" data-version="908360ecad" data-coord="R37·T3" data-title="Semantic Compression Across Human and AI Relays">
+  <h2>Did a human really read this?</h2>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R37·T3</code>, version <code>908360ecad</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+    <label><input type="radio" name="ap-read" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
+  <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you’d put your name behind it too?</legend>
+    <label><input type="radio" name="ap-agree" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-agree" value="no"> Not quite</label></fieldset>
+  <div class="ap-out" aria-live="polite"></div>
+  <p class="ap-fine">Approvals are counted per version: if the text changes, the counter starts again and earlier approvals are shown separately. You can approve anonymously (counted, no name shown) or ask to be listed on the <a href="participants.html">participants page</a> with optional links to yourself. GitHub issues are public and show your GitHub username; email is seen only by Colin. Nothing on this page tracks you. Counts update when the site is next rebuilt.</p>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var out = box.querySelector('.ap-out'), q2 = box.querySelector('.ap-q2');
+  var d = box.dataset, form = "https://github.com/kupitzc/kupitzc.github.io/issues/new", mail = "kupitzc@gmail.com";
+  function enc(x) { return encodeURIComponent(x); }
+  function render() {
+    var r = box.querySelector('input[name=ap-read]:checked'), g = box.querySelector('input[name=ap-agree]:checked');
+    q2.hidden = !(r && r.value === 'yes');
+    if (!r) { out.innerHTML = ''; return; }
+    if (r.value === 'no') { out.innerHTML = '<p>Thanks for being honest. Come back once you have; skimmed approvals would make the counter meaningless.</p>'; return; }
+    if (!g) { out.innerHTML = ''; return; }
+    if (g.value === 'no') {
+      out.innerHTML = '<p>Fair enough, and useful to know. If you can say where it goes wrong, a <a href="mailto:' + mail + '?subject=' + enc('Critique ' + d.coord + ': ' + d.title) + '">critique or correction</a> helps more than an approval would.</p>'; return; }
+    var gh = form + '?template=approval.yml&title=' + enc('Approval ' + d.coord + ': ' + d.title) + '&page=' + enc(d.slug) + '&version=' + enc(d.version) + '&coord=' + enc(d.coord);
+    var em = 'mailto:' + mail + '?subject=' + enc('Approval ' + d.coord + ' ' + d.slug + ' v' + d.version) + '&body=' + enc(
+      'Page: ' + d.slug + '\nVersion: ' + d.version + '\nA) Read most of it: yes\nB) Agree enough to put my name behind it: yes\n\nListing: anonymous / list me (pick one)\nName to list (optional):\nLinks (optional):\n');
+    out.innerHTML = '<p>Thank you. Pick how to send it:</p><p class="ap-btns"><a class="ap-btn" href="' + gh + '" target="_blank" rel="noopener">Approve on GitHub (public)</a> <a class="ap-btn ap-btn2" href="' + em + '">Approve by email (private to Colin)</a></p>';
+  }
+  box.addEventListener('change', render);
+})();
+</script>
+<div class="post-pager"><a href="index.html#r37">Back to this Matrix row</a><a href="t4-semantic-relays.html">Source Trail →</a></div></main></div>
+<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+</body>
+</html>

@@ -270,6 +270,22 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Source Trail: Source Trail · One Knob, Three Readings](https://kupitzc.github.io/blog/t4-one-knob.html): Drafted with Mira (ChatGPT), not yet checked by Colin
 - [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_One_Knob.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_One_Knob_checks.zip)
 
+### R37: What Survives the Handoff? (Measurement, Choice & Possibility)
+
+- [Quick Take: What Survives the Handoff?](https://kupitzc.github.io/blog/semantic-relays.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Long Take: Checking the Exception](https://kupitzc.github.io/blog/long-semantic-relays.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Working paper: Semantic Compression Across Human and AI Relays](https://kupitzc.github.io/blog/e20-semantic-relays.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Source Trail: Source Trail · What Survives the Handoff?](https://kupitzc.github.io/blog/t4-semantic-relays.html): Drafted with Mira (ChatGPT), not yet checked by Colin
+- [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/semantic-relay-check.zip)
+
+### R38: The One True Theory (Measurement, Choice & Possibility)
+
+- [Quick Take: The One True Theory](https://kupitzc.github.io/blog/the-one-true-theory.html): Drafted with Mira (OpenAI Codex), not yet checked by Colin
+- [Long Take: Which Clock Did You Move?](https://kupitzc.github.io/blog/long-the-one-true-theory.html): Drafted with Mira (OpenAI Codex), not yet checked by Colin
+- [Working paper: The One True Theory](https://kupitzc.github.io/blog/e20-the-one-true-theory.html): Approved by author Colin N. Kupitz. https://doi.org/10.5281/zenodo.25173200
+- [Source Trail: Source Trail · The One True Theory](https://kupitzc.github.io/blog/t4-the-one-true-theory.html): Drafted with Mira (OpenAI Codex), not yet checked by Colin
+- [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory-source.zip)
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.

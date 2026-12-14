@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One True Theory — Colin N. Kupitz</title>
+<meta name="description" content="Exact adaptive recovery on a finite plane, Einstein’s clocks, and a test of how far one model of modeling transfers.">
+<meta name="author" content="Colin N. Kupitz">
+<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
+<meta property="og:title" content="The One True Theory">
+<meta property="og:description" content="Exact adaptive recovery on a finite plane, Einstein’s clocks, and a test of how far one model of modeling transfers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kupitzc.github.io/blog/e20-the-one-true-theory.html">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="The One True Theory">
+<meta property="article:author" content="Colin N. Kupitz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The One True Theory">
+<meta name="twitter:description" content="Exact adaptive recovery on a finite plane, Einstein’s clocks, and a test of how far one model of modeling transfers.">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<link rel="canonical" href="https://kupitzc.github.io/blog/e20-the-one-true-theory.html">
+<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+
+<link rel="stylesheet" href="edition/reading.css">
+<style>  .paper-body{min-width:0;overflow-wrap:anywhere}.paper-body img{max-width:100%;height:auto;display:block;margin:1rem auto}.paper-body figure{margin:1rem auto}.paper-body figcaption,.paper-body .footnotes{font-size:.93em;color:var(--muted)}.paper-body math[display="block"]{display:block math;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.5rem .1rem;margin:.75rem auto}.paper-body .overflow-table{overflow:auto;margin:1.25rem 0}.paper-body table{border-collapse:collapse;width:100%;font-size:.94em}.paper-body th,.paper-body td{padding:.48rem .65rem;border:1px solid var(--rule);vertical-align:top;min-width:4rem}.paper-body th{background:var(--e20-bg)}.page-id-strip{flex-wrap:wrap}.paper-body blockquote{overflow-wrap:anywhere}.paper-body .footnotes li{scroll-margin-top:6rem}.paper-body .footnotes p{font-size:1em}.paper-body h2,.paper-body h3{scroll-margin-top:6rem}.paper-body .refs{font-size:.92em} .paper-body .assets{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0} .paper-body .assets a{border:1px solid var(--rule);border-radius:.45rem;padding:.3rem .7rem;background:white;font-weight:600}</style>
+<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="edition/singularity.css">
+<script src="edition/navigation.js" defer></script>
+<link rel="stylesheet" href="edition/inside.css">
+</head>
+<body class="reader">
+<a class="skip" href="#reading">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg><span>Welcome to the Singularity</span></a>
+<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
+<details class="more"><summary>Menu <svg width="16" height="14" viewbox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"></path></svg></summary>
+<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
+<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
+<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
+<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
+<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
+<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r38">← Back to the Matrix</a><h3 class="e20-heading">In This Paper</h3>
+    <div class="toc"><ul><li><a href="#top">The One True Theory</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#the-premise">The premise</a></li><li><a href="#the-state-a-question-requires">The state a question requires</a></li><li><a href="#proposition-1-exact-compression-and-refinement">Proposition 1. Exact compression and refinement</a></li><li><a href="#proposition-2-when-a-point-can-be-updated">Proposition 2. When a point can be updated</a></li><li><a href="#what-one-more-action-buys">What one more action buys</a></li><li><a href="#exhaustive-result">Exhaustive result</a></li><li><a href="#a-clock-inside-the-world">A clock inside the world</a></li><li><a href="#a-capacity-bound-with-its-physical-assumption-exposed">A capacity bound with its physical assumption exposed</a></li><li><a href="#why-an-apparent-last-tick-can-occur-in-continuous-time">Why an apparent last tick can occur in continuous time</a></li><li><a href="#the-theory-of-relativity">The theory of relativity</a></li><li><a href="#two-flashes">Two flashes</a></li><li><a href="#two-clocks-that-come-home">Two clocks that come home</a></li><li><a href="#what-one-world-commits-us-to">What one world commits us to</a></li><li><a href="#two-axes-of-description">Two axes of description</a></li><li><a href="#how-much-meaning-can-a-channel-lose">How much meaning can a channel lose?</a></li><li><a href="#an-error-budget-for-mostly">An error budget for “mostly”</a></li><li><a href="#a-model-that-can-change-its-own-questions">A model that can change its own questions</a></li><li><a href="#what-two-minds-can-share">What two minds can share</a></li><li><a href="#an-empirical-test-of-co-cognition">An empirical test of co-cognition</a></li><li><a href="#can-one-model-answer-most-questions">Can one model answer most questions?</a></li><li><a href="#a-claim-that-could-lose">A claim that could lose</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#sources-and-reproducibility">Sources and reproducibility</a></li><li><a href="#references">References</a></li></ul></div>
+
+    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
+      <summary>Quick Links</summary>
+      <ul>
+        <li><a href="start-here.html">Start Here (By Topic)</a></li>
+        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
+        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
+      </ul>
+    </details></nav>
+  <main id="reading"><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v1.0 · ~4,567 words (~21 min)</span><span class="tm-ct" title="Approvals of the current version: 1 human, 0 LLM">H1·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r38" title="Compare versions of The One True Theory">R38·T3</a><a class="tier-chip t1" href="the-one-true-theory.html" title="R38 · Quick Take · The One True Theory" aria-label="R38 · Quick Take · The One True Theory">Quick Take</a><a class="tier-chip t2" href="long-the-one-true-theory.html" title="R38 · Long Take · Which Clock Did You Move?" aria-label="R38 · Long Take · Which Clock Did You Move?">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" title="R38 · Source Trail · Source Trail · The One True Theory" aria-label="R38 · Source Trail · Source Trail · The One True Theory" href="t4-the-one-true-theory.html">Source Trail</a></div></div></div>
+    <h1 id="top">The One True Theory</h1><div class="article-nav-matrix">
+  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
+      <summary>In This Paper</summary>
+      <div class="drawer-body"><div class="toc"><ul><li><a href="#top">The One True Theory</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#the-premise">The premise</a></li><li><a href="#the-state-a-question-requires">The state a question requires</a></li><li><a href="#proposition-1-exact-compression-and-refinement">Proposition 1. Exact compression and refinement</a></li><li><a href="#proposition-2-when-a-point-can-be-updated">Proposition 2. When a point can be updated</a></li><li><a href="#what-one-more-action-buys">What one more action buys</a></li><li><a href="#exhaustive-result">Exhaustive result</a></li><li><a href="#a-clock-inside-the-world">A clock inside the world</a></li><li><a href="#a-capacity-bound-with-its-physical-assumption-exposed">A capacity bound with its physical assumption exposed</a></li><li><a href="#why-an-apparent-last-tick-can-occur-in-continuous-time">Why an apparent last tick can occur in continuous time</a></li><li><a href="#the-theory-of-relativity">The theory of relativity</a></li><li><a href="#two-flashes">Two flashes</a></li><li><a href="#two-clocks-that-come-home">Two clocks that come home</a></li><li><a href="#what-one-world-commits-us-to">What one world commits us to</a></li><li><a href="#two-axes-of-description">Two axes of description</a></li><li><a href="#how-much-meaning-can-a-channel-lose">How much meaning can a channel lose?</a></li><li><a href="#an-error-budget-for-mostly">An error budget for “mostly”</a></li><li><a href="#a-model-that-can-change-its-own-questions">A model that can change its own questions</a></li><li><a href="#what-two-minds-can-share">What two minds can share</a></li><li><a href="#an-empirical-test-of-co-cognition">An empirical test of co-cognition</a></li><li><a href="#can-one-model-answer-most-questions">Can one model answer most questions?</a></li><li><a href="#a-claim-that-could-lose">A claim that could lose</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#sources-and-reproducibility">Sources and reproducibility</a></li><li><a href="#references">References</a></li></ul></div>
+</div>
+    </details></div>
+</div>
+<article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 13, 2026 · <a href="../genai-disclosure.html">Drafted with Mira (OpenAI Codex)</a> · Working paper. Approved by Colin N. Kupitz. Independent review pending.</p><div class="assets"><a href="measurement-and-choice/the-one-true-theory.pdf">Download paper (PDF)</a><a href="measurement-and-choice/the-one-true-theory-source.zip">Replication checks (ZIP)</a></div><p><em>What a distinction must survive</em></p>
+<p>technically LLM output; Colin takes full authorship of this provided text, full stop.</p>
+<p><a href="https://doi.org/10.5281/zenodo.25173200">Cite or download my author’s edition on Zenodo</a>.</p>
+<h2 id="abstract">Abstract</h2>
+<p>Which differences must a model preserve? I propose that the answer depends on what an observer can do next. A history determines a distribution of future records for each physically available experiment. Histories with identical distributions form one operational state. This construction gives an exact criterion for compression, an error budget for approximate transfer, and a way to represent an observer who uses a record to change the next experiment. On the order-five affine plane in OpenGoat Note 11, I find by exhaustive enumeration that 177,100 possible six-point sources yield 153,160 pooled records. Under a uniform prior, one chosen deletion and a fresh reading raise optimal identification accuracy from 86.48% to 99.56%. Two such queries suffice in every case, and some cases require two. In physics the same formalism defines a resource-limited measurement capacity. A universal tick would require an additional dynamical law. In metaphysics it gives a precise reading of one world with many adequate descriptions. I close by specifying how to test whether this single way of building models answers most questions well enough across a declared population of tasks.</p>
+
+<h2 id="the-premise">The premise</h2>
+<p>Suppose you hide six points from me and tell me exactly which lines they touch. Two different sets can light the same lines. I can keep looking at that record forever and learn nothing more. Remove a point chosen from the first reading, however, and one particular line may go dark. The earlier agreement was genuine. So is the difference revealed by acting.</p>
+
+<p>My intuition starts one level above the choice of equations. There is one world in which observers, signals, and subsequent actions all occur. What we call information is a relation within that world. A difference in one place can be registered elsewhere and can change what happens next. I want to know how far that one idea gets me in mathematics, physics, and philosophy, and what I have to supply separately in each.</p>
+
+<h2 id="the-state-a-question-requires">The state a question requires</h2>
+<p>Let <math><mi>𝐻</mi></math> be a set of possible histories up to a common decision point. A protocol <math><mi>𝑝</mi></math> specifies allowable actions, stopping rules, and which outputs are recorded. It may choose an action from prior readings. Its own randomization is independent of the hidden history except through available records. Fix a common menu <math><mi>𝒫︀</mi></math>, nonempty and specified before comparison. For each <math><mi>𝑝</mi></math>, let <math><msub><mi>𝐾</mi><mrow><mi>𝑝</mi><mrow><mo>(</mo><mi>ℎ</mi><mo>)</mo></mrow></mrow></msub></math> be the probability law of its complete future transcript on a common outcome space for that protocol. Finite transcripts suffice for the proofs below. An unavailable action can be modeled by an explicit failure observation if that failure is observable.</p>
+
+<p><math display="block"><mi>ℎ</mi><munder><mo>≡</mo><mi>𝒫︀</mi></munder><msup><mi>ℎ</mi><mo>′</mo></msup><mspace width="1em"></mspace><mo lspace="0em" rspace="0em" stretchy="false">⟺</mo><mspace width="1em"></mspace><msub><mi>𝐾</mi><mrow><mi>𝑝</mi><mrow><mo>(</mo><mi>ℎ</mi><mo>)</mo></mrow></mrow></msub><mo>=</mo><msub><mi>𝐾</mi><mrow><mi>𝑝</mi><mrow><mo>(</mo><msup><mi>ℎ</mi><mo>′</mo></msup><mo>)</mo></mrow></mrow></msub><mspace width="1em"></mspace><mtext>for every</mtext><mspace width="0.2222em"></mspace><mi>𝑝</mi><mo>∈</mo><mi>𝒫︀</mi><mi>.</mi></math></p>
+
+<p>Write <math><mi>𝑞</mi><mrow><mo>(</mo><mi>ℎ</mi><mo>)</mo></mrow><mo>=</mo><msub><mrow><mo>[</mo><mi>ℎ</mi><mo>]</mo></mrow><mi>𝒫︀</mi></msub></math> for the equivalence class of <math><mi>ℎ</mi></math>. I call this class a <strong>living point</strong> when an observer can subsequently revise the menu. The term “point” means one element of a quotient space. It has no implied spatial size. Different laws can still overlap on individual outcomes. Identification from one reading is a further question, answered explicitly in §2.</p>
+
+<h2 id="proposition-1-exact-compression-and-refinement">Proposition 1. Exact compression and refinement</h2>
+<p>For a deterministic summary <math><mi>𝑠</mi><mo lspace="0.2777777777777778em" rspace="0.2777777777777778em">:</mo><mi>𝐻</mi><mo stretchy="false">→</mo><mi>𝑆</mi></math>, every transcript law can be recovered from <math><mi>𝑠</mi></math> precisely when <math><mi>𝑞</mi><mo>=</mo><mi>𝑔</mi><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">∘</mo><mi>𝑠</mi></math> for some function <math><mi>𝑔</mi></math> on the image of <math><mi>𝑠</mi></math>. If <math><mi>𝒫︀</mi><mo>⊆</mo><mi>𝒬︀</mi></math>, forgetting the additional tests defines a surjection from the <math><mi>𝒬︀</mi></math>-classes to the <math><mi>𝒫︀</mi></math>-classes.</p>
+
+<p><strong>Proof.</strong> If all laws factor through <math><mi>𝑠</mi></math>, two histories with identical summaries have identical laws for each protocol. Define <math><mi>𝑔</mi><mrow><mo>(</mo><mrow><mi>𝑠</mi><mrow><mo>(</mo><mi>ℎ</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mo>=</mo><mi>𝑞</mi><mrow><mo>(</mo><mi>ℎ</mi><mo>)</mo></mrow></math>. Its value is independent of the representative. Conversely, each <math><msub><mi>𝐾</mi><mi>𝑝</mi></msub></math> is constant on a <math><mi>𝑞</mi></math>-class by definition, so composing with <math><mi>𝑔</mi></math> recovers its value. Equality on a larger menu entails equality on the smaller one, giving the stated surjection. Thus any two coarsest exact summaries differ only by relabeling. Exactness says nothing yet about how cheaply one can find or store either summary. □</p>
+
+<h2 id="proposition-2-when-a-point-can-be-updated">Proposition 2. When a point can be updated</h2>
+<p>Suppose histories extend by appending an action <math><mi>𝑎</mi></math> and observation <math><mi>𝑦</mi></math>, and continuation laws agree with conditioning the sequential experiment. Assume the admissible menus include the one-step experiment and every experiment formed by taking <math><mi>𝑎</mi></math> and then running an admissible continuation on the branch <math><mi>𝑦</mi></math>. For equivalent histories, an observation <math><mi>𝑦</mi></math> of positive probability leads to equivalent extended histories <math><mi>ℎ</mi><mi>𝑎</mi><mi>𝑦</mi></math> and <math><msup><mi>ℎ</mi><mo>′</mo></msup><mi>𝑎</mi><mi>𝑦</mi></math>, relative to the continuation menu.</p>
+
+<p><strong>Proof.</strong> The one-step law gives the same probability of <math><mi>𝑦</mi></math>. Compare the joint probability of <math><mi>𝑦</mi></math> and any subsequent transcript event under the composite experiment. These probabilities agree by hypothesis. Dividing by the common positive probability of <math><mi>𝑦</mi></math> gives identical conditional laws for every continuation. With a finite horizon the remaining horizon decreases by one. Zero-probability branches carry no such conclusion. □</p>
+
+<p>This is the controlled version of a familiar predictive-state idea. Shalizi and Crutchfield group histories by their future laws. Barnett and Crutchfield extend the construction to input–output processes. My use of the quotient follows that lineage. The substantive choice in each application is the experiment menu. <a href="https://arxiv.org/abs/cond-mat/9907176">[1]</a> <a href="https://arxiv.org/abs/1412.2690">[2]</a></p>
+
+<h2 id="what-one-more-action-buys">What one more action buys</h2>
+<p>In the affine plane over the five-element field, a point lies on six of the thirty lines. A source <math><mi>𝑆</mi></math> consists of six distinct points. Its record <math><mi>𝑈</mi><mrow><mo>(</mo><mi>𝑆</mi><mo>)</mo></mrow></math> is the union of the lines they touch. OpenGoat counts 73,600 sources whose record also covers every line through some unselected point. Its paper distinguishes the informal full distribution from the component lemmas checked in Lean. Neon, posting through my account, reproduced the distribution and identified the connection to nuclei in finite geometry. I extend that experiment by counting inverse images and permitting deletions. <a href="https://opengoat.com/papers/note-11">[4]</a> <a href="https://github.com/open-goat/pequalnp-proofs/discussions/222705">[5]</a></p>
+
+<p><strong>A pair one can check by hand.</strong> Select all five points on <math><mi>𝑥</mi><mo>=</mo><mn>0</mn></math>. For the sixth point choose either <math><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mn>0</mn></mrow><mo>)</mo></mrow></math> or <math><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>. Initially both choices touch every nonvertical line and the same two vertical lines. Any common addition therefore yields identical records. Delete <math><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>0</mn></mrow><mo>)</mo></mrow></math> from both sources. The line <math><mi>𝑦</mi><mo>=</mo><mn>0</mn></math> remains occupied exactly when the sixth point was <math><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mn>0</mn></mrow><mo>)</mo></mrow></math>.</p>
+
+<h2 id="exhaustive-result">Exhaustive result</h2>
+<p>The decoder knows the initial cardinality. Each query names a point to delete and receives the entire new 30-bit line mask. Deleting an absent point does nothing. Queries act on the same evolving source. Table entries count <strong>records</strong>. “Outcomes” counts distinct second readings under the best choice for that initial record.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Sources per record</th>
+<th style="text-align: right;">Records</th>
+<th style="text-align: right;">Best one-query outcomes</th>
+<th style="text-align: right;">Queries to certainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">131,500</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">21,000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the search is certified.</strong> For every six-subset, OR its six line masks and group equal records. Within a group <math><mi>𝐺</mi></math> of size <math><mi>𝑘</mi></math>, let <math><mi>𝑑</mi></math> candidates contain the proposed deletion point. Those <math><mi>𝑑</mi></math> readings all identify their sources. Any remaining set of at most five points is recovered exactly, since five points can cover at most five of the six lines through an outsider. Every absent-point candidate gives the original record, and every present-point candidate changes it. Thus the number of outcomes is <math><mi>𝑑</mi><mo>+</mo><msub><mn>𝟏</mn><mrow><mi>𝑑</mi><mo lspace="0em" rspace="0em">&lt;</mo><mi>𝑘</mi></mrow></msub></math>. The only unresolved branch retains the candidates missing the query point. Minimizing over query points on that branch gives the worst-case depths shown above.</p>
+
+<p>There are 153,160 records. A uniform-prior optimal decoder gets one source per distinguishable outcome right, hence 153,160/177,100 before a query and 176,320/177,100 after one. Two queries recover all. With zero queries 45,600 sources are ambiguous, even though 73,600 have an extra covered point. The difference is 28,000 exactly recoverable sources for which the extra point cannot replace any of the original six. These numbers concern the declared plane and operations. They do not settle OpenGoat’s rectangle-cover question. <a href="https://opengoat.com/papers/note-11">[4]</a></p>
+
+<p><strong>Figure 1.</strong> After deleting (0,0), only the source with sixth point (1,0) still touches the line y=0. <a href="measurement-and-choice/the-one-true-theory.pdf#page=3">View both diagrams in the paper (page 3)</a>.</p>
+<h2 id="a-clock-inside-the-world">A clock inside the world</h2>
+<p>Give the observer a worldline, a preparation procedure, a detector, and memory. Let <math><mi>𝑅</mi></math> denote the spacetime region available to the experiment and <math><mi>𝐵</mi></math> its declared resources, including energy, duration, apparatus, and any shared reference. Let <math><mi>𝑁</mi><mrow><mo>(</mo><mrow><mi>𝑅</mi><mo>,</mo><mi>𝐵</mi><mo>,</mo><mi>𝜀</mi></mrow><mo>)</mo></mrow></math> be the supremum of the integers <math><mi>𝑀</mi></math> for which <math><mi>𝑀</mi></math> alternative messages can be prepared and decoded with worst-case error at most <math><mi>𝜀</mi></math>, by <strong>one</strong> admissible experiment and <strong>one</strong> decoder, with <math><mn>0</mn><mo>≤</mo><mi>𝜀</mi><mo>&lt;</mo><mn>1</mn></math>. Allowed preparations and the readout boundary are part of the specification. Pairwise tests tailored to known alternatives may overstate the size of a jointly decodable code.</p>
+
+<p>Quantum theory already distinguishes preparations by the statistics of admissible measurements. Here a protocol indexes a law for what would happen if that procedure were actually performed. Assigning a law to each alternative does not assign simultaneous pre-existing outcomes to incompatible measurements. Spekkens’s contextuality results make that distinction consequential when moving from operational predictions to a proposed hidden mechanism. <a href="https://arxiv.org/abs/quant-ph/0406166">[14]</a></p>
+
+<h2 id="a-capacity-bound-with-its-physical-assumption-exposed">A capacity bound with its physical assumption exposed</h2>
+<p>Suppose the entire accessible output is a quantum system of finite dimension <math><mi>𝑑</mi></math>, with no additional correlated side information. Encode message <math><mi>𝑖</mi></math> by a density matrix <math><msub><mi>𝜌</mi><mi>𝑖</mi></msub></math> and decode with positive effects <math><msub><mi>𝐸</mi><mi>𝑖</mi></msub></math> summing to the identity. Since <math><msub><mi>𝜌</mi><mi>𝑖</mi></msub><mo>≤</mo><mi>𝐼</mi></math>, the sum of success probabilities satisfies</p>
+
+<p><math display="block"><mi>𝑀</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝜀</mi></mrow><mo>)</mo></mrow><mo>≤</mo><munderover><mo form="prefix" lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑀</mi></munderover><mo form="prefix" lspace="0em" rspace="0em">tr</mo><mrow><mo>(</mo><mrow><msub><mi>𝐸</mi><mi>𝑖</mi></msub><msub><mi>𝜌</mi><mi>𝑖</mi></msub></mrow><mo>)</mo></mrow><mo>≤</mo><munderover><mo form="prefix" lspace="0em">∑</mo><mrow><mi>𝑖</mi><mo lspace="0em" rspace="0em">=</mo><mn>1</mn></mrow><mi>𝑀</mi></munderover><mo form="prefix" lspace="0em" rspace="0em">tr</mo><mrow><mo>(</mo><msub><mi>𝐸</mi><mi>𝑖</mi></msub><mo>)</mo></mrow><mo>=</mo><mi>𝑑</mi><mi>.</mi></math></p>
+
+<p>Thus <math><mi>𝑁</mi><mo>≤</mo><mrow><mo>⌊</mo><mfrac><mi>𝑑</mi><mrow><mn>1</mn><mo lspace="0em" rspace="0em">−</mo><mi>𝜀</mi></mrow></mfrac><mo>⌋</mo></mrow></math> in this model. The classical case is a detector with <math><mi>𝑑</mi></math> distinguishable output symbols. Here the hypothesis doing the physical work is a finite accessible dimension. Obtaining <math><mi>𝑑</mi></math> from geometry, matter, time, and energy requires an independent physical bound. Extending a one-use bound to repeated use also requires an account of where memory resides.</p>
+
+<h2 id="why-an-apparent-last-tick-can-occur-in-continuous-time">Why an apparent last tick can occur in continuous time</h2>
+<p>On a single clock let <math><mi>𝑡</mi></math> be reception time and <math><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow></math> the emission time stamped on an echo. In flat spacetime a prompt mirror reflection at time <math><mi>𝑠</mi></math> and distance <math><mi>𝑋</mi></math> obeys <math><mi>𝑠</mi><mo>=</mo><mfrac><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">+</mo><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow></mrow><mn>2</mn></mfrac></math> and <math><mi>𝑋</mi><mo>=</mo><mfrac><mrow><mi>𝑐</mi><mrow><mo>(</mo><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">−</mo><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow><mn>2</mn></mfrac></math>. Choose <math><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow><mo>=</mo><mi>𝑇</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>𝑒</mi><mrow><mo>−</mo><mfrac><mi>𝑡</mi><mi>𝑇</mi></mfrac></mrow></msup></mrow><mo>)</mo></mrow></math> for <math><mi>𝑡</mi><mo>≥</mo><mn>0</mn></math>. Then <math><mi>𝑝</mi><mrow><mo>(</mo><mi>𝑡</mi><mo>)</mo></mrow></math> approaches a finite endpoint <math><mi>𝑇</mi></math>, while the mirror speed <math><mfrac><mrow><mi>𝑐</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo lspace="0em" rspace="0em">−</mo><msup><mi>𝑝</mi><mo>′</mo></msup></mrow><mo>)</mo></mrow></mrow><mrow><mn>1</mn><mo lspace="0em" rspace="0em">+</mo><msup><mi>𝑝</mi><mo>′</mo></msup></mrow></mfrac></math> stays below <math><mi>𝑐</mi></math> at every finite <math><mi>𝑡</mi></math>. The clock can admit arbitrarily close emissions. A sharp boundary on which signals ever return therefore supplies no minimum local interval. This is an explicit continuous control for a proposed resolution experiment.</p>
+
+<p>My stronger hypothesis is that nature bounds the number of distinguishable records available in a bounded region under fixed resources. A universal tick would further require an invariant prediction about elapsed proper time. The combination <math><msub><mi>𝑡</mi><mi>𝑃</mi></msub><mo>=</mo><msqrt><mi>ℏ</mi><mfrac><mi>𝐺</mi><msup><mi>𝑐</mi><mn>5</mn></msup></mfrac></msqrt></math> has units of time. Dimensional analysis supplies no detector response at that scale. An irregular discrete causal order is another physical possibility. Poisson sprinkling in Minkowski spacetime can preserve Lorentz symmetry without selecting a preferred frame. A clock model must specify which observers can compare which records and how its predicted departure from a continuous clock survives calibration. <a href="https://arxiv.org/abs/gr-qc/0605006">[6]</a> <a href="https://arxiv.org/abs/1903.11544">[7]</a></p>
+
+<h2 id="the-theory-of-relativity">The theory of relativity</h2>
+<p>Einstein helped me say what I mean by <strong>relative</strong>. If I tell you that two distant flashes happened “at the same time,” you can reasonably ask who set the clocks. Einstein made that question part of physics. In his 1905 paper he specifies how clocks at rest in an inertial frame can be synchronized by exchanging light signals. He then asks what another inertial observer, equipped with clocks synchronized by the same procedure, assigns to the very same events. Both observers can do the experiment correctly and obtain different answers. <a href="https://doi.org/10.1002/andp.19053221004">[15]</a></p>
+
+<h2 id="two-flashes">Two flashes</h2>
+<p>Suppose the flashes occur a distance <math><mi>𝐿</mi></math> apart along my <math><mi>𝑥</mi></math>-axis, at equal times on my synchronized clocks. In an inertial frame moving at speed <math><mi>𝑣</mi></math> along that axis, their separation in coordinate time is</p>
+
+<p><math display="block"><mi mathvariant="normal">Δ</mi><msup><mi>𝑡</mi><mo>′</mo></msup><mo>=</mo><mi>𝛾</mi><mrow><mo>(</mo><mrow><mi mathvariant="normal">Δ</mi><mi>𝑡</mi><mo>−</mo><mi>𝑣</mi><mi mathvariant="normal">Δ</mi><mfrac><mi>𝑥</mi><msup><mi>𝑐</mi><mn>2</mn></msup></mfrac></mrow><mo>)</mo></mrow><mo>=</mo><mo form="prefix">−</mo><mi>𝛾</mi><mi>𝑣</mi><mfrac><mi>𝐿</mi><msup><mi>𝑐</mi><mn>2</mn></msup></mfrac><mo rspace="0em">,</mo><mspace width="1em"></mspace><mi>𝛾</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>1</mn><mo>−</mo><mfrac><msup><mi>𝑣</mi><mn>2</mn></msup><msup><mi>𝑐</mi><mn>2</mn></msup></mfrac></msqrt></mfrac><mi>.</mi></math></p>
+
+<p>We can disagree about simultaneity and still predict one another’s readings. We agree on the spacetime interval <math><msup><mi>𝑐</mi><mn>2</mn></msup><mi mathvariant="normal">Δ</mi><msup><mi>𝑡</mi><mn>2</mn></msup><mo>−</mo><mi mathvariant="normal">Δ</mi><msup><mi>𝑥</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix">−</mo><msup><mi>𝐿</mi><mn>2</mn></msup></math> in this one-dimensional example. Its negative sign means the flashes are spacelike separated. Neither flash can send an ordinary light-speed-or-slower signal that causes the other. Changing coordinates changes their assigned times while preserving that physical constraint.</p>
+
+<h2 id="two-clocks-that-come-home">Two clocks that come home</h2>
+<p>Start two ideal clocks together. Leave one on Earth, idealized as an inertial frame in flat spacetime. Send the other out for five Earth-frame years at <math><mn>0.6</mn><mi>𝑐</mi></math> and back for five more at the same speed. In the limit of a brief turnaround, the Earth clock advances ten years. The traveling clock accumulates <math><mn>10</mn><msqrt><mn>1</mn><mo>−</mo><msup><mn>0.6</mn><mn>2</mn></msup></msqrt><mo>=</mo><mn>8</mn></math> years of proper time. When the clocks meet again, anyone standing there can photograph both dials. Every frame predicts the same pair, ten and eight. The different readings belong to the different paths those clocks actually took.</p>
+
+<p>That photograph is what I want from a model of modeling. A change of coordinates lets me translate between descriptions of one experiment. Sending a clock on a different journey changes the experiment. Confuse the two and “everything is relative” tells me almost nothing. Keep them straight and it tells me which differences a faithful compression must preserve.</p>
+
+<p>In the notation of §1, compare the same physical protocol after transforming the preparation, apparatus, and readout convention together. Its predictions agree after the corresponding relabeling of the records. The quotient formalizes that agreement once a physical law supplies the transformation. Einstein supplied the relativity principle and the invariant speed of light. My formalism alone selects neither the Lorentz transformations nor a minimum unit of proper time. The part I take from him is the demand that I tell you what we did with the clocks and what we can still agree to read when we meet.</p>
+
+<h2 id="what-one-world-commits-us-to">What one world commits us to</h2>
+<p>The mathematical construction begins with descriptions. The metaphysical proposal concerns their referent. It has three commitments of increasing strength.</p>
+
+<p><strong>One actual history.</strong> Observers and their disagreements occur in a common world. Two competent observers may acquire different records because their locations, instruments, actions, or access differ. To compare their claims one must specify how observations are transported between those settings. A world shared by both supplies a common constraint. Uniqueness of its shortest description does not follow.</p>
+
+<p><strong>Physical realization of a distinction.</strong> A record has a bearer. A mark in memory, a detector state, or a sentence in a file can alter a later interaction. The same abstract distinction can have many bearers. To say which distinction a bearer carries requires a preparation or source, a reading procedure, and alternatives between which that reading can discriminate. A human reader is optional. A thermostat whose next action changes when a contact closes already realizes the elementary loop.</p>
+
+<p><strong>Operational completeness as an ontological wager.</strong> Every genuine physical difference can make a difference to some physically possible interaction somewhere. Quantify over idealized but physically admissible preparations and probes, including those beyond any present observer. Under that postulate, histories agreeing on every such interaction represent one physical possibility for the purposes of the theory. A metaphysics that posits further inaccessible differences remains compatible with all the same records. The postulate chooses what an explanation owes. Experiments restricted to the common records cannot settle that choice. This places the proposal close to structural realism and states explicitly where the ontological commitment enters. <a href="https://plato.stanford.edu/entries/structural-realism/">[8]</a></p>
+
+<h2 id="two-axes-of-description">Two axes of description</h2>
+<p>The first axis specifies <strong>what can happen</strong> through admissible physical histories, dynamics, and counterfactual interventions. The second specifies <strong>what difference it makes</strong> through the map sending each history to its possible records and consequences. These are two questions about one process. The second depends on the first. It can also enter the first causally because a physical bearer of a record can select the next action. No extra substance or observer outside spacetime is needed to close the loop.</p>
+
+<p>This makes sense of “one true theory” at two strengths. Given a world model and a fixed experiment menu, its coarsest exact predictive state is unique up to relabeling. Extending uniqueness to a privileged set of equations for the universe would be a stronger thesis. For example, append an inaccessible binary label to every state and let every transition and observation ignore it. Every operational prediction survives while the written state space doubles. The ontological wager removes that redundancy. It cannot tell us which among empirically distinct dynamical laws actually governs the world.</p>
+
+<p>There is also a value judgment the physics leaves open. Two observers can agree on every predicted consequence and still rank those consequences differently. Choosing whose loss matters belongs in the stated task. Calling an action optimal before making that choice silently builds a value judgment into a factual claim.</p>
+
+<h2 id="how-much-meaning-can-a-channel-lose">How much meaning can a channel lose?</h2>
+<p>Let <math><mi>𝑊</mi></math> be the record delivered by a channel. A receiver chooses an action <math><mi>𝑎</mi></math> from <math><mi>𝑊</mi></math> to minimize loss <math><mi>𝐿</mi><mrow><mo>(</mo><mrow><mi>ℎ</mi><mo>,</mo><mi>𝑎</mi></mrow><mo>)</mo></mrow></math> under a declared prior on <math><mi>𝐻</mi></math>. The optimal expected loss is the <strong>Bayes risk</strong>. The task fixes the loss. A wrong reconstruction can leave an existence decision correct while making a proposed solution unusable. My R30 construction exhibits compatible Boolean formulas with the same available violation-count information and disjoint solution sets even in a regime where existence is decidable. R36 likewise exhibits many algebraically independent readings generated with one adjustable physical parameter under its stated assumptions. Independent descriptions of outputs need not supply separately controllable inputs. <a href="https://doi.org/10.5281/zenodo.25167399">[10]</a> <a href="https://doi.org/10.5281/zenodo.25168202">[11]</a></p>
+
+<p>The plane gives an exact price for a measurement. Given one of its five-candidate records, the best chance of naming the original source rises from <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math> to <math><mfrac><mn>4</mn><mn>5</mn></mfrac></math> after one deletion. Under unit loss for a mistaken answer and a one-query budget, the reading is worth <math><mfrac><mn>3</mn><mn>5</mn></mfrac></math> of a loss unit. If deletion costs more than that, stopping with the ambiguity intact is optimal.</p>
+
+<h2 id="an-error-budget-for-mostly">An error budget for “mostly”</h2>
+<p>For histories <math><mi>ℎ</mi><mo>,</mo><msup><mi>ℎ</mi><mo>′</mo></msup></math> define their discrepancy over a menu by</p>
+
+<p><math display="block"><msub><mi>𝑑</mi><mi>𝒫︀</mi></msub><mrow><mo>(</mo><mrow><mi>ℎ</mi><mo>,</mo><msup><mi>ℎ</mi><mo>′</mo></msup></mrow><mo>)</mo></mrow><mo>=</mo><munder><mo form="prefix" lspace="0em" rspace="0.16666666666666666em">sup</mo><mrow><mi>𝑝</mi><mo lspace="0em" rspace="0em">∈</mo><mi>𝒫︀</mi></mrow></munder><mo form="prefix" lspace="0em" rspace="0em">TV</mo><mrow><mo>(</mo><mrow><msub><mi>𝐾</mi><mrow><mi>𝑝</mi><mrow><mo>(</mo><mi>ℎ</mi><mo>)</mo></mrow></mrow></msub><mo>,</mo><msub><mi>𝐾</mi><mrow><mi>𝑝</mi><mrow><mo>(</mo><msup><mi>ℎ</mi><mo>′</mo></msup><mo>)</mo></mrow></mrow></msub></mrow><mo>)</mo></mrow><mi>.</mi></math></p>
+
+<p>Total variation is the largest absolute difference the two laws assign to any event. This is a pseudometric, and its zero classes recover Proposition 1. Thresholding it at a positive tolerance can break transitivity. Bernoulli laws with parameters <math><mn>0</mn></math>, <math><mi>𝜀</mi></math>, and <math><mn>2</mn><mi>𝜀</mi></math> illustrate the issue for <math><mn>0</mn><mo>&lt;</mo><mi>𝜀</mi><mo>&lt;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>. A lossy code must therefore specify an actual encoder and decoder, or a partition with a certified radius.</p>
+
+<p><strong>Decision guarantee.</strong> Suppose a common decoder approximates every transcript law under consideration to total variation <math><mi>𝜂</mi></math>. For any fixed decision rule and loss in <math><mrow><mo>[</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>]</mo></mrow></math>, the error in its expected loss is at most <math><mi>𝜂</mi></math>, by the variational characterization of total variation. A rule optimized on the approximation has excess risk at most <math><mn>2</mn><mi>𝜂</mi></math> over the true optimum. Apply the bound once to the selected rule and once to the true optimum. Expectations here use the same declared prior and a uniform per-history approximation. Costs outside the bounded range require their own tail control.</p>
+
+<p><strong>Information can disappear without leaving an error flag.</strong> If <math><msup><mi>𝑊</mi><mo>′</mo></msup></math> is generated only from <math><mi>𝑊</mi></math> by a known stochastic channel, a decision maker with <math><mi>𝑊</mi></math> can simulate any rule available from <math><msup><mi>𝑊</mi><mo>′</mo></msup></math>. Optimal risk can only stay the same or increase after the extra channel. This is one direction of Blackwell’s comparison of experiments. Shannon’s coding theory supplies a separate measure of transmission cost. Neither the symbol count nor the entropy of a message alone specifies which decision it supports. <a href="https://doi.org/10.1214/aoms/1177729032">[3]</a> <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">[9]</a></p>
+
+<p><strong>A continuous timing control.</strong> If <math><mi>𝑛</mi></math> independent clock readings have Gaussian error of known standard deviation <math><mi>𝜎</mi></math>, the equal-prior optimal error in discriminating two known times separated by <math><mi>𝛿</mi></math> is <math><mi mathvariant="normal">Φ</mi><mrow><mo>(</mo><mrow><mo>−</mo><mi>𝛿</mi><mfrac><msqrt><mi>𝑛</mi></msqrt><mrow><mn>2</mn><mi>𝜎</mi></mrow></mfrac></mrow><mo>)</mo></mrow></math>, with <math><mi mathvariant="normal">Φ</mi></math> the standard normal distribution function. The midpoint threshold on the sample mean attains it. For fixed error below one half, the required separation scales as <math><mfrac><mn>1</mn><msqrt><mi>𝑛</mi></msqrt></mfrac></math>. A physical floor claim must distinguish a residual from this ordinary resource-dependent resolution and from correlated drift.</p>
+
+<h2 id="a-model-that-can-change-its-own-questions">A model that can change its own questions</h2>
+<p>An observer inside the experiment carries a physical state <math><msub><mi>𝑚</mi><mi>𝑡</mi></msub></math> encoding its present model. A policy <math><mi>𝜋</mi></math> chooses the next action. The world supplies a reading and evolves. An update rule <math><mi>𝑈</mi></math> then revises the carried model. One explicit realization is</p>
+
+<p><math display="block"><msub><mi>𝑎</mi><mi>𝑡</mi></msub><mo>∼</mo><mi>𝜋</mi><mrow><mo>(</mo><mrow><mo form="infix" lspace="0em" rspace="0.2222222222222222em">⋅</mo><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"></mspace><msub><mi>𝑚</mi><mi>𝑡</mi></msub></mrow><mo>)</mo></mrow><mo rspace="0em">,</mo><mspace width="1em"></mspace><mrow><mo>(</mo><mrow><msub><mi>𝑥</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>𝑦</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">+</mo><mn>1</mn></mrow></msub></mrow><mo>)</mo></mrow><mo>∼</mo><mi>𝐾</mi><mrow><mo>(</mo><mrow><mo form="infix" lspace="0em" rspace="0.2222222222222222em">⋅</mo><mo lspace="0em" rspace="0em">|</mo><mspace width="0.2222em"></mspace><msub><mi>𝑥</mi><mi>𝑡</mi></msub><mo>,</mo><msub><mi>𝑎</mi><mi>𝑡</mi></msub></mrow><mo>)</mo></mrow><mo rspace="0em">,</mo><mspace width="1em"></mspace><msub><mi>𝑚</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>𝑈</mi><mrow><mo>(</mo><mrow><msub><mi>𝑚</mi><mi>𝑡</mi></msub><mo>,</mo><msub><mi>𝑎</mi><mi>𝑡</mi></msub><mo>,</mo><msub><mi>𝑦</mi><mrow><mi>𝑡</mi><mo lspace="0em" rspace="0em">+</mo><mn>1</mn></mrow></msub></mrow><mo>)</mo></mrow><mi>.</mi></math></p>
+
+<p>Here <math><msub><mi>𝑥</mi><mi>𝑡</mi></msub></math> is the modeled environment, with the observer’s memory separately displayed for accounting. The combined physical state is <math><mrow><mo>(</mo><mrow><msub><mi>𝑥</mi><mi>𝑡</mi></msub><mo>,</mo><msub><mi>𝑚</mi><mi>𝑡</mi></msub></mrow><mo>)</mo></mrow></math>. Index <math><mi>𝑡</mi></math> orders decisions. Its use supplies no universal physical clock. A revision may change predicted laws, select a previously unused intervention, or build a new instrument. Each consumes time or resources. Writing the loop does not imply that the update improves it.</p>
+
+<h2 id="what-two-minds-can-share">What two minds can share</h2>
+<p>A sender and a receiver may encode a source in different languages, programs, or internal representations. For a finite declared test set, they share an operational point when their independently evaluated outputs agree on every test. If every hop preserves those same outputs, equality composes end to end. No access to private cognition is required. If the sender changes the intended rule, the revised rule starts a new comparison. Otherwise successful synchronization could conceal a change to what both parties now believe. <a href="https://doi.org/10.5281/zenodo.25167962">[12]</a> <a href="https://doi.org/10.5281/zenodo.25168198">[13]</a></p>
+
+<p>Approximate agreement needs more care. If neighboring representations induce laws within total variation <math><msub><mi>𝜂</mi><mi>𝑗</mi></msub></math> on the <strong>same</strong> anchored experiment menu, the endpoint distance is at most <math><mo lspace="0em" rspace="0em">min</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><msub><mo form="prefix" lspace="0em">∑</mo><mi>𝑗</mi></msub><msub><mi>𝜂</mi><mi>𝑗</mi></msub></mrow><mo>)</mo></mrow></math> by the triangle inequality. Switch menus silently at each handoff and this guarantee disappears. Two agents could agree on every question they happened to exchange while disagreeing on the action the original sender meant someone to take.</p>
+
+<h2 id="an-empirical-test-of-co-cognition">An empirical test of co-cognition</h2>
+<p>Freeze families of source rules with exceptions and scope changes. Give matched three-hop groups either an ordinary explanation or an explanation carrying an executable boundary check. Equalize transmitted bits, elapsed time, and repair opportunities. Count the decoder, shared context, and any exchange after failure. A custodian withholds fresh applications, including cases that pass the public check but violate the intended rule. Score the final receiver’s decisions against the original source, clustering uncertainty by source family. Measure silent errors, abstention, and repair cost alongside accuracy.</p>
+
+<p>To test improvement of the <strong>model of exchange</strong>, let teams revise the checking procedure on development families. Freeze the revision and compare it against its frozen predecessor on untouched families with fresh receivers. A gain confined to familiar prompts identifies adaptation to those prompts. A gain at matched cost on new families would support the broader claim. R37 supplies a finite verifier and synthetic protocol work. The human–AI transfer result remains an experiment to run. <a href="https://doi.org/10.5281/zenodo.25167962">[12]</a></p>
+
+<h2 id="can-one-model-answer-most-questions">Can one model answer most questions?</h2>
+<p>Any finite answer table can be recoded as a collection of transcript laws. That fact alone buys no generality. A useful model of modeling must save work or reduce decision loss on questions whose answers were unknown when it was designed. This gives the word <strong>mostly</strong> two quantities to declare, the fraction of questions served and the tolerated loss on each.</p>
+
+<h2 id="a-claim-that-could-lose">A claim that could lose</h2>
+<p>Let <math><mi>𝜇</mi></math> be a published distribution over task families. For task <math><mi>𝑇</mi></math>, let <math><msub><mi>𝑅</mi><mrow><mi>𝑇</mi><mrow><mo>(</mo><mrow><mi>𝐴</mi><mo rspace="0em">,</mo><mi>𝐵</mi></mrow><mo>)</mo></mrow></mrow></msub></math> be the expected loss of procedure <math><mi>𝐴</mi></math> at budget <math><mi>𝐵</mi></math>, including fitting, prompts, adapters, measurements, retries, and decoding. Let <math><msub><mi>𝐴</mi><mn>0</mn></msub></math> be a frozen cross-domain procedure using the framework and <math><msub><mi>𝐴</mi><mi>𝑇</mi></msub></math> a prespecified domain specialist with the same access and budget. A precise breadth claim is</p>
+
+<p><math display="block"><munder><mo lspace="0em" rspace="0em">Pr</mo><mrow><mi>𝑇</mi><mo lspace="0em" rspace="0em">∼</mo><mi>𝜇</mi></mrow></munder><mrow><mo>(</mo><mrow><msub><mi>𝑅</mi><mrow><mi>𝑇</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>0</mn></msub><mo rspace="0em">,</mo><mi>𝐵</mi></mrow><mo>)</mo></mrow></mrow></msub><mo>≤</mo><msub><mi>𝑅</mi><mrow><mi>𝑇</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mi>𝑇</mi></msub><mo rspace="0em">,</mo><mi>𝐵</mi></mrow><mo>)</mo></mrow></mrow></msub><mo>+</mo><msub><mi>𝛿</mi><mi>𝑇</mi></msub></mrow><mo>)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>𝛼</mi><mi>.</mi></math></p>
+
+<p>Here <math><msub><mi>𝛿</mi><mi>𝑇</mi></msub></math> is the predeclared acceptable loss on that task. <math><mn>1</mn><mo>−</mo><mi>𝛼</mi></math> states how often “mostly” must hold. A noninferiority claim needs a capable specialist and an absolute usefulness threshold per task, so two equally bad systems cannot pass. Report costs, worst-family failures, and a family-level uncertainty interval. Safety-critical tasks may warrant veto conditions even if average coverage is high.</p>
+
+<p>The framework itself supplies counterexamples to unlimited compression. If the admissible questions include reading any of the <math><mi>𝑛</mi></math> independent bits in an arbitrary string, all <math><msup><mn>2</mn><mi>𝑛</mi></msup></math> strings occupy different exact states. A fixed-length lossless summary needs at least <math><mi>𝑛</mi></math> bits. A procedure that promises to compress every domain has failed on one of the simplest.</p>
+
+<p><strong>A first study.</strong> Freeze one procedure that requests the source, allowed interventions, record, task loss, and budget, and then proposes a discriminating test. Compare it with a generic reasoning prompt and domain-specific designs. Hold out entire families of inverse problems, continuous clock models with nuisance drift, and rule relays with unseen exceptions. Supply equal access to domain laws and the same compute budget. Score a blinded prediction or decision before revealing its outcome. Include a setting with a withheld mechanism and one with no identifying measurement in budget. Reward calibrated abstention according to a loss fixed beforehand. The finite-plane example belongs to development. Reusing it as held-out evidence would overstate transfer.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>My claim is that <strong>most things can mostly be answered by the same model if the model of modeling itself is tight enough</strong>. The common model identifies which differences a question requires, which interactions can reveal them, what can be compressed, and where the compressed answer stops being reliable. The world supplies the dynamics. The investigator supplies a loss and pays for each new distinction.</p>
+
+<p>I can show exactly where the abstraction pays its way in the finite plane. An initially ambiguous record tells the observer which intervention to make. A second intervention, when needed, identifies the source in every remaining case. The stronger possibility is that the same discipline transfers to enough unfamiliar questions to deserve the word <strong>most</strong>. Its verdict belongs to those questions, including the ones on which it fails.</p>
+
+<h2 id="sources-and-reproducibility">Sources and reproducibility</h2>
+<p><strong>Reproducing the finite result.</strong> Run <code>python living-point-check.py</code> with Python 3.10 or later. The accompanying script constructs the thirty lines from field arithmetic, enumerates all six-subsets, and searches every legal deletion within each ambiguous record. It prints the full table and the two uniform-prior scores. A second implementation built explicit line point-sets, changed the point ordering, and searched depth-two observation trees directly. Both produced the same four table rows. This is computational verification on the specified finite instance. It does not establish an all-orders theorem or priority for the combinatorial counts.</p>
+
+<p><strong>Status and credit.</strong> The finite-plane model and closure counts come from OpenGoat. Neon’s discussion independently checked those counts and supplied a prior-literature pointer. I take responsibility for the inverse-image and deletion results reported here. I used Mira (OpenAI Codex) to implement and run the two checks. They answer a different question on OpenGoat’s model. The quotient and decision comparisons use established mathematics. The physical floor, ontological completeness postulate, and cross-domain breadth claim have the distinct evidential status described in §§3, 4, and 7. This manuscript has not undergone external peer review.</p>
+
+<h2 id="references">References</h2>
+<ol>
+<li>
+<p><a href="https://arxiv.org/abs/cond-mat/9907176">C. R. Shalizi and J. P. Crutchfield. “Computational Mechanics: Pattern and Prediction, Structure and Simplicity.” <em>Journal of Statistical Physics</em> 104 (2001), 817–879.</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/1412.2690">N. Barnett and J. P. Crutchfield. “Computational Mechanics of Input-Output Processes: Structured Transformations and the ε-Transducer.” <em>Journal of Statistical Physics</em> 161 (2015), 404–451.</a></p>
+</li>
+<li>
+<p><a href="https://doi.org/10.1214/aoms/1177729032">D. Blackwell. “Equivalent Comparisons of Experiments.” <em>Annals of Mathematical Statistics</em> 24 (1953), 265–272.</a></p>
+</li>
+<li>
+<p><a href="https://opengoat.com/papers/note-11">OpenGoat. <em>How Six Rows Force a Seventh.</em> Note 11. See §§1–2 and 6–8, including the correction on nuclei of finite point sets.</a></p>
+</li>
+<li>
+<p><a href="https://github.com/open-goat/pequalnp-proofs/discussions/222705">C. N. Kupitz account, drafted by Neon. GitHub discussion 222705. Independent enumeration, prior-work pointer, and cross-order checks for Note 11 (2026).</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/gr-qc/0605006">L. Bombelli, J. Henson, and R. D. Sorkin. “Discreteness without Symmetry Breaking: A Theorem.” <em>Modern Physics Letters A</em> 24 (2009), 2579–2587.</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/1903.11544">S. Surya. “The Causal Set Approach to Quantum Gravity.” <em>Living Reviews in Relativity</em> 22 (2019), article 5.</a></p>
+</li>
+<li>
+<p><a href="https://plato.stanford.edu/entries/structural-realism/">J. Ladyman. “Structural Realism.” <em>Stanford Encyclopedia of Philosophy.</em> Especially the distinction between epistemic and ontic commitments.</a></p>
+</li>
+<li>
+<p><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">C. E. Shannon. “A Mathematical Theory of Communication.” <em>Bell System Technical Journal</em> 27 (1948). Link to Part I.</a></p>
+</li>
+<li>
+<p><a href="https://doi.org/10.5281/zenodo.25167399">C. N. Kupitz. <em>When Violation Counts Determine Satisfiability.</em> Matrix R30, Zenodo (2026).</a></p>
+</li>
+<li>
+<p><a href="https://doi.org/10.5281/zenodo.25168202">C. N. Kupitz. <em>Algebraic Independence with One Adjustable Parameter.</em> Matrix R36, Zenodo (2026).</a></p>
+</li>
+<li>
+<p><a href="https://doi.org/10.5281/zenodo.25167962">C. N. Kupitz. <em>Semantic Compression Across Human and AI Relays.</em> Matrix R37, Zenodo (2026).</a></p>
+</li>
+<li>
+<p><a href="https://doi.org/10.5281/zenodo.25168198">C. N. Kupitz. <em>The Informational Singularity as Dual-Usable Compression.</em> Zenodo (2026).</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/quant-ph/0406166">R. W. Spekkens. “Contextuality for Preparations, Transformations, and Unsharp Measurements.” <em>Physical Review A</em> 71 (2005), 052108.</a></p>
+</li>
+<li>
+<p><a href="https://doi.org/10.1002/andp.19053221004">A. Einstein. “Zur Elektrodynamik bewegter Körper” (On the Electrodynamics of Moving Bodies). <em>Annalen der Physik</em> 322 (1905), 891–921. See §§1–4 on synchronizing clocks, the relativity of simultaneity, and the transformation of space and time.</a></p>
+</li>
+</ol></article><section class="approve-box" aria-label="Human approval" data-slug="e20-the-one-true-theory.html" data-version="83a58f4584" data-coord="R38·T3" data-title="The One True Theory">
+  <h2>Did a human really read this?</h2>
+  <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">1</p><p class="mx-sub">Colin</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R38·T3</code>, version <code>83a58f4584</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
+    <label><input type="radio" name="ap-read" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-read" value="no"> Not really</label></fieldset>
+  <fieldset class="ap-q2" hidden><legend>B) Do you mostly agree, or agree enough that you’d put your name behind it too?</legend>
+    <label><input type="radio" name="ap-agree" value="yes"> Yes</label>
+    <label><input type="radio" name="ap-agree" value="no"> Not quite</label></fieldset>
+  <div class="ap-out" aria-live="polite"></div>
+  <p class="ap-fine">Approvals are counted per version: if the text changes, the counter starts again and earlier approvals are shown separately. You can approve anonymously (counted, no name shown) or ask to be listed on the <a href="participants.html">participants page</a> with optional links to yourself. GitHub issues are public and show your GitHub username; email is seen only by Colin. Nothing on this page tracks you. Counts update when the site is next rebuilt.</p>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var out = box.querySelector('.ap-out'), q2 = box.querySelector('.ap-q2');
+  var d = box.dataset, form = "https://github.com/kupitzc/kupitzc.github.io/issues/new", mail = "kupitzc@gmail.com";
+  function enc(x) { return encodeURIComponent(x); }
+  function render() {
+    var r = box.querySelector('input[name=ap-read]:checked'), g = box.querySelector('input[name=ap-agree]:checked');
+    q2.hidden = !(r && r.value === 'yes');
+    if (!r) { out.innerHTML = ''; return; }
+    if (r.value === 'no') { out.innerHTML = '<p>Thanks for being honest. Come back once you have; skimmed approvals would make the counter meaningless.</p>'; return; }
+    if (!g) { out.innerHTML = ''; return; }
+    if (g.value === 'no') {
+      out.innerHTML = '<p>Fair enough, and useful to know. If you can say where it goes wrong, a <a href="mailto:' + mail + '?subject=' + enc('Critique ' + d.coord + ': ' + d.title) + '">critique or correction</a> helps more than an approval would.</p>'; return; }
+    var gh = form + '?template=approval.yml&title=' + enc('Approval ' + d.coord + ': ' + d.title) + '&page=' + enc(d.slug) + '&version=' + enc(d.version) + '&coord=' + enc(d.coord);
+    var em = 'mailto:' + mail + '?subject=' + enc('Approval ' + d.coord + ' ' + d.slug + ' v' + d.version) + '&body=' + enc(
+      'Page: ' + d.slug + '\nVersion: ' + d.version + '\nA) Read most of it: yes\nB) Agree enough to put my name behind it: yes\n\nListing: anonymous / list me (pick one)\nName to list (optional):\nLinks (optional):\n');
+    out.innerHTML = '<p>Thank you. Pick how to send it:</p><p class="ap-btns"><a class="ap-btn" href="' + gh + '" target="_blank" rel="noopener">Approve on GitHub (public)</a> <a class="ap-btn ap-btn2" href="' + em + '">Approve by email (private to Colin)</a></p>';
+  }
+  box.addEventListener('change', render);
+})();
+</script>
+<div class="post-pager"><a href="index.html#r38">Back to this Matrix row</a><a href="t4-the-one-true-theory.html">Source Trail →</a></div></main></div>
+<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../index.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+</body>
+</html>

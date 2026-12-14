@@ -5,13 +5,61 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-12T23:39:32Z</updated>
+  <updated>2026-12-14T01:59:52Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>The One True Theory (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-the-one-true-theory.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-the-one-true-theory.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T01:59:52Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Exact adaptive recovery on a finite plane, Einstein’s clocks, and a test of how far one model of modeling transfers. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Which Clock Did You Move? (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-the-one-true-theory.html</id>
+    <link href="https://kupitzc.github.io/blog/long-the-one-true-theory.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T01:59:52Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">A changed label, a changed journey, and the two clocks that tell the difference. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>The One True Theory (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/the-one-true-theory.html</id>
+    <link href="https://kupitzc.github.io/blog/the-one-true-theory.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-14T01:59:52Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Two hidden sets light the same lines. What could I do to tell them apart? AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Semantic Compression Across Human and AI Relays (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-semantic-relays.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-semantic-relays.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T10:02:20Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">A proof bounds the drift of a fixed decision rule across handoffs. A separate held-out experiment would test whether a human–AI team can improve its protocol. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Checking the Exception (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-semantic-relays.html</id>
+    <link href="https://kupitzc.github.io/blog/long-semantic-relays.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T10:02:20Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Follow one rule from a sender to a message to a new decision. A matched relay experiment asks what each correction buys. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>What Survives the Handoff? (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/semantic-relays.html</id>
+    <link href="https://kupitzc.github.io/blog/semantic-relays.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-13T10:02:20Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Ten tickets, one cancelled reservation. Can the next reader recover the exception? AI-assisted draft, review pending.</summary>
+  </entry>
   <entry>
     <title>Algebraic Independence with One Adjustable Parameter (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-one-knob.html</id>

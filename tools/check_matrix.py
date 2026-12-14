@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from lxml import html
 from urllib.parse import urlsplit
+from social_companions import research_links_by_row
 root=Path(__file__).resolve().parents[1]/'blog'
 def page(name):
     return html.fromstring((root/name).read_bytes(),parser=html.HTMLParser(encoding='utf-8',huge_tree=True))
@@ -14,12 +15,13 @@ data=json.loads((root/'edition/catalog.json').read_text(encoding='utf8'))
 home=page('index.html')
 expect('Welcome to the Singularity' in ' '.join(home.xpath('//h1')[0].itertext()).replace('  ',' '),'masthead regressed')
 expect(len(data)>=33 and len(home.xpath('//tr[@class="topic"]'))==len(data),'Incomplete Matrix')
+research_links = research_links_by_row(root, home, data)
 links={}
 for row in data:
     rid=row['id']
     dests=[a['url'] for a in row['items']]
     expect(len(dests) in (3,4),rid)
-    expect(home.xpath('//tr[@id=$r]/td//a/@href',r=rid)==dests,rid)
+    expect([a.get('href') for a in research_links[rid]]==dests,rid)
     for tier,f in enumerate(dests,1):
         links.setdefault(f,{})[rid]=(tier,set(dests[:3 if tier<=2 else 4])-{f})
 expect(len(links)>=126,'Missing editions')
