@@ -282,14 +282,14 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Source Trail: Source Trail · What Survives the Handoff?](https://kupitzc.github.io/blog/t4-semantic-relays.html): Drafted with Mira (ChatGPT), not yet checked by Colin
 - [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/semantic-relay-check.zip)
 
-Web edition note for R38 T3: v1.2, revision 380dda4654. The archived DOI and files cover v1.1.
+Web edition note for R38 T3: v1.2, revision 380dda4654. Zenodo v1.2 includes the v1.1 replication ZIP.
 
 ### R38: The One True Theory (Measurement, Choice & Possibility)
 
-- [Quick Take: The One True Theory](https://kupitzc.github.io/blog/the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25174966
-- [Long Take: Which Clock Did You Move?](https://kupitzc.github.io/blog/long-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25174966
-- [Working paper: The One True Theory](https://kupitzc.github.io/blog/e20-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25174966
-- [Source Trail: Source Trail · The One True Theory](https://kupitzc.github.io/blog/t4-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25174966
+- [Quick Take: The One True Theory](https://kupitzc.github.io/blog/the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
+- [Long Take: Which Clock Did You Move?](https://kupitzc.github.io/blog/long-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
+- [Working paper: The One True Theory](https://kupitzc.github.io/blog/e20-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
+- [Source Trail: Source Trail · The One True Theory](https://kupitzc.github.io/blog/t4-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
 - [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory-source.zip)
 
 ### R39: Revealed or Built? (Measurement, Choice & Possibility)
@@ -335,4 +335,4 @@ Colin picked the winners and ranked the games. Mira wrote the My Real Take essay
 - [Airbourne · Airbourne has already hired you to play percussion](https://kupitzc.github.io/blog/my-real-take-airbourne.html)
 - [Eminem · I’d like to nominate the hat in the last verse of “Stan”](https://kupitzc.github.io/blog/my-real-take-eminem.html)
 
-R6 companion: [CAPS v1.7 working draft](https://kupitzc.github.io/blog/caps-v1-7.html), revised by Claude. Full review pending.
+R6 companion: [CAPS v1.7 working draft](https://kupitzc.github.io/blog/caps-v1-7.html), revised by Claude. Full review pending. https://doi.org/10.5281/zenodo.25240526
