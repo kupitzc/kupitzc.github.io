@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actual Cardinality — Colin N. Kupitz</title>
+<meta name="description" content="When can one yes-or-no question distinguish any two finite sizes? A classification for subsets and labelings, with proofs and reproducible checks.">
+<meta name="author" content="Colin N. Kupitz">
+<meta name="citation_title" content="Actual Cardinality">
+<meta name="citation_author" content="Kupitz, Colin N.">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://kupitzc.github.io/proofs/actual-cardinality-r01.pdf">
+<meta property="og:title" content="Actual Cardinality">
+<meta property="og:type" content="article">
+<meta property="og:description" content="When can one yes-or-no question distinguish any two finite sizes? A classification for subsets and labelings, with proofs and reproducible checks.">
+<meta property="og:url" content="https://kupitzc.github.io/proofs/actual-cardinality.html">
+<link rel="canonical" href="https://kupitzc.github.io/proofs/actual-cardinality.html">
+<style>
+@font-face{font-family:Newsreader;src:url(../blog/edition/newsreader-normal.woff2);font-weight:200 800}
+@font-face{font-family:Instrument;src:url(../blog/edition/instrument-sans-normal.woff2);font-weight:400 700}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#faf9f3;color:#182c2a;font:1.18rem/1.52 Newsreader,Georgia,serif}
+main,nav{width:min(calc(100% - 2.4rem),48rem);margin:auto}nav,.meta,.actions,table,figcaption,footer{font-family:Instrument,Arial,sans-serif}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:1rem 0;border-bottom:1px solid #b9c8be;font-size:.92rem}
+a{color:#185d54;text-underline-offset:.14em}a:focus-visible{outline:3px solid #a95926;outline-offset:3px}h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:600;letter-spacing:-.04em;margin:.35em 0 .25em}h2{font-size:1.9rem;margin:1.45em 0 .4em}h3{font-size:1.35rem;margin:1.05em 0 .4em}
+p{margin:.65em 0}.meta,figcaption,footer{font-size:.92rem}.actions{display:flex;flex-wrap:wrap;gap:.45em 1.25em;font-size:.98rem;margin:1.1em 0}
+.theorem{border-left:4px solid #236e60;background:#edf2ec;padding:.45em 1em}.equation{margin:.8em 0;text-align:center;font:1.04em/1.5 Georgia,serif;overflow-wrap:anywhere}
+table{border-collapse:collapse;font-size:.95rem;width:100%;margin:.9em 0;font-variant-numeric:tabular-nums}td,th{padding:.38em .45em;text-align:left;border-bottom:1px solid #bdcac3}thead{background:#e6eee7}
+figure{margin:1em 0;padding:.6em 0;border-block:1px solid #bdcac3}figure svg{display:block;width:min(100%,33rem);height:auto;margin:0 auto .6em}figcaption{line-height:1.4}
+li{margin:.32em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0e9;padding:.7em 1em;font: .85em/1.5 Consolas,monospace}
+footer{border-top:1px solid #bdcac3;margin:2em 0 1.4em;padding-top:.5em;overflow-wrap:anywhere}
+@media(max-width:510px){table{font-size:.84rem}th,td{padding:.35em .2em}.equation{font-size:.95em}}
+@page{size:A4;margin:16mm 19mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt Georgia,serif;color:#354d46}}
+@media print{body{background:white;color:#12201f;font:10.8pt/1.32 Georgia,serif}main{width:auto}nav,.actions{display:none}
+.sheet+.sheet{break-before:page}.sheet>h2:first-child{margin-top:0}h1{font-size:29pt;margin:.08em 0 .24em}h2{font-size:17.5pt;margin:.65em 0 .35em}h3{font-size:13pt;margin:.65em 0 .25em}
+h2,h3{break-after:avoid}p,li{orphans:2;widows:2}table,figure{break-inside:avoid}table{font-size:9.5pt}figure svg{width:91mm}figure{margin:.5em 0}.meta,footer,figcaption{font-size:9pt}footer{margin:.7em 0 0}.equation{margin:.45em 0}pre{padding:.4em .8em}
+.sheet:last-child{font-size:10.5pt;line-height:1.27}.sheet:last-child p{margin:.48em 0}}
+@media print{body,.sheet:last-child{font-size:11.6pt;line-height:1.38}table{font-size:10.4pt}.sheet:last-child p{margin:.55em 0}}
+h1{margin-bottom:.12em}.sub{font-size:clamp(1.3rem,4vw,1.75rem);line-height:1.15;color:#226455;margin:0 0 1rem}
+.actions{align-items:center}.actions a:first-child{background:#17574b;color:white;text-decoration:none;padding:.55em 1em;border-radius:.3em;font-weight:600}
+.actions a:first-child:hover{background:#0e4239}.meta{color:#425c56}caption{text-align:left;margin-bottom:.4em;color:#425c56}
+@media(max-width:510px){.actions{gap:.65em 1em}td,th{padding:.5em .2em}.actions a:first-child{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a href="../">Colin N. Kupitz</a><a href="../blog/e20-the-one-true-theory.html#actual-cardinality">The One True Theory · R38</a></nav>
+<main>
+<h1>Actual Cardinality</h1>
+<p class="sub">When two labels recover every finite size</p>
+<p class="meta">Colin N. Kupitz · Working paper R01 · December 15, 2026</p>
+<div class="actions"><a href="actual-cardinality-r01.pdf">Read the paper (9-page PDF)</a><a href="actual-cardinality-r01-checks.zip">Source and checks (ZIP)</a><a href="actual-cardinality-r01-sha256.txt">SHA-256</a></div>
+<p>Someone hands you a finite set and hides its size. You can add a point, form all unordered pairs, or form all subsets. At the end you get one answer, yes or no. Each experiment starts with the same hidden set. What can you learn?</p>
+<h2>Try two points against six</h2>
+<p>Ask whether the size is odd. Both sets start even. Their pair counts are both odd. Form pairs of those pairs, though, and the answers finally differ.</p>
+<table>
+<caption>One question, three experiments</caption>
+<thead><tr><th scope="col">Operation</th><th scope="col">Start with 2</th><th scope="col">Start with 6</th></tr></thead>
+<tbody><tr><th scope="row">None</th><td>2 · even</td><td>6 · even</td></tr>
+<tr><th scope="row">Form pairs</th><td>1 · odd</td><td>15 · odd</td></tr>
+<tr><th scope="row">Pair again</th><td><strong>0 · even</strong></td><td><strong>105 · odd</strong></td></tr></tbody>
+</table>
+<h2>When does this work for every pair?</h2>
+<p>Allow three operations. Add a point, form all <i>r</i>-element subsets, or form all labelings in <i>b</i> colors. A yes-or-no question about size is persistent if its answer keeps changing arbitrarily far along the number line.</p>
+<div class="theorem"><p><strong>Theorem 1.</strong> For integers <i>r</i>, <i>b</i> ≥ 2, every persistent question can distinguish every pair of finite sizes through suitable experiments exactly when all prime factors of <i>b</i> and <i>b</i> − 1 are at most <i>r</i>.</p></div>
+<p>For unordered pairs, only two colors work for every persistent question. The experiment can depend on the two sizes being compared. A single yes-or-no answer cannot identify all possible sizes.</p>
+<p>What if the instrument tells you only whether the answer changed? The <a href="../blog/e20-the-one-true-theory.html#actual-cardinality">companion example</a> explains why adding points before forming pairs matters. The paper gives the full hypotheses in Theorem 10.</p>
+<h2>Check the result</h2>
+<p>The <a href="actual-cardinality-r01-checks.zip">verification archive</a> contains the paper, its TeX source, Lean proofs for the stated special cases, Python checks and expected results. The general classification and depth recurrence are proved on paper. The README lists the exact formal coverage.</p>
+<p>Extract the archive. With Python 3.10 or newer and Lean 4.35.0-rc2 including <code>leanchecker</code> installed, run this in the extracted folder.</p>
+<pre><code>python -B replay.py --kernel</code></pre>
+<footer><p>Developed with <a href="../genai-disclosure.html">Mira (OpenAI)</a>. This is an author-approved working paper. The PDF retains its original R01 draft label.</p>
+<p id="cite">Kupitz, Colin N. (2026). <cite>Actual Cardinality</cite>. R01. <a href="https://kupitzc.github.io/proofs/actual-cardinality.html">https://kupitzc.github.io/proofs/actual-cardinality.html</a></p></footer>
+</main>
+</body>
+</html>
