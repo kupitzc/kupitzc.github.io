@@ -1630,5 +1630,48 @@
     "tip": ""
    }
   ]
+ },
+ {
+  "id": "r40",
+  "title": "General Medical Research",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "general-medical-research.html",
+    "title": "General Medical Research",
+    "name": "General Medical Research",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-general-medical-research.html",
+    "title": "When Does a Cell Assay Tell Us More?",
+    "name": "From Cell Assay to Patient Outcome",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-cll-il4-and-ibrutinib.html",
+    "title": "Does IL-4 protection predict progression-free survival on ibrutinib in CLL?",
+    "name": "CLL · IL-4 and Ibrutinib",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-general-medical-research.html",
+    "title": "Source Trail: General Medical Research",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

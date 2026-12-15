@@ -5,13 +5,37 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-14T21:38:36Z</updated>
+  <updated>2026-12-15T06:47:34Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>Does IL-4 protection predict progression-free survival on ibrutinib in CLL? (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-cll-il4-and-ibrutinib.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-cll-il4-and-ibrutinib.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T06:47:34Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Colin N. Kupitz approved this hypothesis as theory. Does IL-4 protection measured in pretreatment CLL cells add prognostic information beyond baseline risk and ibrutinib sensitivity alone? A matching clinical validation cohort remains to be identified. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>When Does a Cell Assay Tell Us More? (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-general-medical-research.html</id>
+    <link href="https://kupitzc.github.io/blog/long-general-medical-research.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T06:47:34Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Why a signal that protects CLL cells in a dish needs a second test in patients starting the same drug. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>General Medical Research (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/general-medical-research.html</id>
+    <link href="https://kupitzc.github.io/blog/general-medical-research.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T06:47:34Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Research by disease and target. The first entry asks whether IL-4 protection in CLL cells predicts progression-free survival on ibrutinib. AI-assisted draft, review pending.</summary>
+  </entry>
   <entry>
     <title>Commitment Order and the Evidential Value of Joint Findings (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-revealed-or-built.html</id>
