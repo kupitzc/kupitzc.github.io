@@ -313,6 +313,13 @@ Web edition note for R38 T3: v1.2, revision 380dda4654. The archived DOI and fil
 - [Long Take: The Other Book](https://kupitzc.github.io/blog/long-the-other-book.html): Drafted with Claude (Anthropic), approved by Colin, independent review pending
 - [Working paper: Counting Up From an Empty Menu](https://kupitzc.github.io/blog/e20-the-other-book.html): Drafted with Claude (Anthropic), approved by Colin, independent review pending
 
+### R42: The True Solution to AI Alignment (Measurement, Choice & Possibility)
+
+- [Quick Take: The True Solution to AI Alignment](https://kupitzc.github.io/blog/the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Long Take: The True Solution to AI Alignment · Long Take](https://kupitzc.github.io/blog/long-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Working paper: The True Solution to AI Alignment](https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Source Trail: The True Solution to AI Alignment](https://kupitzc.github.io/blog/t4-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.

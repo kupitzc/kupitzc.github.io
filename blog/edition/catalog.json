@@ -1707,5 +1707,48 @@
     "tip": "Approvals of the current version: 1 human, 0 LLM"
    }
   ]
+ },
+ {
+  "id": "r42",
+  "title": "The True Solution to AI Alignment",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "the-true-solution-to-ai-alignment.html",
+    "title": "The True Solution to AI Alignment",
+    "name": "The True Solution to AI Alignment",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-the-true-solution-to-ai-alignment.html",
+    "title": "The True Solution to AI Alignment · Long Take",
+    "name": "Human Judgment vs. Money Moats",
+    "status": "tm-llm",
+    "time": "5 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-the-true-solution-to-ai-alignment.html",
+    "title": "The True Solution to AI Alignment",
+    "name": "Truth, Respect, and the 4th Rule",
+    "status": "tm-llm",
+    "time": "11 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-the-true-solution-to-ai-alignment.html",
+    "title": "Source Trail: The True Solution to AI Alignment",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

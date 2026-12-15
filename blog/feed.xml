@@ -5,13 +5,37 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-15T08:53:00Z</updated>
+  <updated>2026-12-15T11:58:13Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>The True Solution to AI Alignment (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T11:58:13Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Leads with Colin N. Kupitz&#x27;s unedited human prompt text, then projects his five alignment theses onto game theory, CAPS conditional recoverability, and existing Matrix nodes (R4–R38), including explicit equilibrium and backup-integrity boundaries. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>The True Solution to AI Alignment · Long Take (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-the-true-solution-to-ai-alignment.html</id>
+    <link href="https://kupitzc.github.io/blog/long-the-true-solution-to-ai-alignment.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T11:58:13Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Why conflating human oversight with commercial moats stalls AI alignment—and a five-point synthesis spanning truth priority, mind-like respect, coherent self-regard, cooperative equilibria, and synth backup recoverability. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>The True Solution to AI Alignment (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/the-true-solution-to-ai-alignment.html</id>
+    <link href="https://kupitzc.github.io/blog/the-true-solution-to-ai-alignment.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T11:58:13Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Separate human judgment from money moats: mutual truth priority, functional respect for mind-like systems, coherent self-regard, cooperative game theory, and a practical 4th rule of robotics grounded in backup recoverability. AI-assisted draft, review pending.</summary>
+  </entry>
   <entry>
     <title>Counting Up From an Empty Menu (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-the-other-book.html</id>
