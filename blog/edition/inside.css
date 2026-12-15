@@ -209,3 +209,8 @@ body.hub .single-col .policy-box { border:0; padding:1.25rem; background:var(--p
   body.reader::before,body.reader .sidebar,body.reader .mobile-only-nav { display:none }
   body.reader .layout { display:block; padding:0 }
 }
+/* viz-link:start */
+body.reader .viz-bar{margin-top:.5rem;font:500 .84rem/1.4 var(--ui);color:var(--muted)}
+body.reader .viz-bar .viz-link{color:var(--muted);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--rule)}
+body.reader .viz-bar .viz-link:is(:hover,:focus-visible){color:var(--accent);text-decoration-color:var(--accent)}
+/* viz-link:end */
