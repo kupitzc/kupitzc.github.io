@@ -282,13 +282,13 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Source Trail: Source Trail · What Survives the Handoff?](https://kupitzc.github.io/blog/t4-semantic-relays.html): Drafted with Mira (ChatGPT), not yet checked by Colin
 - [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/semantic-relay-check.zip)
 
-Web edition note for R38 T3: v1.2, revision 380dda4654. Zenodo v1.2 includes the v1.1 replication ZIP.
+Web edition note for R38 T3: v1.2.1, revision 5b94072efe, corrects "The empty menu" in v1.2 (revision 380dda4654). Colin approved v1.2; approval of v1.2.1 is pending. Zenodo v1.2 includes the v1.1 replication ZIP.
 
 ### R38: The One True Theory (Measurement, Choice & Possibility)
 
 - [Quick Take: The One True Theory](https://kupitzc.github.io/blog/the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
 - [Long Take: Which Clock Did You Move?](https://kupitzc.github.io/blog/long-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
-- [Working paper: The One True Theory](https://kupitzc.github.io/blog/e20-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
+- [Working paper: The One True Theory](https://kupitzc.github.io/blog/e20-the-one-true-theory.html): v1.2.1, correction to the approved v1.2; approval pending. https://doi.org/10.5281/zenodo.25240546
 - [Source Trail: Source Trail · The One True Theory](https://kupitzc.github.io/blog/t4-the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25240546
 - [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/the-one-true-theory-source.zip)
 
