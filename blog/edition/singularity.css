@@ -163,3 +163,5 @@ table.atlas,.atlas tbody,.atlas tr,.atlas th,.atlas td{display:block;width:100%}
 @media(max-width:700px){.art{left:68%;top:26%;width:67%}.intro h1 em{font-size:1.4em}.intro p{max-width:min(83%,24em)}.search input{font-size:16px}.filters select{padding-inline:.25rem}}
 @media(min-width:511px) and (max-width:700px){.intro h1{font-size:9vw}.art{left:62%;top:25%;width:58%}.intro p{max-width:63%}}
 @media(prefers-reduced-motion:no-preference){.cover .art img{transform:rotate(calc(var(--progress,0) * 36deg))}.cover .go:active{transform:translateY(1px)}}
+
+.release-policy{font: .93rem/1.55 var(--ui);padding:.65rem 1rem;border-left:3px solid var(--accent);background:rgba(120,107,81,.06);max-width:82ch;margin:1rem 0}

@@ -5,13 +5,37 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-15T06:47:34Z</updated>
+  <updated>2026-12-15T08:53:00Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>Counting Up From an Empty Menu (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-the-other-book.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-the-other-book.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T08:53:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Allow the empty menu in the One True Theory: one class, zero bits. Each test can only refine, and the coarsest summary is MU applied to representations. Approved by Colin. Independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>The Other Book (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-the-other-book.html</id>
+    <link href="https://kupitzc.github.io/blog/long-the-other-book.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T08:53:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">My reply to Emad Mostaque&#x27;s The First Principle: start from a relational zero, borrow his rule, count up to dimensions, and see how much of metaphysics is physics with the menu left open. Approved by Colin. Independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>The Other Book (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/the-other-book.html</id>
+    <link href="https://kupitzc.github.io/blog/the-other-book.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-15T08:53:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Where did zero come from? A face-down deck, the first cut, and why something and nothing arrive as a pair. Approved by Colin. Independent review pending.</summary>
+  </entry>
   <entry>
     <title>Does IL-4 protection predict progression-free survival on ibrutinib in CLL? (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-cll-il4-and-ibrutinib.html</id>
@@ -64,9 +88,9 @@
     <title>The One True Theory (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-the-one-true-theory.html</id>
     <link href="https://kupitzc.github.io/blog/e20-the-one-true-theory.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-14T01:59:52Z</updated>
+    <updated>2026-12-15T08:53:00Z</updated>
     <category term="Enlightenment 2.0"/>
-    <summary type="text">An exact result on a finite plane, a test for a tick of time, and contradoxy in the clicks that reveal a wave. AI-assisted draft, review pending.</summary>
+    <summary type="text">An exact result on a finite plane, a test for a tick of time, and contradoxy in the clicks that reveal a wave. Approved by Colin. Independent review pending.</summary>
   </entry>
   <entry>
     <title>Which Clock Did You Move? (Long Take)</title>
@@ -893,7 +917,7 @@
     <title>Let&#x27;s Cut the Crap: Death to the Enshittification of Society (Long Take)</title>
     <id>https://kupitzc.github.io/blog/long-lets-cut-the-crap.html</id>
     <link href="https://kupitzc.github.io/blog/long-lets-cut-the-crap.html" rel="alternate" type="text/html"/>
-    <updated>2026-12-07T18:34:00Z</updated>
+    <updated>2026-12-15T08:53:00Z</updated>
     <category term="Long Takes"/>
     <summary type="text">The complete, unabridged ten-chapter economic companion: Baumol vs. extractionism, GDP Goodhart failure, uBlock Origin &amp; Manifest V3, billionaire moral math, all 8 UBI studies in full detail, five cost-compression pillars, Socialist Floor / Capitalist Ceiling, and post-scarcity readiness.</summary>
   </entry>

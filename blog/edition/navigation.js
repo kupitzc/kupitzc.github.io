@@ -1,5 +1,12 @@
 (() => {
   'use strict';
+  const strip = document.querySelector('.page-id-strip');
+  if (strip && document.querySelector('.coord-chip, .approve-box')) {
+    const note = document.createElement('p');
+    note.className = 'release-policy';
+    note.innerHTML = '<a href="participants.html">Colin approved as work in progress</a> · Full sign-off and independent review are recorded separately.';
+    strip.after(note);
+  }
   const root = document.documentElement;
   const menu = document.querySelector('.mast .more');
   if (menu) {

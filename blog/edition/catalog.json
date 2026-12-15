@@ -630,8 +630,8 @@
     "name": "Responsible Co-Cognition",
     "status": "tm-released",
     "time": "36 min",
-    "count": "H0·L1",
-    "tip": "Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))"
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
    },
    {
     "url": "t4-responsible-co-cognition.html",
@@ -1573,7 +1573,7 @@
     "title": "The One True Theory",
     "name": "What a Distinction Must Survive",
     "status": "tm-approved",
-    "time": "26 min",
+    "time": "27 min",
     "count": "H1·L0",
     "tip": "Approvals of the current version: 1 human, 0 LLM"
    },
@@ -1671,6 +1671,40 @@
     "time": "",
     "count": "",
     "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r41",
+  "title": "The Other Book",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "the-other-book.html",
+    "title": "The Other Book",
+    "name": "The Other Book",
+    "status": "tm-approved",
+    "time": "2 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "long-the-other-book.html",
+    "title": "The Other Book",
+    "name": "The Full Book",
+    "status": "tm-approved",
+    "time": "27 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
+   },
+   {
+    "url": "e20-the-other-book.html",
+    "title": "Counting Up From an Empty Menu",
+    "name": "Counting Up From an Empty Menu",
+    "status": "tm-approved",
+    "time": "8 min",
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
    }
   ]
  }

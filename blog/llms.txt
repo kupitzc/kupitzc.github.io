@@ -1,3 +1,7 @@
+# Publication status
+
+Colin approved as work in progress. I authorize public release of the unfinished work here. Draft credits identify who wrote it. Only a separate, version-specific sign-off counts toward H. Independent review and replication have their own status.
+
 # Welcome to the Singularity
 
 > Essays by Colin N. Kupitz (cognitive scientist and Bayesian methodologist, PhD) on how modern systems fail people and how to fix them honestly:
@@ -278,6 +282,8 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Source Trail: Source Trail · What Survives the Handoff?](https://kupitzc.github.io/blog/t4-semantic-relays.html): Drafted with Mira (ChatGPT), not yet checked by Colin
 - [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/semantic-relay-check.zip)
 
+Web edition note for R38 T3: v1.2, revision 380dda4654. The archived DOI and files cover v1.1.
+
 ### R38: The One True Theory (Measurement, Choice & Possibility)
 
 - [Quick Take: The One True Theory](https://kupitzc.github.io/blog/the-one-true-theory.html): Approved by Colin N. Kupitz. https://doi.org/10.5281/zenodo.25174966
@@ -301,6 +307,12 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Working paper: Does IL-4 protection predict progression-free survival on ibrutinib in CLL?](https://kupitzc.github.io/blog/e20-cll-il4-and-ibrutinib.html): Drafted with OpenAI Codex, not yet checked by Colin
 - [Source Trail: General Medical Research](https://kupitzc.github.io/blog/t4-general-medical-research.html): Drafted with OpenAI Codex, not yet checked by Colin
 
+### R41: The Other Book (Measurement, Choice & Possibility)
+
+- [Quick Take: The Other Book](https://kupitzc.github.io/blog/the-other-book.html): Drafted with Claude (Anthropic), approved by Colin, independent review pending
+- [Long Take: The Other Book](https://kupitzc.github.io/blog/long-the-other-book.html): Drafted with Claude (Anthropic), approved by Colin, independent review pending
+- [Working paper: Counting Up From an Empty Menu](https://kupitzc.github.io/blog/e20-the-other-book.html): Drafted with Claude (Anthropic), approved by Colin, independent review pending
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.
@@ -315,3 +327,5 @@ Colin picked the winners and ranked the games. Mira wrote the My Real Take essay
 - [Taylor Swift · I’ll take the pen click in “Blank Space”](https://kupitzc.github.io/blog/my-real-take-taylor-swift.html)
 - [Airbourne · Airbourne has already hired you to play percussion](https://kupitzc.github.io/blog/my-real-take-airbourne.html)
 - [Eminem · I’d like to nominate the hat in the last verse of “Stan”](https://kupitzc.github.io/blog/my-real-take-eminem.html)
+
+R6 companion: [CAPS v1.7 working draft](https://kupitzc.github.io/blog/caps-v1-7.html), revised by Claude. Full review pending.
