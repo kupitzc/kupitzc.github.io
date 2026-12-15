@@ -1572,10 +1572,10 @@
     "url": "e20-the-one-true-theory.html",
     "title": "The One True Theory",
     "name": "What a Distinction Must Survive",
-    "status": "tm-llm",
+    "status": "tm-approved",
     "time": "27 min",
-    "count": "H0·L0",
-    "tip": "Approvals of the current version: 0 human, 0 LLM"
+    "count": "H1·L0",
+    "tip": "Approvals of the current version: 1 human, 0 LLM"
    },
    {
     "url": "t4-the-one-true-theory.html",
