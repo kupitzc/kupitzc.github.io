@@ -16,8 +16,9 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Start here](https://kupitzc.github.io/blog/start-here.html): four short entry points and every topic by area
 - [Browse the Matrix](https://kupitzc.github.io/blog/#take-matrix)
 - [Welcome to the Singularity](https://kupitzc.github.io/blog/#long-takes) · Long Takes
-- [Honestly Auditing Modern Society](https://kupitzc.github.io/blog/#tier-1) · Quick Takes
+- [Honestly Auditing Modern Society](https://kupitzc.github.io/) · public home
 - [Enlightenment 2.0](https://kupitzc.github.io/blog/enlightenment-2-0.html) · Working papers
+- [Zenodo and feedback](https://kupitzc.github.io/blog/feedback.html): versioned citations and routes for challenges or replays
 - [Source Trails](https://kupitzc.github.io/blog/enlightenment-2-0.html#tier-4) · Tier 4
 - [The Matrix essay](https://kupitzc.github.io/blog/the-matrix.html): why the site is organized as topics x tiers
 - [How AI was used](https://kupitzc.github.io/genai-disclosure.html): disclosure of AI assistance

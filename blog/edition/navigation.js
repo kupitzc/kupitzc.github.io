@@ -165,8 +165,9 @@ if (keyPanel) {
 (() => {
  const menu=document.querySelector('.mast .more > div');
  if (!menu || !document.querySelector('link[href^="edition/"]')) return;
- const old=menu.querySelector('a[href="../index.html"]');
- if(old && /Research|CV/.test(old.textContent))old.href='../consulting.html#background';
+ for(const old of document.querySelectorAll('.mast .more > div a[href="../index.html"], footer.end a[href="../index.html"]')){
+  if(/Research|CV/.test(old.textContent))old.href='../consulting.html#background';
+ }
  const link=(label,href)=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a};
  menu.prepend(link('C1 · Honestly Auditing Modern Society','../index.html'),link('C2 · Welcome to the Singularity','index.html'),link('C3 · Enlightenment 2.0','enlightenment-2-0.html'),link('Zenodo · Give feedback','feedback.html'));
  const id=document.querySelector('.coord-chip')?.textContent.match(/^R(\d+)·T3$/);
