@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does the next prime land? · Colin N. Kupitz</title>
+<meta name="description" content="Reproduce a known prime-index jump using an exact count, a local sieve and a primality certificate.">
+<link rel="canonical" href="https://kupitzc.github.io/blog/prime-jump.html">
+<meta property="og:title" content="Where does the next prime land?"><meta property="og:description" content="Reproduce a known prime-index jump using an exact count, a local sieve and a primality certificate.">
+<meta property="og:url" content="https://kupitzc.github.io/blog/prime-jump.html">
+<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="stylesheet" href="edition/singularity.css"><link rel="stylesheet" href="edition/portals.css">
+<link rel="stylesheet" href="edition/records.css">
+</head><body><a href="#reading" class="skip">Skip to content</a><header class="ck-head"><div class="ck-shell ck-top"><a class="ck-id" href="../index.html"><img width="39" height="39" src="edition/orbit.svg" alt=""><span>Colin N. Kupitz</span></a><nav aria-label="Reading levels"><a href="../index.html"><span>C1</span>HAMS</a><a href="index.html"><span>C2</span>Singularity</a><a href="enlightenment-2-0.html"><span>C3</span>E2.0</a><a href="feedback.html">Zenodo</a><a href="index.html#take-matrix">Matrix</a></nav><a class="ck-consult" href="../consulting.html">Consulting →</a></div></header>
+<main class="edition-records" id="reading"><div class="opening"><div class="ck-shell pair"><div>
+<div class="eyebrow">R45·T3 &nbsp; / &nbsp; Replication note &nbsp; / &nbsp; v1.0</div>
+<h1>Where does the next prime land?</h1>
+<p class="lead">The estimate missed by 11,504,667 integers. An exact count and a short sieve found the requested prime.</p>
+</div><aside><a class="action" href="measurement-and-choice/prime-jump-17-v1.zip" download>Download code and proofs ↓</a>
+<p>December 16, 2026 · H0·L0</p><p>Colin N. Kupitz authorized publication. ChatGPT wrote the analysis and code. Colin has not reviewed this edition. Independent review is pending.</p></aside></div></div>
+<div class="ck-shell"><article class="note">
+<h2 id="human">Part I · Colin’s words</h2><p class="caption">Human prompt, unedited. Reproduced from <a href="e20-a-sieve-of-a-sieve.html#part-i-colins-words">the original R45 paper</a>.</p>
+<blockquote>like, each of the major resonant nodes adds a new form of resonance moving forward. the 'clap' will land on a prime always, and the wave spreading and reconvening in between will catch more prime numbers. but the major primes will have their own building path. a sieve of a seive</blockquote>
+<h2 id="bridge">Bridge · From Literal Human Thesis to Formal Matrix Projection</h2>
+<p>Call the first prime in a surviving list its first “clap.” To find the next one, use the previous prime as a position in the full list of primes. That gives a precise question for a computer.</p>
+<h2 id="calculation">Part II · A jump from height 16 to 17</h2>
+<p class="caption">Computational analysis by ChatGPT</p>
+<p>Start with 2. The second prime is 3, the third is 5, and the fifth is 11. This familiar pattern appears in <a href="https://oeis.org/A007097">OEIS A007097</a>. At height 16 the input is 75,063,692,618,249. Which prime sits at that position?</p>
+<p>Inverting the smooth Riemann R function gives a nearby integer. Lehmer’s counting method gives the exact number of primes up to that point without listing them all.</p>
+<dl>
+<div><dt>Estimated location</dt><dd>2,586,559,741,900,744</dd></div>
+<div><dt>Primes through that integer</dt><dd>75,063,692,942,480</dd></div>
+<div><dt>Requested rank</dt><dd>75,063,692,618,249</dd></div>
+<div><dt>Excess primes</dt><dd>324,231</dd></div>
+<div><dt>Prime at height 17</dt><dd>2,586,559,730,396,077</dd></div>
+</dl>
+<p>Starting at the largest prime at or below the estimate, the program stepped back 324,231 prime positions within a sieved window of 16 million integers. The result agrees with the published sequence. A separate Lucas certificate establishes that this integer is prime. The count and the local search establish its rank.</p>
+<h3>Why correct every jump?</h3>
+<p>Seven successive estimates from height 16 miss the published height-23 term by just 5.34 parts per billion. At that scale the miss is over 153 quadrillion integers. Starting the final jump from the published height-22 value cuts the miss to about 1.36 trillion integers. These comparisons use known values and measure the error of this approximation.</p>
+<p>The replay checks one exact rank beyond the starting value. It verifies primality for the published candidates through height 23. It leaves the remaining six ranks unchecked. The calculation reproduces a known term and establishes no new complexity bound.</p>
+<h3>Reproduce the jump</h3>
+<p>The <a href="measurement-and-choice/prime-jump-17-v1.zip">replay archive</a> includes C++ source, Python code, stored certificates and build instructions. The C++ inputs are the estimate and the target rank. The expected prime is absent from the search code.</p>
+<pre><code>rank.exe 2586559741900744 75063692618249</code></pre>
+<p>Five reference counts and two search controls passed. One six-thread Windows run took 42.4 seconds including those checks. Runtime depends on hardware and compiler.</p>
+<details class="method"><summary>Verify the download</summary><p>SHA-256 of the ZIP</p><code>c5a17e4c2e95f0bc80de9356caa9591918c767c0c30085fc448385c23289c001</code><p>Compare it with the value from <code>Get-FileHash</code> or <code>sha256sum</code>. The archive also lists individual file hashes.</p></details>
+<p class="rule"><a href="publication-history.html#r45">R45 publication history</a> · <a href="e20-a-sieve-of-a-sieve.html">Working paper</a> · <a href="feedback.html?row=r45#respond">Challenge the calculation</a></p>
+</article></div></main>
+<footer class="ck-foot"><div class="ck-shell"><strong>Colin N. Kupitz, Ph.D.</strong><a href="index.html#take-matrix">The Matrix</a><a href="start-here.html">Start here</a><a href="downloads.html">Downloads</a><a href="../consulting.html#background">Research &amp; CV</a><a href="../genai-disclosure.html">AI disclosure</a><a href="feed.xml">Feed</a></div></footer></body></html>
