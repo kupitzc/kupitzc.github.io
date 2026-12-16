@@ -3,6 +3,7 @@
 - [C1 · HAMS](https://kupitzc.github.io/) · Quick Takes
 - [C2 · Welcome to the Singularity](https://kupitzc.github.io/blog/) · Long Takes and Matrix
 - [C3 · Enlightenment 2.0](https://kupitzc.github.io/blog/enlightenment-2-0.html) · Provisional papers and replays
+- [TimesFM forecast test](https://kupitzc.github.io/blog/timesfm-tides.html) · Nine coastal gauges and British electricity demand, with daily errors and replay code.
 - [Publication history](https://kupitzc.github.io/blog/publication-history.html) · Dated file versions, GitHub deployments and SHA-256 hashes
 - [R45 computational supplement](https://kupitzc.github.io/blog/prime-jump.html) · Human prompt, AI analysis and replay of a known prime rank
 - [Zenodo and public feedback](https://kupitzc.github.io/blog/feedback.html) · Check the exact version or DOI.

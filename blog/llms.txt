@@ -18,6 +18,7 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 - [Welcome to the Singularity](https://kupitzc.github.io/blog/#long-takes) · Long Takes
 - [Honestly Auditing Modern Society](https://kupitzc.github.io/) · public home
 - [Enlightenment 2.0](https://kupitzc.github.io/blog/enlightenment-2-0.html) · Working papers
+- [TimesFM forecast test](https://kupitzc.github.io/blog/timesfm-tides.html) · Nine coastal gauges and British electricity demand, with daily errors and replay code.
 - [Publication history](https://kupitzc.github.io/blog/publication-history.html) · Dated file versions, GitHub deployments and SHA-256 hashes
 - [R45 computational supplement](https://kupitzc.github.io/blog/prime-jump.html) · Human prompt, AI analysis and replay of a known prime rank
 - [Zenodo and feedback](https://kupitzc.github.io/blog/feedback.html): versioned citations and routes for challenges or replays
