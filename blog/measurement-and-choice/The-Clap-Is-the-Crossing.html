@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The clap is the crossing · A sieve of a sieve</title>
+<style>
+:root{--ink:#152f33;--accent:#00655b;--light:#ddf1e9;--rust:#a04914;--rule:#cadad7}
+*{box-sizing:border-box}body{margin:0;background:#f8f8f2;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:24px auto 48px;width:min(94%,920px)}header,.row,form,.presets{display:flex;flex-wrap:wrap;gap:9px;align-items:center}header,.row{justify-content:space-between}header,.cap{color:var(--accent);font-weight:750;letter-spacing:.115em;text-transform:uppercase;font-size:11px}header{border-bottom:1px solid #789894;padding-bottom:12px}
+h1,h2{font:700 clamp(35px,5.6vw,56px)/1.05 Georgia,serif;letter-spacing:-.038em;margin:22px 0 10px}h2{font-size:26px;margin:0 0 9px}p{max-width:760px;margin:8px 0 13px}.muted,small,footer{font-size:14px;color:#49606a}
+section{padding:21px;border:1px solid #d5ded9;background:white;border-radius:14px;margin:15px 0}form{gap:6px}
+button,input{padding:8px 12px;border:1px solid #a5bfba;background:#fff;color:#164641;font:inherit;border-radius:7px;max-width:100%}button{font-weight:630;cursor:pointer}button:hover{background:#eff8f2}button:disabled{opacity:.5;cursor:default}.dark,.dark:hover{background:var(--accent);color:white}input{width:115px;text-align:right}button:focus-visible,input:focus-visible{outline:2px solid #bd671e;outline-offset:2px}
+.presets{margin:10px 0 17px;gap:6px}.presets button{font-size:13px;padding:4px 10px}.presets button[aria-pressed=true]{color:var(--accent);background:var(--light);border-color:var(--accent)}
+.result{background:#103f41;color:white;padding:17px;border-radius:10px;margin-top:12px}.result .cap{color:#a3e4d7}.result strong{font:700 clamp(20px,3.3vw,31px)/1.2 Georgia,serif}#flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:13px}#flow span{background:#295456;color:#e1f1ee;min-width:36px;text-align:center;padding:4px 8px;border-radius:6px;font-weight:650}#flow span.half{color:#3b2711;background:#ffce88}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;text-align:center;font-size:15px}th{font-size:12px;color:#446069}td,th{padding:7px 4px;border-bottom:1px solid #e0e9e5}td.mid{font-weight:720;background:#f1f6f3}td.mid.yes{background:#fff1d8;color:#79370d}td.pass b,td.fire b,td.rest b{font-weight:650;display:inline-block;min-width:1.95em;padding:2px 6px;border-radius:5px}td.pass b{background:var(--light);color:var(--accent)}td.fire b{background:#ffe4ba;color:#79370d}td.rest b{background:#f1f3f2;color:#56686f}td:nth-child(1){color:#456269;font-size:13px}
+#verdict{font-weight:600;color:var(--accent);margin:12px 0 0}.box{background:#eef6f3;border-radius:9px;padding:12px 15px;margin:12px 0;color:#114e4c}.eq{font:19px/1.6 Georgia,serif}details{border-top:1px solid var(--rule);margin:13px 0 0;padding:12px 0 0}summary{font-weight:670;cursor:pointer}code{font-size:14px}#status{margin:6px 0;color:#954010}#reference{font-family:monospace}footer{margin:15px 0}
+@media(max-width:560px){section{padding:12px}body{font-size:15px}main{width:96%}header,.cap{font-size:10px}input,button{padding:7px 9px}input{width:99px}table{font-size:13px}td,th{padding:6px 2px}th{font-size:10px}.result{padding:12px}#flow{font-size:14px}#flow span{padding:4px 6px;min-width:25px}.eq{font-size:16px}.muted,small,footer{font-size:13px}h2{font-size:23px}}
+</style></head><body><main>
+<header><span>Actual Dimensionality</span><span>Prime clock · 05</span></header>
+<h1>The clap is the crossing</h1>
+<p>Put a point halfway between two successive readings of the clock. At every level, a half-integer means the count advanced. A whole number means it stayed put.</p>
+<section>
+<div class="row"><form id="jump"><label for="n">Tick</label><input type="text" inputmode="numeric" value="31" id="n" maxlength="10"><button>Go</button></form>
+<div><button id="back">−1</button> <button class="dark" id="step">Advance +1</button></div></div>
+<div class="presets" id="presets"><small>Try</small></div><div role="status" id="status"></div>
+<div class="result"><div class="row"><span id="tag" class="cap"></span><strong id="height"></strong></div><div id="flow"></div></div>
+<p class="muted" id="interpret"></p>
+<table aria-label="Incoming and outgoing views of one midpoint per level">
+<thead><tr><th>Level</th><th>Before</th><th>Midpoint</th><th>After</th><th>Gate<br>in</th><th>Move</th><th>Gate<br>out</th></tr></thead>
+<tbody id="levels"></tbody></table>
+<small>Gold marks movement. A green gate passes an arriving increment up one level. A gate can be open and receive nothing. Level zero is the input tick, so height counts the moving levels above it.</small>
+<div id="verdict" aria-live="polite"></div>
+</section>
+<section>
+<h2>One state, three readings</h2>
+<p>Each level counts primes in the preceding one. Let π count primes through an integer, with π(0) = 0. For a midpoint m, its two ends are the integers obtained by rounding down and rounding up.</p>
+<div class="box eq">Next midpoint = [π(⌊m⌋) + π(⌈m⌉)] / 2</div>
+<p>Start at n − ½. Apply this same rule until zero. The two endpoints differ by at most one, and counting primes preserves that property. Consequently the midpoint recovers both ends at every depth. No separate clap label is needed.</p>
+<details open><summary>Read the gradients</summary>
+<p>For each endpoint x, the gate is π(x + 1) − π(x). The lower endpoint gives the incoming gate and the upper gives the outgoing gate. Their positions in the column are the subdiagonal of the corresponding gradient matrix. All other matrix entries vanish.</p>
+<p>Movement through one layer equals movement into it times the incoming gate. The outgoing gate is the incoming gate of the following tick. At the first quiet level the two endpoints merge and all deeper movements vanish.</p>
+</details>
+<details><summary>Advance without keeping a history</summary>
+<p>Use twice the midpoint z to avoid rounding. The bit b = z mod 2 records whether this layer moved. The right endpoint is (z + b) / 2. If the next increment entering this layer is d, the new doubled midpoint is</p>
+<div class="box eq">z′ = z + b + d.</div>
+<p>Start with d = 1. Pass d times the outgoing gate to the next layer. Stop when both b and d are zero. The rest of the state stays unchanged. Extend by a zero when a new level appears.</p>
+<p>The gate still requires arithmetic. This demo tests divisibility as needed, without a stored prime list. Moving backward or jumping recomputes the initial state. The verification button builds its own temporary reference sieve.</p>
+</details>
+<details><summary>Why 61 and 67 fool an average of gradients</summary>
+<p>The two events have different heights. Their incoming and outgoing gate vectors nevertheless have the same componentwise sum. The midpoint works because it combines adjacent counter positions, with their natural order preserved.</p>
+<table><thead><tr><th>Tick</th><th>In</th><th>Out</th><th>Sum</th><th>Height</th></tr></thead><tbody id="reference"></tbody></table>
+</details>
+<details><summary>When does this rule work?</summary>
+<p>Any nondecreasing integer count with increments 0 or 1 works. Its linear interpolation takes a midpoint to the midpoint of the output pair, whose width again is 0 or 1. This proves the construction by induction. If a jump of two is allowed, both (4, 4) and (3, 5) have midpoint 4. If reversal is allowed, (3, 4) and (4, 3) are indistinguishable.</p>
+<p>This is an exact arithmetic representation. It gives no evidence of quantum interference or of a faster way to find the next prime.</p></details>
+</section>
+<section><h2>Check the loop</h2><p>Compare one million successive ticks with prime positions selected repeatedly from a separate sieve. Check the two endpoints, the movement bit and both gates at every level.</p>
+<button id="test">Verify 1,000,000 ticks</button><p class="muted" id="score" role="status">The check runs on this device.</p></section>
+<footer>Provisional demonstration · Standalone HTML · No network access required</footer>
+</main><script>
+// The active state is Z alone. The rule needs arithmetic, with no prime table.
+function arithmetic(N) {
+  function prime(x){
+    if(x<=1)return 0;
+    if(x%2===0)return +(x===2);
+    for(let p=3;p*p<=x;p+=2)if(x%p===0)return 0;
+    return 1;
+  }
+  // F(q) = pi(floor(q/2)) + pi(ceil(q/2)).
+  // Evaluate its forward slope exactly, without evaluating either full count.
+  const slope=q=>prime(Math.floor(q/2)+1);
+  function lift(n){
+    if(!Number.isSafeInteger(n)||n<1||n>N)throw Error('Cutoff exceeded');
+    // Random access by recomputation, without caching the prefix. Use advance for +1.
+    let q=2*n-1;
+    const Z=[q];
+    while(q){
+      const high=Math.ceil(q/2);
+      let t=0;
+      for(let i=2;i<=high;i++)t+=prime(i);
+      q=2*t-(q%2)*prime(high);
+      Z.push(q);
+    }
+    return Z;
+  }
+  function projections(Z){
+    const left=[],right=[],inG=[],outG=[],bit=[];
+    for(const q of Z){
+      const b=q%2;
+      bit.push(b);
+      left.push((q-b)/2);right.push((q+b)/2);
+      inG.push(slope(q));outG.push(slope(q+b));
+    }
+    return {left,right,inG,outG,bit,h:bit.indexOf(0)-1}
+  }
+  // Advance one tick in place. Nothing above the first silent pair changes.
+  function advance(Z){
+    if(Z[0]>=2*N-1)throw Error('Cutoff exceeded');
+    let d=1,i=0;
+    while(true){
+      let q=Z[i],b=q%2;
+      if(!d&&!b)break;
+      Z[i]=q+b+d;
+      if(d)d=slope(q+b);
+      if(++i===Z.length)Z.push(0);
+    }
+    return Z;
+  }
+  function replay(L=N){
+    // This comparison uses a second sieve: cross off every multiple above the first.
+    // Compute the oracle heights by repeatedly selecting prime ordinal positions.
+    const yes=new Uint8Array(L+2).fill(1);yes[0]=yes[1]=0;
+    for(let p=2;2*p<=L+1;p++)if(yes[p])for(let x=2*p;x<=L+1;x+=p)yes[x]=0;
+    const H=new Uint8Array(L+1),seq=new Uint32Array(L);
+    let len=L;
+    for(let i=0;i<len;i++)seq[i]=i+1;
+    while(len){
+      let j=0;
+      for(let i=0;i<len;i++)if(yes[i+1]){H[seq[i]]++;seq[j++]=seq[i]}
+      len=j;
+    }
+    const pi=new Uint32Array(L+2);
+    for(let i=1;i<=L+1;i++)pi[i]=pi[i-1]+yes[i];
+    const F=q=>pi[Math.floor(q/2)]+pi[Math.ceil(q/2)];
+    // Oracle keeps the old-style rank counters. The new clock keeps only Z.
+    const c=[0],Z=[1,0];
+    let checked=0,maxHeight=0;
+    for(let n=1;n<=L;n++){
+      const want=H[n],width=Math.max(c.length,want+2);
+      if(Z.length!==width)throw Error('length mismatch at '+n);
+      for(let i=0;i<width;i++){
+        const a=c[i]||0,b=+(i<=want),r=a+b,q=Z[i];
+        if(q%2!==b||Math.floor(q/2)!==a||Math.ceil(q/2)!==r||
+           slope(q)!==yes[a+1]||slope(q+q%2)!==yes[r+1]||
+           (i+1<width && F(q)!==Z[i+1]))
+          throw Error('mismatch at '+n+' level '+i);
+        c[i]=r;checked++;
+      }
+      if(n<L)advance(Z);
+      if(want>maxHeight)maxHeight=want;
+    }
+    return {ticks:L,coordinates:checked,maxHeight}
+  }
+  return {lift,projections,advance,replay}
+}
+
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const A=arithmetic(1000000);let z=A.lift(31);
+function gate(b,move=false){return '<td class="'+(b?(move?'fire':'pass'):'rest')+'"><b>'+b+'</b></td>'}
+function show(){
+ const n=(z[0]+1)/2,p=A.projections(z);
+ $('back').disabled=n===1;$('step').disabled=n===1000000;
+ $('n').value=fmt(n);$('status').textContent='';
+ $('presets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+ $('tag').textContent='Midpoints at tick '+fmt(n);$('height').textContent='Height '+p.h;
+ $('flow').innerHTML=z.map(q=>'<span class="'+(q%2?'half':'')+'">'+fmt(q/2)+'</span>').join(' → ');
+ $('interpret').textContent='At level '+(p.h+1)+' the two ends first agree at '+fmt(p.right[p.h+1])+'. '+(p.h?'The increment passed '+p.h+(p.h===1?' gate.':' gates.'):'The input stopped at the first gate.');
+ $('levels').innerHTML=z.map((q,i)=>'<tr><td>'+i+'</td><td>'+fmt(p.left[i])+'</td><td class="mid '+(p.bit[i]?'yes':'')+'">'+fmt(q/2)+'</td><td>'+fmt(p.right[i])+'</td>'+gate(p.inG[i])+gate(p.bit[i],true)+gate(p.outG[i])+'</tr>').join('');
+ $('verdict').textContent='Incoming '+p.inG.join('')+'  ·  Outgoing '+p.outG.join('');
+}
+function jump(n){
+ if(!Number.isSafeInteger(n)||n<1||n>1000000){$('status').textContent='Choose an integer from 1 to 1,000,000.';return}
+ z=A.lift(n);show();
+}
+for(const n of [2,30,31,61,67,109,127,709]){
+ const b=document.createElement('button');b.dataset.n=n;b.textContent=n;b.onclick=()=>jump(n);$('presets').appendChild(b);
+}
+$('reference').innerHTML=[61,67].map(n=>{
+ const x=A.projections(A.lift(n));
+ return '<tr><td>'+n+'</td><td>'+x.inG.join('')+'</td><td>'+x.outG.join('')+'</td><td>'+x.inG.map((v,i)=>v+x.outG[i]).join('')+'</td><td>'+x.h+'</td></tr>';
+}).join('');
+$('jump').onsubmit=e=>{e.preventDefault();const v=$('n').value.trim();jump(/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(v)?Number(v.replaceAll(',','')):NaN)};
+$('back').onclick=()=>jump((z[0]-1)/2);$('step').onclick=()=>{A.advance(z);show()};
+$('test').onclick=()=>{
+ $('test').disabled=true;$('score').textContent='Checking all levels…';
+ setTimeout(()=>{try{const result=A.replay();$('score').textContent='Matched '+fmt(result.ticks)+' ticks and '+fmt(result.coordinates)+' level readings. Largest height '+result.maxHeight+'.'}catch(err){$('score').textContent='Failed at '+err.message}finally{$('test').disabled=false}},70);
+};
+show();
+</script></body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Landings · Experiments in counting</title>
+<style>
+:root{--paper:#faf8f1;--ink:#122e32;--gray:#476165;--teal:#006859;--line:#c7d2c9;--amber:#ffbd78;--coral:#963608;--mint:#b6eed3;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.5 system-ui,sans-serif}main{max-width:1020px;padding:26px 30px 52px;margin:auto}
+h1,h2,p{margin:0}h1,h2,.number{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.04em;line-height:1.06}h1{font-size:clamp(42px,7vw,74px);margin:21px 0 10px}h2{font-size:clamp(30px,5vw,44px);margin:5px 0 12px}p{max-width:80ch}.sub{font-size:1.07em;color:var(--gray);max-width:68ch}
+.cap{font: bold 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}header{border-top:3px solid var(--ink);padding-top:12px;display:flex;gap:6px;justify-content:space-between;align-items:center}header svg{width:106px}
+.box{margin:26px 0 0;background:var(--ink);border-radius:15px;color:white;padding:clamp(18px,3.8vw,35px)}
+form{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}label{display:block;font-size:14px;color:#c7e7df}
+button,input{font:600 16px/1.2 var(--mono);min-width:0;padding:12px;border-radius:7px;border:1px solid var(--line);background:transparent;color:inherit}button{cursor:pointer}button:hover{filter:brightness(.93)}button:disabled{opacity:.4;cursor:default}input{width:100%;margin-top:5px;border-color:#7c9f9c;padding-left:14px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d88645;outline-offset:3px}
+#find{background:var(--mint);border-color:var(--mint);color:var(--ink);padding-inline:21px}
+.hints{font:13px/1.45 system-ui;color:#bfd8d3;margin-top:10px}.result{margin-top:20px;padding-top:20px;border-top:1px solid #577375;display:grid;grid-template-columns:1.12fr 1fr;gap:18px;align-items:center}.box .cap{color:var(--mint)}
+.number{font-size:clamp(44px,7vw,72px);margin:4px 0 6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#ranks{font:15px/1.85 var(--mono);color:#effff6}#stats{font-size:14px;color:#bfd8d3;margin-top:6px}#failure{color:#ffc28a;margin-top:12px}#failure:empty{display:none} [hidden]{display:none!important}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:13px}summary{cursor:pointer;font-weight:600;font-size:15px}.box details{border-color:#577375;color:#d9efeb}details p{margin-top:10px;font-size:16px}table{border-collapse:collapse;font:14px/1.6 var(--mono);width:100%;text-align:right}td,th{padding:5px 0;border-bottom:1px solid #547376}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em}.scroll{max-height:230px;overflow:auto;padding-right:10px;margin-top:10px}
+section{margin-top:42px}.control{display:flex;align-items:center;gap:10px;margin:22px 0 14px;flex-wrap:wrap}.control button{background:white;padding:9px 13px;color:var(--teal)}.control .small{font:14px var(--mono);margin-left:auto}#m{width:64px;padding:9px 3px;margin:0;text-align:center;background:#fff;color:var(--ink)}.control label{display:flex;align-items:center;gap:8px;color:var(--ink)}.control button.on{background:var(--teal);color:white;border-color:var(--teal)}
+#wave{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}#signal{font-size:20px;font-weight:650;margin-bottom:12px}.grid{display:grid;grid-template-columns:108px repeat(12,minmax(0,1fr));gap:5px;margin-top:8px;align-items:center}.grid b{font:600 14px/1.4 system-ui}.cell{display:flex;justify-content:center;align-items:center;min-height:43px;border:1px solid #e2e6e3;border-radius:5px;background:#f5f5f1;font:14px/1.1 var(--mono);color:#657471;letter-spacing:-.04em}.kept{background:var(--mint);color:var(--ink);font-weight:700;border-color:var(--mint)}.drop{background:#ffe2ca;color:var(--coral);font-weight:bold;border-color:#ffb679;text-decoration:line-through 1.5px}
+#explain{margin-top:17px;color:var(--gray);font-size:16px}#legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--gray);margin:14px 0 6px}.key{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1px solid #b8c7bf}
+.formula{padding:15px 19px;background:#eaf1e9;color:#10483f;border-radius:7px;font:15px/1.6 var(--mono);overflow-wrap:anywhere;margin:14px 0}
+a{color:var(--teal);text-underline-offset:3px}footer{margin-top:30px;padding-top:13px;border-top:1px solid var(--line);font-size:14px;color:var(--gray)}footer p{margin:6px 0}button,summary{touch-action:manipulation}
+@media(max-width:820px){.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}.grid b{grid-column:1/-1}.cell{font-size:12px}#wave{padding:15px}.result{grid-template-columns:1fr;gap:9px}.control .small{margin-left:5px}}
+@media(max-width:610px){main{padding:16px 14px 36px}body{font-size:16px}form{grid-template-columns:1fr 1fr;gap:10px}#find{grid-column:span 2}label{font-size:13px}.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cell{font-size:14px;min-height:34px}.control{gap:6px}.control .small{flex-basis:100%;margin-top:8px}.control button{padding:8px 12px}header svg{width:70px}.cap{font-size:11px}.hints{font-size:12px}.number{font-size:clamp(39px,11vw,52px)}#ranks{font-size:13px}#stats{font-size:13px}section{margin-top:28px}}
+</style></head>
+<body><main>
+<header><span class="cap">Number theory &nbsp; / &nbsp; Field notes</span><svg viewBox="0 0 104 28" fill="none" stroke="#006859" stroke-width="2" aria-hidden="true"><path d="M0 24H104M8 24V13M16 24V6M32 24V6M48 24V6M80 24V6M96 24V6"/><circle cx="48" cy="5" r="4" fill="#ffbd78"/></svg></header>
+<h1>Prime landings</h1>
+<p class="sub">Start at a prime. Jump ahead by any number of primes up to a million. The calculation finds the destination by counting how many primes lie at or below each trial boundary.</p>
+<div class="box">
+<form id="search" novalidate><label>Starting prime<input id="start" inputmode="numeric" type="text" value="7" autocomplete="off"></label><label>Primes ahead<input id="steps" inputmode="numeric" type="text" value="1000000" autocomplete="off"></label><button id="find" type="submit">Find the prime →</button></form>
+<p class="hints">Start between 2 and 100,000,000. A jump of 1 gives the next prime.</p>
+<div id="failure" role="alert"></div>
+<div id="output">
+<div class="result" aria-live="polite"><div><div class="cap" id="rank"></div><div class="number" id="answer"></div></div>
+<div><div id="ranks"></div><div id="stats"></div></div></div>
+<details><summary>Show the search</summary><p id="why"></p><div class="scroll" tabindex="0"><table><thead><tr><th>Probe</th><th>Through x</th><th>Prime count</th></tr></thead><tbody id="trace"></tbody></table></div></details>
+</div></div>
+<noscript>This interactive notebook needs JavaScript. It works offline in a browser.</noscript>
+<section><div class="cap">What changes at each step?</div><h2>A prime removes a copy of the pattern.</h2>
+<p>Begin with every integer from 2 upward marked. At step <i>m</i>, look at its own mark. If it survived, cross out its multiples starting at <i>m</i>². Compare 7 with 8.</p>
+<div class="control"><button id="back" aria-label="Previous step">−</button><label>Step <input id="m" type="text" value="7" inputmode="numeric" title="Choose a step from 2 to 97" aria-label="Sieve step from 2 to 97"></label><button id="forward" aria-label="Next step">+</button>
+<span class="small">Try a step</span><button data-m="7">7</button><button data-m="8">8</button><button data-m="9">9</button><button data-m="11">11</button><button data-m="31">31</button></div>
+<div id="wave"><div id="signal" aria-live="polite"></div><div id="legend"><span><i class="key" style="background:#b6eed3"></i>Still marked</span><span><i class="key" style="background:#ffe2ca"></i>Removed now</span><span><i class="key" style="background:#f5f5f1"></i>Already gone</span></div>
+<div id="cells"></div><p id="explain"></p></div>
+<details open><summary>Why the pattern repeats</summary>
+<p>Take a prime <i>m</i> and any <i>k ≥ m</i>. A smaller prime divides <i>m × k</i> exactly when it divides <i>k</i>. Just before this step, both positions therefore carry the same bit. The update removes every surviving copy at <i>m × k</i>. The prime itself stays marked.</p>
+<p>If <i>m</i> is composite, a smaller factor already removed every multiple of <i>m</i>. Its step does nothing. A composite such as 49 can be a place where a bit changes even though step 49 itself changes nothing.</p></details>
+<details><summary>Derive the count and jump</summary>
+<p>Let C<sub>m</sub>(x) count the marked integers from 2 to x after step m. Begin with C<sub>1</sub>(x) = max(0, x − 1) for integer x. The bit at m is the difference between two counts from the previous step.</p>
+<div class="formula">b = C<sub>m−1</sub>(m) − C<sub>m−1</sub>(m−1)<br>
+D = max(0, C<sub>m−1</sub>(⌊x/m⌋) − C<sub>m−1</sub>(m−1))<br>
+C<sub>m</sub>(x) = C<sub>m−1</sub>(x) − b · D</div>
+<p>D counts the marked k from m through ⌊x/m⌋. These k give precisely the copies removed when b = 1. At m = ⌊√x⌋ every composite through x has been removed, since it has a factor at most √x. For x ≥ 2, the count left is π(x).</p>
+<p>The code computes these counts at small integers and the distinct quotients ⌊x/i⌋. Dividing a quotient by m and rounding down gives ⌊x/(im)⌋. That is why a short table suffices. The search doubles the distance from the starting prime until it brackets the target rank, then bisects. The endpoints verify the count increases by exactly one there.</p>
+<p>This is a classical counting sieve expressed in terms of binary updates. The method reconstructs information about smaller factors as it runs. It assumes the arithmetic of integers and does not establish a physical law or a new speed record.</p></details>
+<details><summary>Why one fixed frequency falls short</summary>
+<p>Take any positive integer period Q. Choose a prime p beyond the start of the repeating part. The positions p and p(1 + Q) have the same phase, and the second one is composite. A fixed periodic state cannot classify them both. Increasing the test menu changes what can be distinguished.</p>
+<p>It also matters which question you keep. The sieve ignores step 8 because every multiple has already been crossed out by 2. A separate “divisible by 8?” readout can distinguish 4 from 8. These are different observations.</p></details></section>
+<footer><p>Further reading &nbsp; <a href="https://xlinux.nist.gov/dads/HTML/sieve.html">NIST · Sieve of Eratosthenes</a> &nbsp; / &nbsp; <a href="https://docs.sympy.org/latest/modules/ntheory.html#sympy.ntheory.generate.primepi">SymPy · Counting recurrence</a> &nbsp; / &nbsp; <a href="https://kupitzc.github.io/proofs/actual-cardinality.html">Actual Cardinality</a></p>
+<p>All calculations run locally. This file contains no precomputed prime table.</p></footer></main>
+<script>
+'use strict';
+// Exact within the input limits. The two tables store counts for small integers
+// and for the distinct floor quotients of x. Updates read the previous layer.
+function primeCount(x) {
+  if (x < 2) return 0;
+  const r = Math.floor(Math.sqrt(x));
+  const small = new Int32Array(r + 1), large = new Int32Array(r + 1);
+  for (let i=1; i<=r; i++) { small[i]=i-1; large[i]=Math.floor(x/i)-1; }
+  for (let m=2; m<=r; m++) {
+    const older = small[m-1], bit = small[m]-older;
+    if (bit===0) continue;
+    const top = Math.min(r,Math.floor(x/(m*m)));
+    for (let i=1; i<=top; i++) {
+      const j=i*m;
+      large[i] -= (j<=r ? large[j] : small[Math.floor(x/j)]) - older;
+    }
+    for (let v=r; v>=m*m; v--) small[v] -= small[Math.floor(v/m)]-older;
+  }
+  return large[1];
+}
+function jump(start,k) {
+  if (!Number.isInteger(start)||start<2||start>100000000) throw Error('Use an integer from 2 through 100,000,000 as your starting prime.');
+  if (!Number.isInteger(k)||k<1||k>1000000) throw Error('Choose a jump from 1 through 1,000,000.');
+  const rank=primeCount(start);
+  if (rank===primeCount(start-1)) throw Error(start.toLocaleString('en-US')+' is composite. Choose a prime to start.');
+  const goal=rank+k, log=[];
+  let lo=start, hi=start+k;
+  function sample(x) { const c=primeCount(x); log.push([x,c]); return c; }
+  while (sample(hi)<goal) {
+    lo=hi; hi=start+2*(hi-start);
+    if (hi>1e9) throw Error('Search exceeded the demonstration range.');
+  }
+  while (hi-lo>1) {
+    const mid=Math.floor((hi+lo)/2);
+    if (sample(mid)<goal) lo=mid; else hi=mid;
+  }
+  const left=primeCount(hi-1), right=primeCount(hi);
+  if (left!==goal-1 || right!==goal) throw Error('The two endpoint counts disagree with the requested rank.');
+  return {start,k,rank,goal,answer:hi,log,left,right};
+}
+// Independent, literal version for visualizing a short prefix of the sieve.
+function layer(m,end) {
+  const bits=new Uint8Array(end+1).fill(1,2);
+  for (let a=2; a<m; a++) if (bits[a])
+    for (let n=a*a; n<=end; n+=a) bits[n]=0;
+  const next=bits.slice();
+  if (bits[m]) for (let n=m*m; n<=end; n+=m) next[n]=0;
+  return {bits,next};
+}
+const by=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US');
+const parseNum=s=>/^([0-9]+|[0-9]{1,3}(,[0-9]{3})+)$/.test(s.trim()) ? Number(s.trim().replaceAll(',','')) : NaN;
+function solve(e){
+ if(e)e.preventDefault();
+ by('failure').textContent='';
+ try{
+ const t=jump(parseNum(by('start').value),parseNum(by('steps').value));
+ by('rank').textContent='Prime number '+fmt(t.goal);
+ by('answer').textContent=fmt(t.answer);
+ by('ranks').innerHTML='π('+fmt(t.answer-1)+') = '+fmt(t.left)+'<br>π('+fmt(t.answer)+') = '+fmt(t.right);
+ const bound=Math.floor(Math.sqrt(Math.max(...t.log.map(pair=>pair[0]))));
+ by('stats').textContent=t.log.length+' search probes. The largest sieve step considered was '+fmt(bound)+'.';
+ by('why').textContent='The starting prime is number '+fmt(t.rank)+'. Adding '+fmt(t.k)+' gives rank '+fmt(t.goal)+'. The first boundary whose count reaches that rank is the answer. The table excludes the starting and final verification counts.';
+ by('trace').innerHTML=t.log.map(([x,c],i)=>'<tr><td>'+(i+1)+'</td><td>'+fmt(x)+'</td><td>'+fmt(c)+'</td></tr>').join('');
+ by('output').hidden=false;
+ }catch(err){by('failure').textContent=err.message;by('output').hidden=true;}
+}
+by('search').onsubmit=solve;
+for (const i of ['start','steps']) by(i).oninput=()=>{by('output').hidden=true;by('failure').textContent='';};
+let current=7;
+function render(value){
+ let m=Number(value);
+ if(!Number.isInteger(m)||m<2||m>97) {by('m').value=current;by('m').setCustomValidity('Choose a whole number from 2 to 97.');by('m').reportValidity();return;}
+ by('m').setCustomValidity('');by('m').value=m;current=m;
+ by('back').disabled=m===2;by('forward').disabled=m===97;
+ document.querySelectorAll('[data-m]').forEach(b=>{b.classList.toggle('on',Number(b.dataset.m)===m);b.setAttribute('aria-pressed',Number(b.dataset.m)===m);});
+ const {bits,next}=layer(m,m*(m+11)), active=bits[m]===1;
+ const ks=Array.from({length:12},(_,i)=>m+i), vs=ks.map(k=>k*m);
+ const row=(label,values,after)=>'<div class="grid"><b>'+label+'</b>'+values.map(x=>{
+   const mode=bits[x]?(after && !next[x]?'drop':'kept'):'';
+   const desc=mode==='kept'?'still marked':mode==='drop'?'removed now':'already gone';
+   return '<span class="cell '+mode+'" aria-label="'+x+' '+desc+'">'+x+'</span>';
+ }).join('')+'</div>';
+ by('cells').innerHTML=row('k before',ks,false)+row(m+' × k before',vs,false)+row(m+' × k after',vs,true);
+ let factor=2;while(m%factor!==0)factor++;
+ const gone=vs.filter(n=>bits[n]&&!next[n]);
+ by('signal').textContent=active?m+' is prime. The first change is at '+fmt(m*m)+'.':m+' is composite. No marks change.';
+ by('explain').textContent=active?'Each marked k in the first row gives one newly crossed-out multiple below it. In this window the update removes '+gone.join(', ')+'.':factor+' already removed every multiple of '+m+', including '+m+' itself. The bottom two rows are identical.';
+}
+by('m').oninput=()=>by('m').setCustomValidity('');
+by('m').onchange=()=>render(by('m').value);
+by('m').onkeydown=e=>{if(e.key==='Enter')by('m').blur();};
+by('back').onclick=()=>render(current-1);by('forward').onclick=()=>render(current+1);
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>render(b.dataset.m));
+solve();render(7);
+</script></body></html>

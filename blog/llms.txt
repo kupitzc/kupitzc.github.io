@@ -321,6 +321,37 @@ R38 T3 web edition v1.3 (revision a76d324dc0) adds Actual Cardinality. Zenodo v1
 - [Working paper: The True Solution to AI Alignment](https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
 - [Source Trail: The True Solution to AI Alignment](https://kupitzc.github.io/blog/t4-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
 
+### R43: Would You Let a Person Do That? (Measurement, Choice & Possibility)
+
+- [Quick Take: Would You Let a Person Do That?](https://kupitzc.github.io/blog/functional-moral-equivalence.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Long Take: Who Gets to Say Yes?](https://kupitzc.github.io/blog/long-functional-moral-equivalence.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Working paper: Functional Moral Equivalence Across Human and AI Assistance](https://kupitzc.github.io/blog/e20-functional-moral-equivalence.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Source Trail: Source Trail · Would You Let a Person Do That?](https://kupitzc.github.io/blog/t4-functional-moral-equivalence.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+
+### R44: Actual Dimensionality (Measurement, Choice & Possibility)
+
+- [Quick Take: Actual Dimensionality](https://kupitzc.github.io/blog/actual-dimensionality.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Long Take: One Missing Question Can Hide a History](https://kupitzc.github.io/blog/long-actual-dimensionality.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Working paper: Actual Dimensionality · Three Results About What Survives Measurement](https://kupitzc.github.io/blog/e20-actual-dimensionality.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Source Trail: Source Trail · Actual Dimensionality](https://kupitzc.github.io/blog/t4-actual-dimensionality.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/actual-dimensionality.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/actual-dimensionality-checks.zip)
+
+### R45: A Sieve of a Sieve (Measurement, Choice & Possibility)
+
+- [Quick Take: A Sieve of a Sieve](https://kupitzc.github.io/blog/a-sieve-of-a-sieve.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Long Take: The Next Beat Has Two Addresses](https://kupitzc.github.io/blog/long-a-sieve-of-a-sieve.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Working paper: Predicting a Prime’s Height Before Its Location](https://kupitzc.github.io/blog/e20-a-sieve-of-a-sieve.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Source Trail: Source Trail · A Sieve of a Sieve](https://kupitzc.github.io/blog/t4-a-sieve-of-a-sieve.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/a-sieve-of-a-sieve.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/prime-clocks-checks.zip)
+
+### R46: When the Beat Flips (Measurement, Choice & Possibility)
+
+- [Quick Take: When the Beat Flips](https://kupitzc.github.io/blog/when-the-beat-flips.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Long Take: When Two Paths Meet](https://kupitzc.github.io/blog/long-when-the-beat-flips.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Working paper: The Golden Ratio in Signed OR Chains](https://kupitzc.github.io/blog/e20-when-the-beat-flips.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Source Trail: Source Trail · When the Beat Flips](https://kupitzc.github.io/blog/t4-when-the-beat-flips.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
+- [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/when-the-beat-flips.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/when-the-beat-flips-checks.zip)
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.

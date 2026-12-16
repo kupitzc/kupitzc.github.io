@@ -72,7 +72,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/citations-and-corrections.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/downloads.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
@@ -232,7 +232,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/enlightenment-2-0.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -247,7 +247,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -412,7 +412,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/participants.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -432,7 +432,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/start-here.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
@@ -447,7 +447,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/t4-caps-moral-patienthood.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -547,7 +547,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/t4-responsible-co-cognition.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -592,7 +592,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/the-matrix.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1252,6 +1252,86 @@
   <url>
     <loc>https://kupitzc.github.io/proofs/actual-cardinality.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/functional-moral-equivalence.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/long-functional-moral-equivalence.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/e20-functional-moral-equivalence.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/t4-functional-moral-equivalence.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/actual-dimensionality.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/long-actual-dimensionality.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/e20-actual-dimensionality.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/t4-actual-dimensionality.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/a-sieve-of-a-sieve.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/long-a-sieve-of-a-sieve.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/e20-a-sieve-of-a-sieve.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/t4-a-sieve-of-a-sieve.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/when-the-beat-flips.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/long-when-the-beat-flips.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/e20-when-the-beat-flips.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/t4-when-the-beat-flips.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

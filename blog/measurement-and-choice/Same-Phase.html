@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same phase, different turns</title>
+<style>
+*{box-sizing:border-box;overflow-wrap:anywhere}#choices button{flex-basis:auto!important}body{margin:0;color:#142f3b;background:#f5f5ef;font:17px/1.48 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:30px 22px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.05;margin:12px 0}h1{font-size:clamp(36px,6.5vw,62px);letter-spacing:-.04em}h2{font-size:26px}p{margin:10px 0}header,small,.k{color:#00645c;font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}.box{background:white;border:1px solid #d4dfda;border-radius:16px;padding:20px;margin:20px 0}button,select{font:inherit;cursor:pointer;color:inherit;background:white;padding:9px 13px;border:1px solid #acbcb9;border-radius:9px}button[aria-pressed=true],#zoom{background:#00645c;color:white;border-color:#00645c}button:hover,select:hover{outline:2px solid #ab7e36}button:disabled{opacity:.45;cursor:default}#choices,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#choices button{flex:1;min-width:85px;padding:8px;font-weight:bold;font-variant-numeric:tabular-nums}#choices span{font-size:13px;font-weight:normal;display:block}#plot{display:block;width:100%;height:auto}#eq{font:clamp(16px,3.2vw,26px) Georgia,serif;text-align:center;background:#eaf5ef;border-radius:8px;padding:14px;margin-bottom:15px}#trail{font-size:14px;overflow-wrap:anywhere;color:#4b5e68}strong{color:#00645c}.note{color:#445965;font-size:15px}#options{margin:18px 0 10px}.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:14px}.rule{border-top:1px solid #ced8d2;margin-top:24px;padding-top:15px}select{padding:6px}#options label{margin-right:5px}#details{min-height:2.5em}
+@media(max-width:540px){main{padding:20px 13px}.box{padding:13px}body{font-size:15px}#choices button{min-width:64px;padding:6px 4px}#choices span{font-size:11px}.legend{font-size:12px}}
+</style>
+<main>
+<header>Actual Dimensionality &nbsp; / &nbsp; interactive study</header>
+<h1>Same phase, different turns</h1>
+<p>Start with six samples of a wave. Insert four new samples between each pair. Four primitive waves fit all six original points. Choose one, then make it the starting wave for the next round.</p>
+<section class="box">
+<div class="k">01 &nbsp; Choose a finer grid</div>
+<div class="row" id="options"><label for="q">Refine by</label><select id="q"><option>2</option><option>3</option><option selected>5</option><option>7</option><option>11</option></select><strong id="size"></strong></div>
+<p class="note" id="details"></p>
+<div id="choices" role="group" aria-label="Pick a compatible centered mode"></div>
+<svg id="plot" role="img" aria-label="Sine of phase over three old sample intervals. The coarse and refined waves coincide at each old sample."></svg>
+<div class="legend"><span style="color:#a34916">◌ Old wave</span><span style="color:#00645c">━ Finer wave</span><span>● Shared sample</span></div>
+<p class="note">The plot shows the sine of the phase over three original intervals. Both sine and cosine agree at each original sample. The chosen signed frequencies use the shortest representative on each grid.</p>
+<div id="eq" aria-live="polite"></div>
+<div class="row"><button id="zoom">Use this wave →</button><button id="undo">Back</button><button id="reset">Reset</button></div>
+<p id="trail"></p>
+</section>
+<h2>What did the old grid miss?</h2>
+<p>The finer wave can make a whole number of extra turns between old samples. Each choice has to visit every slot of the finer circle. That excludes frequencies sharing a factor with its length.</p>
+<p>Try refining by 5 twice. The first time, one of the five choices fails. The second time all five survive. Every later choice still matches the earliest samples.</p>
+<p class="rule note">This demo caps the grid at 10¹² positions for exact integer arithmetic. The proof in the accompanying note uses factorial refinements to reach every finite length. Here you choose among five prime factors and explore a finite subset of the possible paths.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), fmt=a=>a.toLocaleString('en-US'), sign=a=>a>0?'+'+a:String(a).replace('-','−');
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+let stack=[[6,1]],choice=7,menu=[];
+function prep(){
+ let [n,r]=stack.at(-1),q=+el('q').value,m=n*q;
+ menu=[];
+ for(let c=-q;c<=q;c++){let v=r+c*n;if(2*v> -m&&2*v<=m&&gcd(v,m)===1)menu.push([v,c])}
+ if(!menu.some(e=>e[0]===choice)) choice=(menu.find(e=>e[1]===1)||menu.find(e=>e[1]!==0)||menu[0])[0];
+ el('size').textContent=fmt(n)+' → '+fmt(m)+' samples';
+ el('details').textContent='Current mode '+fmt(r)+'. '+(n%q===0?q+' already divides '+fmt(n)+', so all '+q+' lifts survive.':q+' is a new factor. One lift drops out, leaving '+(q-1)+'.');
+ el('choices').replaceChildren();
+ for(let [v,c] of menu){let b=document.createElement('button');b.style.minWidth=Math.max(64,fmt(v).length*11+20)+"px";b.innerHTML=fmt(v)+'<span>'+sign(c)+' turn'+(Math.abs(c)===1?'':'s')+'</span>';b.onclick=()=>{choice=v;plot()};el('choices').append(b)}
+ el('undo').disabled=stack.length===1;
+ el('zoom').disabled=m>1e12;
+ el('zoom').textContent=m>1e12?'Grid limit reached':'Use this wave →';
+ el('trail').textContent='Sample history  '+stack.map(([n,r])=>fmt(n)).join(' → ');
+ plot();
+}
+function plot(){
+ let [n,r]=stack.at(-1),q=+el('q').value,v=choice,c=(v-r)/n;
+ [...el('choices').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(menu[i][0]===v)));
+ el('eq').textContent=q+' × ('+fmt(v)+' / '+fmt(n*q)+') = '+fmt(r)+' / '+fmt(n)+' '+(c<0?'− ':'+ ')+Math.abs(c)+' turn'+(Math.abs(c)===1?'':'s');
+ let svg=el('plot'),w=Math.max(300,svg.clientWidth),h=w>500?245:210;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const X=t=>13+(w-26)*t/3,Y=(t,f)=>h*.46-Math.sin(2*Math.PI*f*t)*h*.33;
+ let a='';
+ for(let i=0;i<=3;i++)a+='<path stroke="#c4d0ce" d="M'+X(i)+' 17V'+(h-29)+'"/><text x="'+X(i)+'" y="'+(h-9)+'" fill="#3a5156" font-size="13" text-anchor="middle">'+i+'</text>';
+ function path(f,color,dash){let d='';for(let j=0;j<=1200;j++){let t=j/400;d+=(j?'L':'M')+X(t).toFixed(2)+' '+Y(t,f).toFixed(2)}return '<path fill="none" stroke="'+color+'" stroke-width="2.3" stroke-dasharray="'+dash+'" d="'+d+'"/>'}
+ a+=path(r/n,'#b2571d','5 4')+path(v/n,'#00645c','none');
+ for(let i=0;i<=3*q;i++)a+='<circle cx="'+X(i/q)+'" cy="'+Y(i/q,v/n)+'" r="'+(i%q?2.3:5)+'" fill="'+(i%q?'#00645c':'#142f3b')+'" stroke="white" stroke-width="1"/>';
+ svg.innerHTML=a;
+}
+el('zoom').onclick=()=>{stack.push([stack.at(-1)[0]*+el('q').value,choice]);choice=null;prep()};
+el('reset').onclick=()=>{stack=[[6,1]];choice=7;el('q').value='5';prep()};
+el('undo').onclick=()=>{let [n,r]=stack.pop();el('q').value=n/stack.at(-1)[0];choice=r;prep()};
+el('q').onchange=()=>{choice=null;prep()};window.onresize=plot;prep();
+</script></html>

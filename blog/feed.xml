@@ -5,13 +5,109 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-15T23:12:45Z</updated>
+  <updated>2026-12-16T04:33:00Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>The Golden Ratio in Signed OR Chains (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-when-the-beat-flips.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-when-the-beat-flips.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:33:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">An exact local recurrence, a necessary and sufficient condition for maximal growth, and a boundary for SAT heuristics. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>When Two Paths Meet (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-when-the-beat-flips.html</id>
+    <link href="https://kupitzc.github.io/blog/long-when-the-beat-flips.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:33:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">The same totals can hide opposite answers. A determinant tells you when rounding will work. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>When the Beat Flips (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/when-the-beat-flips.html</id>
+    <link href="https://kupitzc.github.io/blog/when-the-beat-flips.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:33:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Two counts predict exactly what a reversal costs in a chain of binary choices. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>Predicting a Prime’s Height Before Its Location (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-a-sieve-of-a-sieve.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-a-sieve-of-a-sieve.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:32:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Nested prime ranks, multiplicative shifts and a verified limit on what the forecast reveals. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>The Next Beat Has Two Addresses (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-a-sieve-of-a-sieve.html</id>
+    <link href="https://kupitzc.github.io/blog/long-a-sieve-of-a-sieve.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:32:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">The jump from 109 to 127 illustrates the difference between knowing an event and knowing its address. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>A Sieve of a Sieve (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/a-sieve-of-a-sieve.html</id>
+    <link href="https://kupitzc.github.io/blog/a-sieve-of-a-sieve.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:32:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">At 11, predict six future prime heights before finding their locations. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>Actual Dimensionality · Three Results About What Survives Measurement (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-actual-dimensionality.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-actual-dimensionality.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:31:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">Composite decoding, unlabeled growth and the worst possible error amplification in a family of triangular measurements. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>One Missing Question Can Hide a History (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-actual-dimensionality.html</id>
+    <link href="https://kupitzc.github.io/blog/long-actual-dimensionality.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:31:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">What disappears when one measurement label goes missing, and what survives losing them all. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>Actual Dimensionality (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/actual-dimensionality.html</id>
+    <link href="https://kupitzc.github.io/blog/actual-dimensionality.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:31:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Someone hands you the number 227. Can you recover the length of a hidden ring? Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>Functional Moral Equivalence Across Human and AI Assistance (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-functional-moral-equivalence.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-functional-moral-equivalence.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:30:00Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">A proposed test for when the same safeguard should follow a function across people and machines. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>Who Gets to Say Yes? (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-functional-moral-equivalence.html</id>
+    <link href="https://kupitzc.github.io/blog/long-functional-moral-equivalence.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:30:00Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">Consent, correction and the difference between taking responsibility and taking the blame. Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
+  <entry>
+    <title>Would You Let a Person Do That? (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/functional-moral-equivalence.html</id>
+    <link href="https://kupitzc.github.io/blog/functional-moral-equivalence.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:30:00Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">A human editor and a writing tool make the same change. Who gave either one permission? Provisional theory. AI-assisted draft, independent review pending.</summary>
+  </entry>
   <entry>
     <title>The True Solution to AI Alignment (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html</id>

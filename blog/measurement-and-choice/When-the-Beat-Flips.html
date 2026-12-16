@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the beat flips | An exact OR chain</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f3;color:#15343d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:24px 32px 55px}header,.line,.numbers{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid #c2ccc8;padding-bottom:12px}header,small,.tag{color:#00675c;font-weight:750;letter-spacing:1.1px;font-size:11px;text-transform:uppercase}
+h1,h2{font: bold clamp(31px,5vw,48px)/1.15 Georgia,serif;letter-spacing:-1px;margin:25px 0 10px}
+h2{font-size:29px;margin:6px 0}p{max-width:790px;margin:9px 0 16px}button{font:inherit;color:#15343d;background:white;padding:7px 13px;border:1px solid #b4c9c6;border-radius:7px;cursor:pointer;font-size:14px;font-weight:650}
+button:hover{border-color:#00675c}button:focus-visible{outline:3px solid #de8625;outline-offset:2px}.group{display:flex;gap:5px;flex-wrap:wrap}
+section{background:#fff;border:1px solid #c5d2cf;border-radius:14px;padding:20px 24px;margin:19px 0}
+#joins{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:14px 0}
+#joins button{padding:7px 1px;color:#fff;background:#086958;font-size:18px;border:none;font-variant-numeric:tabular-nums}
+#joins button b{display:block;font-size:11px;font-weight:500}
+#joins .turn{background:#a04117}.rust{color:#a04117}#plot{width:100%;display:block;margin-top:10px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dbe6e4;margin-top:10px;padding-top:10px}
+strong.num{display:block;line-height:1.2;font-size:26px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#law,#read{background:#e7f4f0;padding:12px 15px;border-radius:8px;margin-top:14px}.hint,footer{font-size:14px;color:#4e656d}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}table{border-collapse:collapse;text-align:center;width:100%;font-variant-numeric:tabular-nums}th,td{border:2px white solid;padding:6px}th{color:#42616a;font-size:13px}td{background:#e7f4f0;font-weight:bold;font-size:21px}td.hot{background:#005e58;color:white}input{width:100%;accent-color:#00675c}summary{cursor:pointer;color:#00675c;font-weight:700}
+@media(max-width:620px){main{padding:17px 12px}section{padding:14px}#joins{grid-template-columns:repeat(8,1fr)}.twocol{grid-template-columns:1fr;gap:8px}strong.num{font-size:20px}small{font-size:10px;letter-spacing:.4px}.numbers{gap:6px}button{padding:6px 9px}header{font-size:10px}}
+</style>
+<main><header><span>Harmonics &nbsp; / &nbsp; 01</span><span>Interactive research note</span></header>
+<h1>When the beat flips</h1>
+<p>Sixteen OR clauses share a chain of seventeen bits. Every clause rules out one of four input pairs. Follow the number of assignments that survive as you change how the clauses meet.</p>
+<section><div class="line"><small>01 &nbsp; / &nbsp; Set each join</small><div class="group"><button id="yes">Align all</button><button id="alt">Alternate</button><button id="no">Flip all</button></div></div>
+<div id="joins"></div>
+<div class="hint">Tap a join. <b style="color:#00675c">+ Align</b> keeps the shared literal’s sign. <b class="rust">− Flip</b> reverses it. Numbers mark the incoming clause.</div>
+<svg id="plot" viewBox="0 0 760 208" role="img" aria-label="Log scale of surviving assignments after each OR clause"></svg>
+<div class="numbers"><div><small>Survivors</small><strong id="total" class="num"></strong></div><div><small>End counts p, q</small><strong class="num" id="pq"></strong></div><div><small>Imbalance q − p</small><strong class="num" id="bias"></strong></div></div>
+<div id="law" aria-live="polite"></div>
+<details><summary>Why does φ appear?</summary><p>Group the survivors by whether the most recent literal is false or true. Their counts start at (1, 2). An aligned join sends (p, q) to (q, p + q). A flipped join sends it to (p, p + q). The weighted total H = p + φq grows by a factor of φ on an aligned step because φ² = φ + 1. A flip subtracts exactly q − p from that forecast.</p><p>Compare the two forecasts above. The first endpoint count is how many paths reach false. The second counts paths to true. All counts are exact integers.</p></details></section>
+<section><small>02 &nbsp; / &nbsp; Both endpoints</small><h2>When does a new number matter?</h2>
+<p>The table counts paths by their two endpoint bits. If you know only the row totals, column totals and grand total N, the usual independence estimate for the upper left cell is row₀ × col₀ / N. On a single path, rounding recovers the exact answer.</p>
+<div class="group"><button id="path">Current chain</button><button id="same">Same bit</button><button id="opp">Opposite bits</button><button id="parallel">Parallel paths</button></div>
+<div class="twocol"><table aria-label="Endpoint counts" id="matrix"></table><div id="results"></div></div>
+<div id="slider" hidden><label for="copies">Paired modules &nbsp; <b id="v"></b></label><input id="copies" type="range" min="1" max="12" value="3"><button id="swap">Swap endpoint labels</button></div>
+<div id="read" aria-live="polite"></div>
+<details><summary>What are the joined examples?</summary><p>Same and opposite are the two possible parity constraints. Fix the left bit at zero. Each example forces a different right bit even though their totals match.</p><p>One parallel module uses two paths with distinct inner bits. One path has two positive ORs. Complement both external bits in the other. Multiplying their tables cell by cell gives [[2,1],[1,2]]. Each copy shares just the endpoints. Swapping the right labels exchanges the columns.</p></details>
+</section><footer>All calculations run in this page. The long-run growth rate reaches φ exactly when the fraction of flips tends to zero. Both endpoint counts stay sufficient along the open chain. The experiment establishes no general SAT runtime bound.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),bits=Array(15).fill(true),phi=(1+Math.sqrt(5))/2;
+let mode='path',T,swap=false;
+function render(){
+ let a=0,b=1,c=1,d=1;
+ let pts=[3];
+ bits.forEach((match,i)=>{
+  [a,b,c,d]=[match?b:a,a+b,match?d:c,c+d];
+  pts.push(a+b+c+d);
+  let el=$('joins').children[i];el.className=match?'':'turn';el.innerHTML=(match?'+':'−')+'<b>'+(i+2)+'</b>';el.setAttribute('aria-pressed',!match);el.setAttribute('aria-label','Clause '+(i+2)+(match?' aligned':' flipped'));
+ });
+ T=[a,b,c,d];
+ let p=a+c,q=b+d;
+ $('total').textContent=p+q;$('pq').textContent=p+', '+q;$('bias').textContent=q-p;
+ $('law').innerHTML='<b>Next join</b> &nbsp; Align → '+(p+2*q)+' survivors. Flip → '+(2*p+q)+'.<br>H = p + φq. The aligned forecast φH is '+(phi*(p+phi*q)).toFixed(2)+'. A flip costs exactly '+(q-p)+'.';
+ let x=i=>63+44*i,y=z=>173-39*Math.log10(z);
+ let html='';
+ for(let k=0;k<=4;k++){let u=y(10**k);html+='<path stroke="#d6e1e1" d="M60 '+u+' H731"/><text x="53" y="'+(u+5)+'" text-anchor="end" fill="#4c6870">'+(10**k)+'</text>';}
+ let base=[3],m=1,n=2;
+ for(let i=0;i<15;i++){[m,n]=[n,m+n];base.push(m+n)}
+ for(let [data,col,dash] of [[base,'#648b90','6 5'],[pts,'#00675c','none']]){
+  html+='<polyline fill="none" stroke="'+col+'" stroke-dasharray="'+dash+'" stroke-width="3" points="'+data.map((z,i)=>x(i)+','+y(z)).join(' ')+'"/>';
+ }
+ pts.forEach((z,i)=>{html+='<circle fill="'+(!i||bits[i-1]?'#00675c':'#a04117')+'" cx="'+x(i)+'" cy="'+y(z)+'" r="5"><title>'+z+' survivors</title></circle><text x="'+x(i)+'" y="198" text-anchor="middle" fill="#526970">'+(i+1)+'</text>'});
+ $('plot').innerHTML=html+'<text x="78" y="24" fill="#42616a">Dashed line · all aligned</text>';
+ table();
+}
+function table(){
+ let k=+$('copies').value,w=2**k;$('slider').hidden=mode!=='parallel';$('v').textContent=k;
+ for(let id of ['path','same','opp','parallel']){$(id).style.background=mode===id?'#c9ebe3':'#fff';$(id).setAttribute('aria-pressed',id===mode)}
+ let [a,b,c,d]={path:T,same:[1,0,0,1],opp:[0,1,1,0],parallel:swap?[1,w,w,1]:[w,1,1,w]}[mode];
+ let N=a+b+c+d,K=a*d-b*c,r=a+b,s=a+c;
+ $('matrix').innerHTML='<tr><th>Left ↓</th><th>Right 0</th><th>Right 1</th><th>Sum</th></tr><tr><th>0</th><td class="hot">'+a+'</td><td>'+b+'</td><th>'+r+'</th></tr><tr><th>1</th><td>'+c+'</td><td>'+d+'</td><th>'+(N-r)+'</th></tr><tr><th>Sum</th><th>'+s+'</th><th>'+(N-s)+'</th><th>'+N+'</th></tr>';
+ $('results').innerHTML='Estimate &nbsp; '+r+' × '+s+' / '+N+' ≈ <b>'+(r*s/N).toFixed(4)+'</b><br>Exact correction &nbsp; '+K+' / '+N+'<br>True upper left &nbsp; <b>'+a+'</b>';
+ $('read').innerHTML=(Math.abs(2*K)<N?'<b>Inside the bound.</b> Rounding recovers all four cells.':Math.abs(2*K)===N?'<b>Exactly halfway.</b> The totals alone leave a tie.':'<b>Outside the bound.</b> Nearest-integer rounding is wrong.')+' '+(mode==='path'?'The determinant stays ±1.':mode==='parallel'?'Swap the labels and watch the margins stay fixed.':'With the left bit fixed at zero, the right bit must be '+(a?0:1)+'.');
+}
+bits.forEach((_,i)=>{let b=document.createElement('button');b.onclick=()=>{bits[i]=!bits[i];render()};$('joins').append(b)});
+$('yes').onclick=()=>{bits.fill(true);render()};$('no').onclick=()=>{bits.fill(false);render()};$('alt').onclick=()=>{bits.forEach((_,i)=>bits[i]=!(i%2));render()};
+for(let id of ['path','same','opp','parallel'])$(id).onclick=()=>{mode=id;table()};
+$('copies').oninput=table;$('swap').onclick=()=>{swap=!swap;table()};
+bits[5]=bits[9]=false;render();
+</script></html>

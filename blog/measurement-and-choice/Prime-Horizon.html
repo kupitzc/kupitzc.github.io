@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime horizon · Actual Dimensionality</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#193445;font:16px/1.46 system-ui,sans-serif}main{width:min(940px,94%);margin:22px auto 40px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #729293;padding:0 0 10px;color:#00665f}.cap{font-size:11px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.11}h1{font-size:clamp(38px,6vw,58px);margin:22px 0 8px}h2{font-size:27px;margin:0 0 9px}p{margin:6px 0 12px}#intro{max-width:770px;color:#405a68;font-size:17px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:19px 0 12px}
+button,input{font:inherit;border:1px solid #a6bebb;background:white;color:#163945;border-radius:8px;padding:7px 12px}button{cursor:pointer;font-weight:600}button:hover{border-color:#00665f;box-shadow:0 1px 4px #124f4a25}button[aria-pressed=true],button.solid{background:#005f58;color:white;border-color:#005f58}nav button{text-align:left;padding:13px}nav small,nav b{display:block}nav small{font-size:12px;font-weight:500}nav b{font:600 clamp(14px,2.1vw,21px)/1.4 system-ui;font-variant-numeric:tabular-nums}
+section{border:1px solid #d4dedb;border-radius:12px;padding:20px;background:white;margin-bottom:13px}.muted,small{color:#476270}nav small{color:inherit}#cells{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:15px 0 10px}#cells button{font-size:clamp(12px,1.5vw,15px);font-variant-numeric:tabular-nums;min-width:0;padding:8px 0;border-radius:6px;letter-spacing:-.025em}
+.hit{background:#eef0ef;color:#51646c;border-color:#eef0ef}.land{color:#005e51;background:#dcf2eb;border-color:#c3e5da}.edge{color:#8a3409;background:#ffead3;border-color:#de9965}.leak{color:#902647;background:#fce1eb;border-color:#d791a8}#cells button.mark{outline:2px solid #142f3b;outline-offset:0}#cells button small{font-size:11px;display:block;color:inherit;font-weight:500}
+#explain{border-left:3px solid #a44714;background:#f9f5ed;padding:10px 13px;min-height:66px;margin:12px 0}label{font-size:14px;font-weight:600}#n{width:119px}#switch{accent-color:#00665f;width:17px;height:17px;vertical-align:-4px}#msg{font-size:14px;color:#763407}.legend{font-size:12px;display:flex;gap:9px;flex-wrap:wrap}.legend span{padding:3px 7px;border-radius:4px}
+details{border-top:1px solid #d8e0de;padding:12px 0}summary{font-weight:650;cursor:pointer}#first{word-break:normal;font:17px/1.6 Georgia,serif;color:#00665f}footer{font-size:12px;color:#526974}a{color:#00665f}form{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+@media(max-width:700px){#cells{grid-template-columns:repeat(5,1fr)}section{padding:13px}nav button{padding:9px 5px}nav small{font-size:11px}nav b{font-size:13px}header{font-size:10px}h2{font-size:23px}#cells button{font-size:12px}#cells{gap:4px}.line{gap:7px}nav{gap:4px}main{width:95%}}@media(max-width:375px){#cells{grid-template-columns:repeat(4,1fr)}}
+</style>
+<main>
+<header class="cap"><span>Actual Dimensionality</span><span>Number theory · Experiment</span></header>
+<h1>Prime horizon</h1>
+<p id="intro">Start with 2, 3 and 5. Freeze their multiples. How far ahead can you identify primes before the first composite slips through? Each round uses only the primes found before it began.</p>
+<nav id="rounds" aria-label="Choose a round"></nav>
+<section><div id="basis" class="cap muted"></div><h2 id="headline"></h2><p id="desc"></p>
+<div id="first"></div><div class="line" style="margin-top:12px"><button id="save">Save this round as CSV</button><label id="missing"><input type="checkbox" id="switch"> Remove 5 from the filter</label></div>
+<div id="msg" role="status"></div></section>
+<section><div class="line"><h2>Who hits each number?</h2><form id="lookup"><label for="n">Inspect</label><input type="text" id="n" inputmode="numeric" autocomplete="off"><button class="solid" type="submit">Find</button></form></div>
+<div class="line"><div><button id="begin">Start</button> <button id="left" aria-label="Previous positions">←</button> <button id="right" aria-label="Next positions">→</button> <button id="end">First composite miss</button></div><span class="muted" id="range"></span></div>
+<div id="cells"></div>
+<div class="legend"><span class="hit">Hit by a known prime</span><span class="land">Prime</span><span class="edge">First missed composite</span><span class="leak" id="leaklabel">Missed without 5</span></div>
+<div id="explain" aria-live="polite"></div>
+<small>Pick any number. The small label shows its first known factor. Orange marks the first composite missed by the intact filter.</small></section>
+<details open><summary>Why the square is exact</summary>
+<p>Let q be the first integer above 1 divisible by none of the known primes. It must be prime, since a proper factor would have survived first. A composite survivor needs at least two prime factors, counted with repetition. Each is at least q. So the first composite survivor is exactly q². Give the newly discovered primes to the next round.</p>
+<p>On the log axis multiplication becomes addition. The earliest pair of surviving factors lands at log q + log q. In ordinary coordinates that is q².</p></details>
+<details><summary>What the two-shift measurement adds</summary>
+<p>Take the product N of the known primes. Mark residues coprime to N. Let C(h) count marks still aligned after a shift by h. The normalized score R(h) = [C(h) + C(2h)] / [C(1) + C(2)] equals 1 exactly at the surviving shifts. In the first round N = 30. The score returns to 1 at 7, and again at 49. The square boundary tells you why they differ.</p>
+<p>Round one computes both overlap counts directly and checks the result against multiples. Later rounds use multiples alone to avoid storing the enormous full cycle. It classifies each position using the old primes, with no primality lookup. The removal experiment compares against the intact first round. CSV files always contain the complete round.</p></details>
+<footer>Provisional demonstration · Runs locally · <a href="https://xlinux.nist.gov/dads/HTML/sieve.html">Classical sieve background</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+function overlap(primes) {
+  const N=primes.reduce((a,b)=>a*b,1);
+  const marks=Array.from({length:N},(_,x)=>+primes.every(p=>x%p!==0));
+  const C=h=>marks.reduce((n,b,x)=>n+b*marks[(x+h)%N],0);
+  const d=C(1)+C(2);
+  return h=>({a:C(h),b:C(2*h),d});
+}
+const intact=overlap([2,3,5]), reduced=overlap([2,3]);
+function predict(known){
+  let last=known.at(-1), q=last+1;
+  while(known.some(p=>q%p===0))q++;
+  const top=q*q, from=last+1, hit=new Uint16Array(top-from+1), primes=[];
+  for (const p of known) for(let v=Math.ceil(from/p)*p;v<top;v+=p)if(!hit[v-from])hit[v-from]=p;
+  for(let i=0;i<hit.length-1;i++) {
+    if (known.length===3) {
+      const {a,b,d}=intact(i+from);
+      if ((a+b===d)!==(hit[i]===0)) throw Error('Two-shift mismatch');
+      if (a+b===d) primes.push(i+from);
+    } else if (hit[i]===0) primes.push(i+from);
+  }
+  return {known,from,q,top,hit,primes};
+}
+const results=[]; let known=[2,3,5];
+for(let i=0;i<3;i++){const block=predict(known);results.push(block);if(i<2)known=known.concat(block.primes)}
+let r,at,chosen,idx;
+const size=()=>Math.min(50,r.top-r.from+1);
+function show(v,offset){
+ let fault=idx===0&&$('switch').checked;
+ chosen=v;at=Math.max(r.from,Math.min(offset??v-Math.floor(size()/2),r.top-size()+1));
+ $('n').value=v;$('range').textContent=fmt(at)+' – '+fmt(at+size()-1);
+ $('leaklabel').hidden=!fault;
+ const factor=w=>fault?(w%2===0?2:w%3===0?3:0):r.hit[w-r.from];
+ const state=w=>w===r.top?'edge':factor(w)?'hit':r.hit[w-r.from]?'leak':'land';
+ $('cells').innerHTML=Array.from({length:size()},(_,k)=>{
+  const w=k+at,f=factor(w),type=state(w);
+  return '<button data-x="'+w+'" class="'+type+(w===chosen?' mark':'')+'">'+w+'<small>'+(type==='edge'?'square':f?'× '+f:type==='leak'?'slips':'prime')+'</small></button>'
+ }).join('');
+ const hits=r.known.filter(p=>v%p===0&&(!fault||p!==5));
+ const a=state(v);let msg;
+ if(a==='edge')msg=fmt(v)+' = '+fmt(r.q)+' × '+fmt(r.q)+'. Every factor was missing when the round started. This is the first false positive of the intact filter.';
+ else if(a==='hit')msg=fmt(v)+' = '+hits[0]+' × '+fmt(v/hits[0])+'. All known primes that hit this position are '+hits.join(', ')+'.';
+ else if(a==='leak')msg=v+' = 5 × '+v/5+'. Removing 5 hid the factor that would have crossed this out. The intact filter catches it.';
+ else msg=fmt(v)+' is prime. No prime from the intact starting list divides it, and it lies below '+fmt(r.q)+'² = '+fmt(r.top)+'.';
+ if(idx===0){
+   const {a,b,d}=(fault?reduced:intact)(v);
+   msg+=' Two shifts on the '+(fault?6:30)+'-cycle give R('+v+') = ('+a+' + '+b+') / '+d+' '+(a+b===d?'= 1.':'> 1.');
+ } else if (v===77) msg+=' The original 30-cycle gave R(77) = 1, but its guarantee ended at 48.';
+ $('explain').textContent=msg;
+ $('left').disabled=at===r.from;$('right').disabled=at+size()>r.top;
+ if(idx===0) {
+  $('headline').textContent=fault?'Without 5, the guarantee ends at 24.':'7 is first. Every survivor through 48 is prime.';
+  $('desc').textContent=fault?'The reduced filter first misses 5² = 25. The list and CSV still show the intact round.':'The first composite to escape this round is 7² = 49.';
+  $('basis').textContent=fault?'Experiment · Only 2 and 3 active':'3 known primes through 5';
+ }
+ $('msg').textContent=fault?'With 5 missing, 25 and 35 slip through before 49. The guarantee for the reduced filter ends at 24.':'';
+}
+function select(i){
+ idx=i;r=results[i];$('switch').checked=false;$('missing').hidden=i!==0;
+ $('rounds').innerHTML=results.map((v,j)=>'<button data-r="'+j+'" aria-pressed="'+(i===j)+'"><small>Round '+(j+1)+'</small><b>+ '+fmt(v.primes.length)+'</b><small>new primes</small></button>').join('');
+ $('basis').textContent=fmt(r.known.length)+' known primes through '+fmt(r.from-1);
+ $('headline').textContent=fmt(r.q)+' is first. Every survivor through '+fmt(r.top-1)+' is prime.';
+ $('desc').textContent='The first composite to escape this round is '+fmt(r.q)+'² = '+fmt(r.top)+'.';
+ $('first').textContent=(r.primes.length<=12?r.primes.map(fmt).join(' · '):r.primes.slice(0,5).map(fmt).join(' · ')+' … '+r.primes.slice(-3).map(fmt).join(' · '));
+ show(r.q,r.from)
+}
+$('rounds').onclick=e=>{let b=e.target.closest('[data-r]');if(b)select(+b.dataset.r)};
+$('cells').onclick=e=>{let b=e.target.closest('[data-x]');if(b)show(+b.dataset.x,at)};
+$('switch').onchange=()=>show($('switch').checked?25:49);
+$('begin').onclick=()=>show(r.q,r.from);$('end').onclick=()=>show(idx===0&&$('switch').checked?25:r.top);
+$('left').onclick=()=>show(Math.max(r.from,at-size()),at-size());$('right').onclick=()=>show(Math.min(r.top,at+size()),at+size());
+$('lookup').onsubmit=e=>{e.preventDefault();const s=$('n').value.trim().replaceAll(',',''),n=Number(s);
+if(!/^[0-9]+$/.test(s)||n<results[0].from||n>results.at(-1).top){$('explain').textContent='Enter a whole number from 6 to '+fmt(results.at(-1).top)+'.';return;}
+if(n<r.from||n>r.top)select(results.findIndex(t=>n>=t.from&&n<=t.top));show(n)};
+$('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['prime\n',r.primes.join('\n'),'\n'],{type:'text/csv'}));link.download='prime-block-'+(idx+1)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+select(0);
+</script></html>

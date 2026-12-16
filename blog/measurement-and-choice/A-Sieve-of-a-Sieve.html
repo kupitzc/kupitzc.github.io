@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sieve of a sieve</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#17333a;background:#f8f8f2;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(94%,930px);margin:22px auto 48px}.row,header,nav{display:flex;gap:9px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+header,.cap{font-size:11px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:#006458}header{padding-bottom:12px;border-bottom:1px solid #729d93}
+h1,h2{font:700 clamp(32px,5vw,53px)/1.06 Georgia,serif;margin:23px 0 12px;letter-spacing:-.04em}h2{font-size:27px;margin:0 0 8px}p{margin:6px 0 13px;max-width:770px}
+button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #a8bbb7;border-radius:8px;padding:7px 12px;max-width:100%}button,select{cursor:pointer}button{font-weight:600}button:hover{background:#e4eee7}input[type=range]{accent-color:#00695f;padding:0;width:100%;display:block;margin:10px 0}input[type=number]{width:84px}
+nav{justify-content:flex-start;margin-bottom:14px}nav button[aria-pressed=true],.dark{background:#104844;color:white}.dark:hover{background:#1d665e}
+section{background:white;border:1px solid #d0ded9;border-radius:14px;padding:21px;margin:13px 0}
+small,footer,.small{color:#536971;font-size:14px}footer{margin-top:15px}a{color:#00695f}#beats{display:flex;height:160px;gap:4px;align-items:stretch;overflow-x:auto;margin:16px 0 8px;padding:2px}
+#beats button{padding:5px 1px;flex:1 0 36px;max-width:136px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:4px;position:relative;background:#f3f6f3;border-color:transparent}#beats .live,#beats button:focus{outline:2px solid #9e440e;background:#fff1d9}
+#beats i{background:#067769;width:55%;border-radius:3px 3px 0 0}#beats small{font-size:12px}
+#beats b{position:absolute;top:7px;font-size:12px;font-weight:600;color:#526b70}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.call{background:#e7f3ee;color:#104e49;border-radius:7px;margin:10px 0;padding:10px 12px;overflow-wrap:anywhere}
+#marks{overflow-wrap:anywhere;line-height:1.6;font:15px/1.6 monospace;letter-spacing:2px;color:#00665a}
+#chart{display:block;width:100%;margin:14px 0}strong{color:#006357}details{margin-top:16px;border-top:1px solid #ccdad4;padding-top:10px}summary{cursor:pointer;font-weight:bold}#peaks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f2f5f2;border-radius:7px;padding:13px}.stat b{font-size:clamp(20px,4.5vw,31px);display:block;letter-spacing:-.025em;color:#0a5148}
+@media(max-width:590px){body{font-size:15px}section{padding:14px}button,select,input{padding:7px 9px}header{font-size:10px}main{width:95%}nav button{font-size:14px}#beats{gap:3px}#beats button{flex-basis:34px}h2{font-size:24px}.stat{padding:9px}.stat small{font-size:12px}}
+</style>
+<main><header><span>Actual Dimensionality</span><span>Provisional experiment · 03</span></header>
+<h1>A sieve of a sieve</h1>
+<nav><button id="rhythmTab" aria-pressed="true">01 · Prime beats</button><button id="rankTab" aria-pressed="false">02 · The cost of a cut</button></nav>
+<div id="rhythm">
+<section><h2>Hear the next primes</h2>
+<p>Give each prime one clap. If its position among the primes is prime, add a note. Repeat with that position. A taller bar means the same sieve caught it on more levels.</p>
+<div class="controls"><label>Stop at <input id="N" type="number" value="11" min="1" max="150"></label><button id="set">Forecast</button><button id="example">Try 77</button></div>
+<div id="note" class="small" role="status"></div><div id="beats"></div><div id="inspect" class="call"></div>
+<div class="controls"><button class="dark" id="play">Play forecast</button><button id="reveal">Reveal locations</button><button id="stop">Stop</button></div>
+<div id="tempo" class="small" style="margin-top:8px"></div>
+<details><summary>Reconstruct the past from these heights</summary><p>Remove the last height. A 1 means a nonprime. Otherwise record a prime and put the height minus one at the front. Run backward to recover the whole prefix. Stars mark the primes.</p><div id="marks"></div><small id="check"></small></details>
+</section>
+<section><h2>What does the queue know?</h2><p>The queue records the next accent heights, in order. Every new nonprime appends a 1. A prime consumes the first height and appends that height plus one. Either move adds one to the total.</p>
+<p>Before the reveal, playback spaces claps evenly by prime rank. After the reveal, elapsed time follows integer gaps. The notes are a way to hear nesting depth. Their pitches are a musical choice.</p></section>
+</div>
+<div id="rank" hidden>
+<section><h2>How much has to stay live?</h2><p>Write valid bit strings as a matrix. Earlier bits label rows, later bits label columns. The rank at a cut is the number of independent directions an exact linear representation must carry there.</p>
+<div class="controls"><label for="family">Constraints</label><select id="family"><option value="pairs">Equal pairs</option><option value="parity">Triangle parity</option></select><label for="order">Order</label><select id="order"></select></div>
+<div class="row"><label for="m" id="mtext"></label><b id="mval"></b></div>
+<input type="range" id="m" min="2" max="20" value="16">
+<div id="peaks"><div class="stat"><small>Largest rank in this order</small><b id="peak"></b></div><div class="stat"><small>Number of solutions</small><b id="solutions"></b></div></div>
+<svg id="chart" viewBox="0 0 710 178" role="img" aria-label="Base two logarithm of rank by cut"></svg>
+<div class="row"><label for="cut">Cut after this many bits</label><b id="cutval"></b></div><input type="range" id="cut" min="0">
+<div id="detail" class="call"></div>
+<p id="mechanism"></p>
+<small>The graph uses the logarithm of rank. A height of 16 stands for 65,536 independent directions. The exact ranks follow from disjoint row supports or their transpose.</small>
+</section>
+<section><h2>Why the floor matters</h2><p>A large rank across every order is a real cost for a sequential linear representation. Here, algebra gives the solution count immediately. The cost of representing every valid assignment can exceed the cost of deciding whether one exists.</p></section>
+</div>
+<footer>Local calculation · No network requests · Audio starts on command. <a href="https://mathworld.wolfram.com/Prime-IndexedPrime.html">Prime-indexed primes</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US');
+function primes(n){
+ const mark=new Uint8Array(n+1),list=[0];
+ for(let i=2;i<=n;i++)if(!mark[i]){
+   list.push(i);
+   for(let j=i*i;j<=n;j+=i)mark[j]=1;
+ }
+ return list;
+}
+let n,old,queue,bits,locations,selected=0,ctx,timer,token=0,playing=false;
+function stop(){
+ ++token;clearTimeout(timer);playing=false;
+ $('beats').querySelectorAll('.live').forEach(e=>e.classList.remove('live'));
+}
+function inspect(j){
+ selected=j;let r=old+j+1,el=$('beats').children[j];
+ $('beats').querySelectorAll('.live').forEach(e=>e.classList.remove('live'));
+ el.classList.add('live');
+ if(playing)$('beats').scrollLeft=el.offsetLeft-$('beats').firstChild.offsetLeft-$('beats').clientWidth/2+el.clientWidth/2;
+ let t=r,path=[r];
+ while(bits[t]){t=bits.slice(1,t+1).reduce((x,y)=>x+y,0);path.push(t)}
+ $('inspect').textContent=(locations?'Prime '+locations[j]:'Future prime')+' · rank chain '+path.join(' → ')+' · height '+queue[j];
+}
+function render(){
+ $('beats').innerHTML=queue.map((v,j)=>'<button data-j="'+j+'" aria-label="Rank '+(old+1+j)+' height '+v+'"><b>#'+(old+1+j)+'</b>'+v+'<i style="height:'+Math.round(75*v/Math.max(...queue))+'px"></i><small>'+(locations?locations[j]:'?')+'</small></button>').join('');
+ $('play').textContent=locations?'Play with gaps':'Play forecast';
+ $('reveal').textContent=locations?'Hide locations':'Reveal locations';
+ $('tempo').textContent=locations?'Integer time · Each integer takes 100 ms, including the silent ones.':'Prime time · One clap every 360 ms. Click a bar to inspect it.';
+ inspect(selected);
+}
+function go(){
+ stop();
+ const x=Number($('N').value);
+ if(!(Number.isInteger(x)&&x>=1&&x<=150)){$('note').textContent='Choose a whole number from 1 to 150.';return}
+ n=x;const ps=primes(n);old=ps.length-1;bits=new Uint8Array(n+1);ps.slice(1).forEach(p=>bits[p]=1);
+ queue=[];locations=null;
+ for(let i=1;i<=n;i++)queue.push(bits[i]?1+queue.shift():1);
+ const z=queue.slice(),past=[];
+ while(z.length){const t=z.pop();past.unshift(+(t>1));if(t>1)z.unshift(t-1)}
+ $('marks').textContent=past.map(v=>v?'★':'·').join('');
+ $('check').textContent=past.join('')===bits.slice(1).join('')?'All '+n+' original marks recovered.':'Mismatch.';
+ selected=0;$('note').textContent=old+' known primes · '+queue.length+' future claps · total height '+queue.reduce((x,y)=>x+y,0);
+ render();$('beats').scrollLeft=0
+}
+$('beats').onclick=e=>{const b=e.target.closest('button');if(b){stop();inspect(+b.dataset.j)}};
+$('reveal').onclick=()=>{stop();locations=locations?null:primes(1500).slice(old+1,n+1);render()};
+$('set').onclick=go;$('N').onkeydown=e=>{if(e.key==='Enter')go()};
+$('example').onclick=()=>{$('N').value=77;go()};
+function sound(h){
+ const t=ctx.currentTime,rate=ctx.sampleRate,b=ctx.createBuffer(1,Math.floor(rate*.091),rate),a=b.getChannelData(0);
+ for(let j=0;j<a.length;++j){const sec=j/rate;a[j]=(Math.random()*2-1)*.14*Math.exp(-sec*39)*(1+.33*Math.cos(410*sec))}
+ const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(t);
+ for(let i=1;i<h;++i){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=[0,220,330,440,550,660,880,1100][i];
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.047,t+.009);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.27);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.28);
+ }
+}
+$('stop').onclick=stop;
+$('play').onclick=async()=>{
+ stop();const id=token;playing=true;
+ try{ctx=ctx||new AudioContext();await ctx.resume()}catch{$('tempo').textContent='Audio unavailable. Following the bars visually.'}
+ function tick(i){
+  if(id!==token)return;
+  inspect(i);if(ctx&&ctx.state==='running')sound(queue[i]);
+  if(i+1<queue.length)timer=setTimeout(()=>tick(i+1),locations?100*(locations[i+1]-locations[i]):360);else playing=false;
+ }
+ timer=setTimeout(()=>tick(0),locations?100*(locations[0]-n):0)
+};
+function change(b){
+ stop();$('rhythm').hidden=b;$('rank').hidden=!b;
+ $('rhythmTab').setAttribute('aria-pressed',!b);$('rankTab').setAttribute('aria-pressed',b);
+}
+$('rankTab').onclick=()=>change(true);$('rhythmTab').onclick=()=>change(false);
+let heights,notes;
+function graph(){
+ const k=+$('cut').value,L=heights.length-1,top=Math.max(1,...heights),x=i=>50+i*642/L,y=v=>146-v*124/top;
+ $('cutval').textContent=k+' / '+L;
+ $('detail').textContent=notes[k]+' Rank '+fmt(2**heights[k])+'.';
+ $('chart').innerHTML=[0,top].map(v=>'<text x="34" y="'+(y(v)+5)+'" text-anchor="end" font-size="16" fill="#48656a">'+v+'</text><path stroke="#cadcd7" d="M50 '+y(v)+'H692"/>').join('')+'<polyline fill="none" stroke="#007568" stroke-width="3.2" points="'+heights.map((h,i)=>x(i)+','+y(h)).join(' ')+'"/><line x1="'+x(k)+'" y1="12" x2="'+x(k)+'" y2="154" stroke="#933e0d"/><circle cx="'+x(k)+'" cy="'+y(heights[k])+'" r="6" fill="#ac4519"/><text x="50" y="173" fill="#47636b">Start</text><text x="692" y="173" text-anchor="end" fill="#47636b">End</text>';
+}
+function curves(){
+ const m=+$('m').value,opt=$('order').selectedIndex;
+ heights=[];notes=[];$('mval').textContent=m;$('solutions').textContent=fmt(2**m);
+ if($('family').value==='pairs'){
+   for(let i=0;i<=2*m;i++){const v=opt?i%2:Math.min(i,2*m-i);heights.push(v);notes.push(v+' pairs cross the cut.')}
+   $('mechanism').textContent='Every x must match its partner y. Each split pair doubles the rank. Process partners consecutively to leave at most one pair open.';
+ }else{
+   const E=[];for(let j=1;j<=m;j++)for(let i=0;i<j;i++)E.push([i,j]);
+   if(opt)E.sort((a,b)=>(a[1]-a[0]===1?0:1)-(b[1]-b[0]===1?0:1));
+   function components(edges){
+     const v=Array.from({length:m+1},(_,i)=>i);
+     for(const [a,b] of edges){
+       const f=v[a],g=v[b];
+       for(let j=0;j<=m;j++)if(v[j]===g)v[j]=f;
+     }return new Set(v).size;
+   }
+   for(let i=0;i<=E.length;i++){
+     const a=components(E.slice(0,i)),b=components(E.slice(i));
+     heights.push(m+2-a-b);notes.push('Connected components · left '+a+', right '+b+'.');
+   }
+   $('mechanism').textContent='Each edge records whether its two vertex bits differ. Anchor vertex 0 at zero. A connected side determines the whole assignment. The best order still needs rank '+fmt(2**(m-1))+' somewhere, even though the solution count is just two raised to the number of free vertices.';
+ }
+ const mx=Math.max(...heights);$('peak').textContent=fmt(2**mx);$('cut').max=heights.length-1;$('cut').value=heights.indexOf(mx);graph();
+}
+function config(){
+ const pairs=$('family').value==='pairs';
+ $('mtext').textContent=pairs?'Pairs':'Free vertices';
+ $('order').innerHTML=pairs?'<option>All x, then all y</option><option>Interleave partners</option>':'<option>By larger endpoint</option><option>Path edges first</option>';
+ curves();
+}
+$('cut').oninput=graph;$('m').oninput=curves;$('family').onchange=config;$('order').onchange=curves;
+go();config();
+</script></html>

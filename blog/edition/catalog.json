@@ -1750,5 +1750,177 @@
     "tip": ""
    }
   ]
+ },
+ {
+  "id": "r43",
+  "title": "Would You Let a Person Do That?",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "functional-moral-equivalence.html",
+    "title": "Would You Let a Person Do That?",
+    "name": "Would You Let a Person Do That?",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-functional-moral-equivalence.html",
+    "title": "Who Gets to Say Yes?",
+    "name": "Who gets to say yes?",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-functional-moral-equivalence.html",
+    "title": "Functional Moral Equivalence Across Human and AI Assistance",
+    "name": "Functional moral standards",
+    "status": "tm-llm",
+    "time": "4 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-functional-moral-equivalence.html",
+    "title": "Source Trail · Would You Let a Person Do That?",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r44",
+  "title": "Actual Dimensionality",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "actual-dimensionality.html",
+    "title": "Actual Dimensionality",
+    "name": "Actual Dimensionality",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-actual-dimensionality.html",
+    "title": "One Missing Question Can Hide a History",
+    "name": "One missing label",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-actual-dimensionality.html",
+    "title": "Actual Dimensionality · Three Results About What Survives Measurement",
+    "name": "The inverse problem",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-actual-dimensionality.html",
+    "title": "Source Trail · Actual Dimensionality",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r45",
+  "title": "A Sieve of a Sieve",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "a-sieve-of-a-sieve.html",
+    "title": "A Sieve of a Sieve",
+    "name": "A Sieve of a Sieve",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-a-sieve-of-a-sieve.html",
+    "title": "The Next Beat Has Two Addresses",
+    "name": "The next beat",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-a-sieve-of-a-sieve.html",
+    "title": "Predicting a Prime’s Height Before Its Location",
+    "name": "Forecasting rank",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-a-sieve-of-a-sieve.html",
+    "title": "Source Trail · A Sieve of a Sieve",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
+ },
+ {
+  "id": "r46",
+  "title": "When the Beat Flips",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "when-the-beat-flips.html",
+    "title": "When the Beat Flips",
+    "name": "When the Beat Flips",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-when-the-beat-flips.html",
+    "title": "When Two Paths Meet",
+    "name": "When two paths meet",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-when-the-beat-flips.html",
+    "title": "The Golden Ratio in Signed OR Chains",
+    "name": "The growth law",
+    "status": "tm-llm",
+    "time": "2 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-when-the-beat-flips.html",
+    "title": "Source Trail · When the Beat Flips",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

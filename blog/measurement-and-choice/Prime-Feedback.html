@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime feedback · Actual Dimensionality</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;color:#162e32;font:16px/1.45 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(94%,900px);margin:20px auto 50px}header,.row,form,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cap,header{font:650 11px/1.3 system-ui;text-transform:uppercase;letter-spacing:.13em}header{border-bottom:1px solid #64938f;color:#12625f;padding:0 0 10px}h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.1;margin:0}h1{font-size:clamp(2.45rem,6vw,3.9rem);margin:18px 0 8px}h2{font-size:1.68rem;margin-bottom:9px}
+p{margin:6px 0 14px}.intro{font-size:1.07rem;max-width:720px;color:#425858}section{background:#fff;border:1px solid #d6e1da;border-radius:13px;padding:21px;margin:14px 0}
+input,button{font:inherit;border-radius:7px;border:1px solid #8caeaa;padding:7px 12px;background:white;color:#104940;max-width:100%}button{font-weight:650;cursor:pointer}button:hover{background:#dff6eb}button:disabled{opacity:.7;cursor:wait}input[type=checkbox]{accent-color:#007268;width:17px;height:17px;vertical-align:middle}
+form{justify-content:flex-start;margin:17px 0 12px}form label{font-weight:600}#k{width:165px}#go{background:#ffcb80;border-color:#ffcb80;color:#402d16}#go:hover{background:#f9daaa}
+#hero{background:#103d40;color:white;border:0}#hero .cap{color:#9be2d4}#mainNumber{font-size:clamp(1.9rem,6vw,3.45rem);font-family:Georgia,serif;letter-spacing:-.03em}#status{color:#d2ece7;font-size:.9rem;min-height:1.4em}
+#hero small{color:#d2ece7}#jump{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}#jump button{background:#235155;color:#fff;border-color:#50807c;font-size:13px}#jump button:hover{background:#38615f}
+.line{border-top:1px solid #dfebe4;padding:7px 0;flex-wrap:nowrap}.line b{white-space:nowrap}#out{padding:10px 12px;border-radius:8px;background:#dcf3ea;color:#06615a;margin-top:5px;font-weight:650}
+#out.error{color:#80370c;background:#ffeed4}small,footer{color:#506766;font-size:.87rem}a{color:#036a62}details{border-top:1px solid #d2dfd9;padding:12px 0}summary{cursor:pointer;font-weight:640}
+details p{font-size:.94rem;max-width:770px;margin-top:10px}.bar{min-height:26px;display:flex;align-items:center;gap:10px;font-size:14px}.bar span{min-width:45px;text-align:right}.bar i{background:#25877e;display:block;border-radius:0 4px 4px 0;height:13px}.bar b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:5px 0;border-bottom:1px solid #dde8e3;text-align:right}th:first-child,td:first-child{text-align:left}
+#branches{padding-top:9px}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3px;font-size:.88rem;margin-top:12px}#list div{background:#eff6f3;padding:3px 8px}#current{margin:6px 0 12px;color:#3c6260}#hero .row{align-items:flex-end}#steps{font-size:14px;color:#cae8e0}#trace{max-height:340px;overflow:auto}
+@media(max-width:570px){section{padding:14px}header,.cap{font-size:10px}body{font-size:15px}form{gap:7px}form label{width:100%}#jump button{padding:5px 7px}#k{width:152px}button{padding:7px 9px}table{font-size:.75rem}.line{font-size:.91rem}#out{font-size:.95rem}#trace th{max-width:100px}}
+</style></head>
+<body><main>
+<header><span>Actual Dimensionality</span><span>Prime horizon · 02</span></header>
+<h1>Prime feedback</h1>
+<p class="intro">Start with 2, 3 and 5. Grow a list of 536,452 primes, then jump by rank. Change which products count and watch the answer drift.</p>
+<section id="hero">
+<div class="cap">Find the prime at a chosen rank</div>
+<form id="seek"><label for="k">Rank</label><input inputmode="numeric" autocomplete="off" id="k" value="1,000,000,000" required><button id="go">Find prime</button></form>
+<div id="status" role="status">Building the first three rounds locally…</div>
+<div class="row"><strong id="mainNumber">…</strong><span id="steps"></span></div>
+<small id="proof"></small>
+<div id="jump"><button data-k="536453">After the square</button><button data-k="983228137">After the cube</button><button data-k="1000000000">One billion</button></div>
+</section>
+<section id="panel" hidden>
+<h2>Who hit what?</h2>
+<p id="current"></p>
+<div id="editable">
+<div class="line"><span>Primes in the original filter</span><b id="old"></b></div>
+<div class="line"><span>Survivors above 1</span><b id="rough"></b></div>
+<div class="line"><span>Pairs inside the stored list</span><b id="pairs"></b></div>
+<div class="line"><label><input id="pair" type="checkbox" checked> Pairs reaching beyond the list</label><b id="extra"></b></div>
+<div class="line"><label><input id="triple" type="checkbox" checked> Products of three primes</label><b id="triples"></b></div>
+<div id="out" role="status"></div>
+<small>Switches change the count at the same position. The prime above stays fixed.</small>
+<div id="branches"></div>
+<details id="threePanel"><summary id="threeCaption"></summary><div id="list"></div></details>
+<details><summary>Search probes</summary><div id="trace"></div><small>Each probe counts primes through a trial position. Setup, final checks and smaller recursive counts are additional work.</small></details>
+</div></section>
+<section><h2>Where new products enter</h2>
+<p>Keep the filter fixed at all 409 primes through 2,803. Its first missing prime is <b>q = 2,819</b>. The stored list reaches through q² − 1.</p>
+<div class="line"><span>First pair · q × q</span><b>7,946,761</b></div>
+<div class="line"><span>First distinct pair · q × 2,833</span><b>7,986,227</b></div>
+<div class="line"><span>First triple · q × q × q</span><b>22,401,919,259</b></div>
+<div class="line"><span>First pair beyond the list · q × 7,946,777</span><b>22,401,964,363</b></div>
+<p>The last two events are 45,104 integers apart. A third factor and a new prime entering an old pair have different effects.</p>
+<details><summary>How the recursion jumps ahead</summary>
+<p>Three rounds cross off multiples of known primes through 48, 2,808 and 7,946,760. The rule in each round is exact. A composite missed by all old primes needs at least two factors at least as large as the first missing prime.</p>
+<p>For a target x beyond the list, let Φ(x, s) count positive integers through x avoiding the first s primes. The recursion Φ(x, s) = Φ(x, s − 1) − Φ(⌊x / pₛ⌋, s − 1) peels off multiples of the last prime. It starts with Φ(x, 0) = x. The program caches small cases.</p>
+<p>All surviving prime factors are at least q. Here x &lt; q⁴, so each survivor above 1 is a prime, a pair or a triple. Unique factorization counts each product once when the factors are sorted, with repetitions allowed.</p>
+<p>With pᵢ indexed from 1, a possible smaller factor pᵢ ≥ q gives π(⌊x / pᵢ⌋) − i + 1 partners when pᵢ² ≤ x. When the upper limit exceeds the list, the same counting rule runs again on the smaller argument. Each such call drops by at least one unit on the log base q scale. For triples, fix the first two factors in order and count possible third factors in the same way.</p>
+<p>Interpolation chooses search positions, with bisection as a fallback. Only exact integer ranks decide the result. To certify the k-th prime at n, the count must be k − 1 through n − 1 and k through n.</p>
+<p>The upper limit is a computational choice for this demo. Four-factor products would require another term. This is a bounded implementation of <a href="https://mathworld.wolfram.com/MeisselsFormula.html">Meissel–Lehmer prime counting</a>.</p>
+</details></section>
+<footer>Provisional experiment · Runs offline · All prime counts are computed in your browser.</footer>
+<noscript>Enable JavaScript to run the calculator.</noscript>
+</main>
+<script>
+// All inputs are positive integers. The demonstration caps x well below 2^53.
+// It starts with a complete prime prefix and freezes the divisors for each block.
+function build(){
+  const P=[2,3,5];
+  let q,a,H;
+  const blocks=[];
+  for(let pass=0;pass<3;++pass){
+    a=P.length;
+    const start=P[a-1]+1;
+    q=start;
+    while(P.some(p=>q%p===0)) ++q;
+    H=q*q-1;
+    const mark=new Uint8Array(H-start+1);
+    for(const p of P)for(let n=Math.ceil(start/p)*p;n<=H;n+=p)mark[n-start]=1;
+    for(let j=0;j<mark.length;++j)if(!mark[j])P.push(start+j);
+    blocks.push({start,q,H,total:P.length});
+  }
+  // Only prefix ranks are stored. For n>=2 the only even prime is 2.
+  const odds=new Uint32Array(Math.floor(H/2)+1);
+  let j=0;
+  for(let n=1;n<=H;n+=2){
+    while(j<P.length && P[j]<=n)++j;
+    odds[(n-1)/2]=j;
+  }
+  function prefix(x){
+    if(x>H)throw Error('Beyond prefix');
+    return x<3?Number(x===2):odds[Math.floor((x-1)/2)];
+  }
+  // phi(x,s) counts positive integers through x avoiding the first s primes.
+  // Small leaves use one wheel period or a small cached partial sieve.
+  const D=P.slice(0,6).reduce((u,v)=>u*v,1), size=65535, rows=48;
+  const table=[];
+  for(let s=0;s<=rows;++s){
+    const row=new Uint16Array(size+1);table.push(row);
+    if(!s){for(let i=1;i<=size;i++)row[i]=i;continue}
+    const old=table[s-1],p=P[s-1];
+    for(let i=1;i<=size;++i)row[i]=old[i]-old[Math.floor(i/p)];
+  }
+  function phi(x,s){
+    if(!x)return 0;
+    if(s<=rows && x<=size)return table[s][x];
+    if(s===6)return Math.floor(x/D)*table[6][D]+table[6][x%D];
+    if(x<P[s]*P[s])return 1+Math.max(0,prefix(x)-s);
+    return phi(x,s-1)-phi(Math.floor(x/P[s-1]),s-1);
+  }
+  const cube=q*q*q,limit=cube+Math.floor(cube/10);
+  if(!(limit<q**4 && limit<(H+1)**2 && Math.floor(limit/(q*q))<=H))throw Error('Invalid bounds');
+  // Meissel-Lehmer counting with a fixed cutoff. The pair count recurses
+  // into smaller prime ranks if a cofactor extends beyond the stored prefix.
+  function rank(x,trace){
+    if(!Number.isSafeInteger(x)||x<0||x>limit)throw Error('Outside this experiment');
+    if(x<=H)return prefix(x);
+    const rough=phi(x,a)-1;
+    let pairs=0,triples=0,extra=0,queries=0;
+    const bridges=[],three=[];
+    for(let i=a;P[i]*P[i]<=x;++i){
+      const p=P[i],y=Math.floor(x/p);
+      const end=y<=H?prefix(y):rank(y);
+      if(y>H){
+        queries++;extra+=end-P.length;
+        if(trace)bridges.push([p,y,end-P.length]);
+      }
+      pairs+=end-i;
+      if(p*p>y)continue;
+      for(let j=i;P[j]*P[j]<=y;++j){
+        const stop=prefix(Math.floor(y/P[j]));
+        triples+=stop-j;
+        if(trace)for(let k=j;k<stop;k++)three.push([p,P[j],P[k]]);
+      }
+    }
+    const answer=a+rough-pairs-triples;
+    if(trace)Object.assign(trace,{x,rough,pairs,triples,extra,queries,bridges,three,answer});
+    return answer;
+  }
+  const maxRank=rank(limit);
+  function locate(k,progress){
+    if(!Number.isSafeInteger(k)||k<1||k>maxRank)throw Error('Rank out of range');
+    if(k<=P.length)return {k,x:P[k-1],steps:0,prior:k-1,answer:k};
+    let lo=H,hi=limit,steps=0,lowRank=P.length,highRank=maxRank;
+    while(hi-lo>1){
+      // Interpolation picks a probe only. Integer counts certify both ends.
+      const f=steps<10?(k-0.5-lowRank)/(highRank-lowRank):0.5;
+      const mid=Math.max(lo+1,Math.min(hi-1,lo+Math.round((hi-lo)*f)));
+      const value=rank(mid);
+      if(value<k){lo=mid;lowRank=value}else{hi=mid;highRank=value}
+      ++steps;
+      if(progress)progress({steps,mid,value,lo,hi});
+    }
+    const result={k,steps,prior:rank(lo)};
+    if(rank(hi,result)!==k||result.prior!==k-1)throw Error('Rank boundary failed');
+    return result;
+  }
+  return {blocks,q,a,H,cube,limit,rank,locate,maxRank};
+}
+
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US');
+let engine,busy=false,answer,log=[];
+function toggle(){
+  if(!answer||!answer.steps)return;
+  const offPair=!$('pair').checked,offTriple=!$('triple').checked;
+  const err=(offPair?answer.extra:0)+(offTriple?answer.triples:0);
+  $('extra').textContent=offPair?'0':'− '+fmt(answer.extra);
+  $('triples').textContent=offTriple?'0':'− '+fmt(answer.triples);
+  $('out').className=err?'error':'';
+  $('out').textContent=err?'Count '+fmt(answer.k+err)+' · too high by '+fmt(err):'Count '+fmt(answer.k)+' · exact at this position';
+}
+function paint(t){
+  answer=t;
+  $('mainNumber').textContent=fmt(t.x);
+  $('steps').textContent=t.steps?fmt(t.steps)+' search probes':'In the stored list';
+  $('proof').textContent=fmt(t.prior)+' primes through '+fmt(t.x-1)+' and '+fmt(t.answer)+' through '+fmt(t.x)+'.';
+  $('current').textContent=t.steps?'Count the primes through '+fmt(t.x)+'. Each product here uses factors of at least 2,819.':'The three seed rounds already contain this prime. No extra counting is needed.';
+  $('editable').hidden=!t.steps;
+  $('panel').hidden=false;
+  if(!t.steps)return;
+  $('old').textContent=fmt(engine.a);$('rough').textContent='+ '+fmt(t.rough);
+  $('pairs').textContent='− '+fmt(t.pairs-t.extra);
+  $('pair').checked=$('triple').checked=true;
+  toggle();
+  const b=t.bridges.filter(z=>z[2]>0),max=b.length?b[0][2]:1;
+  $('branches').innerHTML=b.length?'<b>Pairs reaching beyond the list</b><p><small>Each row shows the smaller prime and how many partners lie beyond the stored list.</small></p>'+b.map(([p,y,n])=>'<div class="bar" title="Partner up to '+fmt(y)+'"><span>'+fmt(p)+'</span><i style="width:'+68*n/max+'%"></i><b>'+fmt(n)+'</b></div>').join('')+'<br>':'<p>No pair needs a prime beyond the list here.</p>';
+  $('threePanel').hidden=!t.triples;
+  $('threeCaption').textContent='Inspect the three-factor products ('+fmt(t.triples)+')';
+  $('list').innerHTML=t.three.map(v=>'<div>'+v.map(fmt).join(' × ')+'</div>').join('');
+  $('trace').innerHTML='<table><thead><tr><th>Probe</th><th>Position</th><th>Prime count</th></tr></thead><tbody>'+log.map(z=>'<tr><td>'+z.steps+'</td><td>'+fmt(z.mid)+'</td><td>'+fmt(z.value)+'</td></tr>').join('')+'</tbody></table>';
+}
+function lock(b){
+  busy=b;
+  document.querySelectorAll('button,#k').forEach(e=>e.disabled=b);
+}
+function run(){
+  if(busy||!engine)return;
+  const s=$('k').value.trim(),k=Number(s.replaceAll(',',''));
+  if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(s)||!Number.isSafeInteger(k)||k<1||k>engine.maxRank){
+    $('status').textContent='Enter an integer rank from 1 to '+fmt(engine.maxRank)+'.';
+    $('panel').hidden=true;$('mainNumber').textContent='—';$('proof').textContent=$('steps').textContent='';return;
+  }
+  $('k').value=fmt(k);log=[];lock(true);
+  $('panel').hidden=true;$('mainNumber').textContent='…';$('proof').textContent=$('steps').textContent='';
+  $('status').textContent='Computing the prime at rank '+fmt(k)+'…';
+  setTimeout(()=>{
+    try{
+      paint(engine.locate(k,z=>log.push(z)));
+      $('status').textContent='Prime at rank '+fmt(k)+' · maximum rank '+fmt(engine.maxRank);
+    }catch(e){$('status').textContent='Calculation stopped. '+e.message}
+    finally{lock(false)}
+  },45)
+}
+$('pair').onchange=$('triple').onchange=toggle;
+$('seek').onsubmit=e=>{e.preventDefault();run()};
+$('jump').onclick=e=>{if(!busy&&e.target.dataset.k){$('k').value=e.target.dataset.k;run()}};
+lock(true);
+setTimeout(()=>{try{engine=build();lock(false);run()}catch(e){$('status').textContent=e.message}},35);
+</script></body></html>
