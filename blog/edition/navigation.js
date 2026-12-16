@@ -160,3 +160,20 @@ if (keyPanel) {
     if (keyPanel.open && e.key==='Escape') {keyPanel.open=false;keyPanel.querySelector('summary').focus();}
   });
 }
+
+// Add the level entrances to existing article menus without changing the manuscripts.
+(() => {
+ const menu=document.querySelector('.mast .more > div');
+ if (!menu || !document.querySelector('link[href^="edition/"]')) return;
+ const old=menu.querySelector('a[href="../index.html"]');
+ if(old && /Research|CV/.test(old.textContent))old.href='../consulting.html#background';
+ const link=(label,href)=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a};
+ menu.prepend(link('C1 · Honestly Auditing Modern Society','../index.html'),link('C2 · Welcome to the Singularity','index.html'),link('C3 · Enlightenment 2.0','enlightenment-2-0.html'),link('Zenodo · Give feedback','feedback.html'));
+ const id=document.querySelector('.coord-chip')?.textContent.match(/^R(\d+)·T3$/);
+ if(id){
+ const host=document.querySelector('.approve-box');
+ if(host && Number(id[1])<47){
+ const note=document.createElement('p');note.className='release-policy';
+ note.append(link('Cite this edition or challenge a claim →','feedback.html?row=r'+id[1]+'#respond'));host.before(note);
+ }}
+})();

@@ -352,6 +352,14 @@ R38 T3 web edition v1.3 (revision a76d324dc0) adds Actual Cardinality. Zenodo v1
 - [Source Trail: Source Trail · When the Beat Flips](https://kupitzc.github.io/blog/t4-when-the-beat-flips.html): Drafted with ChatGPT. Idea endorsed by Colin. Provisional text, independent review pending.
 - [Working paper PDF](https://kupitzc.github.io/blog/measurement-and-choice/when-the-beat-flips.pdf) · [Replication checks (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/when-the-beat-flips-checks.zip)
 
+### R47: When Gravity Measurements Disagree (Measurement, Choice & Possibility)
+
+- [Quick Take: When Gravity Measurements Disagree](https://kupitzc.github.io/blog/big-g.html): Drafted with Mira (OpenAI), analysis by Claude. Colin approved provisional publication. Full wording review is pending.
+- [Long Take: Who Gets the Most Weight?](https://kupitzc.github.io/blog/long-big-g.html): Drafted with Mira (OpenAI), analysis by Claude. Colin approved provisional publication. Full wording review is pending.
+- [Working paper: Pooling 17 Estimates of Big G](https://kupitzc.github.io/blog/e20-big-g.html): Drafted with Mira (OpenAI), analysis by Claude. Colin approved provisional publication. Full wording review is pending.
+- [Source Trail: When Gravity Measurements Disagree](https://kupitzc.github.io/blog/t4-big-g.html): Drafted with Mira (OpenAI), analysis by Claude. Colin approved provisional publication. Full wording review is pending.
+- [Replay files (ZIP)](https://kupitzc.github.io/blog/measurement-and-choice/big-g-replay.zip)
+
 ## [Colin’s subjective opinion on current culture](https://kupitzc.github.io/blog/#culture)
 
 Colin picked the winners and ranked the games. Mira wrote the My Real Take essays in his voice. These are separate from the research Matrix and approval register.

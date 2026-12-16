@@ -5,13 +5,37 @@
   <id>https://kupitzc.github.io/blog/</id>
   <link href="https://kupitzc.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://kupitzc.github.io/blog/" rel="alternate" type="text/html"/>
-  <updated>2026-12-16T04:33:00Z</updated>
+  <updated>2026-12-16T04:55:22Z</updated>
   <author>
     <name>Colin Kupitz</name>
     <email>kupitzc@gmail.com</email>
     <uri>https://kupitzc.github.io/</uri>
   </author>
   <rights>Copyright 2026 Colin Kupitz</rights>
+  <entry>
+    <title>Pooling 17 Estimates of Big G (Working paper)</title>
+    <id>https://kupitzc.github.io/blog/e20-big-g.html</id>
+    <link href="https://kupitzc.github.io/blog/e20-big-g.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:55:22Z</updated>
+    <category term="Enlightenment 2.0"/>
+    <summary type="text">A Bayesian reanalysis of 17 published measurements of Newton’s gravitational constant, with predictive scores and a conditional mixture interval. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>Who Gets the Most Weight? (Long Take)</title>
+    <id>https://kupitzc.github.io/blog/long-big-g.html</id>
+    <link href="https://kupitzc.github.io/blog/long-big-g.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:55:22Z</updated>
+    <category term="Long Takes"/>
+    <summary type="text">How a pair of precise experiments shifts the answer when every laboratory gets its own possible offset. AI-assisted draft, review pending.</summary>
+  </entry>
+  <entry>
+    <title>When Gravity Measurements Disagree (Quick Take)</title>
+    <id>https://kupitzc.github.io/blog/big-g.html</id>
+    <link href="https://kupitzc.github.io/blog/big-g.html" rel="alternate" type="text/html"/>
+    <updated>2026-12-16T04:55:22Z</updated>
+    <category term="Quick Takes"/>
+    <summary type="text">Two ways of explaining excess scatter give different experiments the loudest voice. Compare their predictions one measurement at a time. AI-assisted draft, review pending.</summary>
+  </entry>
   <entry>
     <title>The Golden Ratio in Signed OR Chains (Working paper)</title>
     <id>https://kupitzc.github.io/blog/e20-when-the-beat-flips.html</id>

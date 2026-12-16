@@ -1922,5 +1922,48 @@
     "tip": ""
    }
   ]
+ },
+ {
+  "id": "r47",
+  "title": "When Gravity Measurements Disagree",
+  "group": "Measurement, Choice & Possibility",
+  "items": [
+   {
+    "url": "big-g.html",
+    "title": "When Gravity Measurements Disagree",
+    "name": "When Gravity Measurements Disagree",
+    "status": "tm-llm",
+    "time": "1 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "long-big-g.html",
+    "title": "Who Gets the Most Weight?",
+    "name": "Who Gets the Most Weight?",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "e20-big-g.html",
+    "title": "Pooling 17 Estimates of Big G",
+    "name": "Pooling 17 Estimates of Big G",
+    "status": "tm-llm",
+    "time": "3 min",
+    "count": "H0·L0",
+    "tip": "Approvals of the current version: 0 human, 0 LLM"
+   },
+   {
+    "url": "t4-big-g.html",
+    "title": "Source Trail: When Gravity Measurements Disagree",
+    "name": "+ T4",
+    "status": "tm-llm",
+    "time": "",
+    "count": "",
+    "tip": ""
+   }
+  ]
  }
 ]

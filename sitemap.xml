@@ -617,7 +617,7 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -1331,6 +1331,36 @@
   </url>
   <url>
     <loc>https://kupitzc.github.io/blog/t4-when-the-beat-flips.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/big-g.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/long-big-g.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/e20-big-g.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/t4-big-g.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/consulting.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kupitzc.github.io/blog/feedback.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
