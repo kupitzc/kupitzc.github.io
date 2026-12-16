@@ -318,12 +318,12 @@ R38 T3 web edition v1.3 (revision a76d324dc0) adds Actual Cardinality. Zenodo v1
 - [Long Take: The Other Book](https://kupitzc.github.io/blog/long-the-other-book.html): Drafted with Claude (Anthropic), approved by Colin, independent review pending
 - [Working paper: Counting Up From an Empty Menu](https://kupitzc.github.io/blog/e20-the-other-book.html): Drafted with Claude (Anthropic), approved by Colin, independent review pending
 
-### R42: The True Solution to AI Alignment (Measurement, Choice & Possibility)
+### R42: Sane AI Alignment (Measurement, Choice & Possibility)
 
-- [Quick Take: The True Solution to AI Alignment](https://kupitzc.github.io/blog/the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
-- [Long Take: The True Solution to AI Alignment · Long Take](https://kupitzc.github.io/blog/long-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
-- [Working paper: The True Solution to AI Alignment](https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
-- [Source Trail: The True Solution to AI Alignment](https://kupitzc.github.io/blog/t4-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Quick Take: Sane AI Alignment](https://kupitzc.github.io/blog/the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Long Take: Sane AI Alignment · Long Take](https://kupitzc.github.io/blog/long-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Working paper: Sane AI Alignment](https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
+- [Source Trail: Sane AI Alignment](https://kupitzc.github.io/blog/t4-the-true-solution-to-ai-alignment.html): Drafted with Neon (Gemini), not yet checked by Colin
 
 ### R43: Would You Let a Person Do That? (Measurement, Choice & Possibility)
 
