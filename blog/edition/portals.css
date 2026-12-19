@@ -115,3 +115,5 @@
 .ck-sheet .ck-type h1 {word-spacing:normal}
 @media(max-width:680px){.ck-sheet.ck1 .ck-type h1{font-size:10vw}.ck-art{height:10rem;top:1rem;width:34%;right:-1.75rem}.ck-sheet.ck3 .ck-art{top:1rem;right:-.5rem}.ck-sheet.ck4 .ck-art{width:37%}.ck-sheet .ck-type p{margin-top:1.35rem}}
 @media(min-width:490px) and (max-width:680px){.ck-art{top:1.8rem;height:12rem}}
+
+.ck-hire{display:block;background:var(--ink);color:#fff;text-decoration:none;font:500 .92rem/1.4 var(--ui);padding:.7rem 0}.ck-hire .ck-shell{display:block}.ck-hire strong{font-weight:700}.ck-hire-go{text-decoration:underline;text-underline-offset:3px;white-space:nowrap;margin-left:.35rem}.ck-hire:hover .ck-hire-go,.ck-hire:focus-visible .ck-hire-go{color:#ffd9cf}
