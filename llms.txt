@@ -19,6 +19,7 @@ Base URL: https://kupitzc.github.io/
 ## Start here
 
 - [Cognitive Consulting](https://kupitzc.github.io/consulting.html): Consulting site, method, individual access, bespoke business arrangements, background, and public work.
+- [Statistical Consulting](https://kupitzc.github.io/statistics.html): Fixed-price Bayesian and statistical analysis: a $350 second opinion on an analysis, a $950 Bayesian analysis of one dataset, or a $450 simulation-based power analysis. AI-assisted, with every result reviewed by Colin.
 - [Individual intake](https://kupitzc.github.io/intake.html): Browser based intake prompt builder. The user describes their education, experience, question, current understanding, desired outcome, and constraints. It creates a prompt to use with an LLM chosen by the user. Answers remain in the browser page and are not submitted to this site.
 - [Three AI reviewers agree. How much should you believe them?](https://kupitzc.github.io/three-reviewers.html): Interactive Bayesian example showing how shared evidence changes the value of agreement.
 - [Contact](mailto:kupitzc@gmail.com): Direct email.
