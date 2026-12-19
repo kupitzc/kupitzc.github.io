@@ -1,6 +1,6 @@
 # Colin N. Kupitz · Honestly Auditing Modern Society
 
-- [C1 · HAMS](https://kupitzc.github.io/research.html) · Quick Takes (research and writing home)
+- [C1 · HAMS](https://kupitzc.github.io/hams.html) · Quick Takes (research and writing home)
 - [C2 · Welcome to the Singularity](https://kupitzc.github.io/blog/) · Long Takes and Matrix
 - [C3 · Enlightenment 2.0](https://kupitzc.github.io/blog/enlightenment-2-0.html) · Provisional papers and replays
 - [TimesFM forecast test](https://kupitzc.github.io/blog/timesfm-tides.html) · Nine coastal gauges and British electricity demand, with daily errors and replay code.
