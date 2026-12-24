@@ -1,11 +1,11 @@
 /* The same reading controls on each front page. Catalog styles stay local to the archives. */
 body.front {margin:0;background:#fff;color:#101d3d}
 .front .measure,.front .collection>summary {width:min(1120px,100% - 2 * var(--space));margin-inline:auto}
-.front .front-head,.front .front-foot,.front .portal-lead,.front .mission,.front .route-list,.front .depth,.front .practice,.front .guide-title,.front .example,.front .collection>summary {
+.front .front-head,.front .front-foot,.front .portal-lead,.front .mission,.front .route-list,.front section.depth,.front .practice,.front .guide-title,.front .example,.front .collection>summary {
   font:470 1rem/1.52 var(--ui);letter-spacing:normal;text-align:left;color:#101d3d
 }
-.front :is(.front-head,.front-foot,.portal-lead,.mission,.route-list,.depth,.practice,.example) a {color:inherit;text-decoration:none}
-.front :is(.front-head,.front-foot,.portal-lead,.mission,.route-list,.depth,.practice,.example) a:focus-visible,.front .collection>summary:focus-visible {outline:3px solid #d6521c;outline-offset:4px}
+.front :is(.front-head,.front-foot,.portal-lead,.mission,.route-list,section.depth,.practice,.example) a {color:inherit;text-decoration:none}
+.front :is(.front-head,.front-foot,.portal-lead,.mission,.route-list,section.depth,.practice,.example) a:focus-visible,.front .collection>summary:focus-visible {outline:3px solid #d6521c;outline-offset:4px}
 .front .front-head {background:white;border-bottom:1px solid var(--rule)}
 .front-head .measure,.front-head nav,.front-head .signature,.front .lead-actions,.front .practice,.front .mission a,.front-foot .measure,.front-foot nav,.front .example>div {display:flex;align-items:center}
 .front-head .measure {min-height:76px;gap:clamp(1rem,4vw,3.2rem)}
@@ -42,21 +42,21 @@ body.front {margin:0;background:#fff;color:#101d3d}
 .front #e20-pitch {display:block;color:#fff;font:500 clamp(1.4rem,2.4vw,2rem)/1.18 var(--book);letter-spacing:-.03em;margin:0 0 .35rem;text-wrap:balance}
 .front #e20-link {font-weight:620;color:#9aede4;border-bottom:1px solid;flex:none;padding-bottom:.2rem}
 .front .mission a:hover #e20-link {color:white}
-.front .route-list,.front .depth,.front .guide-title,.front .example {padding-block:clamp(2rem,3.6vw,3.2rem)}
+.front .route-list,.front section.depth,.front .guide-title,.front .example {padding-block:clamp(2rem,3.6vw,3.2rem)}
 .front .guide-title {padding-bottom:0}
-.front :is(.route-list,.depth,.example) h2 {font:510 clamp(2rem,3.2vw,2.85rem)/1.12 var(--book);letter-spacing:-.048em;color:inherit;margin:0 0 1.2rem}
+.front :is(.route-list,section.depth,.example) h2 {font:510 clamp(2rem,3.2vw,2.85rem)/1.12 var(--book);letter-spacing:-.048em;color:inherit;margin:0 0 1.2rem}
 .front .route-list .pick {display:grid;align-items:center;grid-template-columns:9.8rem minmax(0,1fr) auto 1.5rem;gap:1.35rem;padding:1.2rem .12rem;border-top:1px solid var(--rule)}
 .front .pick:last-child {border-bottom:1px solid var(--rule)}
 .front .pick .question {font:480 clamp(1.27rem,1.83vw,1.59rem)/1.23 var(--book);letter-spacing:-.025em;text-wrap:pretty}
 .front .pick .duration {font-size:.92rem;color:#53617b}
 .front .pick span:last-child {font-size:1.35rem;color:var(--accent);justify-self:end}
-.front .pick:hover .question,.front .depth a:hover strong {color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
-.front .depth {padding-top:.9rem}
-.front .depth>div {display:grid;grid-template-columns:repeat(3,1fr)}
-.front .depth a {display:block;padding:0 clamp(1rem,3vw,2.7rem);border-left:1px solid var(--rule)}
-.front .depth a:first-child {padding-left:0;border:0}
-.front .depth strong {display:block;margin:.45rem 0;font:510 clamp(1.4rem,2vw,1.85rem)/1.11 var(--book);letter-spacing:-.035em;text-wrap:balance}
-.front .depth a>span:last-child {display:block;color:#485772;text-wrap:pretty}
+.front .pick:hover .question,.front section.depth a:hover strong {color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
+.front section.depth {padding-top:.9rem}
+.front section.depth>div {display:grid;grid-template-columns:repeat(3,1fr)}
+.front section.depth a {display:block;padding:0 clamp(1rem,3vw,2.7rem);border-left:1px solid var(--rule)}
+.front section.depth a:first-child {padding-left:0;border:0}
+.front section.depth strong {display:block;margin:.45rem 0;font:510 clamp(1.4rem,2vw,1.85rem)/1.11 var(--book);letter-spacing:-.035em;text-wrap:balance}
+.front section.depth a>span:last-child {display:block;color:#485772;text-wrap:pretty}
 .front .practice {gap:.8rem 2rem;justify-content:space-between;padding-block:1.6rem;border-top:1px solid var(--rule);flex-wrap:wrap}
 .front .route-list+.practice {margin-top:-2rem;border:0}
 .front .practice p {margin:0;max-width:68ch;color:#465570}
@@ -100,9 +100,9 @@ body.front {margin:0;background:#fff;color:#101d3d}
  .front .pick .question {grid-row:2;grid-column:1/3;font-size:1.37rem}
  .front .pick .duration {grid-column:2;grid-row:1;font-size:.84rem}
  .front .pick span:last-child {grid-column:3;grid-row:1/3}
- .front .depth>div {display:block}
- .front .depth a,.front .depth a:first-child {border:0;border-top:1px solid var(--rule);padding:1rem 0}
- .front .depth strong {font-size:1.5rem}
+ .front section.depth>div {display:block}
+ .front section.depth a,.front section.depth a:first-child {border:0;border-top:1px solid var(--rule);padding:1rem 0}
+ .front section.depth strong {font-size:1.5rem}
  .front .front-foot .measure {gap:.85rem}
  .front .front-foot nav {gap:.35rem 1.1rem}
  .front .guide-title h1 {margin-bottom:.5rem}

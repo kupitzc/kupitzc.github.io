@@ -50,12 +50,24 @@ def research_links_by_row(blog, home, catalog):
             raise ValueError(f"Duplicate social companion route {href}")
         companions[href] = rid
 
+    # The three R34 proof notes accompany the Quick Take, outside the reading tiers.
+    proof_urls = [
+        "../proofs/ladder-cover.html",
+        "../proofs/ladder-family.html",
+        "../proofs/ladder-doubling.html",
+    ]
     found = Counter()
     research = {}
     for row in home.xpath('//tr[@class="topic"]'):
         rid = row.get("id")
         research[rid] = []
+        proofs = row.xpath('./td[1]/div[@class="ladder-proofs"]/a[@class="ladder-proof-link"]')
+        expected = proof_urls if rid == "r34" else []
+        if [a.get("href") for a in proofs] != expected or any(not (blog / p).is_file() for p in expected):
+            raise ValueError(f"Missing, misplaced or incorrect ladder proof links for {rid}")
         for link in row.xpath("./td//a"):
+            if link in proofs:
+                continue
             href = link.get("href", "")
             if "archive-record" in link.get("class", "").split():
                 if href != archives.get(rid) or rid in linked_archives or link not in row.xpath("./td[3]//a"):
