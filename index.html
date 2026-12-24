@@ -3,11 +3,30 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,20,1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cognitive-consulting.css">
 <link rel="stylesheet" href="consulting-routes.css">
-<script>if(/^#(individuals|business|background|method|consulting)$/.test(location.hash))location.replace("consulting.html"+location.hash)</script></head><body><header class="topbar route-bar"><a class="wordmark" href="index.html"><span class="mark">CK</span><span>Colin N. Kupitz <small>FREELANCE</small></span></a><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#cognitive-consulting">Cognitive consulting</a><a href="#tooling">Tooling</a><a href="#process">How it works</a><a href="#experience">Background</a><a href="hams.html">Research and writing</a><a class="disclose-link" href="genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a class="nav-cta" href="mailto:kupitzc@gmail.com?subject=Freelance%20project%3A%20quote%20request">Ask for a quote ↗</a></nav></header><main id="top"><section class="hero route-hero"><div class="hero-copy"><p class="eyebrow">Open for freelance work · Remote · Nevada</p>
+<style>
+#research-writing {background:var(--blue);color:var(--paper-light)}
+#research-writing a {display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;max-width:var(--content);margin:auto;padding:24px 30px;text-decoration:none}
+#research-writing a:focus-visible {outline:2px solid var(--paper-light);outline-offset:-5px}
+#research-writing a > span:first-child {max-width:88ch;font-size:.95rem;line-height:1.5;color:#eef3f2;text-wrap:balance}
+#e20-pitch {display:block;margin-bottom:.4rem;color:var(--paper-light);font:500 clamp(1.4rem,2.3vw,2rem)/1.17 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+#e20-link {flex:none;font-size:1rem;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:3px}
+#research-writing a:hover #e20-link {border-color:currentColor}
+@media (max-width:760px) {
+  #research-writing a {flex-direction:column;align-items:flex-start;gap:.8rem;padding:20px}
+}
+</style>
+<script>if(/^#(individuals|business|background|method|consulting)$/.test(location.hash))location.replace("consulting.html"+location.hash)</script></head><body><header class="topbar route-bar"><a class="wordmark" href="index.html"><span class="mark">CK</span><span>Colin N. Kupitz <small>FREELANCE</small></span></a><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#cognitive-consulting">Cognitive consulting</a><a href="#tooling">Tooling</a><a href="#process">How it works</a><a href="#experience">Background</a><a href="hams.html">Research and writing</a><a class="disclose-link" href="genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a class="nav-cta" href="mailto:kupitzc@gmail.com?subject=Freelance%20project%3A%20quote%20request">Ask for a quote ↗</a></nav></header><main id="top">
+<aside id="research-writing" aria-label="Open research">
+  <a href="blog/enlightenment-2-0.html" aria-labelledby="e20-link e20-pitch">
+    <span><strong id="e20-pitch">Make all information true everywhere all at once.</strong>If you catch a wrong number in my paper, I want one correction to reach every chart, headline, and AI answer that used it.</span>
+    <span id="e20-link">Enlightenment 2.0 <span aria-hidden="true">→</span></span>
+  </a>
+</aside>
+<section class="hero route-hero"><div class="hero-copy"><p class="eyebrow">Open for freelance work · Remote · Nevada</p>
 <h1>Hire a scientist for the <em>hard part.</em></h1>
 <p class="hero-deck">I’m a Ph.D. quantitative scientist taking freelance projects in statistics, study design, AI evaluation and cognitive research. Pick the kind of help you need below. If your problem doesn’t fit a box, send a short note and I’ll tell you plainly whether I’m the right person for it.</p>
 <div class="hero-actions"><a class="button button-dark" href="mailto:kupitzc@gmail.com?subject=Freelance%20project%3A%20quote%20request">Ask for a quote ↗</a><a class="text-link" href="#services">See the six services ↓</a><a class="text-link" href="hams.html">Research and writing →</a></div></div>
-<aside class="case-card"><p class="section-tag">Who hires me</p><h2>People with data, a deadline and a hard question</h2><p>Researchers answering a reviewer, teams writing the statistics section of a grant, AI teams deciding whether an evaluation result is real, and anyone who needs a model they can defend to a skeptical reader.</p><p class="source-links">Every project ends with a short report, code that reruns and an honest account of what the data can and cannot support.</p></aside></section><section class="section route-section" id="research-writing" style="padding-top:28px;padding-bottom:28px"><p class="service-more" style="margin:0;font-size:15px"><strong>Looking for my essays and research?</strong> <a href="hams.html">Research and writing</a>: short essays, working papers and the Matrix.</p></section>
+<aside class="case-card"><p class="section-tag">Who hires me</p><h2>People with data, a deadline and a hard question</h2><p>Researchers answering a reviewer, teams writing the statistics section of a grant, AI teams deciding whether an evaluation result is real, and anyone who needs a model they can defend to a skeptical reader.</p><p class="source-links">Every project ends with a short report, code that reruns and an honest account of what the data can and cannot support.</p></aside></section>
 <section class="section route-section" id="services"><h2>What you can hire me for</h2><div class="offer-grid service-grid">
 <div><p class="service-tag">01 · Fixed price $450</p><h3>Power analysis and study design</h3><p>Sample-size planning by simulation, including multilevel and Bayesian designs that standard calculators cannot handle. You get power curves, a recommended sample size and text ready for your grant or preregistration.</p><a class="text-link" href="statistics.html#power">Power by simulation →</a></div>
 <div><p class="service-tag">02 · Fixed price $950</p><h3>Bayesian modeling and analysis</h3><p>One dataset, one question, one hierarchical model in PyMC or Stan, with checked diagnostics and a methods and results write-up. Suited to repeated measures, grouped data, small samples, reaction times, ratings and time-to-event data where some cases never finish.</p><a class="text-link" href="statistics.html#bayesian-analysis">Bayesian analysis →</a></div>
