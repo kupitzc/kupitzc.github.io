@@ -13,13 +13,32 @@
 .front .tone-home .duration {font-size:.94rem;color:#435270}
 .front .meter {margin:0;min-width:0;width:100%;position:relative}
 .front .meter svg {width:100%;display:block;overflow:visible}
-.front .meter figcaption {font:540 clamp(.95rem,1.2vw,1.1rem)/1.45 var(--ui);display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--ink);margin-top:.4rem}
+.front .meter figcaption {font:540 clamp(.95rem,1.2vw,1.1rem)/1.45 var(--ui);text-align:center;color:var(--ink);margin-top:.4rem}
+.meter .meter-actions {display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
+.meter .meter-actions[hidden],.meter button[hidden],.meter #calls circle:nth-child(n+4),.meter:not(.solved) #outcome,.meter.solved #zero {display:none}
+.meter .meter-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .meter button {font:620 .96rem/1 var(--ui);padding:.78rem .95rem;border:1.5px solid;color:#133999;border-radius:2px;background:none;cursor:pointer;min-height:44px;white-space:nowrap}
 .meter button:is(:hover,:focus-visible) {background:#1643ba;color:white;border-color:#1643ba}
+.meter:not(.solved) #fix {color:#9d3216}
+.meter:not(.solved) #fix:is(:hover,:focus-visible) {color:white;background:#a93817;border-color:#a93817}
 .meter .plot {fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:#1643ba;stroke-width:5}
 .meter text {font:630 23px var(--ui);fill:#123b9e}
 .meter .flat {fill:#a93817}
 .meter .dot {fill:#faf7ef;stroke:#1643ba;stroke-width:4}
+@media(max-width:940px) {
+ .front .meter button {font-size:.9rem;padding:.65rem .7rem}
+}
+@media(max-width:380px) {
+ .front .meter button {font-size:.83rem;padding:.65rem .48rem}
+ .meter .meter-actions {gap:.38rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .meter.solved #solution {stroke-dasharray:1;animation:plot .36s ease-out both}
+ .meter.solved #drop {stroke-dasharray:1;animation:plot .64s .28s cubic-bezier(.45,0,.8,.38) both}
+ .meter.solved .end-values {animation:reveal-totals .15s .9s both}
+ @keyframes reveal-totals {from {opacity:0}to {opacity:1}}
+}
+
 .front .mission a {padding-block:1.7rem}
 .front .mission a>span:first-child {max-width:71ch}
 .front .lead-link span,.front .pick span:last-child {transition:transform .2s ease}
@@ -94,8 +113,7 @@ body.reader.plain :target {scroll-margin-top:2rem}
  .front .tone-home h1 {font-size:clamp(2.95rem,10vw,4.5rem);margin-bottom:.8rem}
  .front .tone-home .portal-text {font-size:1.1rem}
  .front .meter {width:min(96%,350px);margin:1.45rem auto 0}
- .front .meter figcaption {margin-top:0;font-size:.93rem;gap:.75rem}
- .front .meter button {font-size:.92rem;padding:.65rem .8rem}
+ .front .meter figcaption {margin-top:0;font-size:.93rem}
  .front .tone-home .lead-actions {margin-top:1rem;gap:.9rem}
  .front .tone-home .lead-link {padding:.72rem .95rem;gap:.75rem}
  .front .front-head nav a {font-size:clamp(.78rem,3.2vw,.96rem)}
@@ -119,7 +137,7 @@ body.reader.plain :target {scroll-margin-top:2rem}
  .front .tone-home .lead-actions {gap:.5rem}
 }
 @media(prefers-reduced-motion:no-preference) {
- .meter .plot {stroke-dasharray:1;animation:plot .8s ease-out both}
+ .meter #rise {stroke-dasharray:1;animation:plot .8s ease-out both}
  @keyframes plot {from {stroke-dashoffset:1}to {stroke-dashoffset:0}}
  @supports (animation-timeline:view()) {
   .front .mission {view-timeline-name:--mission}

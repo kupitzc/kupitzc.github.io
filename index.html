@@ -14,7 +14,7 @@
 <link rel="preload" href="blog/edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="blog/edition/singularity.css">
 <link rel="stylesheet" href="blog/edition/entrances.css">
-<link rel="stylesheet" href="blog/edition/campaign.css">
+<link rel="stylesheet" href="blog/edition/campaign.css?v=2">
 <link rel="alternate" type="application/atom+xml" href="blog/feed.xml" title="Fuck Number Go Up">
 <script>
   // Keep previously shared links to specific services working.
@@ -40,50 +40,74 @@
    <svg viewBox="0 0 460 255" aria-hidden="true">
     <defs><pattern id="dots" width="22" height="22" x="17" y="5" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#b7c5d4"/></pattern></defs>
     <rect width="456" height="238" fill="url(#dots)"/>
-    <text x="21" y="52">Calls handled</text>
-    <path d="M122 66 Q159 70 173 115 l-13-10 m13 10 5-17" stroke="#1643ba" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path id="rise" class="plot" pathLength="1" d="M20 228L257.6 108"/>
-    <g id="calls"><circle class="dot" r="7" cx="99.2" cy="188"/><circle class="dot" r="7" cx="178.4" cy="148"/><circle class="dot" r="7" cx="257.6" cy="108"/></g>
-    <path d="M20 228H416" stroke="#bc4022" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/>
-    <text class="flat" x="214" y="206">Problems solved</text>
-    <text class="flat" x="429" y="236">0</text>
-    <text id="total" x="277.6" y="113">3</text>
+    <text x="18" y="50">Calls per hour</text>
+    <path d="M68 64 Q101 77 108 127 l-14-13 m14 13 7-18" stroke="#1643ba" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="rise" class="plot" pathLength="1" d="M20 188L180 108"/>
+    <g id="calls"><circle class="dot" r="7" cx="20" cy="188"/><circle class="dot" r="7" cx="100" cy="148"/><circle class="dot" r="7" cx="180" cy="108"/><circle class="dot" r="7" cx="260" cy="68"/><circle class="dot" r="7" cx="340" cy="28"/></g>
+    <text id="total" x="197" y="110">3</text>
+    <text class="flat" x="37" y="213">Problems solved</text>
+    <path id="baseline" d="M20 228H416" stroke="#bc4022" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/>
+    <text id="zero" class="flat" x="429" y="236">0</text>
+    <g id="outcome">
+     <path id="solution" d="M180 228L416 188" pathLength="1" fill="none" stroke="#bc4022" stroke-width="4" stroke-linecap="round"/>
+     <path id="drop" class="plot" d="M180 108L416 228" pathLength="1"/>
+     <g class="end-values">
+      <circle cx="416" cy="188" r="7" fill="#bc4022"/>
+      <text class="flat" x="429" y="196">1</text>
+      <circle cx="416" cy="228" r="7" fill="#1643ba"/>
+      <text x="429" y="236">0</text>
+     </g>
+    </g>
    </svg>
-   <figcaption><button type="button" hidden>Call back ↻</button><span role="status">Three calls. Same damn problem.</span></figcaption>
+   <figcaption>
+    <div class="meter-actions" hidden>
+     <button type="button" id="callback">Call back ↻</button>
+     <button type="button" id="fix">Fix my fucking problem</button>
+    </div>
+    <span role="status" aria-atomic="true"><span class="meter-sr">Three calls per hour. Zero problems solved. </span><span id="punchline">Three calls. Same damn problem.</span></span>
+   </figcaption>
   </figure>
  </div>
 </section>
 <script>
 (() => {
  const meter = document.querySelector('.meter');
- const button = meter.querySelector('button');
- const count = meter.querySelector('#total');
- const calls = meter.querySelector('#calls');
- const line = meter.querySelector('#rise');
- const status = meter.querySelector('[role=status]');
+ const get = selector => meter.querySelector(selector);
+ const call = get('#callback');
+ const fix = get('#fix');
+ const dots = get('#calls').children;
  const messages = ['Three calls. Same damn problem.', 'Four calls. Still you.', 'Five calls. I’m getting a raise.'];
  let n = 3;
- button.hidden = false;
- button.addEventListener('click', () => {
-  n = n === 5 ? 3 : n + 1;
-  const x = 20 + 396 * n / 5;
-  const y = 228 - 40 * n;
-  line.setAttribute('d', 'M20 228L' + x + ' ' + y);
-  calls.replaceChildren();
-  for (let i = 1; i <= n; i++) {
-   const point = document.createElementNS('http://www.w3.org/2000/svg','circle');
-   point.setAttribute('class', 'dot');
-   point.setAttribute('r', '7');
-   point.setAttribute('cx', 20 + 396 * i / 5);
-   point.setAttribute('cy', 228 - 40 * i);
-   calls.append(point);
-  }
-  count.setAttribute('x', x + 20);
-  count.setAttribute('y', y + 5);
-  count.textContent = n;
-  button.textContent = n === 5 ? 'Start over ↻' : 'Call back ↻';
-  status.textContent = messages[n - 3];
+ function render(solved) {
+  const peak = dots[n - 1];
+  const x = peak.cx.baseVal.value;
+  const y = peak.cy.baseVal.value;
+  meter.classList.toggle('solved', solved);
+  get('#rise').setAttribute('d', 'M20 188L' + x + ' ' + y);
+  for (let i = 3; i < dots.length; i++) dots[i].style.display = i < n ? 'inline' : 'none';
+  get('#total').setAttribute('x', x + 17);
+  get('#total').setAttribute('y', y + 2);
+  get('#total').textContent = n;
+  get('#baseline').setAttribute('d', 'M20 228H' + (solved ? x : 416));
+  get('#solution').setAttribute('d', 'M' + x + ' 228L416 188');
+  get('#drop').setAttribute('d', 'M' + x + ' ' + y + 'L416 228');
+  call.hidden = solved;
+  call.textContent = n === dots.length ? 'Start over ↻' : 'Call back ↻';
+  fix.textContent = solved ? 'Start over ↻' : 'Fix my fucking problem';
+  get('.meter-sr').textContent = solved ? 'Next hour. Zero calls. One problem solved. ' : n + ' calls per hour. Zero problems solved. ';
+  get('#punchline').textContent = solved ? 'You got your refund. I lost my bonus.' : messages[n - 3];
+ }
+ call.addEventListener('click', () => {
+  n = n === dots.length ? 3 : n + 1;
+  render(false);
  });
+ fix.addEventListener('click', () => {
+  const reset = meter.classList.contains('solved');
+  if (reset) n = 3;
+  render(!reset);
+  if (reset) call.focus({preventScroll:true});
+ });
+ get('.meter-actions').hidden = false;
 })();
 </script>
 <aside class="mission" id="research-writing"><a class="measure" href="blog/enlightenment-2-0.html" aria-labelledby="e20-link e20-pitch">
