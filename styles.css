@@ -53,6 +53,11 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep long citations, identifiers and code inside the page at phone widths. */
+.article-shell, .site-header + main, .note-box, .offer-box, .card {
+  overflow-wrap: anywhere;
+}
+
 body {
   margin: 0;
   background: var(--bg);

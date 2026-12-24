@@ -20,7 +20,8 @@
 <script>
   // Keep previously shared links to specific services working.
   const destination = location.hash;
-  if (/^#(individuals|business|background|method|consulting)$/.test(destination)) location.replace('consulting.html'+destination);
+  if (destination === '#diagnostics') location.replace('freelance.html#ai-evaluation');
+  if (/^#(individuals|business|background|method|consulting|research)$/.test(destination)) location.replace('consulting.html'+destination);
   if (/^#(services|pooling|ai-evaluation|cognitive-consulting|tooling|process|experience|contact)$/.test(destination)) location.replace('freelance.html'+destination);
 </script></head>
 <body class="front" id="top">

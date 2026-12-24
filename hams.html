@@ -7,7 +7,11 @@
 <link rel="icon" href="blog/edition/score.svg" type="image/svg+xml"><link rel="preload" href="blog/edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="blog/edition/singularity.css"><link rel="stylesheet" href="blog/edition/portals.css">
 <link rel="alternate" type="application/atom+xml" href="blog/feed.xml" title="Fuck Number Go Up">
-<script>if(/^#(individuals|business|background|method|consulting)$/.test(location.hash))location.replace("consulting.html"+location.hash)</script>
+<script>
+  // Some older portfolio links pointed at the short-essay page.
+  if (/^#(individuals|business|background|method|consulting|research)$/.test(location.hash)) location.replace('consulting.html' + location.hash);
+  if (location.hash === '#diagnostics') location.replace('freelance.html#ai-evaluation');
+</script>
 <link rel="stylesheet" href="blog/edition/entrances.css">
 <link rel="stylesheet" href="blog/edition/campaign.css"></head>
 <body class="quick front">
