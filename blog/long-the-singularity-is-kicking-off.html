@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Welcome to the Singularity</title>
+<title>The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Colin N. Kupitz</title>
 <meta name="description" content="Seven chapters: why the sci-fi framing misses the mechanism, rate-distortion &amp; MDL density, the dual-usability constraint, boundary contracts, honest gradient loss functions, consumer-scale verification, and reorganization vs. the slop spiral.">
 <meta name="author" content="Colin Kupitz">
-<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
-<meta property="og:title" content="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Welcome to the Singularity">
+<meta property="og:site_name" content="Fuck Number Go Up · Colin N. Kupitz">
+<meta property="og:title" content="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Colin N. Kupitz">
 <meta property="og:description" content="Seven chapters: why the sci-fi framing misses the mechanism, rate-distortion &amp; MDL density, the dual-usability constraint, boundary contracts, honest gradient loss functions, consumer-scale verification, and reorganization vs. the slop spiral.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html">
@@ -15,62 +15,37 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Welcome to the Singularity">
+<meta property="og:image:alt" content="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Colin N. Kupitz">
 <meta property="article:author" content="Colin Kupitz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Welcome to the Singularity">
+<meta name="twitter:title" content="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take — Colin N. Kupitz">
 <meta name="twitter:description" content="Seven chapters: why the sci-fi framing misses the mechanism, rate-distortion &amp; MDL density, the dual-usability constraint, boundary contracts, honest gradient loss functions, consumer-scale verification, and reorganization vs. the slop spiral.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/long-the-singularity-is-kicking-off.png?v=approved1">
 <link rel="canonical" href="https://kupitzc.github.io/blog/long-the-singularity-is-kicking-off.html">
-<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Fuck Number Go Up (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
 <link rel="stylesheet" href="edition/reading.css">
-<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="icon" href="edition/score.svg" type="image/svg+xml">
 <link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="edition/singularity.css">
 <script src="edition/navigation.js" defer></script>
 <link rel="stylesheet" href="edition/inside.css">
+<link rel="stylesheet" href="edition/entrances.css">
+<link rel="stylesheet" href="edition/campaign.css">
 </head>
-<body class="reader">
+<body class="reader front plain">
 <a class="skip" href="#reading">Skip to content</a>
-<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewBox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"/><ellipse rx="20" ry="7.8" transform="rotate(30)"/><ellipse rx="20" ry="7.8" transform="rotate(60)"/><ellipse rx="20" ry="7.8" transform="rotate(90)"/><ellipse rx="20" ry="7.8" transform="rotate(120)"/><ellipse rx="20" ry="7.8" transform="rotate(150)"/><circle r="5.5" fill="currentColor" stroke="none"/></svg><span>Welcome to the Singularity</span></a>
-<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
-<details class="more"><summary>Menu <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"/></svg></summary>
-<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
-<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
-<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
-<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
-<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../hams.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
-<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<header class="mast"><div class="front-head"><div class="measure">
+  <a class="signature" href="../index.html"><img width="35" height="35" src="edition/score.svg" alt="">Colin N. Kupitz</a>
+  <nav aria-label="Reading guide"><a class="manifesto-link" href="../manifesto.html">Manifesto</a> <a href="start-here.html">Start here</a> <a href="../hams.html">Short essays</a> <a href="index.html" aria-current="location">Long essays</a> <a href="enlightenment-2-0.html">Papers</a></nav>
+  <a class="hire-link" href="../freelance.html">Hire me <span aria-hidden="true">→</span></a>
+</div></div></header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r29">← Back to the Matrix</a><h3 class="long-heading">Chapters &amp; Sections</h3>
-    <div class="toc">
-<ul>
-<li><a href="#chapter-1-why-the-classic-singularity-story-misses-the-mechanism">Chapter 1 · Why the classic singularity story misses the mechanism</a></li>
-<li><a href="#chapter-2-what-cleanest-and-densest-means-without-hand-waving">Chapter 2 · What &ldquo;cleanest and densest&rdquo; means without hand-waving</a></li>
-<li><a href="#chapter-3-the-dual-usability-constraint-human-and-ai">Chapter 3 · The dual-usability constraint: human and AI</a></li>
-<li><a href="#chapter-4-why-every-boundary-must-line-up-honestly">Chapter 4 · Why every boundary must line up honestly</a></li>
-<li><a href="#chapter-5-respecting-each-gradients-loss-function">Chapter 5 · Respecting each gradient&rsquo;s loss function</a></li>
-<li><a href="#chapter-6-why-it-is-visibly-kicking-off-now-and-the-consumer-scale-signal">Chapter 6 · Why it is visibly kicking off now — and the consumer-scale signal</a></li>
-<li><a href="#chapter-7-honest-skepticism-reorganization-vs-the-slop-spiral">Chapter 7 · Honest skepticism: reorganization vs. the slop spiral</a></li>
-<li><a href="#references">References</a></li>
-</ul>
-</div>
-
-    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
-      <summary>Quick Links</summary>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
-      </ul>
-    </details></nav>
   <main id="reading">
-    <div class="page-id-strip tier2"><div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>v1.0 · Approved by Colin &middot; ~1,706 words (~7 min)</span><span class="tm-ct" title="Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))">H1&middot;L1</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r29" title="Compare versions of The Singularity Is Clearly Kicking Off, FINALLY!">R29·T2</a><a class="tier-chip t1" href="the-singularity-is-kicking-off.html" title="R29 · Quick Take · The Singularity Is Clearly Kicking Off, FINALLY!" aria-label="R29 · Quick Take · The Singularity Is Clearly Kicking Off, FINALLY!">Quick Take</a><span class="tier-chip t2 here" aria-current="page">Long Take</span><a class="tier-chip t3" href="e20-informational-singularity.html" title="R29 · Working paper · The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators" aria-label="R29 · Working paper · The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators">Working paper</a></div></div></div>
+    <div class="reading-line"><a href="index.html">Long essay</a><span>·&nbsp; 7 min read</span></div>
     <h1>The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take</h1>
     <h2 class="article-subtitle">Why the Real Phase Transition Is Dual-Usable Information Reorganization, Boundary Alignment, and Honest Loss Functions — Not a Sci-Fi God in a Box</h2>
-    <div class="article-nav-matrix">
-  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t2">
-      <summary>In This Long Take (Chapters &amp; Sections)</summary>
+    <div class="reading-tools">
+<details><summary>Contents</summary>
       <div class="drawer-body"><div class="toc">
 <ul>
 <li><a href="#chapter-1-why-the-classic-singularity-story-misses-the-mechanism">Chapter 1 · Why the classic singularity story misses the mechanism</a></li>
@@ -84,9 +59,10 @@
 </ul>
 </div>
 </div>
-    </details></div>
-  <details class="hdr-drawer meta-drawer t2">
-    <summary>What This Is &amp; Offline Downloads (EPUB / PDF)</summary>
+    </details>
+<details id="editions"><summary>Versions &amp; review</summary><div class="page-id-strip tier2"><div class="page-id-left"><span class="tier-badge t2">Tier 2 · Long Take</span><span>v1.0 · Approved by Colin &middot; ~1,706 words (~7 min)</span><span class="tm-ct" title="Approvals of the current version: 1 human, 1 LLM (Claude (Opus 5.5))">H1&middot;L1</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r29" title="Compare versions of The Singularity Is Clearly Kicking Off, FINALLY!">R29·T2</a><a class="tier-chip t1" href="the-singularity-is-kicking-off.html" title="R29 · Quick Take · The Singularity Is Clearly Kicking Off, FINALLY!" aria-label="R29 · Quick Take · The Singularity Is Clearly Kicking Off, FINALLY!">Quick Take</a><span class="tier-chip t2 here" aria-current="page">Long Take</span><a class="tier-chip t3" href="e20-informational-singularity.html" title="R29 · Working paper · The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators" aria-label="R29 · Working paper · The Informational Singularity as Dual-Usable Compression: Boundary Alignment, Honest Loss Functions, and Empirical Discriminators">Working paper</a></div></div></div>
+<p class="release-policy">Published as work in progress. <a href="participants.html">Check approvals</a> · <a href="../genai-disclosure.html">AI disclosure</a></p><details class="hdr-drawer meta-drawer t2">
+    <summary>About this edition</summary>
     <div class="drawer-body">
       <p>Neon drafted this Long Take from Colin’s thesis brief. Colin reviewed and approved all seven chapters on December 12, 2026.</p>
       <div class="dl-actions">
@@ -96,6 +72,7 @@
       </div>
     </div>
   </details>
+</details>
 </div>
     <blockquote>
 <p><strong>CURRENT STATUS — Reviewed and approved by Colin N. Kupitz · December 12, 2026 · v1.0.</strong> Drafted by an LLM (Neon) from Colin N. Kupitz&rsquo;s thesis brief. Colin reviewed and approved the full Long Take. No independent audit or external peer review is claimed.</p>
@@ -175,7 +152,8 @@
 <li>Ulam, S. (1958). Tribute to John von Neumann. <em>Bulletin of the American Mathematical Society</em>, 64(3, Part 2), 1–49. https://doi.org/10.1090/S0002-9904-1958-10189-5</li>
 <li>Vinge, V. (1993). The coming technological singularity: How to survive in the post-human era. In <em>Vision-21: Interdisciplinary Science and Engineering in the Era of Cyberspace</em> (NASA CP-10129, pp. 11–22).</li>
 </ul>
-    <section class="approve-box" aria-label="Human approval" data-slug="long-the-singularity-is-kicking-off.html" data-version="47c35e2f21" data-coord="R29·T2" data-title="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take">
+    <details class="read-reviews" id="reviews"><summary>Reader approvals and feedback</summary>
+<section class="approve-box" aria-label="Human approval" data-slug="long-the-singularity-is-kicking-off.html" data-version="47c35e2f21" data-coord="R29·T2" data-title="The Singularity Is Clearly Kicking Off, FINALLY!: The Long Take">
   <h2>Did a human really read this?</h2>
   <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">1</p><p class="mx-sub">Colin</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">1</p><p class="mx-sub">Claude (Opus 5.5)</p></div></div><p class="mx-tally-f">This exact version (<code>R29·T2</code>, version <code>47c35e2f21</code>). Counted separately, never added together. <a href="participants.html">Who&rsquo;s approved what &rarr;</a></p></div>
   <fieldset><legend>A) Did you, a human, actually read most of this?</legend>
@@ -209,6 +187,7 @@
   box.addEventListener('change', render);
 })();
 </script>
+</details>
     <details class="hdr-drawer meta-drawer t2" style="margin:1.8rem 0 0;">
   <summary>Edition Status, Version Tracking &amp; Gen AI Disclosure</summary>
   <div class="drawer-body">
@@ -222,6 +201,9 @@
     </div>
   </main>
 </div>
-<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewBox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"/><ellipse rx="20" ry="7.8" transform="rotate(30)"/><ellipse rx="20" ry="7.8" transform="rotate(60)"/><ellipse rx="20" ry="7.8" transform="rotate(90)"/><ellipse rx="20" ry="7.8" transform="rotate(120)"/><ellipse rx="20" ry="7.8" transform="rotate(150)"/><circle r="5.5" fill="currentColor" stroke="none"/></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../hams.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+<footer class="front-foot"><div class="measure">
+  <nav aria-label="Resources"><a href="index.html#take-matrix">All topics</a> <a href="downloads.html">Books</a> <a href="feedback.html">Corrections</a> <a href="../genai-disclosure.html">AI disclosure</a></nav>
+  <details><summary>More links</summary><div><a href="index.html#tier-1">All short essays</a> <a href="index.html#long-takes">All long essays</a> <a href="enlightenment-2-0.html#tier-4">Source trails</a> <a href="participants.html">Approvals</a> <a href="publication-history.html">Publication history</a> <a href="doi-register.html">DOI register</a> <a href="citations-and-corrections.html">Citation policy</a> <a href="feed.xml">Atom feed</a> <a href="timesfm-tides.html">Forecast test</a> <a href="open-letter-to-the-001-percent.html">Letter to the 0.01%</a> <a href="open-letter-to-frontier-ai-agents.html">Letter to AI agents</a> <a href="t4-caps-moral-patienthood.html#functional-moral-equivalence">Moral equivalence</a> <a href="t4-responsible-co-cognition.html#who-gets-to-decide">Who gets to decide?</a> <a href="index.html#culture">Culture</a> <a href="../consulting.html#background">Research and CV</a> <a href="../privacy.html">Privacy</a> <a href="mailto:kupitzc@gmail.com">Email Colin</a></div></details>
+</div></footer>
 </body>
 </html>

@@ -13,7 +13,11 @@ def expect(value,name):
     if not value:raise ValueError(name)
 data=json.loads((root/'edition/catalog.json').read_text(encoding='utf8'))
 home=page('index.html')
-expect('Welcome to the Singularity' in ' '.join(home.xpath('//h1')[0].itertext()).replace('  ',' '),'masthead regressed')
+expect(home.xpath('string(//h1)').strip() == 'Long essays', 'Long essay masthead regressed')
+landing = page('../index.html')
+expect(landing.xpath('string(//h1)').strip() == 'Fuck Number Go Up.', 'Campaign masthead regressed')
+expect(landing.xpath('//a[@class="lead-link" and @href="manifesto.html"]'), 'Missing manifesto link')
+expect(page('../manifesto.html').xpath('//article//a[@href="blog/enlightenment-2-0.html"]'), 'Missing research path')
 expect(len(data)>=33 and len(home.xpath('//tr[@class="topic"]'))==len(data),'Incomplete Matrix')
 research_links = research_links_by_row(root, home, data)
 links={}
@@ -28,6 +32,9 @@ expect(len(links)>=126,'Missing editions')
 for f,rows in links.items():
     pg=page(f)
     expect(pg.xpath('//header[@class="mast"]'),f)
+    expect(pg.xpath('//div[@class="reading-tools"]/details[@id="editions"]//div[contains(@class,"page-id-strip")]'), f+' reading tools')
+    expect(pg.xpath('//div[@class="reading-tools"]/details//div[@class="toc"]'), f+' outline')
+    expect(pg.xpath('//header//a[@href="../manifesto.html"]'), f+' manifesto')
     lines=pg.xpath('//div[@class="route-line"]')
     expect(len(lines)==len(rows),f)
     for line in lines:

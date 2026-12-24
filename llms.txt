@@ -1,11 +1,12 @@
-# Colin N. Kupitz · Essays, working papers and consulting
+# Fuck Number Go Up · Colin N. Kupitz
 
+- [Manifesto](https://kupitzc.github.io/manifesto.html) · Fuck Number Go Up.
 - [Home](https://kupitzc.github.io/) · The number went up. Did anything get better?
 - [Start here](https://kupitzc.github.io/blog/start-here.html) · First reads for the public, scientists, AI researchers and civic readers.
 - [The One True Enemy: Number Go Up](https://kupitzc.github.io/blog/14-the-one-true-enemy-number-go-up.html) · What happens when the score becomes the goal?
 
 - [C1 · HAMS](https://kupitzc.github.io/hams.html) · Short essays
-- [C2 · Welcome to the Singularity](https://kupitzc.github.io/blog/) · Long essays and searchable Matrix
+- [Long essays](https://kupitzc.github.io/blog/) · Essays and topic index
 - [C3 · Enlightenment 2.0](https://kupitzc.github.io/blog/enlightenment-2-0.html) · Provisional papers and replays
 - [TimesFM forecast test](https://kupitzc.github.io/blog/timesfm-tides.html) · Nine coastal gauges and British electricity demand, with daily errors and replay code.
 - [Publication history](https://kupitzc.github.io/blog/publication-history.html) · Dated file versions, GitHub deployments and SHA-256 hashes

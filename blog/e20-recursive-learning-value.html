@@ -6,7 +6,7 @@
 <title>Enlightenment 2.0 (RSI-LEARNING): The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement — Colin Kupitz</title>
 <meta name="description" content="Decision value and information gain, exact weak-signal threshold derivation, finite-horizon scaling, conditional error control, and a proposed test of LLM-assisted learning.">
 <meta name="author" content="Colin Kupitz">
-<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
+<meta property="og:site_name" content="Fuck Number Go Up · Colin N. Kupitz">
 <meta property="og:title" content="Enlightenment 2.0 (RSI-LEARNING): The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement — Colin Kupitz">
 <meta property="og:description" content="Decision value and information gain, exact weak-signal threshold derivation, finite-horizon scaling, conditional error control, and a proposed test of LLM-assisted learning.">
 <meta property="og:type" content="article">
@@ -22,72 +22,34 @@
 <meta name="twitter:description" content="Decision value and information gain, exact weak-signal threshold derivation, finite-horizon scaling, conditional error control, and a proposed test of LLM-assisted learning.">
 <meta name="twitter:image" content="https://kupitzc.github.io/blog/og/e20-recursive-learning-value.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/e20-recursive-learning-value.html">
-<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Fuck Number Go Up (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
   onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
 <link rel="stylesheet" href="edition/reading.css">
-<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="icon" href="edition/score.svg" type="image/svg+xml">
 <link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="edition/singularity.css">
 <script src="edition/navigation.js" defer></script>
 <link rel="stylesheet" href="edition/inside.css">
+<link rel="stylesheet" href="edition/entrances.css">
+<link rel="stylesheet" href="edition/campaign.css">
 </head>
-<body class="reader">
+<body class="reader front plain">
 <a class="skip" href="#reading">Skip to content</a>
-<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewBox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"/><ellipse rx="20" ry="7.8" transform="rotate(30)"/><ellipse rx="20" ry="7.8" transform="rotate(60)"/><ellipse rx="20" ry="7.8" transform="rotate(90)"/><ellipse rx="20" ry="7.8" transform="rotate(120)"/><ellipse rx="20" ry="7.8" transform="rotate(150)"/><circle r="5.5" fill="currentColor" stroke="none"/></svg><span>Welcome to the Singularity</span></a>
-<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
-<details class="more"><summary>Menu <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"/></svg></summary>
-<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
-<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
-<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
-<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
-<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../hams.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
-<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<header class="mast"><div class="front-head"><div class="measure">
+  <a class="signature" href="../index.html"><img width="35" height="35" src="edition/score.svg" alt="">Colin N. Kupitz</a>
+  <nav aria-label="Reading guide"><a class="manifesto-link" href="../manifesto.html">Manifesto</a> <a href="start-here.html">Start here</a> <a href="../hams.html">Short essays</a> <a href="index.html">Long essays</a> <a href="enlightenment-2-0.html" aria-current="location">Papers</a></nav>
+  <a class="hire-link" href="../freelance.html">Hire me <span aria-hidden="true">→</span></a>
+</div></div></header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r28">← Back to the Matrix</a><h3 class="e20-heading">In This Paper</h3>
-    <div class="toc">
-<ul>
-<li><a href="#the-recursive-value-of-learning-decision-horizons-sequential-evidence-and-corrigible-learning-rule-improvement">The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement</a><ul>
-<li><a href="#abstract">Abstract</a></li>
-<li><a href="#1-problem-model-and-scope">1. Problem, model, and scope</a></li>
-<li><a href="#2-information-gain-and-immediate-decision-value">2. Information gain and immediate decision value</a></li>
-<li><a href="#3-sequential-learning-and-finite-horizons">3. Sequential learning and finite horizons</a></li>
-<li><a href="#4-exact-weak-signal-model-and-asymptotic-value">4. Exact weak-signal model and asymptotic value</a><ul>
-<li><a href="#41-observation-model">4.1 Observation model</a></li>
-<li><a href="#42-why-symmetric-thresholds-suffice">4.2 Why symmetric thresholds suffice</a></li>
-<li><a href="#43-exact-threshold-value">4.3 Exact threshold value</a></li>
-<li><a href="#44-weak-signal-limit">4.4 Weak-signal limit</a></li>
-<li><a href="#45-fixed-horizon-impossibility-and-realization-scale">4.5 Fixed-horizon impossibility and realization scale</a></li>
-</ul>
-</li>
-<li><a href="#5-recursive-revision-of-a-learning-rule">5. Recursive revision of a learning rule</a></li>
-<li><a href="#6-a-task-conditioned-human-knowledge-map">6. A task-conditioned human knowledge map</a></li>
-<li><a href="#7-llms-as-potential-cognitive-amplifiers">7. LLMs as potential cognitive amplifiers</a></li>
-<li><a href="#8-prospective-evaluation">8. Prospective evaluation</a></li>
-<li><a href="#9-interpretation-and-conclusion">9. Interpretation and conclusion</a></li>
-<li><a href="#references">References</a></li>
-</ul>
-</li>
-</ul>
-</div>
-
-    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
-      <summary>Quick Links</summary>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
-      </ul>
-    </details></nav>
   <main id="reading">
-    <div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · RSI-LEARNING</span><span>v0.1 · LLM-only · Human Review Pending &middot; ~3,518w (~15 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))">H0&middot;L1</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r28" title="Compare versions of Real Recursive Self-Improvement">R28·T3</a><a class="tier-chip t1" href="real-recursive-self-improvement.html" title="R28 · Quick Take · Real Recursive Self-Improvement" aria-label="R28 · Quick Take · Real Recursive Self-Improvement">Quick Take</a><a class="tier-chip t2" href="long-real-recursive-self-improvement.html" title="R28 · Long Take · Real Recursive Self-Improvement" aria-label="R28 · Long Take · Real Recursive Self-Improvement">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" href="t4-recursive-learning-value.html" title="R28 · Source Trail · Tier 4 bridge to the open literature" aria-label="R28 · Source Trail · Tier 4 bridge to the open literature">Source Trail</a></div></div><div class="viz-bar"><a class="viz-link" href="viz/e20-recursive-learning-value.html" title="Single-page visual schematic and legend derived from this working paper (AI-generated, unreviewed)">1 Page Visualizer</a></div></div>
+    <div class="reading-line"><a href="enlightenment-2-0.html">Working paper</a><span>·&nbsp; 15 min read</span><span class="draft">AI draft · Unchecked by Colin</span></div>
     <h1 id="the-recursive-value-of-learning-decision-horizons-sequential-evidence-and-corrigible-learning-rule-improvement">The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement</h1>
     
-    <div class="article-nav-matrix">
-  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
-      <summary>In This Paper</summary>
+    <div class="reading-tools">
+<details><summary>Contents</summary>
       <div class="drawer-body"><div class="toc">
 <ul>
 <li><a href="#the-recursive-value-of-learning-decision-horizons-sequential-evidence-and-corrigible-learning-rule-improvement">The Recursive Value of Learning: Decision Horizons, Sequential Evidence, and Corrigible Learning-Rule Improvement</a><ul>
@@ -114,8 +76,10 @@
 </ul>
 </div>
 </div>
-    </details></div>
-</div>
+    </details>
+<details id="editions"><summary>Versions &amp; review</summary><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · RSI-LEARNING</span><span>v0.1 · LLM-only · Human Review Pending &middot; ~3,518w (~15 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 1 LLM (Claude (Opus 5.5))">H0&middot;L1</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r28" title="Compare versions of Real Recursive Self-Improvement">R28·T3</a><a class="tier-chip t1" href="real-recursive-self-improvement.html" title="R28 · Quick Take · Real Recursive Self-Improvement" aria-label="R28 · Quick Take · Real Recursive Self-Improvement">Quick Take</a><a class="tier-chip t2" href="long-real-recursive-self-improvement.html" title="R28 · Long Take · Real Recursive Self-Improvement" aria-label="R28 · Long Take · Real Recursive Self-Improvement">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" href="t4-recursive-learning-value.html" title="R28 · Source Trail · Tier 4 bridge to the open literature" aria-label="R28 · Source Trail · Tier 4 bridge to the open literature">Source Trail</a></div></div></div>
+<p class="release-policy">Published as work in progress. <a href="participants.html">Check approvals</a> · <a href="../genai-disclosure.html">AI disclosure</a></p></details>
+<div class="viz-bar"><a class="viz-link" href="viz/e20-recursive-learning-value.html" title="Single-page visual schematic and legend derived from this working paper (AI-generated, unreviewed)">1 Page Visualizer</a></div></div>
     <blockquote>
 <p><strong>CURRENT STATUS — LLM OUTPUT ONLY · December 12, 2026 · v0.1.</strong> Drafted from Colin Kupitz's direction; not yet vetted by Colin. No independent audit, external peer review, or human approval is claimed. The motivating mathematical note, <em>The Recursive Value of Learning</em>, was supplied to the project; Colin identifies Mike (@OhWellMike) as the person who posted it; original authorship and public URL have not been independently verified.</p>
 </blockquote>
@@ -259,7 +223,8 @@ $$</p>
 <li>Noy, S., &amp; Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. <em>Science, 381</em>, 187–192. <a href="https://doi.org/10.1126/science.adh2586">DOI</a>.</li>
 <li><em>The Recursive Value of Learning</em>, supplied mathematical note, December 2026. Original author and public location not verified; motivating claims are independently reconstructed here.</li>
 </ul><aside class="t4-bridge-callout" aria-label="Tier 4 bridge"><strong>Tier 4 bridge:</strong> the same argument, compacted, with each key concept linked to its open, neutral reference (mostly Wikipedia), for anyone who wants to check how it connects to the existing literature. <a href="t4-recursive-learning-value.html">Open the bridge &rarr;</a></aside>
-    <section class="approve-box" aria-label="Human approval" data-slug="e20-recursive-learning-value.html" data-version="f90d68f744" data-coord="R28·T3" data-title="The Recursive Value of Learning">
+    <details class="read-reviews" id="reviews"><summary>Reader approvals and feedback</summary>
+<section class="approve-box" aria-label="Human approval" data-slug="e20-recursive-learning-value.html" data-version="f90d68f744" data-coord="R28·T3" data-title="The Recursive Value of Learning">
   <h2>Did a human really read this?</h2>
   <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">1</p><p class="mx-sub">Claude (Opus 5.5)</p></div></div><p class="mx-tally-f">This exact version (<code>R28·T3</code>, version <code>f90d68f744</code>). Counted separately, never added together. <a href="participants.html">Who&rsquo;s approved what &rarr;</a></p></div>
   <fieldset><legend>A) Did you, a human, actually read most of this?</legend>
@@ -293,6 +258,7 @@ $$</p>
   box.addEventListener('change', render);
 })();
 </script>
+</details>
     <details class="hdr-drawer meta-drawer t3" style="margin:1.8rem 0 0;">
   <summary>Manuscript Status, Claim Scope (v0.1 · LLM-only · Human Review Pending) &amp; Gen AI Disclosure</summary>
   <div class="drawer-body">
@@ -307,6 +273,9 @@ $$</p>
     </div>
   </main>
 </div>
-<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewBox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"/><ellipse rx="20" ry="7.8" transform="rotate(30)"/><ellipse rx="20" ry="7.8" transform="rotate(60)"/><ellipse rx="20" ry="7.8" transform="rotate(90)"/><ellipse rx="20" ry="7.8" transform="rotate(120)"/><ellipse rx="20" ry="7.8" transform="rotate(150)"/><circle r="5.5" fill="currentColor" stroke="none"/></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../hams.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+<footer class="front-foot"><div class="measure">
+  <nav aria-label="Resources"><a href="index.html#take-matrix">All topics</a> <a href="downloads.html">Books</a> <a href="feedback.html">Corrections</a> <a href="../genai-disclosure.html">AI disclosure</a></nav>
+  <details><summary>More links</summary><div><a href="index.html#tier-1">All short essays</a> <a href="index.html#long-takes">All long essays</a> <a href="enlightenment-2-0.html#tier-4">Source trails</a> <a href="participants.html">Approvals</a> <a href="publication-history.html">Publication history</a> <a href="doi-register.html">DOI register</a> <a href="citations-and-corrections.html">Citation policy</a> <a href="feed.xml">Atom feed</a> <a href="timesfm-tides.html">Forecast test</a> <a href="open-letter-to-the-001-percent.html">Letter to the 0.01%</a> <a href="open-letter-to-frontier-ai-agents.html">Letter to AI agents</a> <a href="t4-caps-moral-patienthood.html#functional-moral-equivalence">Moral equivalence</a> <a href="t4-responsible-co-cognition.html#who-gets-to-decide">Who gets to decide?</a> <a href="index.html#culture">Culture</a> <a href="../consulting.html#background">Research and CV</a> <a href="../privacy.html">Privacy</a> <a href="mailto:kupitzc@gmail.com">Email Colin</a></div></details>
+</div></footer>
 </body>
 </html>

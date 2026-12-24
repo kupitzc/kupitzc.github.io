@@ -2,7 +2,9 @@
 
 Colin approved as work in progress. I authorize public release of the unfinished work here. Draft credits identify who wrote it. Only a separate, version-specific sign-off counts toward H. Independent review and replication have their own status.
 
-# Welcome to the Singularity
+# Fuck Number Go Up
+
+- [Manifesto](https://kupitzc.github.io/manifesto.html)
 
 > Essays by Colin N. Kupitz (cognitive scientist and Bayesian methodologist, PhD) on how modern systems fail people and how to fix them honestly:
 > money and work, AI and information, the internet, climate and conflict, and who counts morally. Each topic comes at up to four depths, and every page
@@ -15,7 +17,7 @@ Coordinates like R12·T3 mean topic row 12, tier 3. Row numbers can change when 
 
 - [Start here](https://kupitzc.github.io/blog/start-here.html): four short entry points and every topic by area
 - [Browse the Matrix](https://kupitzc.github.io/blog/#take-matrix)
-- [Welcome to the Singularity](https://kupitzc.github.io/blog/#long-takes) · Long Takes
+- [Long essays](https://kupitzc.github.io/blog/#long-takes) · Long Takes
 - [Honestly Auditing Modern Society](https://kupitzc.github.io/) · public home
 - [Enlightenment 2.0](https://kupitzc.github.io/blog/enlightenment-2-0.html) · Working papers
 - [TimesFM forecast test](https://kupitzc.github.io/blog/timesfm-tides.html) · Nine coastal gauges and British electricity demand, with daily errors and replay code.

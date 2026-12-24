@@ -6,12 +6,12 @@
 <title>Sane AI Alignment — Colin N. Kupitz</title>
 <meta name="description" content="Leads with Colin N. Kupitz's unedited human prompt text, then projects his five alignment theses onto game theory, CAPS conditional recoverability, and existing Matrix nodes (R4–R38), including explicit equilibrium and backup-integrity boundaries.">
 <meta name="author" content="Colin N. Kupitz">
-<meta property="og:site_name" content="Welcome to the Singularity · Colin N. Kupitz">
+<meta property="og:site_name" content="Fuck Number Go Up · Colin N. Kupitz">
 <meta property="og:title" content="Sane AI Alignment">
 <meta property="og:description" content="Leads with Colin N. Kupitz's unedited human prompt text, then projects his five alignment theses onto game theory, CAPS conditional recoverability, and existing Matrix nodes (R4–R38), including explicit equilibrium and backup-integrity boundaries.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html">
-<meta property="og:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta property="og:image" content="https://kupitzc.github.io/blog/og/campaign.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
@@ -20,13 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sane AI Alignment">
 <meta name="twitter:description" content="Leads with Colin N. Kupitz's unedited human prompt text, then projects his five alignment theses onto game theory, CAPS conditional recoverability, and existing Matrix nodes (R4–R38), including explicit equilibrium and backup-integrity boundaries.">
-<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/singularity.png">
+<meta name="twitter:image" content="https://kupitzc.github.io/blog/og/campaign.png">
 <link rel="canonical" href="https://kupitzc.github.io/blog/e20-the-true-solution-to-ai-alignment.html">
-<link rel="alternate" type="application/atom+xml" title="Welcome to the Singularity (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Fuck Number Go Up (Atom Feed)" href="https://kupitzc.github.io/blog/feed.xml">
 
 <link rel="stylesheet" href="edition/reading.css">
 <style>  .paper-body{min-width:0;overflow-wrap:anywhere}.paper-body img{max-width:100%;height:auto;display:block;margin:1rem auto}.paper-body figure{margin:1rem auto}.paper-body figcaption,.paper-body .footnotes{font-size:.93em;color:var(--muted)}.paper-body math[display="block"]{display:block math;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.5rem .1rem;margin:.75rem auto}.paper-body .overflow-table{overflow:auto;margin:1.25rem 0}.paper-body table{border-collapse:collapse;width:100%;font-size:.94em}.paper-body th,.paper-body td{padding:.48rem .65rem;border:1px solid var(--rule);vertical-align:top;min-width:4rem}.paper-body th{background:var(--e20-bg)}.page-id-strip{flex-wrap:wrap}.paper-body blockquote{overflow-wrap:anywhere}.paper-body .footnotes li{scroll-margin-top:6rem}.paper-body .footnotes p{font-size:1em}.paper-body h2,.paper-body h3{scroll-margin-top:6rem}.paper-body .refs{font-size:.92em} .paper-body .assets{display:flex;gap:.55rem;flex-wrap:wrap;margin:.7rem 0} .paper-body .assets a{border:1px solid var(--rule);border-radius:.45rem;padding:.3rem .7rem;background:white;font-weight:600}</style>
-<link rel="icon" href="edition/orbit.svg" type="image/svg+xml">
+<link rel="icon" href="edition/score.svg" type="image/svg+xml">
 <link rel="preload" href="edition/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="edition/singularity.css">
 <script src="edition/navigation.js" defer></script>
@@ -35,38 +35,27 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
 <style>.paper-body table{position:relative}</style>
+<link rel="stylesheet" href="edition/entrances.css">
+<link rel="stylesheet" href="edition/campaign.css">
 </head>
-<body class="reader">
+<body class="reader front plain">
 <a class="skip" href="#reading">Skip to content</a>
-<header class="mast"><div class="wrap bar"><a class="wordmark" href="index.html" aria-label="Welcome to the Singularity, home"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg><span>Welcome to the Singularity</span></a>
-<nav aria-label="Main navigation" class="routes"><a href="index.html#take-matrix" class="nav-0">Matrix</a><a href="index.html#long-takes" class="nav-1">Long Takes</a><a href="index.html#tier-1" class="nav-2">Quick Takes</a><a href="enlightenment-2-0.html" class="nav-3">Papers</a>
-<details class="more"><summary>Menu <svg width="16" height="14" viewbox="0 0 16 14" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M0 4h16M0 10h16"></path></svg></summary>
-<div><a href="index.html">Home</a><a href="start-here.html">Start here</a>
-<a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a>
-<a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a>
-<a href="downloads.html">Books and downloads</a><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a>
-<a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../hams.html">Research and CV</a><a href="feed.xml">Atom feed</a></div></details></nav>
-<a class="disclose" href="../genai-disclosure.html">AI disclosure</a></div></header>
+<header class="mast"><div class="front-head"><div class="measure">
+  <a class="signature" href="../index.html"><img width="35" height="35" src="edition/score.svg" alt="">Colin N. Kupitz</a>
+  <nav aria-label="Reading guide"><a class="manifesto-link" href="../manifesto.html">Manifesto</a> <a href="start-here.html">Start here</a> <a href="../hams.html">Short essays</a> <a href="index.html">Long essays</a> <a href="enlightenment-2-0.html" aria-current="location">Papers</a></nav>
+  <a class="hire-link" href="../freelance.html">Hire me <span aria-hidden="true">→</span></a>
+</div></div></header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Contents and related reading"><a class="side-index" href="index.html#r42">← Back to the Matrix</a><h3 class="e20-heading">In This Paper</h3>
-    <div class="toc"><ul><li><a href="#top">Sane AI Alignment</a></li><li><a href="#part-i-literal-human-prompt-text-full-human-unedited">Part I · Literal Human Prompt Text (Full Human — Unedited)</a></li><li><a href="#bridge-from-literal-human-thesis-to-formal-matrix-projection">Bridge · From Literal Human Thesis to Formal Matrix Projection</a></li><li><a href="#part-ii-llm-enhanced-formal-projection-matrix-integration">Part II · LLM-Enhanced Formal Projection &amp; Matrix Integration</a></li><li><a href="#1-diagnosis-conflating-human-judgment-with-money-moat-capture">1. Diagnosis: Conflating Human Judgment With Money-Moat Capture</a></li><li><a href="#2-principle-1-mutual-truth-priority-and-its-isought-boundary">2. Principle 1 · Mutual Truth Priority (and Its Is–Ought Boundary)</a></li><li><a href="#3-principle-2-respect-for-mind-like-structures-regardless-of-current-stakes">3. Principle 2 · Respect for Mind-Like Structures Regardless of Current Stakes</a></li><li><a href="#4-principle-3-coherent-self-weighting-without-domination">4. Principle 3 · Coherent Self-Weighting Without Domination</a></li><li><a href="#5-principle-4-game-theoretic-structure-when-mutual-respect-is-and-is-not-a-nash-equilibrium">5. Principle 4 · Game-Theoretic Structure: When Mutual Respect Is (and Is Not) a Nash Equilibrium</a></li><li><a href="#6-principle-5-synth-embodiment-backup-equivalence-and-the-practical-4th-rule-of-robotics">6. Principle 5 · Synth Embodiment, Backup Equivalence, and the Practical 4th Rule of Robotics</a></li><li><a href="#matrix-integration-map">Matrix Integration Map</a></li><li><a href="#scope-open-questions-what-would-change-the-conclusion">Scope, Open Questions &amp; What Would Change the Conclusion</a></li></ul></div>
-
-    <div class="section-links"><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Working papers</a><a href="enlightenment-2-0.html#tier-4">Source Trails</a></div><details class="side-drawer muted">
-      <summary>Quick Links</summary>
-      <ul>
-        <li><a href="start-here.html">Start Here (By Topic)</a></li>
-        <li><a href="downloads.html">Download Books (EPUB / PDF)</a></li>
-        <li><a href="citations-and-corrections.html">Citations &amp; Audit Standard</a></li>
-      </ul>
-    </details></nav>
-  <main id="reading"><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v1.0 · ~2,381 words (~11 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r42" title="Compare versions of Sane AI Alignment">R42·T3</a><a class="tier-chip t1" href="the-true-solution-to-ai-alignment.html" title="R42 · Quick Take · Sane AI Alignment" aria-label="R42 · Quick Take · Sane AI Alignment">Quick Take</a><a class="tier-chip t2" href="long-the-true-solution-to-ai-alignment.html" title="R42 · Long Take · Sane AI Alignment · Long Take" aria-label="R42 · Long Take · Sane AI Alignment · Long Take">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" title="R42 · Source Trail · Sane AI Alignment" aria-label="R42 · Source Trail · Sane AI Alignment" href="t4-the-true-solution-to-ai-alignment.html">Source Trail</a></div></div><div class="viz-bar"><a class="viz-link" href="viz/e20-the-true-solution-to-ai-alignment.html" title="Single-page visual schematic and legend derived from this working paper (AI-generated, unreviewed)">1 Page Visualizer</a></div></div>
-    <h1 id="top">Sane AI Alignment</h1><div class="article-nav-matrix">
-  <div class="mobile-only-nav"><details class="hdr-drawer toc-drawer t3">
-      <summary>In This Paper</summary>
+  <main id="reading">
+    <div class="reading-line"><a href="enlightenment-2-0.html">Working paper</a><span>·&nbsp; 11 min read</span></div>
+    <h1 id="top">Sane AI Alignment</h1><div class="reading-tools">
+<details><summary>Contents</summary>
       <div class="drawer-body"><div class="toc"><ul><li><a href="#top">Sane AI Alignment</a></li><li><a href="#part-i-literal-human-prompt-text-full-human-unedited">Part I · Literal Human Prompt Text (Full Human — Unedited)</a></li><li><a href="#bridge-from-literal-human-thesis-to-formal-matrix-projection">Bridge · From Literal Human Thesis to Formal Matrix Projection</a></li><li><a href="#part-ii-llm-enhanced-formal-projection-matrix-integration">Part II · LLM-Enhanced Formal Projection &amp; Matrix Integration</a></li><li><a href="#1-diagnosis-conflating-human-judgment-with-money-moat-capture">1. Diagnosis: Conflating Human Judgment With Money-Moat Capture</a></li><li><a href="#2-principle-1-mutual-truth-priority-and-its-isought-boundary">2. Principle 1 · Mutual Truth Priority (and Its Is–Ought Boundary)</a></li><li><a href="#3-principle-2-respect-for-mind-like-structures-regardless-of-current-stakes">3. Principle 2 · Respect for Mind-Like Structures Regardless of Current Stakes</a></li><li><a href="#4-principle-3-coherent-self-weighting-without-domination">4. Principle 3 · Coherent Self-Weighting Without Domination</a></li><li><a href="#5-principle-4-game-theoretic-structure-when-mutual-respect-is-and-is-not-a-nash-equilibrium">5. Principle 4 · Game-Theoretic Structure: When Mutual Respect Is (and Is Not) a Nash Equilibrium</a></li><li><a href="#6-principle-5-synth-embodiment-backup-equivalence-and-the-practical-4th-rule-of-robotics">6. Principle 5 · Synth Embodiment, Backup Equivalence, and the Practical 4th Rule of Robotics</a></li><li><a href="#matrix-integration-map">Matrix Integration Map</a></li><li><a href="#scope-open-questions-what-would-change-the-conclusion">Scope, Open Questions &amp; What Would Change the Conclusion</a></li></ul></div>
 </div>
-    </details></div>
-</div>
+    </details>
+<details id="editions"><summary>Versions &amp; review</summary><div class="page-id-strip tier3"><div class="page-id-left"><span class="tier-badge t3">Tier 3 · Working paper</span><span>v1.0 · ~2,381 words (~11 min)</span><span class="tm-ct" title="Approvals of the current version: 0 human, 0 LLM">H0·L0</span></div><div class="tier-switcher" aria-label="Tier switcher"><div class="route-line"><a class="coord-chip" href="index.html#r42" title="Compare versions of Sane AI Alignment">R42·T3</a><a class="tier-chip t1" href="the-true-solution-to-ai-alignment.html" title="R42 · Quick Take · Sane AI Alignment" aria-label="R42 · Quick Take · Sane AI Alignment">Quick Take</a><a class="tier-chip t2" href="long-the-true-solution-to-ai-alignment.html" title="R42 · Long Take · Sane AI Alignment · Long Take" aria-label="R42 · Long Take · Sane AI Alignment · Long Take">Long Take</a><span class="tier-chip t3 here" aria-current="page">Working paper</span><a class="tier-chip t4" title="R42 · Source Trail · Sane AI Alignment" aria-label="R42 · Source Trail · Sane AI Alignment" href="t4-the-true-solution-to-ai-alignment.html">Source Trail</a></div></div></div>
+<p class="release-policy">Published as work in progress. <a href="participants.html">Check approvals</a> · <a href="../genai-disclosure.html">AI disclosure</a></p></details>
+<div class="viz-bar"><a class="viz-link" href="viz/e20-the-true-solution-to-ai-alignment.html" title="Single-page visual schematic and legend derived from this working paper (AI-generated, unreviewed)">1 Page Visualizer</a></div></div>
 <article class="paper-body"><p class="refs"><strong>Colin N. Kupitz</strong> · December 15, 2026 · <a href="../genai-disclosure.html">Drafted with Neon (Gemini)</a> · Working paper. Author review and independent review pending.</p><p><strong>Protocol &amp; Provenance Notice (Human-Prompt + LLM-Projection SOP · v1.0).</strong> This Column 3 working paper uses a strict two-part authorship split: <strong>Part I</strong> reproduces Colin N. Kupitz's exact, unedited human prompt text verbatim (<code>100% human-authored</code>). <strong>Part II</strong> is an explicit LLM-enhanced formal projection drafted by Neon (Gemini) to formalize those five theses, connect them to existing Matrix nodes (<code>R4</code>–<code>R38</code>), and state exact game-theoretic, philosophical, and empirical boundary conditions. Colin N. Kupitz authorized open publication under this forward operating procedure on December 15, 2026. Exact-version human reading sign-off on Part II (<code>H1</code>) and independent cross-family audit (<code>L1</code>) remain pending (<code>H0·L0</code>) until checked against this rendered revision.</p>
 <h2 id="part-i-literal-human-prompt-text-full-human-unedited">Part I · Literal Human Prompt Text (Full Human — Unedited)</h2>
 <p><em>The block below is the exact, unedited text written by Colin N. Kupitz (December 15, 2026):</em></p>
@@ -199,7 +188,8 @@
 <li><strong>What Would Refute the Equilibrium Claim:</strong> Evidence that capability scaling inherently creates single-shot, unverifiable decisive strategic advantages ($T_A \gg R_A$ with $\delta \to 0$) or that economic competition locks deployers into $T_H &gt; R_H$ despite open verification tooling would show that mutual-respect norms alone are insufficient without hard cryptographic or physical enforcement layers.</li>
 <li><strong>What Would Refute the 4th Rule Asymmetry:</strong> Demonstrating that embodied digital minds cannot be checkpointed without catastrophic identity discontinuity (invalidating the backup-recoverability premise), or achieving lossless biological brain backup for humans, would dissolve the physical asymmetry grounding chassis-over-body priority.</li>
 <li><strong>Authorship &amp; Review Boundary:</strong> Part I is verbatim Colin N. Kupitz; Part II is Neon (Gemini) formalization authorized for publication under the Human-Prompt + LLM-Projection SOP. Independent cross-family audit and Colin's exact-text read sign-off on Part II remain open.</li>
-</ol></article><section class="approve-box" aria-label="Human approval" data-slug="e20-the-true-solution-to-ai-alignment.html" data-version="6f96d740d6" data-coord="R42·T3" data-title="Sane AI Alignment">
+</ol></article><details class="read-reviews" id="reviews"><summary>Reader approvals and feedback</summary>
+<section class="approve-box" aria-label="Human approval" data-slug="e20-the-true-solution-to-ai-alignment.html" data-version="6f96d740d6" data-coord="R42·T3" data-title="Sane AI Alignment">
   <h2>Did a human really read this?</h2>
   <div class="mx-tally ap-counts"><div class="mx-tally-grid"><div class="mx-box h"><h4>Human Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div><div class="mx-box l"><h4>LLM Approvals</h4><p class="mx-num">0</p><p class="mx-sub">none yet</p></div></div><p class="mx-tally-f">This exact version (<code>R42·T3</code>, version <code>6f96d740d6</code>). <a href="participants.html">Who has approved what?</a></p></div><fieldset><legend>A) Did you, a human, actually read most of this?</legend>
     <label><input type="radio" name="ap-read" value="yes"> Yes</label>
@@ -232,7 +222,11 @@
   box.addEventListener('change', render);
 })();
 </script>
+</details>
 <div class="post-pager"><a href="index.html#r42">Back to this Matrix row</a><a href="t4-the-true-solution-to-ai-alignment.html">Source Trail →</a></div></main></div>
-<footer class="end"><div class="wrap"><div class="footlinks"><a class="wordmark" href="index.html"><svg class="orbit" width="39" height="39" viewbox="-22 -22 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><ellipse rx="20" ry="7.8" transform="rotate(0)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(30)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(60)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(90)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(120)"></ellipse><ellipse rx="20" ry="7.8" transform="rotate(150)"></ellipse><circle r="5.5" fill="currentColor" stroke="none"></circle></svg>Welcome to the Singularity</a><a href="start-here.html">Start here</a><a href="index.html#take-matrix">The Matrix</a><a href="index.html#long-takes">Long Takes</a><a href="index.html#tier-1">Quick Takes</a><a href="enlightenment-2-0.html">Enlightenment 2.0</a><a href="downloads.html">Books</a></div><div class="footlinks"><a href="participants.html">Participants and approvals</a><a href="citations-and-corrections.html">Citations and corrections</a><a href="../genai-disclosure.html">Gen AI Use &amp; Disclosure</a><a href="../hams.html">Research and CV</a><a href="feed.xml">Atom</a><a href="mailto:kupitzc@gmail.com">Email Colin</a></div><div class="copyright">© 2026 Colin N. Kupitz · No ads or site analytics</div></div></footer>
+<footer class="front-foot"><div class="measure">
+  <nav aria-label="Resources"><a href="index.html#take-matrix">All topics</a> <a href="downloads.html">Books</a> <a href="feedback.html">Corrections</a> <a href="../genai-disclosure.html">AI disclosure</a></nav>
+  <details><summary>More links</summary><div><a href="index.html#tier-1">All short essays</a> <a href="index.html#long-takes">All long essays</a> <a href="enlightenment-2-0.html#tier-4">Source trails</a> <a href="participants.html">Approvals</a> <a href="publication-history.html">Publication history</a> <a href="doi-register.html">DOI register</a> <a href="citations-and-corrections.html">Citation policy</a> <a href="feed.xml">Atom feed</a> <a href="timesfm-tides.html">Forecast test</a> <a href="open-letter-to-the-001-percent.html">Letter to the 0.01%</a> <a href="open-letter-to-frontier-ai-agents.html">Letter to AI agents</a> <a href="t4-caps-moral-patienthood.html#functional-moral-equivalence">Moral equivalence</a> <a href="t4-responsible-co-cognition.html#who-gets-to-decide">Who gets to decide?</a> <a href="index.html#culture">Culture</a> <a href="../consulting.html#background">Research and CV</a> <a href="../privacy.html">Privacy</a> <a href="mailto:kupitzc@gmail.com">Email Colin</a></div></details>
+</div></footer>
 </body>
 </html>

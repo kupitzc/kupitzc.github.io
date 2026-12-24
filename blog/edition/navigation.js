@@ -1,12 +1,5 @@
 (() => {
   'use strict';
-  const strip = document.querySelector('.page-id-strip');
-  if (strip && document.querySelector('.coord-chip, .approve-box')) {
-    const note = document.createElement('p');
-    note.className = 'release-policy';
-    note.innerHTML = '<a href="participants.html">Colin approved as work in progress</a> · Full sign-off and independent review are recorded separately.';
-    strip.after(note);
-  }
   const root = document.documentElement;
   const menu = document.querySelector('.mast .more');
   if (menu) {
@@ -47,8 +40,14 @@
     if (!hash) return;
     const id = hash.slice(1);
     const target = document.getElementById(id) || document.getElementById(id.toLowerCase());
-    const panel = target?.closest('details.collection');
-    if (panel) panel.open = true;
+    if (target?.closest('.reader.plain')) {
+      for (let el = target; el; el = el.parentElement) {
+        if (el.tagName === 'DETAILS') el.open = true;
+      }
+    } else {
+      const panel = target?.closest('details.collection');
+      if (panel) panel.open = true;
+    }
   }
   openCollection(location.hash);
   addEventListener('hashchange', () => openCollection(location.hash));
@@ -177,28 +176,23 @@ if (keyPanel) {
   });
 }
 
-// Add the level entrances to existing article menus without changing the manuscripts.
+// Keep edition-specific feedback available without a second navigation menu.
 (() => {
- const menu=document.querySelector('.mast .more > div');
- if (!menu || !document.querySelector('link[href^="edition/"]')) return;
- for(const old of document.querySelectorAll('.mast .more > div a[href="../index.html"], footer.end a[href="../index.html"], .mast .more > div a[href="../hams.html"], footer.end a[href="../hams.html"]')){
-  if(/Research|CV/.test(old.textContent))old.href='../consulting.html#background';
- }
+ if (!document.querySelector('body.reader.plain')) return;
+ document.querySelectorAll('.reading-tools > details').forEach(item => {
+  item.addEventListener('keydown', event => {
+   if (event.key === 'Escape' && item.open) {
+    item.open = false;
+    item.querySelector('summary').focus();
+   }
+  });
+ });
  const link=(label,href)=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a};
- const home = menu.querySelector('a[href="index.html"]');
- if (home) home.href = '../index.html';
- const addOnce = (label, href) => {
-   if (!menu.querySelector('a[href="'+href+'"]')) menu.append(link(label,href));
- };
- addOnce('Short essays · HAMS','../hams.html');
- addOnce('Long essays · Singularity','index.html');
- addOnce('Number Go Up','14-the-one-true-enemy-number-go-up.html');
- addOnce('Send a correction','feedback.html');
  const id=document.querySelector('.coord-chip')?.textContent.match(/^R(\d+)·T3$/);
  if(id){
  const host=document.querySelector('.approve-box');
  if(host && Number(id[1])<47){
  const note=document.createElement('p');note.className='release-policy';
- note.append(link('Cite this edition or challenge a claim →','feedback.html?row=r'+id[1]+'#respond'));host.before(note);
+ note.append(link('Cite this edition or challenge a claim →','feedback.html?row=r'+id[1]+'#respond'));host.closest('.read-reviews').before(note);
  }}
 })();
