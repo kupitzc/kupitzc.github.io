@@ -1,0 +1,120 @@
+/* The same reading controls on each front page. Catalog styles stay local to the archives. */
+body.front {margin:0;background:#fff;color:#101d3d}
+.front .measure,.front .collection>summary {width:min(1120px,100% - 2 * var(--space));margin-inline:auto}
+.front .front-head,.front .front-foot,.front .portal-lead,.front .mission,.front .route-list,.front .depth,.front .practice,.front .guide-title,.front .example,.front .collection>summary {
+  font:470 1rem/1.52 var(--ui);letter-spacing:normal;text-align:left;color:#101d3d
+}
+.front :is(.front-head,.front-foot,.portal-lead,.mission,.route-list,.depth,.practice,.example) a {color:inherit;text-decoration:none}
+.front :is(.front-head,.front-foot,.portal-lead,.mission,.route-list,.depth,.practice,.example) a:focus-visible,.front .collection>summary:focus-visible {outline:3px solid #d6521c;outline-offset:4px}
+.front .front-head {background:white;border-bottom:1px solid var(--rule)}
+.front-head .measure,.front-head nav,.front-head .signature,.front .lead-actions,.front .practice,.front .mission a,.front-foot .measure,.front-foot nav,.front .example>div {display:flex;align-items:center}
+.front-head .measure {min-height:76px;gap:clamp(1rem,4vw,3.2rem)}
+.front-head .signature {margin-right:auto;gap:.65rem;font:560 1.6rem/1 var(--book);letter-spacing:-.045em;white-space:nowrap;padding-top:4px}
+.front-head .signature img {margin-top:-4px}
+.front-head nav {gap:clamp(1rem,2.4vw,2.3rem)}
+.front-head nav a,.front-head .hire-link {padding:.72rem 0;font-size:.96rem;font-weight:550}
+.front-head nav a[aria-current],.front .front-head .hire-link {color:var(--accent);font-weight:675}
+.front-head nav a[aria-current] {box-shadow:inset 0 -2px}
+.front .front-head a:hover,.front .front-foot a:hover,.front .practice a:hover,.front .example a:hover,.front .portal-lead .browse:hover {text-decoration:underline;text-underline-offset:.24em}
+.front .portal-lead {--marker:#1542ad;background:#f9f6ee}
+.front .tone-short {background:#fcf2df;--marker:#a43317}
+.front .tone-long {background:#eaf2ff;--marker:#133fa7}
+.front .tone-papers {background:#0b2050;color:white;--marker:#9aede4}
+.front .tone-feedback {background:#e6f5f1;--marker:#086559}
+.front .portal-lead .measure {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(1.8rem,5vw,5rem);padding-block:clamp(2.4rem,4.5vw,4.6rem)}
+.front .portal-copy {min-width:0}
+.front .overline,.front .aud {font:675 .77rem/1.4 var(--ui);text-transform:uppercase;letter-spacing:.09em;color:var(--marker,#1643ba)}
+.front .overline {margin:0 0 1.1rem}
+.front .portal-lead h1,.front .guide-title h1 {font:500 clamp(3rem,5.4vw,4.95rem)/1 var(--book);letter-spacing:-.058em;margin:0 0 1.05rem;color:inherit;text-wrap:balance}
+.front .tone-home h1 {font-size:clamp(2.8rem,4.6vw,4.24rem)}
+.front .portal-lead h1 em {color:var(--marker);font-weight:460}
+.front .portal-text,.front .guide-title p,.front .example p {max-width:52ch;margin:0;font-size:clamp(1.05rem,1.38vw,1.2rem);line-height:1.5;text-wrap:pretty;color:inherit}
+.front .portal-lead .ck-pitch {display:block;font-size:1.27em;line-height:1.25;margin:0 0 .55rem;color:var(--marker);text-wrap:balance}
+.front .lead-actions {margin-top:1.65rem;gap:.65rem 1.55rem;flex-wrap:wrap}
+.front .portal-lead .lead-link,.front .portal-lead .browse {display:inline-flex;align-items:center;gap:1rem;font-weight:620;min-height:46px}
+.front .portal-lead .lead-link {background:var(--marker);color:white;border-radius:3px;padding:.85rem 1.05rem;line-height:1.34}
+.front .tone-papers .lead-link {color:#0b2050}
+.front .portal-lead .lead-link:hover {box-shadow:0 3px 0 #0b20504d;text-decoration:underline;text-underline-offset:.2em}
+.front .front-art>* {display:block;width:100%;height:auto;max-height:350px;object-fit:contain}
+.front .mission {background:#0b2050;color:white}
+.front .mission a {gap:1rem 3rem;justify-content:space-between;padding-block:1.5rem}
+.front .mission a>span:first-child {font-size:1rem;max-width:75ch;line-height:1.5;color:#e0ecff;text-wrap:balance}
+.front #e20-pitch {display:block;color:#fff;font:500 clamp(1.4rem,2.4vw,2rem)/1.18 var(--book);letter-spacing:-.03em;margin:0 0 .35rem;text-wrap:balance}
+.front #e20-link {font-weight:620;color:#9aede4;border-bottom:1px solid;flex:none;padding-bottom:.2rem}
+.front .mission a:hover #e20-link {color:white}
+.front .route-list,.front .depth,.front .guide-title,.front .example {padding-block:clamp(2rem,3.6vw,3.2rem)}
+.front .guide-title {padding-bottom:0}
+.front :is(.route-list,.depth,.example) h2 {font:510 clamp(2rem,3.2vw,2.85rem)/1.12 var(--book);letter-spacing:-.048em;color:inherit;margin:0 0 1.2rem}
+.front .route-list .pick {display:grid;align-items:center;grid-template-columns:9.8rem minmax(0,1fr) auto 1.5rem;gap:1.35rem;padding:1.2rem .12rem;border-top:1px solid var(--rule)}
+.front .pick:last-child {border-bottom:1px solid var(--rule)}
+.front .pick .question {font:480 clamp(1.27rem,1.83vw,1.59rem)/1.23 var(--book);letter-spacing:-.025em;text-wrap:pretty}
+.front .pick .duration {font-size:.92rem;color:#53617b}
+.front .pick span:last-child {font-size:1.35rem;color:var(--accent);justify-self:end}
+.front .pick:hover .question,.front .depth a:hover strong {color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
+.front .depth {padding-top:.9rem}
+.front .depth>div {display:grid;grid-template-columns:repeat(3,1fr)}
+.front .depth a {display:block;padding:0 clamp(1rem,3vw,2.7rem);border-left:1px solid var(--rule)}
+.front .depth a:first-child {padding-left:0;border:0}
+.front .depth strong {display:block;margin:.45rem 0;font:510 clamp(1.4rem,2vw,1.85rem)/1.11 var(--book);letter-spacing:-.035em;text-wrap:balance}
+.front .depth a>span:last-child {display:block;color:#485772;text-wrap:pretty}
+.front .practice {gap:.8rem 2rem;justify-content:space-between;padding-block:1.6rem;border-top:1px solid var(--rule);flex-wrap:wrap}
+.front .route-list+.practice {margin-top:-2rem;border:0}
+.front .practice p {margin:0;max-width:68ch;color:#465570}
+.front .practice a,.front .example a {color:var(--accent);font-weight:625}
+.front .example {padding-top:0}
+.front .example p {max-width:66ch}
+.front .example>div {gap:.8rem 2rem;flex-wrap:wrap;margin-top:.9rem}
+.front .collection {margin:0;padding:0;border:0;background:#fff;border-top:1px solid var(--rule)}
+.front .collection>summary {list-style:none;padding:1.3rem 0;cursor:pointer;font-size:1.1rem;font-weight:625;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.front .collection>summary::-webkit-details-marker {display:none}
+.front .collection>summary::after {content:"+";font-size:1.45rem;line-height:1}
+.front .collection[open]>summary::after {content:"−"}
+.front .collection>summary:hover span {text-decoration:underline;text-underline-offset:.2em}
+.front .collection [id] {scroll-margin-top:1.1rem}
+.front .front-foot {margin:0;border-top:1px solid var(--rule);background:#f6f8fc;color:#384968}
+.front-foot .measure,.front-foot nav,.front-foot details div {gap:.6rem 1.65rem;flex-wrap:wrap}
+.front-foot .measure {padding-block:1.65rem;justify-content:space-between;align-items:start;font-size:.95rem}
+.front-foot summary {cursor:pointer;font-weight:600}
+.front-foot details[open] {width:100%}
+.front-foot details div {display:flex;flex-wrap:wrap;margin-top:.9rem}
+.front-foot a {display:inline-block;padding:.24rem 0}
+@media(max-width:900px) {
+ .front .portal-lead .measure {grid-template-columns:1.8fr 1fr;gap:1.25rem}
+ .front .pick .aud {font-size:.71rem}
+ .front .route-list .pick {grid-template-columns:8.3rem minmax(0,1fr) auto 1.2rem;gap:.86rem}
+ .front-head .measure {gap:1.4rem}
+ .front-head nav {gap:.95rem}
+ .front-head nav a,.front-head .hire-link {font-size:.89rem}
+}
+@media(max-width:770px) {
+ .front-head .measure {display:grid;grid-template-columns:1fr auto;gap:0;padding-top:.8rem}
+ .front-head nav {grid-column:1/-1;grid-row:2;justify-content:space-between;gap:.55rem;border-top:1px solid var(--rule);margin-top:.55rem}
+ .front-head .signature {font-size:1.4rem}
+ .front-head .signature img {width:30px;height:30px}
+ .front-head nav a {font-size:clamp(.78rem,3.3vw,.95rem)}
+ .front .portal-lead .measure {display:block;padding-block:2.2rem}
+ .front .portal-lead h1,.front .guide-title h1 {font-size:clamp(2.5rem,8.6vw,3.6rem)}
+ .front .front-art {display:none}
+ .front .mission a,.front .practice {flex-direction:column;align-items:flex-start;gap:.9rem}
+ .front .route-list .pick {grid-template-columns:minmax(0,1fr) auto 1.35rem;gap:.55rem .8rem;align-items:center;padding:1.15rem 0}
+ .front .pick .question {grid-row:2;grid-column:1/3;font-size:1.37rem}
+ .front .pick .duration {grid-column:2;grid-row:1;font-size:.84rem}
+ .front .pick span:last-child {grid-column:3;grid-row:1/3}
+ .front .depth>div {display:block}
+ .front .depth a,.front .depth a:first-child {border:0;border-top:1px solid var(--rule);padding:1rem 0}
+ .front .depth strong {font-size:1.5rem}
+ .front .front-foot .measure {gap:.85rem}
+ .front .front-foot nav {gap:.35rem 1.1rem}
+ .front .guide-title h1 {margin-bottom:.5rem}
+ .front .portal-lead .lead-actions {margin-top:1.25rem}
+ .front .portal-lead .lead-link {font-size:.94rem;gap:.65rem}
+ .front .portal-lead .browse {min-height:40px;font-size:.97rem}
+}
+@media(max-width:375px) {
+ .front-head nav {gap:.3rem}
+ .front-head nav a {font-size:.75rem}
+ .front .tone-home h1 {font-size:2.25rem}
+ .front .portal-lead h1 {font-size:2.28rem}
+ .front .portal-lead .lead-link {font-size:.89rem}
+ .front .route-list .pick {column-gap:.45rem}
+}

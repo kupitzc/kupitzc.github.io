@@ -42,6 +42,22 @@
   if (window.ResizeObserver) new ResizeObserver(progress).observe(document.body);
   progress();
 
+  // Open the compact catalog before the Matrix positions a shelf, row or culture entry.
+  function openCollection(hash) {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const target = document.getElementById(id) || document.getElementById(id.toLowerCase());
+    const panel = target?.closest('details.collection');
+    if (panel) panel.open = true;
+  }
+  openCollection(location.hash);
+  addEventListener('hashchange', () => openCollection(location.hash));
+  addEventListener('pageshow', () => openCollection(location.hash));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.origin === location.origin && link.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '') && link.search === location.search) openCollection(link.hash);
+  }, true);
   const directory = document.querySelector('#take-matrix');
   const table = directory?.querySelector('table.atlas');
   if (!table) return;
@@ -169,7 +185,15 @@ if (keyPanel) {
   if(/Research|CV/.test(old.textContent))old.href='../consulting.html#background';
  }
  const link=(label,href)=>{const a=document.createElement('a');a.href=href;a.textContent=label;return a};
- menu.prepend(link('C1 · Honestly Auditing Modern Society','../hams.html'),link('C2 · Welcome to the Singularity','index.html'),link('C3 · Enlightenment 2.0','enlightenment-2-0.html'),link('Zenodo · Give feedback','feedback.html'));
+ const home = menu.querySelector('a[href="index.html"]');
+ if (home) home.href = '../index.html';
+ const addOnce = (label, href) => {
+   if (!menu.querySelector('a[href="'+href+'"]')) menu.append(link(label,href));
+ };
+ addOnce('Short essays · HAMS','../hams.html');
+ addOnce('Long essays · Singularity','index.html');
+ addOnce('Number Go Up','14-the-one-true-enemy-number-go-up.html');
+ addOnce('Send a correction','feedback.html');
  const id=document.querySelector('.coord-chip')?.textContent.match(/^R(\d+)·T3$/);
  if(id){
  const host=document.querySelector('.approve-box');
