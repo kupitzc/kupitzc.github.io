@@ -20,7 +20,13 @@
 .front .atmosphere .sources {font:500 .88rem/1.55 var(--ui);color:#40506b;margin:.25rem 0 0}
 .front .atmosphere .sources a {text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#74839a}
 .front .atmosphere .sources a:hover {color:#123a9d;text-decoration-color:currentColor}
-.pledge article .thesis {font:550 1.28em/1.28 var(--book);letter-spacing:-.025em;margin:0 0 1.15rem}
+.front a.enemy-link {display:block;width:fit-content;color:inherit;text-decoration:none;margin-bottom:1.25rem}
+.front .tone-home .enemy-link h1 {margin-bottom:.52rem}
+.pledge article .thesis {font:570 clamp(1.64rem,3.1vw,2.3rem)/1.14 var(--book);letter-spacing:-.03em;margin:0 0 .55rem;text-wrap:balance}
+.enemy-link .enemy-label {display:block;color:var(--accent);font:630 .98rem/1.5 var(--ui);letter-spacing:normal;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.enemy-link:is(:hover,:focus-visible) .enemy-label {text-decoration-thickness:2px}
+.enemy-link:is(:hover,:focus-visible) :is(h1,.thesis) {text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.1em}
+.front a.enemy-link:focus-visible {outline:3px solid #d6521c;outline-offset:5px}
 .pledge article p.closer {font-size:1.55em;line-height:1.18;color:#91321f;text-wrap:balance}
 .pledge article .credit a {white-space:nowrap}
 @media(max-width:940px) {
