@@ -4,7 +4,7 @@ Colin approved as work in progress. I authorize public release of the unfinished
 
 # Fuck Number Go Up
 
-- [Manifesto](https://kupitzc.github.io/manifesto.html)
+- [Manifesto](https://kupitzc.github.io/manifesto.html) · Number Go Up is a societal suicide pact.
 
 > Essays by Colin N. Kupitz (cognitive scientist and Bayesian methodologist, PhD) on how modern systems fail people and how to fix them honestly:
 > money and work, AI and information, the internet, climate and conflict, and who counts morally. Each topic comes at up to four depths, and every page
